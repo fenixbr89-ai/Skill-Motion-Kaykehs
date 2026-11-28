@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  Esqueleto de vídeo HTML/CSS 3D renderizado quadro a quadro.
+  - Viewport 540x960, renderizado com escala 2 = 1080x1920.
+  - window.VIDEO, window.SCENES e window.setTime(t): o contrato de scripts/render.mjs e keyframes.mjs.
+  - Cada cena: .fundo (tela inteira) + .safe (conteúdo a 74%, área segura, perspectiva) + .camera.
+  - 4 cenas de exemplo com 3 transições conectadas: círculo que cresce, mergulho no card e tarja que
+    vira o fundo.
+  - MODO_CAMERA: 'calma' (padrão) ou 'intensa' (muito efeito de câmera, só quando pedirem).
+  Troque --marca pela cor do cliente, os textos e as cenas. Tudo visível precisa ser função de t.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --marca:#2F6BFF;        /* EXEMPLO: troque pela cor da marca do cliente */
+    --sobre-marca:#ffffff;  /* texto em cima da cor da marca */
+    --escuro:#0b0b0c;
+    --claro:#f3f2ee;
+    --texto-escuro:#101010;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000}
+  body{font-family:"Inter Display",Inter,Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .fundo.escuro{background:radial-gradient(60% 45% at 50% 46%, color-mix(in srgb,var(--marca) 30%,transparent), transparent 70%),var(--escuro)}
+  .fundo.claro{background:radial-gradient(70% 50% at 50% 40%, #ffffff, transparent 70%),var(--claro)}
+  .fundo.marca{background:var(--marca)}
+  /* área segura: conteúdo a 74%, origem x=50%, y≈400/960; a perspectiva fica aqui para a câmera 3D */
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
+  .camera{position:absolute;inset:0;transform-style:preserve-3d}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:53px;line-height:1.04;
+    letter-spacing:-.035em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .fino{font-weight:500;font-size:24px;letter-spacing:-.01em;opacity:.75}
+  .chave{color:var(--marca)}
+  .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.28);
+    padding:16px 18px;font-family:Inter,system-ui,sans-serif;color:#111}
+  .botao{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;border-radius:40px;
+    background:var(--marca);color:var(--sobre-marca);font:800 26px Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  .contato{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:22px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 01: abertura só de texto (fundo escuro) -->
+  <section class="cena" id="c01">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:330px;color:#fff">
+        <div class="fino" data-palavras>quando o cliente procura</div>
+        <div data-palavras>seu negócio</div>
+        <div data-palavras><span class="chave">aparece?</span></div>
+      </div>
+      <div id="c01-bola" style="position:absolute;left:252px;top:610px;width:36px;height:36px;border-radius:50%;background:var(--marca)"></div>
+    </div></div>
+  </section>
+
+  <!-- 02: celular 3D com card flutuando à frente (fundo claro) -->
+  <section class="cena" id="c02">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:120px;color:var(--texto-escuro)">
+        <div data-palavras>tudo na palma</div>
+        <div data-palavras>da <span class="chave">mão</span></div>
+      </div>
+      <div id="c02-palco" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
+    </div></div>
+  </section>
+
+  <!-- 03: só tipografia (fundo claro). Destaque pela cor, sem caixa atrás. -->
+  <section class="cena" id="c03">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:360px;color:var(--texto-escuro);font-size:62px">
+        <div data-palavras>Simples.</div>
+        <div data-palavras>Rápido.</div>
+        <div data-palavras><span class="chave">Seguro.</span></div>
+      </div>
+      <div id="c03-tarja" style="position:absolute;left:0;right:0;top:640px;height:14px;background:var(--escuro)"></div>
+    </div></div>
+  </section>
+
+  <!-- 04: CTA (fundo escuro) -->
+  <section class="cena" id="c04">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:250px;color:#fff;font-size:46px">
+        <div class="fino" data-palavras>chama no whatsapp</div>
+        <div data-palavras>e faz o seu</div>
+        <div data-palavras><span class="chave">agora</span></div>
+      </div>
+      <div id="c04-botao" class="botao" style="position:absolute;left:70px;right:70px;top:520px">
+        <svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg>
+        Chamar no WhatsApp
+      </div>
+      <div id="c04-contato" class="contato" style="position:absolute;left:70px;right:70px;top:620px">
+        <svg width="34" height="34" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" fill="var(--marca)"/></svg>
+        <div><div style="font:700 15px Inter;opacity:.7;letter-spacing:.06em">NOME</div>
+          <div style="font:800 30px Inter;letter-spacing:-.02em">(00) 00000-0000</div></div>
+      </div>
+    </div></div>
+  </section>
+
+</div>
+<script src="celular-3d.js"></script>
+<script src="camera.js"></script>
+<script>
+// ---------- modo de câmera ----------
+// 'calma' = padrão. 'intensa' = muito efeito de câmera (só quando pedirem). Pode vir da URL: #intensa
+const MODO_CAMERA = location.hash === '#intensa' ? 'intensa' : 'calma';
+const CAMERAS = {
+  calma:   { c01: ['calma'],   c02: ['calma'],            c03: ['calma'],              c04: ['calma'] },
+  intensa: { c01: ['espiral'], c02: ['orbita'],           c03: ['aproximar', 'rolar'], c04: ['grua'] },
+};
+const cam = (id) => CAMERAS[MODO_CAMERA][id];
+
+// ---------- curvas ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);   // ~cubic-bezier(.65,0,.35,1)
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const inCubic = (x) => x * x * x;
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+function spring(t, z = 0.8, w = 9) {            // mola amortecida 0 → 1, pouco overshoot
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// ---------- linha do tempo (as cenas se sobrepõem durante a transição) ----------
+const T = 0.6;                                   // transição conectada
+window.SCENES = [
+  { id: 'c01', start: 0.0, end: 3.0 },
+  { id: 'c02', start: 3.0 - T, end: 6.4 },
+  { id: 'c03', start: 6.4 - 0.5, end: 9.0 },
+  { id: 'c04', start: 9.0 - T, end: 12.0 },
+];
+window.VIDEO = { duration: 12.0, width: 540, height: 960 };
+
+// ---------- texto palavra por palavra (mantém spans de destaque) ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p">${w}</span>`));
+    else n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p ${n.className}">${w}</span>`));
+  });
+  el.innerHTML = partes.join(' ');
+});
+function palavras(cena, lt, t0, passo = 0.055) { // opacidade + desfoque 9→0 + subida 26px
+  cena.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
+    p.style.opacity = x;
+    p.style.filter = `blur(${(1 - x) * 9}px)`;
+    p.style.transform = `translateY(${(1 - x) * 26}px)`;
+  });
+}
+
+// ---------- montagem que depende de JS ----------
+const c02palco = document.getElementById('c02-palco');
+const cel = criarCelular(c02palco, { escala: 0.9 });
+cel.tela.innerHTML = `
+  <div style="position:absolute;inset:0;background:linear-gradient(#e9ecef,#dfe3e6)"></div>
+  <svg style="position:absolute;inset:0" width="368" height="822" viewBox="0 0 368 822">
+    <path id="c02-rota" d="M60 720 C 110 560, 280 600, 250 420 S 120 260, 300 140" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <path id="c02-rota2" d="M60 720 C 110 560, 280 600, 250 420 S 120 260, 300 140" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <div style="position:absolute;left:14px;right:14px;bottom:14px;height:150px;border-radius:26px;background:#fff;box-shadow:0 -6px 30px rgba(0,0,0,.08);padding:20px;font:700 20px Inter">Seu pedido está a caminho<div style="font:500 15px Inter;opacity:.6;margin-top:6px">chega em 12 min</div></div>`;
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = '<div style="font:800 22px Inter;letter-spacing:-.02em">★ 4,9</div><div style="font:500 14px Inter;opacity:.6">avaliação dos clientes</div>';
+card.style.cssText += 'left:300px;top:460px;width:190px';
+c02palco.appendChild(card);
+const rotas = [document.getElementById('c02-rota'), document.getElementById('c02-rota2')];
+const rotaLen = rotas[0].getTotalLength();
+rotas.forEach((r) => (r.style.strokeDasharray = rotaLen));
+
+// ---------- cenas ----------
+const RENDER = {
+  c01(el, lt, dur) {
+    camera(el.querySelector('.camera'), cam('c01'), lt / dur, { py: 400 });   // zoom centrado no título
+    palavras(el, lt, 0.15);
+    el.querySelector('#c01-bola').style.transform = `scale(${spring(lt - 1.4, 0.8, 10)})`;
+  },
+  c02(el, lt, dur) {
+    // entrada conectada: a bolinha da cena 1 cresce em círculo e vira o fundo desta cena
+    const e = inOut(prog(lt, 0, T));
+    el.style.clipPath = e < 1 ? `circle(${lerp(2.5, 120, e)}% at 50% 59.3%)` : 'none';
+    camera(el.querySelector('.camera'), cam('c02'), lt / dur, { forca: 0.9, py: 330 });
+    palavras(el, lt, T * 0.6);
+    const s = spring(lt - 0.25, 0.82, 7.5);
+    cel.pose({ y: lerp(620, 150, s), rx: 9, ry: -22 + lt * 3, rz: lerp(-10, -4, s) });
+    rotas.forEach((r) => (r.style.strokeDashoffset = rotaLen * (1 - inOut(prog(lt, 0.9, 2.6)))));
+    const c = spring(lt - 1.1, 0.78, 9);
+    const balanco = Math.sin(Math.max(0, lt - 1.8) * 2.2) * 5 * prog(lt, 1.8, 2.4);
+    card.style.opacity = clamp(c * 1.4);
+    card.style.transform = `translateZ(${110 + 60 * (1 - c)}px) translateY(${(1 - c) * 60 + balanco}px) scale(${lerp(0.7, 1, c)})`;
+    // saída: a câmera mergulha no card; o branco dele vira o começo da cena 3
+    const sai = inCubic(prog(lt, dur - 0.5, dur));
+    el.style.transform = 'none';
+    if (sai > 0) {
+      const r = card.getBoundingClientRect();           // medido sem a transformação de saída
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      el.style.transformOrigin = '0 0';                  // o translate/scale/translate conta a partir do canto
+      el.style.transform = `translate(${cx}px,${cy}px) scale(${1 + 7 * sai}) translate(${-cx}px,${-cy}px)`;
+      el.style.filter = `blur(${sai * 6}px)`;
+    } else el.style.filter = 'none';
+  },
+  c03(el, lt, dur) {
+    // entrada conectada: nasce do card em que a cena 2 mergulhou (zoom continuando, desfoque saindo)
+    const e = outCubic(prog(lt, 0, 0.5));
+    el.style.opacity = clamp(lt / 0.3);
+    el.style.transform = e < 1 ? `scale(${lerp(0.82, 1, e)})` : 'none';
+    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
+    // a câmera desacelera no fim para a tarja ficar no lugar onde a cena 4 começa
+    camera(el.querySelector('.camera'), cam('c03'), Math.min(lt, dur - T) / (dur - T), { py: 440 });
+    palavras(el, lt, 0.3, 0.12);
+    el.querySelector('#c03-tarja').style.transform = `scaleX(${inOut(prog(lt, 1.6, 2.2))})`;
+  },
+  c04(el, lt, dur) {
+    // entrada conectada: a tarja escura da cena 3 cresce e vira o fundo
+    const e = inOut(prog(lt, 0, T));
+    const tarja = document.getElementById('c03-tarja').getBoundingClientRect();
+    const topo = lerp(tarja.top, 0, e), base = lerp(960 - tarja.bottom, 0, e);
+    const esq = lerp(Math.max(0, tarja.left), 0, e), dir = lerp(Math.max(0, 540 - tarja.right), 0, e);
+    el.style.clipPath = e < 1 ? `inset(${topo}px ${dir}px ${base}px ${esq}px)` : 'none';
+    camera(el.querySelector('.camera'), cam('c04'), lt / dur, { forca: 0.8, py: 330 });
+    palavras(el, lt, T * 0.7);
+    const b = spring(lt - 1.2, 0.8, 9), k = spring(lt - 1.45, 0.8, 9);
+    const bt = el.querySelector('#c04-botao'), ct = el.querySelector('#c04-contato');
+    bt.style.opacity = clamp(b * 1.5); bt.style.transform = `translateY(${(1 - b) * 40}px) scale(${lerp(.9, 1, b)})`;
+    ct.style.opacity = clamp(k * 1.5); ct.style.transform = `translateY(${(1 - k) * 40}px)`;
+  },
+};
+
+window.setTime = function (t) {
+  SCENES.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = i + 1;
+    if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
+  });
+};
+window.setTime(0);
+</script>
+</body>
+</html>
