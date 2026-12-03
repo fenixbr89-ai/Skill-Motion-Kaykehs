@@ -1,0 +1,331 @@
+<!doctype html>
+<!--
+  Série marcas — Coca-Cola (2026-12-03). Motion da TELA do notebook: 960x600 viewport → 1920x1200.
+  Sem narração. 5 cenas, ~18 s. Tudo é função de t (setTime). Projeto não oficial / feito com IA.
+  Os elementos desenhados aqui (garrafa, caminhão, luzes) são provisórios: podem ser trocados
+  pelas imagens geradas com IA (assets/*.png) mantendo as mesmas posições.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --verm:#E61D2B; --verm2:#B5101C; --noite:#070b16; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:960px;height:600px;overflow:hidden;background:#000}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .verm{background:radial-gradient(55% 60% at 50% 45%, #ff3b47 0%, var(--verm) 45%, var(--verm2) 100%)}
+  .noite{background:radial-gradient(70% 55% at 55% 35%, #1a2340 0%, var(--noite) 70%)}
+  .camera{position:absolute;inset:0;transform-origin:50% 50%;transform-style:preserve-3d}
+  .logo{position:absolute;filter:brightness(0) invert(1)}
+  .texto{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:46px;letter-spacing:-.035em}
+  .texto .p{display:inline-block;white-space:pre}
+  .bolha{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 40%, rgba(255,255,255,.05) 70%);
+    border:1px solid rgba(255,255,255,.35)}
+  .luz{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe7a3;box-shadow:0 0 8px 3px rgba(255,210,120,.9),0 0 22px 8px rgba(255,180,60,.45)}
+  .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(255,214,140,.85), rgba(255,180,80,.25) 55%, transparent 70%)}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- c01: tela vermelha, logo se desenha em branco -->
+  <section class="cena" id="c01">
+    <div class="fundo verm"></div>
+    <div class="camera" id="c01-cam">
+      <div id="c01-bolhas"></div>
+      <img class="logo" id="c01-logo" src="assets/coca-cola-logo.svg" style="left:210px;top:205px;width:540px">
+    </div>
+  </section>
+
+  <!-- c02: noite, caminhão iluminado entra -->
+  <section class="cena" id="c02">
+    <div class="fundo noite"></div>
+    <div class="camera" id="c02-cam">
+      <div id="c02-bokeh"></div>
+      <div id="c02-chao" style="position:absolute;left:0;right:0;top:430px;bottom:0;background:linear-gradient(#10172a,#05070d)"></div>
+      <div class="texto" id="c02-txt" style="top:60px" data-palavras>A caravana chegou.</div>
+      <div id="c02-truck" style="position:absolute;left:150px;top:230px;width:660px;height:210px">
+        <!-- reboque -->
+        <div style="position:absolute;left:0;top:0;width:470px;height:170px;border-radius:10px;background:linear-gradient(#ef2a36,#b8121d);box-shadow:inset 0 -10px 20px rgba(0,0,0,.25)"></div>
+        <img class="logo" src="assets/coca-cola-logo.svg" style="left:70px;top:45px;width:330px">
+        <!-- cabine -->
+        <div style="position:absolute;left:480px;top:40px;width:170px;height:130px;border-radius:10px 40px 8px 8px;background:linear-gradient(#ef2a36,#b8121d)"></div>
+        <div style="position:absolute;left:560px;top:55px;width:72px;height:50px;border-radius:6px 30px 4px 4px;background:linear-gradient(135deg,#9fc3ff,#2a3d66)"></div>
+        <div style="position:absolute;left:470px;top:165px;width:190px;height:12px;background:#222;border-radius:3px"></div>
+        <!-- rodas -->
+        <div class="roda" style="position:absolute;left:40px;top:160px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#666 0 30%,#111 32%)"></div>
+        <div class="roda" style="position:absolute;left:110px;top:160px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#666 0 30%,#111 32%)"></div>
+        <div class="roda" style="position:absolute;left:330px;top:160px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#666 0 30%,#111 32%)"></div>
+        <div class="roda" style="position:absolute;left:560px;top:160px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#666 0 30%,#111 32%)"></div>
+        <!-- farol -->
+        <div id="c02-farol" style="position:absolute;left:640px;top:130px;width:16px;height:12px;border-radius:4px;background:#fff6d0;box-shadow:0 0 18px 8px rgba(255,240,190,.8)"></div>
+        <div id="c02-luzes"></div>
+      </div>
+      <div id="c02-reflexo" style="position:absolute;left:150px;top:450px;width:660px;height:120px;opacity:.25;filter:blur(10px);background:radial-gradient(60% 40% at 50% 0%, rgba(255,90,90,.9), transparent 70%)"></div>
+    </div>
+  </section>
+
+<svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="c03-vidro" x1="0" x2="1">
+            <stop offset="0" stop-color="#1a0604"/><stop offset=".18" stop-color="#5a1a0c"/>
+            <stop offset=".35" stop-color="#2a0905"/><stop offset=".7" stop-color="#140302"/><stop offset="1" stop-color="#3a0f07"/>
+          </linearGradient>
+          <linearGradient id="c03-brilho" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="c03-clip"><path id="c03-contorno-clip"/></clipPath>
+          <clipPath id="c04-clip"><path id="c04-contorno-clip"/></clipPath>
+        </defs>
+</svg>
+  <!-- c03: garrafa gelada girando -->
+  <section class="cena" id="c03">
+    <div class="fundo verm"></div>
+    <div class="camera" id="c03-cam">
+      <div id="c03-bokeh" style="position:absolute;inset:0;filter:blur(6px)"></div>
+      <div id="c03-sombra" style="position:absolute;left:400px;top:540px;width:160px;height:24px;border-radius:50%;background:rgba(60,0,5,.45);filter:blur(8px)"></div>
+      <svg id="c03-garrafa" width="180" height="520" viewBox="-90 -10 180 520" style="position:absolute;left:390px;top:30px;overflow:visible">
+        <path id="c03-contorno" fill="url(#c03-vidro)"/>
+        <g clip-path="url(#c03-clip)">
+          <rect id="c03-rotulo" x="-120" y="242" width="240" height="56" fill="#E61D2B"/><rect x="-120" y="242" width="240" height="3" fill="#fff" opacity=".7"/><rect x="-120" y="295" width="240" height="3" fill="#fff" opacity=".7"/>
+          <image id="c03-rotulo-logo" href="assets/coca-cola-logo.svg" x="-34" y="256" width="68" height="28" style="filter:brightness(0) invert(1)"/>
+          <rect id="c03-reflexo" x="-34" y="20" width="14" height="480" fill="url(#c03-brilho)"/>
+          <g id="c03-gotas"></g>
+        </g>
+        <rect x="-21" y="-8" width="42" height="14" rx="3" fill="#cfcfcf"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- c04: bolhas e luzes em volta da garrafa -->
+  <section class="cena" id="c04">
+    <div class="fundo verm"></div>
+    <div class="camera" id="c04-cam">
+      <div id="c04-bokeh"></div>
+      <svg id="c04-garrafa" width="180" height="520" viewBox="-90 -10 180 520" style="position:absolute;left:390px;top:40px;overflow:visible;transform-origin:50% 0">
+        <path id="c04-contorno" fill="url(#c03-vidro)"/>
+        <g clip-path="url(#c04-clip)">
+          <rect x="-120" y="242" width="240" height="56" fill="#E61D2B"/><rect x="-120" y="242" width="240" height="3" fill="#fff" opacity=".7"/><rect x="-120" y="295" width="240" height="3" fill="#fff" opacity=".7"/>
+          <image id="c04-rotulo-logo" href="assets/coca-cola-logo.svg" x="-34" y="256" width="68" height="28" style="filter:brightness(0) invert(1)"/>
+          <rect id="c04-reflexo" x="-34" y="20" width="14" height="480" fill="url(#c03-brilho)"/>
+        </g>
+        <rect x="-21" y="-8" width="42" height="14" rx="3" fill="#cfcfcf"/>
+      </svg>
+      <div id="c04-bolhas"></div>
+      <div class="texto" id="c04-txt" style="top:500px;font-size:40px" data-palavras>Feito só com IA.</div>
+    </div>
+  </section>
+
+  <!-- c05: câmera se afasta, logo sobre o vermelho -->
+  <section class="cena" id="c05">
+    <div class="fundo verm"></div>
+    <div class="camera" id="c05-cam">
+      <div id="c05-bokeh"></div>
+      <img class="logo" id="c05-logo" src="assets/coca-cola-logo.svg" style="left:230px;top:215px;width:500px">
+    </div>
+  </section>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const T = 0.6;
+window.SCENES = [
+  { id: 'c01', start: 0.0,      end: 3.4,  key: 2.2 },
+  { id: 'c02', start: 3.4 - T,  end: 7.4,  key: 6.2 },
+  { id: 'c03', start: 7.4 - T,  end: 11.4, key: 9.6 },
+  { id: 'c04', start: 11.4 - T, end: 15.4, key: 13.8 },
+  { id: 'c05', start: 15.4 - T, end: 18.0, key: 17.4 },
+];
+window.VIDEO = { duration: 18.0, width: 960, height: 600 };
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  el.innerHTML = el.textContent.split(/\s+/).filter(Boolean).map((w) => `<span class="p">${w}</span>`).join(' ');
+});
+function palavras(el, lt, t0, passo = 0.09) {
+  el.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.6));
+    p.style.opacity = x; p.style.filter = `blur(${(1 - x) * 9}px)`; p.style.transform = `translateY(${(1 - x) * 22}px)`;
+  });
+}
+
+// ---------- garrafa contour (perfil espelhado, suavizado) ----------
+const PERFIL = [[0,17],[12,18],[60,19],[110,26],[150,42],[185,50],[215,47],[250,38],[285,42],[330,52],[380,54],[440,50],[490,47],[505,40]];
+function caminho(esc = 1) {
+  const pts = PERFIL.map(([y, x]) => [x * esc, y]);
+  const lado = (sinal) => {
+    let d = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C ${sinal * c1[0]} ${c1[1]} ${sinal * c2[0]} ${c2[1]} ${sinal * p2[0]} ${p2[1]}`;
+    }
+    return d;
+  };
+  // desce pelo lado direito, volta pelo esquerdo
+  const dir = `M ${pts[0][0]} ${pts[0][1]}` + lado(1);
+  const rev = [...pts].reverse();
+  let esq = ` L ${-rev[0][0]} ${rev[0][1]}`;
+  for (let i = 0; i < rev.length - 1; i++) {
+    const p0 = rev[Math.max(0, i - 1)], p1 = rev[i], p2 = rev[i + 1], p3 = rev[Math.min(rev.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    esq += ` C ${-c1[0]} ${c1[1]} ${-c2[0]} ${c2[1]} ${-p2[0]} ${p2[1]}`;
+  }
+  return dir + esq + ' Z';
+}
+['c03-contorno', 'c03-contorno-clip', 'c04-contorno', 'c04-contorno-clip'].forEach((id) => document.getElementById(id).setAttribute('d', caminho()));
+
+// ---------- elementos gerados com semente ----------
+function criarBolhas(cont, n, seed, w = 960, h = 600) {
+  const r = mulberry32(seed), lista = [];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div'); el.className = 'bolha';
+    const s = 4 + r() * 14; el.style.width = el.style.height = s + 'px';
+    cont.appendChild(el);
+    lista.push({ el, x: r() * w, y0: r() * h, vel: 40 + r() * 90, osc: r() * 6.28, s });
+  }
+  return lista;
+}
+function moverBolhas(lista, lt, alfa, h = 600) {
+  lista.forEach((b) => {
+    const y = ((b.y0 - lt * b.vel) % (h + 40) + h + 40) % (h + 40) - 20;
+    b.el.style.transform = `translate(${b.x + Math.sin(lt * 2 + b.osc) * 6}px, ${y}px)`;
+    b.el.style.opacity = alfa * (0.35 + 0.65 * (b.s / 18));
+  });
+}
+function criarBokeh(cont, n, seed) {
+  const r = mulberry32(seed), lista = [];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div'); el.className = 'bokeh';
+    const s = 30 + r() * 90; el.style.width = el.style.height = s + 'px';
+    el.style.left = (r() * 1000 - 20) + 'px'; el.style.top = (r() * 640 - 20) + 'px';
+    cont.appendChild(el); lista.push({ el, fase: r() * 6.28, base: .25 + r() * .5 });
+  }
+  return lista;
+}
+function piscar(lista, lt, alfa) { lista.forEach((b) => { b.el.style.opacity = alfa * (b.base + 0.25 * Math.sin(lt * 2.2 + b.fase)); }); }
+
+const bolhas1 = criarBolhas(document.getElementById('c01-bolhas'), 26, 7);
+const bolhas4 = criarBolhas(document.getElementById('c04-bolhas'), 60, 11);
+const bokeh2 = criarBokeh(document.getElementById('c02-bokeh'), 14, 21);
+const bokeh3 = criarBokeh(document.getElementById('c03-bokeh'), 10, 31);
+const bokeh4 = criarBokeh(document.getElementById('c04-bokeh'), 16, 41);
+const bokeh5 = criarBokeh(document.getElementById('c05-bokeh'), 16, 51);
+
+// luzes do caminhão: contorno do reboque e da cabine
+const luzes = [];
+(function () {
+  const cont = document.getElementById('c02-luzes');
+  const add = (x, y) => { const el = document.createElement('div'); el.className = 'luz'; el.style.left = (x - 5) + 'px'; el.style.top = (y - 5) + 'px'; cont.appendChild(el); luzes.push({ el, x }); };
+  for (let x = 6; x <= 464; x += 18) { add(x, 4); add(x, 166); }
+  for (let y = 22; y < 166; y += 18) { add(4, y); add(466, y); }
+  for (let x = 490; x <= 640; x += 18) add(x, 44);
+})();
+
+// gotas na garrafa
+const gotas = [];
+(function () {
+  const g = document.getElementById('c03-gotas'), r = mulberry32(61);
+  for (let i = 0; i < 28; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    const rx = 1.5 + r() * 2.8; c.setAttribute('rx', rx); c.setAttribute('ry', rx * 1.5);
+    c.setAttribute('fill', 'rgba(255,255,255,.55)');
+    g.appendChild(c); gotas.push({ c, x: -40 + r() * 80, y0: 60 + r() * 380, vel: r() < .35 ? 20 + r() * 40 : 0 });
+  }
+})();
+
+// ---------- setTime ----------
+function vis(id, t) { const s = SCENES.find((x) => x.id === id); return t >= s.start && t < s.end + 1e-6; }
+window.setTime = function (t) {
+  SCENES.forEach((s) => { document.getElementById(s.id).style.display = vis(s.id, t) ? 'block' : 'none'; });
+
+  // c01 — logo revela da esquerda para a direita; câmera aproxima devagar
+  if (vis('c01', t)) {
+    const lt = t;
+    const rev = inOut(prog(lt, 0.15, 1.7));
+    const logo = document.getElementById('c01-logo');
+    logo.style.clipPath = `inset(0 ${100 - rev * 100}% 0 0)`;
+    logo.style.opacity = 1;
+    const sai = inOut(prog(t, 2.8, 3.4));
+    document.getElementById('c01-cam').style.transform = `scale(${lerp(1.04, 1.0, outCubic(prog(lt, 0, 3.4))) * (1 + sai * 0.5)})`;
+    document.getElementById('c01').style.opacity = 1 - sai;
+    moverBolhas(bolhas1, lt, 0.7);
+  }
+
+  // c02 — caminhão entra pela direita, luzes acendem em sequência
+  if (vis('c02', t)) {
+    const lt = t - SCENES[1].start;
+    const ent = outCubic(prog(lt, 0.0, 2.2));
+    const truck = document.getElementById('c02-truck');
+    truck.style.transform = `translateX(${lerp(760, 0, ent)}px)`;
+    document.getElementById('c02-reflexo').style.transform = `translateX(${lerp(760, 0, ent)}px)`;
+    document.querySelectorAll('#c02-truck .roda').forEach((w) => { w.style.transform = `rotate(${(1 - ent) * 900}deg)`; });
+    luzes.forEach((l) => { const on = outExpo(prog(lt, 1.6 + (470 - Math.min(l.x, 470)) / 470 * 1.0, 1.6 + (470 - Math.min(l.x, 470)) / 470 * 1.0 + 0.25)); l.el.style.opacity = on; });
+    const entra = inOut(prog(lt, 0, T));
+    document.getElementById('c02').style.opacity = entra;
+    document.getElementById('c02-cam').style.transform = `scale(${lerp(1.0, 1.04, inOut(prog(lt, 0, 4.6)))})`;
+    piscar(bokeh2, lt, 0.5 * outCubic(prog(lt, 1.6, 3)));
+    palavras(document.getElementById('c02-txt'), lt, 2.4);
+  }
+
+  // c03 — garrafa girando (escala X simula a volta), gotas escorrendo
+  if (vis('c03', t)) {
+    const lt = t - SCENES[2].start;
+    const ang = lt * 0.9;
+    const sx = 0.86 + 0.14 * Math.abs(Math.cos(ang));
+    const gar = document.getElementById('c03-garrafa');
+    const ent = outCubic(prog(lt, 0, 1.0));
+    gar.style.transform = `translateY(${(1 - ent) * 60}px) scaleX(${sx})`;
+    gar.style.opacity = ent;
+    document.getElementById('c03-reflexo').setAttribute('x', -34 + Math.sin(ang) * 18);
+    document.getElementById('c03-rotulo-logo').setAttribute('x', -34 + Math.sin(ang) * 8);
+    gotas.forEach((g) => {
+      const y = g.y0 + g.vel * lt;
+      g.c.setAttribute('cx', g.x + Math.sin(ang) * 10); g.c.setAttribute('cy', Math.min(y, 495));
+    });
+    document.getElementById('c03').style.opacity = inOut(prog(lt, 0, T));
+    document.getElementById('c03-cam').style.transform = `scale(${lerp(1.0, 1.06, inOut(prog(lt, 0, 4.6)))})`;
+    piscar(bokeh3, lt, 0.55);
+  }
+
+  // c04 — mesma garrafa mais perto, bolhas subindo, luzes piscando, texto
+  if (vis('c04', t)) {
+    const lt = t - SCENES[3].start;
+    const ang = (t - SCENES[2].start) * 0.9;
+    document.getElementById('c04-garrafa').style.transform = `scale(${0.78 * (0.86 + 0.14 * Math.abs(Math.cos(ang)))}, 0.78)`;
+    document.getElementById('c04-reflexo').setAttribute('x', -34 + Math.sin(ang) * 18);
+    document.getElementById('c04-rotulo-logo').setAttribute('x', -34 + Math.sin(ang) * 8);
+    document.getElementById('c04').style.opacity = inOut(prog(lt, 0, T));
+    document.getElementById('c04-cam').style.transform = `scale(${lerp(1.0, 1.05, inOut(prog(lt, 0, 4.6)))})`;
+    moverBolhas(bolhas4, lt, outCubic(prog(lt, 0.2, 1.2)));
+    piscar(bokeh4, lt, 0.8);
+    palavras(document.getElementById('c04-txt'), lt, 1.4);
+  }
+
+  // c05 — afasta e fecha no logo
+  if (vis('c05', t)) {
+    const lt = t - SCENES[4].start;
+    const ent = inOut(prog(lt, 0, T + 0.4));
+    document.getElementById('c05').style.opacity = inOut(prog(lt, 0, T));
+    document.getElementById('c05-cam').style.transform = `scale(${lerp(1.12, 1.0, outCubic(prog(lt, 0, 3.0)))})`;
+    const logo = document.getElementById('c05-logo');
+    logo.style.opacity = ent; logo.style.filter = `brightness(0) invert(1) blur(${(1 - ent) * 8}px)`;
+    piscar(bokeh5, lt, 0.6);
+  }
+};
+window.setTime(0);
+</script>
+</body>
+</html>
