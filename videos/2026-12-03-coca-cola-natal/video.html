@@ -21,6 +21,8 @@
   .cola{background:radial-gradient(80% 60% at 50% 40%, #6b2408 0%, #2a0a03 55%, #120301 100%)}
   .creme{background:radial-gradient(70% 50% at 50% 42%, #fffdf9 0%, var(--creme) 70%, #efe5d6 100%)}
   .logo{position:absolute;filter:brightness(0) invert(1)}
+  .real{position:absolute;left:-14px;top:-24px;width:568px;height:1010px;object-fit:cover}
+  .veu{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 30%,transparent 48%)}
   .titulo{position:absolute;left:60px;right:60px;text-align:center;font-weight:800;font-size:52px;line-height:1.02;letter-spacing:-.04em;color:#fff}
   .fino{font-weight:500;font-size:23px;letter-spacing:-.01em;opacity:.8;margin-bottom:6px}
   .titulo .p{display:inline-block;white-space:pre}
@@ -61,33 +63,17 @@
     </div>
   </section>
 
-  <!-- c03: caminhão de natal iluminado -->
+  <!-- c03: caminhão real (trecho do vídeo de referência, câmera lenta) -->
   <section class="cena" id="c03">
     <div class="fundo noite"></div>
     <div class="camera">
-      <div id="c03-bokeh"></div>
-      <div id="c03-chao" style="position:absolute;left:-60px;right:-60px;top:640px;bottom:-60px;background:linear-gradient(#170a0c,#050305)"></div>
-      <div id="c03-reflexo" style="position:absolute;left:40px;width:460px;top:648px;height:150px;filter:blur(14px);background:radial-gradient(60% 45% at 50% 0%, rgba(255,70,70,.55), rgba(255,200,110,.15) 55%, transparent 75%)"></div>
-      <div class="titulo" style="top:170px">
+      <img class="real" id="c03-img" decoding="sync" src="reais/caminhao/0001.jpg">
+      <div class="veu"></div>
+      <div id="c03-farol" style="position:absolute;left:321px;top:766px;width:8px;height:8px"></div>
+      <div class="titulo" style="top:160px">
         <div class="fino" data-palavras>pode olhar pra rua:</div>
         <div data-palavras>a caravana</div>
         <div data-palavras><span class="ouro">chegou.</span></div>
-      </div>
-      <div id="c03-truck" style="position:absolute;left:35px;top:470px;width:470px;height:180px;transform-origin:50% 100%">
-        <!-- cabine (frente à esquerda) -->
-        <div style="position:absolute;left:0;top:44px;width:112px;height:110px;border-radius:34px 10px 8px 8px;background:linear-gradient(#f0303b,#a80e18)"></div>
-        <div style="position:absolute;left:14px;top:56px;width:60px;height:40px;border-radius:26px 6px 4px 4px;background:linear-gradient(160deg,#ffe2b0,#5a2a20 70%)"></div>
-        <div style="position:absolute;left:-4px;top:140px;width:120px;height:12px;border-radius:4px;background:#1b1b1d"></div>
-        <div id="c03-farol" style="position:absolute;left:-2px;top:118px;width:14px;height:12px;border-radius:5px;background:#fffbe8;box-shadow:0 0 16px 7px rgba(255,236,180,.9),0 0 40px 16px rgba(255,220,150,.35)"></div>
-        <!-- baú -->
-        <div style="position:absolute;left:118px;top:0;width:352px;height:150px;border-radius:8px;background:linear-gradient(#f22d39,#b30f1b);box-shadow:inset 0 -12px 22px rgba(0,0,0,.25)"></div>
-        <img class="logo" src="assets/coca-cola-logo.svg" style="left:158px;top:42px;width:272px">
-        <!-- rodas -->
-        <div style="position:absolute;left:28px;top:134px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#8a8a8a 0 28%,#151515 31%)"></div>
-        <div style="position:absolute;left:210px;top:134px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#8a8a8a 0 28%,#151515 31%)"></div>
-        <div style="position:absolute;left:360px;top:134px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#8a8a8a 0 28%,#151515 31%)"></div>
-        <div style="position:absolute;left:408px;top:134px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#8a8a8a 0 28%,#151515 31%)"></div>
-        <div id="c03-luzes"></div>
       </div>
     </div>
   </section>
@@ -137,26 +123,26 @@
     </div>
   </section>
 
-  <!-- c07: árvore de luzes acendendo -->
+  <!-- c07: árvore real (trecho do vídeo de referência, câmera lenta) -->
   <section class="cena" id="c07">
     <div class="fundo noite"></div>
     <div class="camera">
-      <div id="c07-bokeh"></div>
-      <div id="c07-arvore" style="position:absolute;inset:0"></div>
-      <div class="titulo" style="top:150px">
+      <img class="real" id="c07-img" decoding="sync" src="reais/arvore/0001.jpg">
+      <div class="veu" style="background:linear-gradient(transparent 52%,rgba(0,0,0,.4) 64%,rgba(0,0,0,.78) 82%)"></div>
+      <div class="titulo" style="top:625px">
         <div class="fino" data-palavras>e a cidade inteira</div>
         <div data-palavras><span class="ouro">brilhou.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- c08: garrafa na frente da árvore desfocada -->
+  <!-- c08: garrafa na frente da árvore real desfocada -->
   <section class="cena" id="c08">
     <div class="fundo noite"></div>
     <div class="camera">
-      <div id="c08-bokeh"></div>
-      <div id="c08-arvore" style="position:absolute;inset:0"></div>
-      <div class="titulo" style="top:150px">
+      <img class="real" id="c08-img" decoding="sync" src="reais/arvore/0203.jpg" style="filter:blur(7px) brightness(.8)">
+      <div class="veu"></div>
+      <div class="titulo" style="top:162px">
         <div class="fino" data-palavras>o que importa</div>
         <div data-palavras>é estar <span class="ouro">junto.</span></div>
       </div>
@@ -260,11 +246,8 @@ function moverPts(arr, lt, sobe = 1) {
 }
 const P01 = criarPts('c01-pts', 26, 11, 'bolha', 4, 16, .55);
 const P02 = criarPts('c02-bokeh', 22, 21, 'bokeh', 10, 70, .55);
-const P03 = criarPts('c03-bokeh', 18, 31, 'bokeh', 10, 60, .45);
 const P04 = criarPts('c04-pts', 22, 41, 'bolha', 4, 18, .5);
 const P05 = criarPts('c05-bolhas', 70, 51, 'bolha', 3, 34, .85);
-const P07 = criarPts('c07-bokeh', 20, 71, 'bokeh', 8, 50, .35);
-const P08 = criarPts('c08-bokeh', 20, 71, 'bokeh', 8, 50, .35);
 const P09 = criarPts('c09-pts', 24, 91, 'bokeh', 8, 60, .45);
 
 // cordão de luzes (c02)
@@ -278,61 +261,13 @@ for (let i = 0; i < 16; i++) {
   document.getElementById('c02-lamps').appendChild(d); lamps.push(d);
 }
 
-// luzes contornando o caminhão (c03)
-const luzesCam = [];
-(function () {
-  const box = document.getElementById('c03-luzes');
-  const pts = [];
-  for (let x = 124; x <= 464; x += 17) { pts.push([x, 4]); }
-  for (let y = 21; y <= 140; y += 17) pts.push([464, y]);
-  for (let x = 464; x >= 124; x -= 17) pts.push([x, 146]);
-  for (let y = 140; y >= 21; y -= 17) pts.push([124, y]);
-  for (let x = 8; x <= 104; x += 16) pts.push([x, 48 - Math.max(0, 30 - x) * 0.6]);
-  pts.forEach(([x, y], i) => {
-    const d = document.createElement('div'); d.className = 'pt';
-    d.style.cssText = `left:${x - 3}px;top:${y - 3}px;width:6px;height:6px;background:#fff3c8;box-shadow:0 0 5px 2px rgba(255,205,110,.95),0 0 12px 4px rgba(255,170,60,.4)`;
-    box.appendChild(d); luzesCam.push({ d, k: i / pts.length });
-  });
-})();
-
-// árvore de luzes (c07 e c08, mesma semente = mesma árvore)
-function criarArvore(id) {
-  const box = document.getElementById(id), r = mulberry32(7), luzes = [];
-  const topo = 300, base = 930, larg = 210;
-  for (let i = 0; i < 420; i++) {
-    const h = Math.sqrt(r());                       // mais luzes embaixo
-    const y = lerp(topo + 20, base, h);
-    const w = larg * (y - topo) / (base - topo);
-    const x = 270 + (r() * 2 - 1) * w;
-    const s = lerp(3, 7, r());
-    const d = document.createElement('div'); d.className = 'pt';
-    d.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;background:#fff1c4;box-shadow:0 0 ${s}px ${s / 2}px rgba(255,200,100,.85)`;
-    box.appendChild(d); luzes.push({ d, k: 1 - (y - topo) / (base - topo), f: r() * 6.28 });
-  }
-  const bolas = [];
-  for (let i = 0; i < 22; i++) {
-    const h = lerp(0.12, 0.95, r()), y = lerp(topo, base, h), w = larg * h * 0.85;
-    const x = 270 + (r() * 2 - 1) * w, s = lerp(12, 20, r());
-    const d = document.createElement('div'); d.className = 'pt bola';
-    d.style.cssText += `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;box-shadow:0 4px 10px rgba(0,0,0,.5)`;
-    box.appendChild(d); bolas.push({ d, k: 1 - h });
-  }
-  const est = document.createElement('div');
-  est.style.cssText = `position:absolute;left:246px;top:${topo - 32}px;width:48px;height:48px;filter:drop-shadow(0 0 10px rgba(255,214,120,.95)) drop-shadow(0 0 26px rgba(255,190,80,.6))`;
-  est.innerHTML = '<svg viewBox="0 0 24 24" width="48" height="48"><path d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9l7.1-.6z" fill="#FFE29A"/></svg>';
-  box.appendChild(est);
-  return { box, luzes, bolas, est };
-}
-const ARV7 = criarArvore('c07-arvore'), ARV8 = criarArvore('c08-arvore');
-function acenderArvore(A, lt, acende, tEst) {
-  A.luzes.forEach((l) => {
-    const on = clamp((acende - l.k) * 6);
-    l.d.style.opacity = on * (0.75 + 0.25 * Math.sin(lt * 3 + l.f));
-  });
-  A.bolas.forEach((b) => { const on = clamp((acende - b.k) * 5); b.d.style.opacity = on; b.d.style.transform = `scale(${lerp(.4, 1, on)})`; });
-  const s = spring(lt - tEst, 0.78, 8);
-  A.est.style.opacity = clamp(s * 1.5);
-  A.est.style.transform = `scale(${lerp(0.3, 1, s)})`;
+// trechos reais: um quadro por 1/60 s (câmera lenta já interpolada pelo ffmpeg)
+const REAIS = { caminhao: 220, arvore: 203 };
+const ESPERA = [];
+function quadroReal(img, nome, lt) {
+  const n = Math.min(REAIS[nome], Math.max(1, Math.floor(lt * 60) + 1));
+  const src = `reais/${nome}/${String(n).padStart(4, '0')}.jpg`;
+  if (img.getAttribute('src') !== src) { img.setAttribute('src', src); ESPERA.push(img.decode().catch(() => {})); }
 }
 
 // posição do farol e do rótulo, medidas no quadro atual (para as transições conectadas)
@@ -387,17 +322,9 @@ const RENDER = {
   },
   c03(el, lt, dur) {
     limpa(el); chicoteEntra(el, lt);
-    cam(el, lt / dur, 270, 560);
-    moverPts(P03, lt, 0.3);
+    cam(el, lt / dur, 270, 600, 0.07);
     palavras(el, lt, 0.55);
-    const ch = outExpo(prog(lt, 0.0, 2.2));          // caminhão chega da direita e assenta devagar
-    const dx = lerp(360, 0, ch) - lt * 6;
-    $('#c03-truck').style.transform = `translateX(${dx}px) scale(.86)`;
-    $('#c03-reflexo').style.transform = `translateX(${dx}px)`;
-    luzesCam.forEach((l) => {
-      const on = clamp((prog(lt, 0.5, 1.9) - l.k) * 12 + 1);
-      l.d.style.opacity = on * (0.85 + 0.15 * Math.sin(lt * 5 + l.k * 40));
-    });
+    quadroReal($('#c03-img'), 'caminhao', lt);
   },
   c04(el, lt, dur) {
     limpa(el);
@@ -438,23 +365,18 @@ const RENDER = {
   },
   c07(el, lt, dur) {
     limpa(el); chicoteEntra(el, lt);
-    cam(el, lt / dur, 270, 560);
-    moverPts(P07, lt, 0.3);
+    cam(el, lt / dur, 270, 480, 0.07);
     palavras(el, lt, 0.55);
-    acenderArvore(ARV7, lt, lerp(-0.05, 1.05, inOutSine(prog(lt, 0.3, 2.3))), 2.0);
+    quadroReal($('#c07-img'), 'arvore', lt);
     const fb = inOut(prog(lt, dur - T, dur));        // foco sai da árvore (vai para a garrafa da próxima)
-    ARV7.box.style.filter = fb > 0 ? `blur(${fb * 6}px)` : 'none';
+    $('#c07-img').style.filter = fb > 0 ? `blur(${fb * 7}px) brightness(${1 - fb * .2})` : 'none';
     el.querySelector('.titulo').style.opacity = 1 - fb;
   },
   c08(el, lt, dur) {
     limpa(el);
     el.style.opacity = inOut(prog(lt, 0, T));
-    cam(el, (lt + 3.4) / 6.8, 270, 560);              // continua o zoom da cena anterior
-    moverPts(P08, lt + 3.4, 0.3);
+    cam(el, (lt + 3.4) / 6.8, 270, 560, 0.14);         // continua o zoom da cena anterior
     palavras(el, lt, 0.5);
-    acenderArvore(ARV8, lt + 3.4, 1.05, -5);
-    ARV8.box.style.filter = 'blur(6px)';
-    ARV8.box.style.opacity = 0.85;
     const s = spring(lt - 0.1, 0.8, 6.5);
     $('#c08-gar').style.transform = `translateY(${lerp(680, 0, s)}px)`;
   },
@@ -485,6 +407,7 @@ const RENDER = {
 };
 
 window.setTime = function (t) {
+  ESPERA.length = 0;
   SCENES.forEach((s, i) => {
     const el = document.getElementById(s.id);
     const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
@@ -492,6 +415,7 @@ window.setTime = function (t) {
     el.style.zIndex = i + 1;
     if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
   });
+  return Promise.all(ESPERA);                        // o render espera os quadros reais decodificarem
 };
 window.setTime(0);
 </script>
