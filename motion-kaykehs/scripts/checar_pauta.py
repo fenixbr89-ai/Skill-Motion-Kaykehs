@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Valida a pauta diária da série de marcas (formato em references/pauta-modelo.md).
 
-Confere: seções obrigatórias, narração de 65 a 105 palavras, palavras proibidas,
+Confere: seções obrigatórias, narração opcional (se houver, 65 a 105 palavras), palavras proibidas,
 aviso "projeto não oficial" na legenda e marca repetida em menos de 60 dias.
 
 Uso: python3 checar_pauta.py pauta.md pautas/marcas-usadas.md [--hoje AAAA-MM-DD]
@@ -13,7 +13,8 @@ import sys
 import unicodedata
 from datetime import date
 
-SECOES = ["Marca", "Por que hoje", "Gancho", "Narração", "Cenas", "Elementos 3D", "Legenda"]
+SECOES = ["Marca", "Por que hoje", "Gancho", "Cenas", "Elementos 3D", "Legenda"]
+# "## Narração" é opcional: só em vídeo institucional. Se existir, 65 a 105 palavras.
 PALAVRAS_MIN, PALAVRAS_MAX = 65, 105
 JANELA_DIAS = 60
 # casados contra o texto já sem acentos e em minúsculas
@@ -86,7 +87,9 @@ def checar(pauta, usadas, hoje):
         if nome not in secoes or not secoes[nome]:
             erros.append(f"Falta a seção '## {nome}' (ou ela está vazia).")
 
-    if secoes.get("Narração"):
+    if "Narração" in secoes and not secoes["Narração"]:
+        erros.append("A seção '## Narração' está vazia: preencha (vídeo institucional) ou remova.")
+    elif secoes.get("Narração"):
         n = contar_palavras(secoes["Narração"])
         if not PALAVRAS_MIN <= n <= PALAVRAS_MAX:
             erros.append(f"Narração com {n} palavras: precisa ter de {PALAVRAS_MIN} a {PALAVRAS_MAX} (25–40 s).")

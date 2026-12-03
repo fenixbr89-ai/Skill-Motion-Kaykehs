@@ -19,7 +19,10 @@ def pauta(marca="iFood", narracao=NARRACAO, legenda="Feito com IA. Projeto não 
         f"## Marca\n{marca}\n",
         "## Por que hoje\nA marca está em todo feed hoje.\n",
         "## Gancho\nClaude cozinhou\n",
-        f"## Narração\n{narracao}\n",
+    ]
+    if narracao is not None:
+        partes.append(f"## Narração\n{narracao}\n")
+    partes += [
         "## Cenas\n1. Logo gigante na tela\n",
     ]
     if elementos:
@@ -167,3 +170,12 @@ def test_cli_sem_arquivo_de_usadas(tmp_path):
     r = subprocess.run([sys.executable, str(SCRIPT), str(p), str(tmp_path / "nao-existe.md"), "--hoje", "2026-12-03"],
                        capture_output=True, text=True)
     assert r.returncode == 1 and "marcas usadas" in r.stdout.lower() + r.stderr.lower()
+
+
+def test_pauta_sem_narracao_e_valida():
+    assert checar_pauta.checar(pauta(narracao=None), "", HOJE) == []
+
+
+def test_narracao_vazia_continua_erro():
+    erros = checar_pauta.checar(pauta(narracao=""), "", HOJE)
+    assert any("Narração" in e for e in erros)
