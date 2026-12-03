@@ -45,6 +45,8 @@ html,body{margin:0;background:#000;overflow:hidden}
 .linha i{margin-left:auto;font-style:normal;color:rgba(255,255,255,.6);font-weight:800;letter-spacing:1px;font-size:12px}
 .card{width:200px;height:200px;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .card img{width:100%;height:100%;display:block}
+.card{position:absolute}
+.wtx{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.045em;line-height:.98}
 #tocando{width:400px;height:76px;border-radius:14px;background:rgba(60,80,90,.92);display:flex;align-items:center;gap:14px;padding:0 18px 0 10px;box-sizing:border-box}
 #tocando img{width:56px;height:56px;border-radius:6px}
 #tocando b{display:block;font-size:18px;font-weight:600}
@@ -78,9 +80,9 @@ html,body{margin:0;background:#000;overflow:hidden}
     <!-- C6 lista -->
     <div class="abs" id="lista" style="width:330px;height:540px"></div>
     <!-- C7 Wrapped -->
-    <div class="abs card" id="w1"><img src="app/wrapped-historias.png"></div>
+    <div class="abs card" id="w1"><img src="app/wrapped-historias-limpo.png"><div class="wtx" style="top:60px;font-size:31px;color:#8f7dff;text-shadow:0 0 18px rgba(120,100,255,.45)">Suas<br>histórias</div></div>
     <div class="abs card" id="w3"><img src="app/wrapped-icone.png"></div>
-    <div class="abs card" id="w2"><img src="app/wrapped-mais-ouvidas.png"></div>
+    <div class="abs card" id="w2"><img src="app/wrapped-mais-ouvidas-limpo.png"><div class="wtx" style="top:34px;font-size:21px;color:#ff6f61">Suas músicas<br>mais ouvidas</div></div>
     <div class="abs tit" id="t7" style="font-size:34px"><span>Reviva</span> <span>o</span> <span>seu</span> <span class="g">ano.</span></div>
     <!-- C8 tocando agora → onda -->
     <div class="abs" id="tocando"><img src="app/tocando-capa.png"><div><b>No Surprises</b><small>Radiohead</small></div><div class="chk"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -137,7 +139,7 @@ function words(el,t,a,step=.07,dy=14,bl=8){
   [...el.querySelectorAll('span')].forEach((w,i)=>{const p=E.expo(prog(t,a+i*step,a+i*step+.55));w.style.opacity=p;w.style.filter=p<.99?`blur(${(1-p)*bl}px)`:'none';w.style.transform=`translateY(${(1-p)*dy}px)`;});
 }
 // =============== dados reais do app ===============
-const PL=[['trap-br','Trap br'],['chora-kayke','Chora Kayke'],['cristas','Cristãs'],['emoji','😳'],['hm','Hm'],['funk','Funk'],['radio-see-you-again','Rádio de See You Again'],['bbzinho','Bbzinho']];
+const PL=[['trap-br','Trap Nacional'],['chora-kayke','Pagode & Sofrência'],['cristas','Louvor & Adoração'],['emoji','Indie Alternativo'],['hm','Descobertas da Semana'],['funk','Funk Brasil'],['radio-see-you-again','Rádio do Dia'],['bbzinho','Pra Relaxar']];
 const arco=$('arco');
 const capas=[...PL,...PL].map(([f])=>{const d=document.createElement('div');d.className='abs capa';d.innerHTML=`<img src="app/${f}.png">`;arco.appendChild(d);return d;});
 const lista=$('lista');
@@ -249,7 +251,7 @@ window.setTime=function(t){
     put(s5,{y:98,o:K(t,[[9.3,0],[9.7,1],[11.0,1],[11.35,0]]),b:K(t,[[9.3,6],[9.8,0],[11.0,0],[11.35,6]])});
   } else {t5.style.display='none';s5.style.display='none';}
 
-  // =============== C6: lista de playlists rolando, toque em "Chora Kayke" ===============
+  // =============== C6: lista de playlists rolando, toque em "Pagode & Sofrência" ===============
   const c6=t>11.3&&t<15.0;
   lista.style.display=c6?'':'none';
   if(c6){
