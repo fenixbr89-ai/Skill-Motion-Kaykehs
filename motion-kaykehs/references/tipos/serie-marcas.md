@@ -30,10 +30,13 @@ A regra 3 do `SKILL.md` ("nada copiado, nunca usar marca de outra empresa") **n�
 1. **Pauta**: a sessão diária escreve a pauta no formato de `references/pauta-modelo.md` (`## Marca`, `## Por que hoje`, `## Gancho`, `## Narração`, `## Cenas`, `## Elementos 3D`, `## Legenda`) e valida:
    `python3 motion-kaykehs/scripts/checar_pauta.py pauta.md pautas/marcas-usadas.md`
    Só segue com "Pauta OK". Corrija até passar (proibidas: black, preço, orçamento, desconto, promoção, % off, comenta quero).
+   A pauta é salva em `pautas/AAAA-MM-DD-<slug>.md`; slug = a marca em minúsculas, sem acentos, espaços viram hífens, só `[a-z0-9-]` (ex.: "Café Três Corações" vira `cafe-tres-coracoes`).
 2. **Narração + 3D**: o Kayke grava a narração e gera as imagens 3D listadas em `## Elementos 3D`.
 3. **Keyframes** a 1920×1200 (`scripts/keyframes.mjs` + `scripts/prancha.py`) e **aprovação** antes de renderizar.
 4. **Render** a 1920×1200 (`scripts/render.mjs`), conferir com `scripts/checar_saltos.py`; com a narração, `scripts/detectar_pausas.py`.
 5. **Composição** no notebook:
-   `python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06]`
+   `python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06] [--audio ARQUIVO]`
+   Com a narração: `python3 motion-kaykehs/scripts/compor_tela.py motion.mp4 saida.mp4 --gancho "Claude cozinhou" --audio narracao.wav`
+   (o áudio vira a trilha em AAC; a duração do vídeo continua a do motion, com o áudio cortado ou completado com silêncio). `--zoom` precisa ser 1.0 ou maior. Foto de fundo fora de 9:16 é ajustada sem distorcer, com faixas pretas.
    (fundo padrão: `motion-kaykehs/assets/serie-marcas/notebook-greenscreen.png`). Use o `## Gancho` da pauta como `--gancho`.
-6. **Legenda**: a da pauta, sempre com "projeto não oficial / feito com IA". Depois de aprovada, registrar `AAAA-MM-DD | Marca` em `pautas/marcas-usadas.md`.
+6. **Legenda**: a da pauta, sempre com "projeto não oficial / feito com IA". A sessão diária anexa `AAAA-MM-DD | Marca` (exatamente a primeira linha de `## Marca`) em `pautas/marcas-usadas.md` logo depois de `checar_pauta.py` imprimir `Pauta OK`, e então faz o commit. Ordem: checar, anexar, commit; nunca rodar o checador de novo depois de anexar. A primeira linha de `## Marca` é só o nome (sem parênteses, ":", "*", travessão; até 4 palavras).

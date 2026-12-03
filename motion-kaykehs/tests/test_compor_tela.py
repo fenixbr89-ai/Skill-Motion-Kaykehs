@@ -129,3 +129,93 @@ def test_motion_vertical_e_esticado_nao_cortado(tmp_path):
     assert topo[0] > 180 and topo[1] < 80 and topo[2] < 80, topo
     assert base[2] > 180 and base[0] < 80 and base[1] < 80, base
     assert abs(meio[0] - meio[2]) < 40 and meio[0] > 80, meio  # cinza no meio
+
+
+def streams(saida):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(saida)],
+        capture_output=True, text=True, check=True,
+    ).stdout.split()
+    return out
+
+
+def gerar_audio(caminho, dur):
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency=440:duration={dur}", str(caminho)],
+        check=True,
+    )
+
+
+def test_audio_opcional(tmp_path):
+    motion = tmp_path / "motion.mp4"
+    gerar_motion(motion, 1920, 1200)
+    sem = tmp_path / "sem.mp4"
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(sem)], check=True)
+    assert streams(sem) == ["video"]
+    wav = tmp_path / "n.wav"
+    gerar_audio(wav, 2)
+    com = tmp_path / "com.mp4"
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(com), "--audio", str(wav)], check=True)
+    assert sorted(streams(com)) == ["audio", "video"]
+    checar_saida(com, tmp_path)
+
+
+def test_audio_longo_nao_corta_video_e_curto_nao_encurta(tmp_path):
+    motion = tmp_path / "motion.mp4"
+    gerar_motion(motion, 1920, 1200)  # 2 s
+    for dur in (5, 1):
+        wav = tmp_path / f"n{dur}.wav"
+        gerar_audio(wav, dur)
+        saida = tmp_path / f"s{dur}.mp4"
+        subprocess.run([sys.executable, str(SCRIPT), str(motion), str(saida), "--audio", str(wav)], check=True)
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+             "-of", "default=nw=1:nk=1", str(saida)], capture_output=True, text=True, check=True).stdout
+        assert abs(float(out) - 2.0) < 0.1
+        assert abs(duracao_total(saida) - 2.0) < 0.15
+
+
+def duracao_total(p):
+    return compor_tela.duracao(p)
+
+
+def test_zoom_menor_que_um_e_erro(tmp_path):
+    motion = tmp_path / "motion.mp4"
+    gerar_motion(motion, 1920, 1200)
+    r = subprocess.run([sys.executable, str(SCRIPT), str(motion), str(tmp_path / "s.mp4"), "--zoom", "0.9"],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "zoom" in r.stderr.lower() and "1.0" in r.stderr
+    assert "Traceback" not in r.stderr
+
+
+def test_fundo_quadrado_nao_e_esticado(tmp_path):
+    # fundo 1000x1000 com tela verde no centro; saida segue 1080x1920 e o verde e achado/removido
+    fundo = tmp_path / "fundo.png"
+    img = Image.new("RGB", (1000, 1000), (30, 30, 30))
+    ImageDraw.Draw(img).rectangle([300, 300, 700, 700], fill=(46, 214, 17))
+    img.save(fundo)
+    motion = tmp_path / "motion.mp4"
+    gerar_motion(motion, 1920, 1200)
+    saida = tmp_path / "saida.mp4"
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(saida), "--fundo", str(fundo), "--zoom", "1.0"], check=True)
+    q = quadro(saida, tmp_path)
+    assert q.size == (1080, 1920)
+    a = np.array(q).astype(int)
+    assert a[40, 540].sum() < 30  # faixa preta no topo (preservou proporcao)
+    # fundo ajustado: 1080x1080 centrado, tela quadrada ~ 324..756 -> y ~ 420+324..; centro vermelho
+    assert a[960, 540, 0] > 150 and a[960, 540, 1] < 100
+    assert ((a[..., 1] > 150) & (a[..., 0] < 100) & (a[..., 2] < 100)).mean() < 0.001
+
+
+def test_fonte_fallback_avisa(monkeypatch, capsys):
+    original = compor_tela.ImageFont.truetype
+
+    def falha(fonte, *a, **k):
+        if isinstance(fonte, str):  # so as fontes por nome; load_default usa BytesIO
+            raise OSError
+        return original(fonte, *a, **k)
+
+    monkeypatch.setattr(compor_tela.ImageFont, "truetype", falha)
+    f = compor_tela.fonte_bold(60)
+    assert f is not None
+    assert "fonte" in capsys.readouterr().err.lower()

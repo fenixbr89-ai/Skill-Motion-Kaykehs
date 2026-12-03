@@ -3,9 +3,10 @@
 
 O vídeo ganha perspectiva para encaixar nos 4 cantos da tela, um push-in lento
 (zoom de 1.00 até --zoom) e um gancho em texto no topo. Saída 1080x1920 @ 30 fps,
-com a mesma duração do motion.
+com a mesma duração do motion. Com --audio, a narração entra como trilha (AAC), cortada
+ou completada com silêncio para durar o mesmo que o vídeo; sem --audio a saída não tem áudio.
 
-Uso: python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06]
+Uso: python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06] [--audio ARQUIVO]
 """
 import argparse
 import pathlib
@@ -96,7 +97,11 @@ def fonte_bold(tam):
             return ImageFont.truetype(nome, tam)
         except OSError:
             continue
-    return ImageFont.load_default()
+    print("Aviso: nenhuma fonte bold encontrada; usando a fonte padrão do Pillow (o gancho pode ficar feio).", file=sys.stderr)
+    try:
+        return ImageFont.load_default(size=tam)
+    except (TypeError, OSError):
+        return ImageFont.load_default()
 
 
 def desenhar_gancho(texto, caminho):
@@ -147,16 +152,32 @@ def expandir(cantos, px):
     return saida
 
 
-def compor(motion, saida, fundo, gancho, zoom):
+def ajustar_fundo(caminho):
+    """Encaixa a foto dentro de 1080x1920 sem distorcer, completando com preto."""
+    img = Image.open(caminho).convert("RGB")
+    esc = min(LARGURA / img.width, ALTURA / img.height)
+    novo = img.resize((max(1, round(img.width * esc)), max(1, round(img.height * esc))), Image.LANCZOS)
+    tela = Image.new("RGB", (LARGURA, ALTURA), (0, 0, 0))
+    tela.paste(novo, ((LARGURA - novo.width) // 2, (ALTURA - novo.height) // 2))
+    return tela
+
+
+def compor(motion, saida, fundo, gancho, zoom, audio=None):
+    if zoom < 1.0:
+        raise ValueError(f"--zoom precisa ser 1.0 ou maior (recebi {zoom}).")
     dur = duracao(motion)
-    bg = Image.open(fundo).convert("RGB").resize((LARGURA, ALTURA), Image.LANCZOS)
+    bg = ajustar_fundo(fundo)
     tl, tr, br, bl = expandir(achar_tela(bg), 2)
     with tempfile.TemporaryDirectory() as tmp:
         bg_png = pathlib.Path(tmp) / "fundo.png"
         gancho_png = pathlib.Path(tmp) / "gancho.png"
         bg.save(bg_png)
-        desenhar_gancho(gancho, gancho_png) if gancho else Image.new("RGBA", (LARGURA, ALTURA)).save(gancho_png)
-        # o frame inteiro do motion (qualquer proporção, sem corte) é esticado a 1080x1920 e o perspective o leva aos 4 cantos da tela é mapeado nos 4 cantos da tela
+        if gancho:
+            desenhar_gancho(gancho, gancho_png)
+        else:
+            Image.new("RGBA", (LARGURA, ALTURA)).save(gancho_png)
+        # o frame inteiro do motion (qualquer proporção, sem corte) é esticado a 1080x1920
+        # e o perspective o leva aos 4 cantos da tela
         persp = (
             f"perspective=x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:"
             f"x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}:sense=destination:interpolation=linear"
@@ -170,14 +191,22 @@ def compor(motion, saida, fundo, gancho, zoom):
             f"crop={LARGURA}:{ALTURA}[z];"
             f"[z][2:v]overlay=format=auto,format=yuv420p[v]"
         )
+        if audio:
+            fc += f";[3:a]aresample=48000,apad,atrim=0:{dur:.4f}[a]"
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",
             "-i", str(motion),
             "-loop", "1", "-framerate", str(FPS), "-i", str(bg_png),
             "-loop", "1", "-framerate", str(FPS), "-i", str(gancho_png),
-            "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}", "-r", str(FPS),
+        ]
+        if audio:
+            cmd += ["-i", str(audio)]
+        cmd += ["-filter_complex", fc, "-map", "[v]"]
+        cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"] if audio else ["-an"]
+        cmd += [
+            "-t", f"{dur:.3f}", "-r", str(FPS),
             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-            "-movflags", "+faststart", "-an", str(saida),
+            "-movflags", "+faststart", str(saida),
         ]
         subprocess.run(cmd, check=True)
 
@@ -189,6 +218,7 @@ def main():
     ap.add_argument("--fundo", default=str(FUNDO_PADRAO), help="foto do notebook com tela verde")
     ap.add_argument("--gancho", default="", help="texto de gancho no topo")
     ap.add_argument("--zoom", type=float, default=1.06, help="zoom final do push-in (1.00 = sem zoom)")
+    ap.add_argument("--audio", default=None, help="narração (wav/mp3/m4a) para usar como áudio do vídeo")
     a = ap.parse_args()
 
     gancho = ""
@@ -197,7 +227,7 @@ def main():
         if houve:
             print("Aviso: emoji removido do gancho (a fonte não os renderiza).", file=sys.stderr)
     try:
-        compor(a.motion, a.saida, a.fundo, gancho, a.zoom)
+        compor(a.motion, a.saida, a.fundo, gancho, a.zoom, a.audio)
     except (ValueError, subprocess.CalledProcessError) as e:
         sys.exit(f"Erro ao compor: {e}")
     print(f"Pronto: {a.saida}")
