@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Spotify — Sound Is Everything (projeto não oficial)</title>
+<style>
+@font-face{font-family:Figtree;font-weight:500;src:url(data:font/woff2;base64,__F500__) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;src:url(data:font/woff2;base64,__F700__) format('woff2')}
+@font-face{font-family:Figtree;font-weight:800;src:url(data:font/woff2;base64,__F800__) format('woff2')}
+@font-face{font-family:Figtree;font-weight:900;src:url(data:font/woff2;base64,__F900__) format('woff2')}
+html,body{margin:0;background:#000;overflow:hidden}
+#palco{position:relative;width:960px;height:540px;overflow:hidden;background:#000;font-family:Figtree,sans-serif}
+#gl{position:absolute;inset:0;width:960px;height:540px;display:block}
+.tx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-weight:800;letter-spacing:-0.03em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 40px rgba(0,0,0,.6)}
+.tx span{display:inline-block;will-change:transform,filter,opacity}
+.g{color:#1ED760}
+#t1{top:420px;font-size:42px}
+#t2{top:270px;font-size:52px}
+#t3{left:auto;top:auto;transform:none!important;font-size:46px;line-height:1.02}
+#t4{top:270px;font-size:54px}
+#t5{font-size:48px;line-height:1.05}
+#t6{top:392px;font-size:46px;letter-spacing:0.01em;font-weight:900}
+#t7{top:438px;font-size:15px;letter-spacing:0.5em;font-weight:700;color:rgba(255,255,255,.7)}
+#vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#ffffff 0%,#d9ffe8 30%,#1ED760 75%,#0f9e45 100%)}
+</style>
+</head>
+<body>
+<div id="palco">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="vinheta"></div>
+  <div class="tx" id="t1"><span data-w>Tudo</span> <span data-w>começa</span> <span data-w>com</span> <span data-w>um</span> <span data-w class="g">som.</span></div>
+  <div class="tx" id="t2"><span data-w>Uma</span> <span data-w class="g">batida</span> <span data-w>muda</span> <span data-w>tudo.</span></div>
+  <div class="tx" id="t3" style="left:64px;top:56px"><span data-w>Cada</span> <span data-w>ritmo</span> <span data-w>tem</span><br><span data-w>seu</span> <span data-w class="g">universo.</span></div>
+  <div class="tx" id="t4"><span data-w>Descubra</span> <span data-w class="g">novos</span> <span data-w class="g">mundos.</span></div>
+  <div class="tx" id="t5" style="left:205px;top:270px;text-align:left"><span data-w>Sua</span> <span data-w>música.</span><br><span data-w class="g">Do</span> <span data-w class="g">seu</span> <span data-w class="g">jeito.</span></div>
+  <div class="tx" id="t6">__LETRAS__</div>
+  <div class="tx" id="t7">SPOTIFY</div>
+  <div id="flash"></div>
+  <div style="position:absolute;left:-999px;font-family:Figtree"><b style="font-weight:500">a</b><b style="font-weight:700">a</b><b style="font-weight:800">a</b><b style="font-weight:900">a</b></div>
+</div>
+<img id="icone" alt="" style="display:none" src="data:image/png;base64,__ICONE__">
+<script>__JS__</script>
+</body>
+</html>
