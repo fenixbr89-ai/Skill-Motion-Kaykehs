@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Compõe um vídeo motion (1920x1200) dentro da tela verde de uma foto de notebook.
+
+O vídeo ganha perspectiva para encaixar nos 4 cantos da tela, um push-in lento
+(zoom de 1.00 até --zoom) e um gancho em texto no topo. Saída 1080x1920 @ 30 fps,
+com a mesma duração do motion.
+
+Uso: python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06]
+"""
+import argparse
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+LARGURA, ALTURA, FPS = 1080, 1920, 30
+FUNDO_PADRAO = pathlib.Path(__file__).resolve().parent.parent / "assets" / "serie-marcas" / "notebook-greenscreen.png"
+VERDE_TELA = "0x2ED611"
+EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U00002300-\U000023FF\U00002B00-\U00002BFF"
+    "\U0001F1E6-\U0001F1FF\U0000FE0F\U0000200D\U000020E3]"
+)
+
+
+def _maior_componente(mascara):
+    """Rotula componentes 4-conexos por runs + union-find e devolve a máscara do maior."""
+    h = mascara.shape[0]
+    pai = []
+
+    def raiz(i):
+        while pai[i] != i:
+            pai[i] = pai[pai[i]]
+            i = pai[i]
+        return i
+
+    runs_ant, todas = [], []  # run = (x0, x1, id)
+    for y in range(h):
+        linha = np.concatenate(([0], mascara[y].astype(np.int8), [0]))
+        d = np.diff(linha)
+        ini, fim = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+        runs = []
+        for x0, x1 in zip(ini, fim):
+            rid = len(pai)
+            pai.append(rid)
+            for a0, a1, aid in runs_ant:
+                if a0 < x1 and x0 < a1:
+                    pai[raiz(rid)] = raiz(aid)
+            runs.append((x0, x1, rid))
+            todas.append((y, x0, x1, rid))
+        runs_ant = runs
+    if not todas:
+        return None
+    area = {}
+    for y, x0, x1, rid in todas:
+        r = raiz(rid)
+        area[r] = area.get(r, 0) + (x1 - x0)
+    melhor = max(area, key=area.get)
+    saida = np.zeros_like(mascara, dtype=bool)
+    for y, x0, x1, rid in todas:
+        if raiz(rid) == melhor:
+            saida[y, x0:x1] = True
+    return saida
+
+
+def achar_tela(img):
+    """Cantos (TL, TR, BR, BL) do maior bloco verde da imagem."""
+    a = np.asarray(img.convert("RGB")).astype(np.int32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mascara = (g > 120) & (g > r * 1.4) & (g > b * 1.4)
+    bloco = _maior_componente(mascara)
+    if bloco is None:
+        raise ValueError("nenhuma tela verde encontrada na imagem")
+    ys, xs = np.nonzero(bloco)
+    soma, dif = xs + ys, xs - ys
+    tl = (int(xs[soma.argmin()]), int(ys[soma.argmin()]))
+    br = (int(xs[soma.argmax()]), int(ys[soma.argmax()]))
+    tr = (int(xs[dif.argmax()]), int(ys[dif.argmax()]))
+    bl = (int(xs[dif.argmin()]), int(ys[dif.argmin()]))
+    return [tl, tr, br, bl]
+
+
+def limpar_gancho(texto):
+    """Remove emoji do gancho. Devolve (texto limpo, houve_emoji)."""
+    limpo = EMOJI.sub("", texto)
+    houve = limpo != texto
+    return re.sub(r"\s+", " ", limpo).strip(), houve
+
+
+def fonte_bold(tam):
+    for nome in ("Inter-Bold.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf", "Arial Bold.ttf"):
+        try:
+            return ImageFont.truetype(nome, tam)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def desenhar_gancho(texto, caminho):
+    """PNG transparente 1080x1920 com o gancho branco, centralizado em y≈260."""
+    img = Image.new("RGBA", (LARGURA, ALTURA), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    tam = 88
+    while True:
+        f = fonte_bold(tam)
+        linhas, atual = [], ""
+        for pal in texto.split():
+            teste = (atual + " " + pal).strip()
+            if d.textlength(teste, font=f) <= LARGURA - 140 or not atual:
+                atual = teste
+            else:
+                linhas.append(atual)
+                atual = pal
+        linhas.append(atual)
+        if len(linhas) <= 3 or tam <= 40:
+            break
+        tam -= 6
+    alt = int(tam * 1.2)
+    y = 260 - alt * len(linhas) // 2
+    for ln in linhas:
+        x = (LARGURA - d.textlength(ln, font=f)) / 2
+        d.text((x, y), ln, font=f, fill=(255, 255, 255, 255), stroke_width=max(3, tam // 14), stroke_fill=(0, 0, 0, 255))
+        y += alt
+    img.save(caminho)
+
+
+def duracao(caminho):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(caminho)],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    return float(out.strip())
+
+
+def expandir(cantos, px):
+    """Afasta os 4 cantos do centro em px pixels (mata a borda verde)."""
+    cx = sum(p[0] for p in cantos) / 4
+    cy = sum(p[1] for p in cantos) / 4
+    saida = []
+    for x, y in cantos:
+        sx = 1 if x >= cx else -1
+        sy = 1 if y >= cy else -1
+        saida.append((x + sx * px, y + sy * px))
+    return saida
+
+
+def compor(motion, saida, fundo, gancho, zoom):
+    dur = duracao(motion)
+    bg = Image.open(fundo).convert("RGB").resize((LARGURA, ALTURA), Image.LANCZOS)
+    tl, tr, br, bl = expandir(achar_tela(bg), 2)
+    with tempfile.TemporaryDirectory() as tmp:
+        bg_png = pathlib.Path(tmp) / "fundo.png"
+        gancho_png = pathlib.Path(tmp) / "gancho.png"
+        bg.save(bg_png)
+        desenhar_gancho(gancho, gancho_png) if gancho else Image.new("RGBA", (LARGURA, ALTURA)).save(gancho_png)
+        # o frame do motion (já em 16:10, esticado a 1080x1920 só para o filtro) é mapeado nos 4 cantos da tela
+        persp = (
+            f"perspective=x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:"
+            f"x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}:sense=source:interpolation=linear"
+        )
+        zexpr = f"1+({zoom}-1)*t/{dur:.4f}"
+        fc = (
+            f"[0:v]fps={FPS},scale=1920:1200:force_original_aspect_ratio=increase,"
+            f"crop=1920:1200,scale={LARGURA}:{ALTURA},setsar=1,format=yuv444p,{persp}[m];"
+            f"[1:v]format=rgba,colorkey={VERDE_TELA}:0.3:0.1[b];"
+            f"[m][b]overlay=format=auto,format=yuv420p,"
+            f"scale=w='{LARGURA}*({zexpr})':h='{ALTURA}*({zexpr})':eval=frame:flags=bicubic,"
+            f"crop={LARGURA}:{ALTURA}[z];"
+            f"[z][2:v]overlay=format=auto,format=yuv420p[v]"
+        )
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-i", str(motion),
+            "-loop", "1", "-framerate", str(FPS), "-i", str(bg_png),
+            "-loop", "1", "-framerate", str(FPS), "-i", str(gancho_png),
+            "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}", "-r", str(FPS),
+            "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart", "-an", str(saida),
+        ]
+        subprocess.run(cmd, check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("motion", help="vídeo motion (1920x1200)")
+    ap.add_argument("saida", help="vídeo final 1080x1920")
+    ap.add_argument("--fundo", default=str(FUNDO_PADRAO), help="foto do notebook com tela verde")
+    ap.add_argument("--gancho", default="", help="texto de gancho no topo")
+    ap.add_argument("--zoom", type=float, default=1.06, help="zoom final do push-in (1.00 = sem zoom)")
+    a = ap.parse_args()
+
+    gancho = ""
+    if a.gancho:
+        gancho, houve = limpar_gancho(a.gancho)
+        if houve:
+            print("Aviso: emoji removido do gancho (a fonte não os renderiza).", file=sys.stderr)
+    try:
+        compor(a.motion, a.saida, a.fundo, gancho, a.zoom)
+    except (ValueError, subprocess.CalledProcessError) as e:
+        sys.exit(f"Erro ao compor: {e}")
+    print(f"Pronto: {a.saida}")
+
+
+if __name__ == "__main__":
+    main()
