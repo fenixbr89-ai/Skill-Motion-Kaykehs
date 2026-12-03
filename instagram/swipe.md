@@ -31,6 +31,27 @@ do próprio perfil (múltiplo). Ganchos = texto da capa (não o falado). Confian
 
 ---
 
+## Seu perfil (@kayke.hs) — 373 seguidores, 11 posts, mediana ~409 views
+
+| capa | views | múltiplo |
+| --- | --- | --- |
+| Aqui a gente faz isso. | 1.837 | 4,5x |
+| pousou no exterior e ficou sem internet? | 529 | 1,3x |
+| BLACK FRIDAY | 457 | 1,1x |
+| 1 Foto · 2 Prompt · 3 Gerar | 437 | 1,1x |
+| 100% feito com IA (iFood Black Friday 80%) | 409 | 1,0x |
+| seu delivery vende todo dia | 383 | 0,9x |
+| Seu vídeo perde o cliente em 3 segundos | 296 | 0,7x |
+| Tô te esperando aqui 👀 | 203 | 0,5x |
+| Vídeo que vende pelo WhatsApp (case drogaria) | 156 | 0,4x |
+
+Diagnóstico: capas escuras, nenhuma marca conhecida no frame 1 (o único iFood veio
+misturado com Black Friday), ganchos em tom de anúncio para dono de empresa em vez de
+curiosidade, 3 de 11 posts sobre Black Friday, "Claude" quase nunca aparece na capa.
+O único acerto (4,5x) é o único gancho curto de curiosidade.
+
+---
+
 # Swipe file
 
 87 reels across 7 accounts. Ranked by multiple over account median.
