@@ -156,15 +156,14 @@ def compor(motion, saida, fundo, gancho, zoom):
         gancho_png = pathlib.Path(tmp) / "gancho.png"
         bg.save(bg_png)
         desenhar_gancho(gancho, gancho_png) if gancho else Image.new("RGBA", (LARGURA, ALTURA)).save(gancho_png)
-        # o frame do motion (já em 16:10, esticado a 1080x1920 só para o filtro) é mapeado nos 4 cantos da tela
+        # o frame inteiro do motion (qualquer proporção, sem corte) é esticado a 1080x1920 e o perspective o leva aos 4 cantos da tela é mapeado nos 4 cantos da tela
         persp = (
             f"perspective=x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:"
-            f"x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}:sense=source:interpolation=linear"
+            f"x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}:sense=destination:interpolation=linear"
         )
         zexpr = f"1+({zoom}-1)*t/{dur:.4f}"
         fc = (
-            f"[0:v]fps={FPS},scale=1920:1200:force_original_aspect_ratio=increase,"
-            f"crop=1920:1200,scale={LARGURA}:{ALTURA},setsar=1,format=yuv444p,{persp}[m];"
+            f"[0:v]fps={FPS},scale={LARGURA}:{ALTURA},setsar=1,format=yuv444p,{persp}[m];"
             f"[1:v]format=rgba,colorkey={VERDE_TELA}:0.3:0.1[b];"
             f"[m][b]overlay=format=auto,format=yuv420p,"
             f"scale=w='{LARGURA}*({zexpr})':h='{ALTURA}*({zexpr})':eval=frame:flags=bicubic,"

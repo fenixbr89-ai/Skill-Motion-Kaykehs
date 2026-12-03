@@ -4,7 +4,7 @@ import sys
 
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
@@ -80,3 +80,52 @@ def test_composicao(tmp_path, w, h):
         check=True,
     )
     checar_saida(saida, tmp_path)
+
+
+def quadro(saida, tmp_path, t="1.0"):
+    png = tmp_path / f"q{t}.png"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", t, "-i", str(saida),
+                    "-frames:v", "1", str(png)], check=True)
+    return Image.open(png).convert("RGB")
+
+
+def test_sem_verde_na_borda(tmp_path):
+    """Faixa fina ao redor do perimetro da tela (dentro e fora) sem residuo verde."""
+    motion = tmp_path / "motion.mp4"
+    saida = tmp_path / "saida.mp4"
+    gerar_motion(motion, 1920, 1200)
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(saida), "--zoom", "1.0"], check=True)
+    bg = Image.open(FUNDO).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+    cantos = compor_tela.achar_tela(bg)
+    poly = Image.new("L", (1080, 1920), 0)
+    ImageDraw.Draw(poly).polygon(cantos, fill=255)
+    grande = poly.filter(ImageFilter.MaxFilter(9))   # +4 px
+    pequeno = poly.filter(ImageFilter.MinFilter(9))  # -4 px
+    banda = (np.array(grande) > 0) & ~(np.array(pequeno) > 0)
+    a = np.array(quadro(saida, tmp_path)).astype(int)
+    verde = (a[..., 1] > 150) & (a[..., 0] < 100) & (a[..., 2] < 100)
+    assert banda.sum() > 1000
+    assert (verde & banda).sum() / banda.sum() < 0.001
+
+
+def test_motion_vertical_e_esticado_nao_cortado(tmp_path):
+    """1080x1920: topo vermelho e base azul precisam aparecer nas bordas da tela."""
+    motion = tmp_path / "motion.mp4"
+    saida = tmp_path / "saida.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+         "-i", "color=c=gray:s=1080x1920:r=30:d=2",
+         "-vf", "drawbox=x=0:y=0:w=1080:h=400:color=red:t=fill,"
+                "drawbox=x=0:y=1520:w=1080:h=400:color=blue:t=fill",
+         "-pix_fmt", "yuv420p", str(motion)], check=True)
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(saida), "--zoom", "1.0"], check=True)
+    bg = Image.open(FUNDO).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+    tl, tr, br, bl = compor_tela.achar_tela(bg)
+    a = np.array(quadro(saida, tmp_path)).astype(int)
+    cx = (tl[0] + br[0]) // 2
+    topo = a[tl[1] + 12, cx]
+    base = a[br[1] - 12, cx]
+    meio = a[(tl[1] + br[1]) // 2, cx]
+    assert topo[0] > 180 and topo[1] < 80 and topo[2] < 80, topo
+    assert base[2] > 180 and base[0] < 80 and base[1] < 80, base
+    assert abs(meio[0] - meio[2]) < 40 and meio[0] > 80, meio  # cinza no meio
