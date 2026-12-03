@@ -13,7 +13,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 1. **Imagens antes do vídeo.** Primeiro as telas estáticas (keyframes) de cada cena e a prancha numerada. **Nunca renderizar antes da aprovação**, nem quando o estilo de um vídeo pronto mudar.
 2. **Cores do cliente.** Usar as cores da marca de quem o vídeo é. Sem marca definida, perguntar ou propor uma paleta pelo ramo (`references/estilo.md`). Nunca uma paleta fixa da skill.
-3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa.
+3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa. **Exceção:** `references/tipos/serie-marcas.md` (série de marca famosa, sempre "projeto não oficial").
 4. **Nada inventado.** Só recursos, fotos e dados reais do cliente. O que não estiver confirmado, avisar.
 5. **Sem tremer:** sem screen shake, sem palavras batendo na tela (slam), sem cortes de 1 s, sem cena parada.
 6. **Fluidez:** easing suave em tudo, transições de 0,5–0,8 s sobrepostas, velocidade contínua na emenda.
@@ -41,6 +41,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 | App, plataforma, sistema, delivery, mobilidade | `references/tipos/app-3d.md` |
 | Empresa local: assistência técnica, loja, oficina, clínica, restaurante, serviço | `references/tipos/negocio-local.md` |
 | Aula, curso, explicação, tutorial, infoproduto | `references/tipos/curso.md` |
+| Série marcas / vídeo diário de marca famosa | `references/tipos/serie-marcas.md` |
 | Qualquer outro negócio | `references/tipos/qualquer-negocio.md` |
 
 ## Referências

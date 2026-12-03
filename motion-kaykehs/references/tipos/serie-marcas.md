@@ -1,0 +1,39 @@
+# Tipo: série marcas (vídeo diário de marca famosa)
+
+Série diária do @kayke.hs: toda manhã uma sessão agendada escreve a **pauta** de um vídeo sobre uma marca famosa, o Kayke grava a narração e gera as imagens 3D, e o motion roda dentro da tela de um notebook (foto com tela verde). Base: `instagram/swipe.md`.
+
+## Exceção da regra 3 (vale só neste arquivo)
+
+A regra 3 do `SKILL.md` ("nada copiado, nunca usar marca de outra empresa") **não vale aqui**: este tipo usa o nome e o logo de marcas de terceiros, porque a marca famosa é o gancho. Por isso:
+
+- O vídeo é sempre apresentado como **projeto não oficial / feito com IA**, na legenda de toda pauta.
+- Nunca inventar comentário, parceria ou pedido da marca ("a marca comentou...").
+- Nada de venda: sem preço, oferta, CTA de compra nem "comenta QUERO".
+- A regra 1 continua: **keyframes aprovados antes de renderizar**.
+
+## O que o swipe mostra (e o formato aplica)
+
+1. **Marca famosa enchendo a tela já no primeiro quadro.** Resultado pronto, sem explicar processo.
+2. **Gancho de 2–3 palavras com "Claude" + emoji** (ex.: "Claude cozinhou"). O compositor tira emoji do gancho; o Kayke coloca o emoji no editor do Instagram.
+3. **Sem venda.** Todo reel de venda ficou abaixo da mediana.
+4. **Cenário fixo** (mesmo notebook, mesma foto em todo vídeo): é a série reconhecível.
+5. **Marca não repete em menos de 60 dias** (`pautas/marcas-usadas.md`).
+
+## Formato
+
+- Vídeo final 1080×1920, 30 fps. Narração de 25–40 s, roteiro de **65 a 105 palavras**.
+- Motion da tela renderizado em **1920×1200** (a tela do notebook é ~16:10). O compositor estica qualquer motion nos 4 cantos da tela, então render em outro tamanho deforma.
+- Cores e visual da marca do dia (regra 2), mas só com o que for reconhecível: logo, cores, produto icônico.
+
+## Fluxo
+
+1. **Pauta**: a sessão diária escreve a pauta no formato de `references/pauta-modelo.md` (`## Marca`, `## Por que hoje`, `## Gancho`, `## Narração`, `## Cenas`, `## Elementos 3D`, `## Legenda`) e valida:
+   `python3 motion-kaykehs/scripts/checar_pauta.py pauta.md pautas/marcas-usadas.md`
+   Só segue com "Pauta OK". Corrija até passar (proibidas: black, preço, orçamento, desconto, promoção, % off, comenta quero).
+2. **Narração + 3D**: o Kayke grava a narração e gera as imagens 3D listadas em `## Elementos 3D`.
+3. **Keyframes** a 1920×1200 (`scripts/keyframes.mjs` + `scripts/prancha.py`) e **aprovação** antes de renderizar.
+4. **Render** a 1920×1200 (`scripts/render.mjs`), conferir com `scripts/checar_saltos.py`; com a narração, `scripts/detectar_pausas.py`.
+5. **Composição** no notebook:
+   `python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06]`
+   (fundo padrão: `motion-kaykehs/assets/serie-marcas/notebook-greenscreen.png`). Use o `## Gancho` da pauta como `--gancho`.
+6. **Legenda**: a da pauta, sempre com "projeto não oficial / feito com IA". Depois de aprovada, registrar `AAAA-MM-DD | Marca` em `pautas/marcas-usadas.md`.
