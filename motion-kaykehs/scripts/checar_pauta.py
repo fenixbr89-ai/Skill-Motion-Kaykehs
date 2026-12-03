@@ -16,12 +16,13 @@ from datetime import date
 SECOES = ["Marca", "Por que hoje", "Gancho", "Narração", "Cenas", "Elementos 3D", "Legenda"]
 PALAVRAS_MIN, PALAVRAS_MAX = 65, 105
 JANELA_DIAS = 60
+# casados contra o texto já sem acentos e em minúsculas
 PROIBIDAS = [
     (r"\bblack\b", "black"),
-    (r"preço", "preço"),
-    (r"orçamento", "orçamento"),
+    (r"preco", "preço"),
+    (r"orcamento", "orçamento"),
     (r"desconto", "desconto"),
-    (r"promoção", "promoção"),
+    (r"promocao", "promoção"),
     (r"%\s*off", "% off"),
     (r"comenta\s+quero", "comenta quero"),
 ]
@@ -40,9 +41,19 @@ def dividir_secoes(pauta):
     return {k: "\n".join(v).strip() for k, v in secoes.items()}
 
 
+def sem_acentos(texto):
+    return "".join(c for c in unicodedata.normalize("NFKD", texto.lower()) if not unicodedata.combining(c))
+
+
 def normalizar_marca(texto):
-    sem_acento = "".join(c for c in unicodedata.normalize("NFKD", texto.lower()) if not unicodedata.combining(c))
-    return "".join(c for c in sem_acento if c.isalnum())
+    return "".join(c for c in sem_acentos(texto) if c.isalnum())
+
+
+def mesma_marca(a, b):
+    """Igual, ou um nome normalizado é prefixo do outro (ambos com 3+ caracteres)."""
+    if a == b:
+        return True
+    return len(a) >= 3 and len(b) >= 3 and (a.startswith(b) or b.startswith(a))
 
 
 def contar_palavras(texto):
@@ -51,13 +62,21 @@ def contar_palavras(texto):
 
 
 def marcas_usadas(usadas):
+    """Devolve (entradas [(data, marca)], erros). Linha com data fora do formato é erro, não é ignorada."""
+    entradas, erros = [], []
     for linha in usadas.splitlines():
-        m = re.match(r"\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(.+?)\s*$", linha)
-        if m:
-            try:
-                yield date.fromisoformat(m.group(1)), m.group(2)
-            except ValueError:
-                continue
+        txt = linha.strip()
+        if not txt or txt.startswith("#") or not re.search(r"\d{4}-\d{2}-\d{2}", txt):
+            continue
+        m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \| (.+)", txt)
+        if not m:
+            erros.append(f"marcas-usadas: linha fora do formato 'AAAA-MM-DD | Marca': '{txt}'.")
+            continue
+        try:
+            entradas.append((date.fromisoformat(m.group(1)), m.group(2).strip()))
+        except ValueError:
+            erros.append(f"marcas-usadas: data inválida em '{txt}'.")
+    return entradas, erros
 
 
 def checar(pauta, usadas, hoje):
@@ -73,19 +92,30 @@ def checar(pauta, usadas, hoje):
             erros.append(f"Narração com {n} palavras: precisa ter de {PALAVRAS_MIN} a {PALAVRAS_MAX} (25–40 s).")
 
     for padrao, nome in PROIBIDAS:
-        if re.search(padrao, pauta, re.IGNORECASE):
+        if re.search(padrao, sem_acentos(pauta)):
             erros.append(f"Palavra proibida na pauta: '{nome}'.")
 
     if secoes.get("Legenda") and AVISO not in secoes["Legenda"].lower():
         erros.append(f"A legenda precisa conter '{AVISO}'.")
 
+    entradas, erros_usadas = marcas_usadas(usadas)
+    erros.extend(erros_usadas)
+
     linhas_marca = [l.strip() for l in secoes.get("Marca", "").splitlines() if l.strip()]
     if linhas_marca:
-        chave = normalizar_marca(linhas_marca[0])
-        for d, nome in marcas_usadas(usadas):
-            if normalizar_marca(nome) == chave and (hoje - d).days < JANELA_DIAS:
+        marca = linhas_marca[0]
+        if re.search(r"[(:*—]| - ", marca) or len(marca.split()) > 4:
+            erros.append(
+                f"A primeira linha de '## Marca' deve ser só o nome da marca (sem parênteses, ':', '*', '—', ' - '; "
+                f"no máximo 4 palavras): '{marca}'."
+            )
+        chave = normalizar_marca(marca)
+        for d, nome in entradas:
+            if d == hoje and normalizar_marca(nome) == chave:
+                continue  # registro de hoje da própria pauta (re-checagem acidental)
+            if mesma_marca(normalizar_marca(nome), chave) and (hoje - d).days < JANELA_DIAS:
                 erros.append(
-                    f"Marca repetida: '{linhas_marca[0]}' já foi usada em {d.isoformat()} "
+                    f"Marca repetida: '{marca}' já foi usada em {d.isoformat()} como '{nome}' "
                     f"({(hoje - d).days} dias; o mínimo é {JANELA_DIAS})."
                 )
                 break
@@ -105,7 +135,8 @@ def main():
         with open(a.usadas, encoding="utf-8") as f:
             usadas = f.read()
     except FileNotFoundError:
-        usadas = ""
+        print(f"Erro: arquivo de marcas usadas não encontrado: {a.usadas}")
+        sys.exit(1)
     erros = checar(pauta, usadas, hoje)
     if erros:
         print("\n".join(erros))

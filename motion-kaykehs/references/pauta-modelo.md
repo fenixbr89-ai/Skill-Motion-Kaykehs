@@ -11,7 +11,7 @@ Havaianas
 A marca virou assunto no feed esta semana e todo mundo reconhece o logo na hora.
 
 ## Gancho
-Claude cozinhou
+Claude cozinhou 🤯
 
 ## Narração
 Eu pedi para o Claude criar um comercial da Havaianas e ele entregou em minutos. Primeiro ele montou a cena com o logo gigante ocupando a tela inteira. Depois animou o chinelo girando devagar, com luz suave e sombra de verdade, como num filme de marca grande. Em seguida entrou a frase principal, limpa, sem caixa e sem enfeite atrás das letras. Por fim a câmera se afasta e mostra tudo rodando dentro do notebook. Eu só gravei a minha voz e gerei as imagens em três dimensões. O resto foi feito com inteligência artificial, do roteiro ao movimento.
