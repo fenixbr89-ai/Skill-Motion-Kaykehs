@@ -5,3 +5,4 @@ A sessão diária adiciona `AAAA-MM-DD | Marca` (exatamente a primeira linha de 
 `checar_pauta.py` imprimir `Pauta OK`, e então faz o commit. Ordem: checar, anexar, commit; nunca rodar o
 checador de novo depois de anexar. Linhas com data fora desse formato fazem o checador falhar.
 
+2026-12-03 | Coca-Cola
