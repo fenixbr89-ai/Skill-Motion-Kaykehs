@@ -46,20 +46,17 @@
     </div>
   </section>
 
-  <!-- c02: noite, cordão de luzes acendendo -->
+  <!-- c02: luzes reais na árvore (Pexels 6308497) -->
   <section class="cena" id="c02">
     <div class="fundo noite"></div>
     <div class="camera">
-      <div id="c02-bokeh"></div>
-      <div class="titulo" style="top:250px">
+      <img class="real" id="c02-img" decoding="sync" src="reais/luzes/0001.jpg">
+      <div class="veu"></div>
+      <div class="titulo" style="top:170px">
         <div class="fino" data-palavras>em dezembro,</div>
         <div data-palavras>o natal</div>
         <div data-palavras><span class="ouro">acendeu.</span></div>
       </div>
-      <svg id="c02-svg" width="540" height="960" style="position:absolute;inset:0">
-        <path id="c02-fio" d="M-20 560 C 120 700, 220 700, 290 620 S 440 520, 560 660" fill="none" stroke="#2b1a10" stroke-width="3"/>
-      </svg>
-      <div id="c02-lamps"></div>
     </div>
   </section>
 
@@ -95,30 +92,30 @@
     </div>
   </section>
 
-  <!-- c05: dentro do refrigerante, bolhas subindo -->
+  <!-- c05: cola real sendo servida (Pexels 8518236) -->
   <section class="cena" id="c05">
     <div class="fundo cola"></div>
     <div class="camera">
-      <div id="c05-bolhas"></div>
-      <div class="titulo" style="top:300px">
+      <img class="real" id="c05-img" decoding="sync" src="reais/bolhas/0001.jpg">
+      <div class="veu"></div>
+      <div class="titulo" style="top:160px">
         <div class="fino" data-palavras>cada bolha,</div>
         <div data-palavras>um <span class="ouro">brinde.</span></div>
       </div>
-      <div class="pt bolha" id="c05-grande" style="left:225px;top:545px;width:90px;height:90px;box-shadow:0 0 30px 6px rgba(255,190,110,.35)"></div>
+      <div id="c05-grande" style="position:absolute;left:262px;top:600px;width:16px;height:16px"></div>
     </div>
   </section>
 
-  <!-- c06: só tipografia, fundo claro -->
+  <!-- c06: família brindando (vídeo enviado pelo Kayke) -->
   <section class="cena" id="c06">
-    <div class="fundo creme"></div>
+    <div class="fundo noite"></div>
     <div class="camera">
-      <div class="pt bola" id="c06-b1" style="left:-60px;top:150px;width:170px;height:170px;filter:blur(9px)"></div>
-      <div class="pt bola" id="c06-b2" style="left:420px;top:700px;width:200px;height:200px;filter:blur(11px)"></div>
-      <div class="pt bola" id="c06-b3" style="left:400px;top:190px;width:60px;height:60px;filter:blur(3px)"></div>
-      <div class="titulo" style="top:330px;color:#141010;font-size:56px">
+      <img class="real" id="c06-img" decoding="sync" src="reais/brinde/0001.jpg">
+      <div class="veu"></div>
+      <div class="titulo" style="top:160px">
         <div class="fino" data-palavras>a mesa cheia</div>
         <div data-palavras>tem gosto de</div>
-        <div data-palavras><span class="vermtx">reencontro.</span></div>
+        <div data-palavras><span class="ouro">reencontro.</span></div>
       </div>
     </div>
   </section>
@@ -245,24 +242,11 @@ function moverPts(arr, lt, sobe = 1) {
   });
 }
 const P01 = criarPts('c01-pts', 26, 11, 'bolha', 4, 16, .55);
-const P02 = criarPts('c02-bokeh', 22, 21, 'bokeh', 10, 70, .55);
 const P04 = criarPts('c04-pts', 22, 41, 'bolha', 4, 18, .5);
-const P05 = criarPts('c05-bolhas', 70, 51, 'bolha', 3, 34, .85);
 const P09 = criarPts('c09-pts', 24, 91, 'bokeh', 8, 60, .45);
 
-// cordão de luzes (c02)
-const fio = document.getElementById('c02-fio'), fioLen = fio.getTotalLength();
-fio.style.strokeDasharray = fioLen;
-const lamps = [];
-for (let i = 0; i < 16; i++) {
-  const pt = fio.getPointAtLength(fioLen * (i + 0.5) / 16);
-  const d = document.createElement('div'); d.className = 'pt lamp';
-  d.style.cssText += `left:${pt.x - 14}px;top:${pt.y - 6}px;width:28px;height:28px`;
-  document.getElementById('c02-lamps').appendChild(d); lamps.push(d);
-}
-
 // trechos reais: um quadro por 1/60 s (câmera lenta já interpolada pelo ffmpeg)
-const REAIS = { caminhao: 220, arvore: 203 };
+const REAIS = { caminhao: 220, arvore: 203, luzes: 235, bolhas: 219, brinde: 214 };
 const ESPERA = [];
 function quadroReal(img, nome, lt) {
   const n = Math.min(REAIS[nome], Math.max(1, Math.floor(lt * 60) + 1));
@@ -310,15 +294,9 @@ const RENDER = {
   },
   c02(el, lt, dur) {
     limpa(el); const z = zoomEntra(el, lt); chicoteSai(el, lt, dur);
-    cam(el, lt / dur, 270, 520, 0.08, z);
-    moverPts(P02, lt, 0.4);
+    cam(el, lt / dur, 270, 480, 0.08, z);
     palavras(el, lt, 0.3);
-    fio.style.strokeDashoffset = fioLen * (1 - inOut(prog(lt, 0.2, 1.6)));
-    lamps.forEach((l, i) => {
-      const on = spring(lt - 0.45 - i * 0.08, 0.85, 10);
-      l.style.opacity = clamp(on) * (0.85 + 0.15 * Math.sin(lt * 4 + i));
-      l.style.transform = `scale(${lerp(0.3, 1, clamp(on))})`;
-    });
+    quadroReal($('#c02-img'), 'luzes', lt);
   },
   c03(el, lt, dur) {
     limpa(el); chicoteEntra(el, lt);
@@ -344,24 +322,18 @@ const RENDER = {
   },
   c05(el, lt, dur) {
     limpa(el); const z = zoomEntra(el, lt);
-    cam(el, lt / dur, 270, 590, 0.08, z);
-    moverPts(P05, lt, 2.6);
+    cam(el, lt / dur, 270, 600, 0.08, z);
     palavras(el, lt, 0.4);
-    const g = $('#c05-grande');
-    const s = spring(lt - 0.9, 0.8, 7);
-    g.style.opacity = clamp(s);
-    g.style.transform = `translateY(${Math.sin(lt * 1.6) * 5}px) scale(${lerp(0.2, 1, s) * (1 + 0.6 * inOut(prog(lt, dur - T - 0.4, dur)))})`;
+    quadroReal($('#c05-img'), 'bolhas', lt);
   },
   c06(el, lt, dur) {
     limpa(el);
-    const e = inOut(prog(lt, 0, T)), g = centro($('#c05-grande'));   // a bolha vira o fundo claro
-    if (e < 1) el.style.clipPath = `circle(${lerp(g.r.width / 2, 1150, e)}px at ${g.x}px ${g.y}px)`;
+    const e = inOut(prog(lt, 0, T)), g = centro($('#c05-grande'));   // abre em círculo a partir do copo
+    if (e < 1) el.style.clipPath = `circle(${lerp(8, 1150, e)}px at ${g.x}px ${g.y}px)`;
     chicoteSai(el, lt, dur);
-    cam(el, lt / dur, 270, 440);
+    cam(el, lt / dur, 270, 520, 0.08);
     palavras(el, lt, 0.35, 0.09);
-    ['#c06-b1', '#c06-b2', '#c06-b3'].forEach((id, i) => {
-      $(id).style.transform = `translateY(${Math.sin(lt * 1.1 + i * 2) * 10 - lt * (6 + i * 4)}px)`;
-    });
+    quadroReal($('#c06-img'), 'brinde', lt);
   },
   c07(el, lt, dur) {
     limpa(el); chicoteEntra(el, lt);
