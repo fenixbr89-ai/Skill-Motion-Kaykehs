@@ -79,6 +79,15 @@ html,body{margin:0;background:#000;overflow:hidden}
 #flogo{width:110px;height:110px}
 #slogan{font-size:44px}
 #cursor{width:24px;height:25px;transform-origin:32% 6%}
+/* versão 9:16 */
+#palco.v{width:540px;height:960px}
+.v .tile{width:190px}
+.v #letra{display:flex;flex-direction:column;align-items:center;width:420px}
+.v .kar{font-size:34px}
+.v #t4{font-size:50px!important}
+.v #t9{font-size:40px}
+.v #slogan{font-size:50px}
+.v #t7,.v #t5,.v #s5{text-align:center}
 </style>
 </head>
 <body>
@@ -136,7 +145,10 @@ html,body{margin:0;background:#000;overflow:hidden}
 </div>
 <script>
 // =============== contrato da skill ===============
-window.VIDEO = { duration: 24.38, width: 960, height: 540 };
+const V=location.hash==='#9x16';
+const L=(a,b)=>V?b:a;   // L(valor 16:9, valor 9:16)
+if(V){document.getElementById('palco').classList.add('v');document.getElementById('slogan').innerHTML='<span>Seu</span> <span>ano.</span><br><span class="g">Sua</span> <span class="g">trilha.</span>';document.getElementById('t7').innerHTML='<span>Reviva</span> <span>o</span> <span>seu</span> <span class="g">ano.</span>';}
+window.VIDEO = { duration: 24.38, width: L(960,540), height: L(540,960) };
 window.SCENES = [
   { id: 'c01', start: 0, end: 1.4, key: 0.75 },
   { id: 'c02', start: 1.4, end: 3.2, key: 2.6 },
@@ -184,15 +196,15 @@ const NB=CODE.length, MID=(NB-1)/2;
 const barras=CODE.map(()=>mk($('barras'),'abs bar'));
 const pcs=PL.map(([f])=>mk($('pilha'),'abs pc',`<img src="app/${f}.png">`));
 const tiles=PL.map(([f,n])=>mk($('grade'),'abs tile',`<div class="ti"><img src="app/${f}.png"></div><b>${n}</b>`));
-const WC=7,WR=5;
+const WC=L(7,5),WR=L(5,9);
 const wcs=[...Array(WC*WR)].map((_,i)=>{const f=PL[(i*3+Math.floor(i/WC))%8][0];const d=mk($('parede'),'abs wc',`<img src="app/${f}.png">`);d.c=i%WC;d.r=Math.floor(i/WC);return d;});
 const eqs=[...document.querySelectorAll('#letra .eq s')];
 
 // =============== quadro a quadro ===============
 const setTimeSrc=function(t){
-  put($('f1'),{x:-260+Math.sin(t*.35)*120,y:-210+Math.cos(t*.3)*40,r:-38,b:80,o:.75});
-  put($('f2'),{x:300+Math.cos(t*.3)*120,y:240+Math.sin(t*.4)*40,r:-38,b:80,o:.65});
-  const cz=1.3*(1+.03*Math.sin(t*.5)+.02*Math.sin(t*.9));
+  put($('f1'),{x:L(-260,-150)+Math.sin(t*.35)*120,y:L(-210,-380)+Math.cos(t*.3)*40,r:-38,b:80,o:.75});
+  put($('f2'),{x:L(300,150)+Math.cos(t*.3)*120,y:L(240,380)+Math.sin(t*.4)*40,r:-38,b:80,o:.65});
+  const cz=L(1.3,1.2)*(1+.03*Math.sin(t*.5)+.02*Math.sin(t*.9));
   const cr=Math.sin(t*.4)*.6;
   $('cam').style.transform=`scale(${cz}) rotate(${cr}deg)`;
 
@@ -212,7 +224,7 @@ const setTimeSrc=function(t){
   // logo: nasce do círculo, sobe para a C2 e vira o botão play na C3
   {
     const sz=K(t,[[1.4,64],[1.85,44,'io'],[3.2,44],[3.55,110,'io']]);
-    const y=K(t,[[1.4,0],[1.85,-118,'io'],[3.2,-118],[3.55,0,'io']]);
+    const y=K(t,[[1.4,0],[1.85,L(-118,-150),'io'],[3.2,L(-118,-150)],[3.55,0,'io']]);
     const pop=1+.16*Math.sin(Math.PI*prog(t,.95,1.35))*(1-prog(t,.95,1.35));
     const o=K(t,[[.93,0],[.97,1,'lin'],[3.3,1],[3.5,0]]);
     $('logo1').style.width=$('logo1').style.height=sz+'px';
@@ -271,7 +283,7 @@ const setTimeSrc=function(t){
   if(c5){
     const steps=[9.05,9.55,10.05,10.55];
     const f=steps.reduce((a,s)=>a+E.io(prog(t,s,s+.45)),0);
-    const BX=185,BY=-14;
+    const BX=L(185,-30),BY=L(-14,90);
     const st=d=>({x:BX+d*13,y:BY-d*11,s:1-d*.045,r:d===0?0:((d*37)%9-4)*.9});
     const out=E.in(prog(t,11.05,11.45));
     pcs.forEach((c,i)=>{
@@ -283,14 +295,14 @@ const setTimeSrc=function(t){
       else{const d0=Math.floor(d),fr=d-d0,a=st(d0),b=st(Math.min(7,d0+1));
         p={x:lerp(a.x,b.x,fr),y:lerp(a.y,b.y,fr),s:lerp(a.s,b.s,fr),r:lerp(a.r,b.r,fr)};o=clamp(1-(d-4.5)/2.5);zi=Math.round(100-d*10);}
       c.style.zIndex=zi;
-      put(c,{x:p.x+(1-ent)*260,y:p.y-out*0,s:p.s*lerp(1,.7,out),r:p.r+(1-ent)*14,o:o*clamp(ent*3)*(1-out),b:(1-ent)*8+out*8});
+      put(c,{x:p.x+(1-ent)*260,y:p.y-out*0,s:p.s*L(1,1.18)*lerp(1,.7,out),r:p.r+(1-ent)*14,o:o*clamp(ent*3)*(1-out),b:(1-ent)*8+out*8});
     });
     const top=Math.round(f)%8, fr=f-Math.floor(f);
     $('nome').textContent=PL[top][1];
-    put($('nome'),{x:BX,y:BY+118,o:Math.abs(1-2*fr)*K(t,[[8.6,0],[8.9,1],[11.0,1],[11.3,0]])});
-    put($('t5'),{x:-170,y:-18,o:K(t,[[8.3,1],[11.05,1],[11.35,0]]),b:K(t,[[11.05,0],[11.35,8]])});
+    put($('nome'),{x:BX+L(0,30),y:BY+L(118,140),o:Math.abs(1-2*fr)*K(t,[[8.6,0],[8.9,1],[11.0,1],[11.3,0]])});
+    put($('t5'),{x:L(-170,0),y:L(-18,-215),o:K(t,[[8.3,1],[11.05,1],[11.35,0]]),b:K(t,[[11.05,0],[11.35,8]])});
     words($('t5'),t,8.35,.09,14,8);
-    put($('s5'),{x:-170,y:62,o:K(t,[[9.0,0],[9.4,1],[11.0,1],[11.3,0]]),b:K(t,[[9.0,6],[9.45,0],[11.0,0],[11.3,6]])});
+    put($('s5'),{x:L(-170,0),y:L(62,-150),o:K(t,[[9.0,0],[9.4,1],[11.0,1],[11.3,0]]),b:K(t,[[9.0,6],[9.45,0],[11.0,0],[11.3,6]])});
   }
 
   // =============== C6: grade de atalhos virando; toque em "Pagode & Sofrência" ===============
@@ -304,7 +316,7 @@ const setTimeSrc=function(t){
       const hl=sel?E.out(prog(t,13.45,13.7)):0;
       const dim=sel?0:E.io(prog(t,13.55,13.85));
       const toC=sel?E.io(prog(t,14.0,14.45)):0;
-      const x=(col?105:-105), y=-92+row*62;
+      const x=(col?1:-1)*L(105,99), y=-92+row*62;
       put(d,{x:lerp(x,0,toC),y:lerp(y,0,toC)+(sel?0:leave*40),rx:(1-fl)*-90,s:(1+.05*hl)*lerp(1,1.4,toC),
         o:clamp(fl*2)*(sel?1-prog(t,14.4,14.62):lerp(1,.3,dim)*(1-leave)),b:sel?prog(t,14.4,14.62)*8:dim*2+leave*8});
       d.style.background=hl>0?`rgba(30,215,96,${hl})`:'';
@@ -320,7 +332,7 @@ const setTimeSrc=function(t){
   show($('story'),c7);show($('t7'),c7);
   if(c7){
     const e=spring(t-14.45,.75,9), out=E.in(prog(t,17.25,17.65));
-    put($('story'),{x:140,y:lerp(60,0,e),s:lerp(.4,.86,e)*(1-out*.5),ry:Math.sin(t*.9)*5-6,r:lerp(-6,0,e),o:clamp(e*3)*(1-out),b:(1-clamp(e*1.2))*8+out*8});
+    put($('story'),{x:L(140,0),y:lerp(60,0,e)+L(0,50),s:lerp(.4,L(.86,1.12),e)*(1-out*.5),ry:Math.sin(t*.9)*5-6,r:lerp(-6,0,e),o:clamp(e*3)*(1-out),b:(1-clamp(e*1.2))*8+out*8});
     const sIdx=K(t,[[15.75,0],[16.05,1,'expo'],[16.7,1],[17.0,2,'expo']]);
     [0,1,2].forEach(k=>{
       const dx=(k-sIdx);
@@ -329,7 +341,7 @@ const setTimeSrc=function(t){
       const segA=[14.75,15.8,16.7][k],segB=[15.8,16.7,17.4][k];
       $('u'+k).style.width=(prog(t,segA,segB)*100)+'%';
     });
-    put($('t7'),{x:-160,y:0,o:K(t,[[15.0,1],[17.15,1],[17.4,0]]),b:K(t,[[17.15,0],[17.4,8]])});
+    put($('t7'),{x:L(-160,0),y:L(0,-245),o:K(t,[[15.0,1],[17.15,1],[17.4,0]]),b:K(t,[[17.15,0],[17.4,8]])});
     words($('t7'),t,15.05,.1,14,8);
   }
 
@@ -340,11 +352,11 @@ const setTimeSrc=function(t){
     const inT=spring(t-17.55,.8,9);
     const mo=E.io(prog(t,18.75,19.15));
     const ex=E.in(prog(t,19.95,20.25));
-    put($('tocando'),{y:lerp(60,0,inT),o:clamp(inT*2)*(1-prog(t,18.75,18.95)),b:prog(t,18.75,18.95)*6});
-    const cs=lerp(56,176,mo);
+    put($('tocando'),{s:L(1,.9),y:lerp(60,0,inT),o:clamp(inT*2)*(1-prog(t,18.75,18.95)),b:prog(t,18.75,18.95)*6});
+    const cs=lerp(56,L(176,190),mo);
     $('capaG').style.width=$('capaG').style.height=cs+'px';
-    put($('capaG'),{x:lerp(-162,-205,mo),y:lerp(lerp(60,0,inT),0,mo),r:lerp(0,-3,mo),o:(t>18.75?1:0)*(1-ex),b:ex*8,s:1-ex*.2});
-    put($('letra'),{x:lerp(130,110,mo),y:0,o:mo*(1-ex),b:(1-mo)*8+ex*8});
+    put($('capaG'),{x:lerp(L(-162,-146),L(-205,0),mo),y:lerp(lerp(60,0,inT),L(0,-105),mo),r:lerp(0,-3,mo),o:(t>18.75?1:0)*(1-ex),b:ex*8,s:1-ex*.2});
+    put($('letra'),{x:lerp(L(130,0),L(110,0),mo),y:L(0,lerp(40,120,mo)),o:mo*(1-ex),b:(1-mo)*8+ex*8});
     $('k1').style.setProperty('--p',(lerp(-5,105,prog(t,19.05,19.45)))+'%');
     $('k2').style.setProperty('--p',(lerp(-5,105,prog(t,19.45,19.9)))+'%');
     eqs.forEach((s,i)=>s.style.height=(4+8*Math.abs(Math.sin(t*8+i*1.7)))+'px');
@@ -358,7 +370,7 @@ const setTimeSrc=function(t){
     const conv=E.in(prog(t,21.0,21.42));
     $('parede').style.transform=`perspective(900px) rotateX(${lerp(24,0,conv)}deg) rotateZ(${lerp(-12,0,conv)}deg) scale(${sc}) translate(${(t-20.1)*-30}px,${(t-20.1)*18}px)`;
     wcs.forEach(d=>{
-      const x=(d.c-3)*98,y=(d.r-2)*98,dist=Math.hypot(d.c-3,d.r-2);
+      const cc=(WC-1)/2,rc=(WR-1)/2,x=(d.c-cc)*98,y=(d.r-rc)*98,dist=Math.hypot(d.c-cc,d.r-rc);
       const e=spring(t-20.1-dist*.05,.75,11);
       put(d,{x:lerp(x,0,conv),y:lerp(y,0,conv),s:lerp(.6,1,e)*lerp(1,.35,conv),o:clamp(e*3)*(1-prog(t,21.3,21.45)),b:(1-clamp(e))*6+conv*4});
     });
@@ -373,16 +385,16 @@ const setTimeSrc=function(t){
   if(c10){
     const pop=spring(t-21.35,.6,11);
     const up=E.io(prog(t,22.45,22.95));
-    const y=lerp(0,-52,up);
+    const y=lerp(0,L(-52,-95),up);
     const S=110*pop;
     $('fim').style.width=$('fim').style.height=Math.max(1,S)+'px';
     put($('fim'),{y,o:t<22.3?1:0});
     const w=E.io(prog(t,21.75,22.25));
     $('flogo').style.clipPath=`inset(0 ${(1-w)*100}% 0 0)`;
     put($('flogo'),{y,s:pop,o:w>0?1:0,r:lerp(-8,0,w)});
-    put($('slogan'),{y:lerp(30,62,up),o:t>22.5?1:0});
+    put($('slogan'),{y:lerp(30,L(62,55),up),o:t>22.5?1:0});
     words($('slogan'),t,22.6,.12,16,10);
-    put($('fsub'),{y:110,o:K(t,[[23.05,0],[23.4,1]]),b:K(t,[[23.05,6],[23.45,0]])});
+    put($('fsub'),{y:L(110,150),o:K(t,[[23.05,0],[23.4,1]]),b:K(t,[[23.05,6],[23.45,0]])});
   }
 };
 
