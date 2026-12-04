@@ -39,6 +39,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 | Pedido | Ler |
 | --- | --- |
 | App, plataforma, sistema, delivery, mobilidade | `references/tipos/app-3d.md` |
+| Vídeo com as **telas reais de um app** (prints), estilo interface, música na batida (modelo: Spotify Wrapped) | `references/tipos/interface-app.md` |
 | Empresa local: assistência técnica, loja, oficina, clínica, restaurante, serviço | `references/tipos/negocio-local.md` |
 | Aula, curso, explicação, tutorial, infoproduto | `references/tipos/curso.md` |
 | Série marcas / vídeo diário de marca famosa | `references/tipos/serie-marcas.md` |
@@ -63,3 +64,6 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `scripts/prancha.py`: prancha numerada.
 - `scripts/detectar_pausas.py`: pausas da narração → início de cada cena.
 - `scripts/checar_saltos.py`: saltos e trechos congelados.
+- `scripts/batida.py`: bpm, batidas fortes e paradas de uma música, para pôr as trocas de cena na batida.
+- `scripts/compor_tela.py`: coloca o motion na tela verde de uma foto de notebook (`--encaixe barras` para vídeo 16:9).
+- `assets/interface-app/`: página do vídeo do Spotify (cenas, cursor, curva de tempo na batida) para copiar.

@@ -6,7 +6,7 @@ O vídeo ganha perspectiva para encaixar nos 4 cantos da tela, um push-in lento
 com a mesma duração do motion. Com --audio, a narração entra como trilha (AAC), cortada
 ou completada com silêncio para durar o mesmo que o vídeo; sem --audio a saída não tem áudio.
 
-Uso: python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06] [--audio ARQUIVO]
+Uso: python3 compor_tela.py motion.mp4 saida.mp4 [--fundo PNG] [--gancho TEXTO] [--zoom 1.06] [--audio ARQUIVO] [--encaixe esticar|barras]
 """
 import argparse
 import pathlib
@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 FUNDO_PADRAO = pathlib.Path(__file__).resolve().parent.parent / "assets" / "serie-marcas" / "notebook-greenscreen.png"
@@ -162,30 +162,50 @@ def ajustar_fundo(caminho):
     return tela
 
 
-def compor(motion, saida, fundo, gancho, zoom, audio=None):
+def recortar_tela(bg):
+    """Foto RGBA com a tela transparente. A máscara pega também o verde escuro da borda
+    (onde o verde se mistura com a moldura) e cresce 3 px, para não sobrar linha verde."""
+    a = np.asarray(bg.convert("RGB")).astype(np.int32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    bloco = _maior_componente((g > 60) & (g > r * 1.3) & (g > b * 1.3))
+    if bloco is None:
+        raise ValueError("nenhuma tela verde encontrada na imagem")
+    tela = Image.fromarray((bloco * 255).astype("uint8")).filter(ImageFilter.MaxFilter(7))
+    rgba = bg.convert("RGBA")
+    rgba.putalpha(Image.eval(tela, lambda v: 255 - v))
+    return rgba
+
+
+def compor(motion, saida, fundo, gancho, zoom, audio=None, encaixe="esticar"):
     if zoom < 1.0:
         raise ValueError(f"--zoom precisa ser 1.0 ou maior (recebi {zoom}).")
     dur = duracao(motion)
     bg = ajustar_fundo(fundo)
-    tl, tr, br, bl = expandir(achar_tela(bg), 2)
+    tl, tr, br, bl = expandir(achar_tela(bg), 6)
     with tempfile.TemporaryDirectory() as tmp:
         bg_png = pathlib.Path(tmp) / "fundo.png"
         gancho_png = pathlib.Path(tmp) / "gancho.png"
-        bg.save(bg_png)
+        recortar_tela(bg).save(bg_png)
         if gancho:
             desenhar_gancho(gancho, gancho_png)
         else:
             Image.new("RGBA", (LARGURA, ALTURA)).save(gancho_png)
         # o frame inteiro do motion (qualquer proporção, sem corte) é esticado a 1080x1920
         # e o perspective o leva aos 4 cantos da tela
+        # "barras": completa o motion com preto até a proporção da tela (não estica nem corta)
+        pad = ""
+        if encaixe == "barras":
+            asp = ((tr[0] - tl[0]) + (br[0] - bl[0])) / ((bl[1] - tl[1]) + (br[1] - tr[1]))
+            pad = (f"pad=w='max(iw,ceil(ih*{asp:.5f}/2)*2)':h='max(ih,ceil(iw/{asp:.5f}/2)*2)':"
+                   "x='(ow-iw)/2':y='(oh-ih)/2':color=black,")
         persp = (
             f"perspective=x0={tl[0]}:y0={tl[1]}:x1={tr[0]}:y1={tr[1]}:"
             f"x2={bl[0]}:y2={bl[1]}:x3={br[0]}:y3={br[1]}:sense=destination:interpolation=linear"
         )
         zexpr = f"1+({zoom}-1)*t/{dur:.4f}"
         fc = (
-            f"[0:v]fps={FPS},scale={LARGURA}:{ALTURA},setsar=1,format=yuv444p,{persp}[m];"
-            f"[1:v]format=rgba,colorkey={VERDE_TELA}:0.3:0.1[b];"
+            f"[0:v]fps={FPS},{pad}scale={LARGURA}:{ALTURA},setsar=1,format=yuv444p,{persp}[m];"
+            f"[1:v]format=rgba[b];"
             f"[m][b]overlay=format=auto,format=yuv420p,"
             f"scale=w='{LARGURA}*({zexpr})':h='{ALTURA}*({zexpr})':eval=frame:flags=bicubic,"
             f"crop={LARGURA}:{ALTURA}[z];"
@@ -218,7 +238,9 @@ def main():
     ap.add_argument("--fundo", default=str(FUNDO_PADRAO), help="foto do notebook com tela verde")
     ap.add_argument("--gancho", default="", help="texto de gancho no topo")
     ap.add_argument("--zoom", type=float, default=1.06, help="zoom final do push-in (1.00 = sem zoom)")
-    ap.add_argument("--audio", default=None, help="narração (wav/mp3/m4a) para usar como áudio do vídeo")
+    ap.add_argument("--audio", default=None, help="áudio (wav/mp3/m4a, ou o próprio mp4 com som) para usar no vídeo")
+    ap.add_argument("--encaixe", choices=["esticar", "barras"], default="esticar",
+                    help="esticar (padrão, motion já no tamanho da tela) ou barras (completa com preto, ex.: motion 16:9)")
     a = ap.parse_args()
 
     gancho = ""
@@ -227,7 +249,7 @@ def main():
         if houve:
             print("Aviso: emoji removido do gancho (a fonte não os renderiza).", file=sys.stderr)
     try:
-        compor(a.motion, a.saida, a.fundo, gancho, a.zoom, a.audio)
+        compor(a.motion, a.saida, a.fundo, gancho, a.zoom, a.audio, a.encaixe)
     except (ValueError, subprocess.CalledProcessError) as e:
         sys.exit(f"Erro ao compor: {e}")
     print(f"Pronto: {a.saida}")

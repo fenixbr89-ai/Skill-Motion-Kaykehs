@@ -219,3 +219,24 @@ def test_fonte_fallback_avisa(monkeypatch, capsys):
     f = compor_tela.fonte_bold(60)
     assert f is not None
     assert "fonte" in capsys.readouterr().err.lower()
+
+
+def test_encaixe_barras_nao_estica(tmp_path):
+    """16:9 com --encaixe barras: faixa preta no topo da tela, vermelho logo abaixo."""
+    motion = tmp_path / "motion.mp4"
+    saida = tmp_path / "saida.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+         "-i", "color=c=gray:s=1920x1080:r=30:d=2",
+         "-vf", "drawbox=x=0:y=0:w=1920:h=200:color=red:t=fill",
+         "-pix_fmt", "yuv420p", str(motion)], check=True)
+    subprocess.run([sys.executable, str(SCRIPT), str(motion), str(saida), "--zoom", "1.0", "--encaixe", "barras"], check=True)
+    bg = Image.open(FUNDO).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+    tl, tr, br, bl = compor_tela.achar_tela(bg)
+    a = np.array(quadro(saida, tmp_path)).astype(int)
+    cx = (tl[0] + br[0]) // 2
+    alt = bl[1] - tl[1]
+    barra = a[tl[1] + 8, cx]
+    vermelho = a[tl[1] + int(alt * .15), cx]
+    assert barra.max() < 40, barra
+    assert vermelho[0] > 180 and vermelho[1] < 80, vermelho
