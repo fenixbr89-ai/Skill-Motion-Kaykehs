@@ -1,56 +1,90 @@
 <!doctype html>
 <!--
-  Mercado Pago (2026-12-04). Motion 9:16 em tela cheia, com a identidade da marca (amarelo, índigo do
-  logo, azul claro do oval, cartão preto) e as imagens enviadas pelo Kayke (logo, telas do app, cartão).
-  O vídeo do Spotify foi só referência de ritmo/qualidade, não de layout.
-  Viewport 540x960 → 1080x1920. ~21,5 s, 6 cenas. Tudo é função de t (setTime).
+  Mercado Pago (2026-12-04). Motion 9:16, cores da marca: azul, branco e preto (sem amarelo).
+  Telas do app recriadas em HTML a partir das prints enviadas (valores reais das prints), dentro de
+  um celular 3D inteiro (motion-kaykehs/assets/celular-3d.js). Logo, cartão e composição cartão+app
+  são as imagens enviadas; ícones Pix e Visa do pacote simple-icons.
+  Viewport 540x960 → 1080x1920. ~24,5 s, 6 cenas. Tudo é função de t (setTime).
   Projeto não oficial / feito com IA.
 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <style>
-  :root{ --amarelo:#FFE600; --indigo:#0C027F; --azul:#2EC4F7; --azul2:#00A6E6; --preto:#0d0f14; }
+  :root{ --azul:#009EE3; --azul-claro:#2EC4F7; --indigo:#0C027F; --botao:#3F4BE0; --verde:#1a9a4b; --preto:#0b0d12; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:540px;height:960px;overflow:hidden;background:#000}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   #palco{position:absolute;inset:0;overflow:hidden}
   .cena{position:absolute;inset:0;display:none;overflow:hidden}
   .fundo{position:absolute;inset:0}
-  .f-amarelo{background:radial-gradient(70% 50% at 50% 42%, #fff36b 0%, var(--amarelo) 55%, #f5d800 100%)}
-  .f-azul{background:radial-gradient(70% 50% at 50% 35%, #6fd8ff 0%, var(--azul) 50%, var(--azul2) 100%)}
-  .f-escuro{background:radial-gradient(60% 40% at 50% 40%, #1b2130 0%, var(--preto) 70%)}
-  .f-claro{background:radial-gradient(70% 50% at 50% 40%, #ffffff 0%, #eef3f8 100%)}
-  .f-marinho{background:radial-gradient(70% 55% at 50% 40%, #2f7db3 0%, #1f5f8e 55%, #163f63 100%)}
+  .f-branco{background:radial-gradient(60% 40% at 50% 44%, #e3f5ff 0%, #ffffff 70%)}
+  .f-azul{background:radial-gradient(75% 50% at 50% 30%, #3cc6ff 0%, var(--azul) 55%, #0077c2 100%)}
+  .f-escuro{background:radial-gradient(60% 40% at 50% 38%, #18202e 0%, var(--preto) 72%)}
+  .f-claro{background:radial-gradient(70% 50% at 50% 40%, #ffffff 0%, #eef4fa 100%)}
   .camera{position:absolute;inset:0;transform-origin:255px 420px;transform-style:preserve-3d}
   .abs{position:absolute;left:0;top:0}
-  .titulo{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.035em}
+  .titulo{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.035em}
   .titulo .p{display:inline-block;white-space:pre}
-  .i{color:var(--indigo)} .b{color:#fff} .y{color:var(--amarelo)}
+  .nota{position:absolute;left:75px;width:360px;text-align:center;font:500 14px Inter,system-ui,sans-serif}
+  .w{color:#fff} .i{color:var(--indigo)} .a{color:var(--azul)} .ac{color:#bfeeff}
   .cartao{position:absolute;left:0;top:0;width:212px;height:336px;border-radius:16px;overflow:hidden;
     background:url(assets/cartao-frente.png) center/100% 100%;box-shadow:0 30px 60px rgba(0,0,0,.55);backface-visibility:hidden}
   .brilho{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%)}
-  .chip3d{position:absolute;left:0;top:0;height:54px;padding:0 18px 0 8px;border-radius:27px;background:#fff;display:flex;align-items:center;gap:10px;
-    font:700 17px Inter,system-ui,sans-serif;color:var(--indigo);box-shadow:0 16px 30px rgba(60,50,0,.22);white-space:nowrap}
-  .chip3d .ic{width:38px;height:38px;border-radius:50%;background:#e9f6ff;display:flex;align-items:center;justify-content:center}
-  .chip3d svg{width:22px;height:22px;color:var(--indigo)}
-  .onda{position:absolute;left:0;top:0;border:4px solid var(--amarelo);border-color:transparent var(--amarelo) transparent transparent;border-radius:50%}
+  .onda{position:absolute;left:0;top:0;border:4px solid transparent;border-right-color:var(--azul-claro);border-radius:50%}
+  /* camadas que saltam da tela (mesma pose do celular) */
+  .pop{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform-style:preserve-3d;pointer-events:none}
+  .pop > *{position:absolute}
+  .ui-card{background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(0,30,70,.28);font-family:Inter,system-ui,sans-serif;color:#1d1d1f}
+  /* ---------- telas do app ---------- */
+  .app{position:absolute;inset:0;background:#f2f4f7;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;overflow:hidden}
+  .app .topo{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,#00a7ef,#0091d6)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+  .avatar img{width:34px}
+  .meli{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:9px;background:#e8114b;color:#fff;font:800 11px Inter}
+  .btn-q{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+  .btn-q svg{width:20px;height:20px;color:#fff}
+  .abas{position:absolute;left:0;right:0;top:118px;display:flex;gap:22px;padding:0 18px;font-size:15px;color:rgba(255,255,255,.9)}
+  .abas .on{background:#f2f4f7;color:#1d1d1f;font-weight:700;padding:10px 14px 18px;margin:-10px -4px 0;border-radius:16px 16px 0 0}
+  .bloco-b{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .acao{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#333}
+  .acao .bola{width:56px;height:56px;border-radius:50%;background:#eef1f5;display:flex;align-items:center;justify-content:center}
+  .acao svg{width:26px;height:26px;color:#333}
+  .nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #e6e8ec;display:flex;justify-content:space-around;padding-top:12px;font-size:11px;color:#555}
+  .nav > div{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+  .nav svg{width:22px;height:22px;color:#555}
+  .nav .pixbtn{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,158,227,.45)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.4 12 12 7.4 16.6 12 12 16.6Z" fill="currentColor"/></symbol>
-    <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5h19" stroke="currentColor" stroke-width="2.4"/></symbol>
-    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 16l5-5 3.5 3.5L20 8M14 8h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-transf" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.5" cy="12" r="1.8" fill="currentColor"/><path d="M15 5h6m-2.5-2.5L21 5l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dep" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="2" fill="currentColor"/><path d="M12 2v6m-2.5-2.5L12 8l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-saque" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2" fill="currentColor"/><path d="M12 14v8m-2.5-2.5L12 22l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ativ" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h10M7 14h6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-benef" viewBox="0 0 24 24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 15l6-6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 18h2v3h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 16V5a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-cobrar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9m-3 0v3m-3-3v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M7 8a6 6 0 0 1 0 8M11 5.5a10 10 0 0 1 0 13M15 3a14 14 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </defs>
 </svg>
 
 <div id="palco">
 
-  <!-- c01: amarelo, logo completo no 1º quadro; o texto sai e a câmera mergulha no oval -->
+  <!-- c01: branco, logo completo no 1º quadro; nome sai, câmera mergulha no oval até o azul -->
   <section class="cena" id="c01">
-    <div class="fundo f-amarelo"></div>
+    <div class="fundo f-branco"></div>
     <div class="camera" id="c01-cam">
       <img id="c01-oval" class="abs" src="assets/mp-oval.png" style="width:150px">
       <img id="c01-word" class="abs" src="assets/mp-wordmark.png" style="width:236px">
@@ -58,18 +92,18 @@
     <div id="c01-tinta" class="abs" style="width:540px;height:960px;background:var(--azul);opacity:0"></div>
   </section>
 
-  <!-- c02: azul do oval, celular com o saldo sobe em 3D -->
+  <!-- c02: azul, celular 3D com a tela de saldo; saldo conta; cartões saltam da tela -->
   <section class="cena" id="c02">
     <div class="fundo f-azul"></div>
-    <div class="camera" id="c02-cam" style="perspective:1200px">
-      <div class="titulo" id="c02-t1" style="top:128px" data-palavras><span class="b">Seu dinheiro</span></div>
-      <div class="titulo" id="c02-t2" style="top:176px" data-palavras><span class="i">rendendo todo dia.</span></div>
-      <img id="c02-cel" class="abs" src="assets/app-saldo.png" style="width:360px">
-      <div class="chip3d" id="c02-chip"><div class="ic" style="background:#e5f8ec"><svg style="color:#1a9a4b"><use href="#i-seta"/></svg></div>Saldo rendendo</div>
+    <div class="camera" id="c02-cam" style="perspective:1300px">
+      <div class="titulo" id="c02-t1" style="top:140px" data-palavras><span class="w">Sua conta rende</span></div>
+      <div class="titulo" id="c02-t2" style="top:186px" data-palavras><span class="w">105% do</span> <span class="ac">CDI.</span></div>
+      <div class="nota" id="c02-nota" style="top:240px;color:rgba(255,255,255,.75)">com Meli+</div>
+      <div id="c02-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
     </div>
   </section>
 
-  <!-- c03: escuro, cartão preto gira em 3D, ondas de aproximação -->
+  <!-- c03: escuro, cartão preto gira em 3D, ondas de aproximação; cortina branca sobe -->
   <section class="cena" id="c03">
     <div class="fundo f-escuro"></div>
     <div class="camera" id="c03-cam" style="perspective:1000px">
@@ -78,50 +112,57 @@
         <div class="cartao" id="c03-cartao"><div class="brilho" id="c03-brilho"></div></div>
       </div>
       <div id="c03-sombra" class="abs" style="width:300px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(14px)"></div>
-      <div class="titulo" id="c03-t1" style="top:590px" data-palavras><span class="b">Aproxime</span></div>
-      <div class="titulo" id="c03-t2" style="top:638px" data-palavras><span class="y">e pague.</span></div>
+      <div class="titulo" id="c03-t1" style="top:590px" data-palavras><span class="w">Aproxime</span></div>
+      <div class="titulo" id="c03-t2" style="top:636px" data-palavras><span style="color:var(--azul-claro)">e pague.</span></div>
     </div>
-    <div id="c03-cortina" class="abs" style="width:540px;height:1000px;background:var(--amarelo)"></div>
+    <div id="c03-cortina" class="abs" style="width:540px;height:1000px;background:#fff"></div>
   </section>
 
-  <!-- c04: amarelo, celular com a tela inicial e atalhos saltando em 3D -->
+  <!-- c04: branco, celular 3D na tela inicial; toque em "Área Pix"; tela do Pix; Pix enviado -->
   <section class="cena" id="c04">
-    <div class="fundo f-amarelo"></div>
-    <div class="camera" id="c04-cam" style="perspective:1200px">
-      <div class="titulo" id="c04-t1" style="top:142px;font-size:42px" data-palavras><span class="i">Pix, cartão e conta</span></div>
-      <div class="titulo" id="c04-t2" style="top:186px;font-size:42px" data-palavras><span class="i">num app só.</span></div>
-      <img id="c04-cel" class="abs" src="assets/app-inicio.png" style="width:430px">
-      <div class="chip3d" id="c04-chip1"><div class="ic"><svg><use href="#i-pix"/></svg></div>Pix</div>
-      <div class="chip3d" id="c04-chip2"><div class="ic"><svg><use href="#i-cartao"/></svg></div>Cartão</div>
-      <div class="chip3d" id="c04-chip3"><div class="ic" style="background:#e5f8ec"><svg style="color:#1a9a4b"><use href="#i-seta"/></svg></div>Conta</div>
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c04-cam" style="perspective:1300px">
+      <div class="titulo" id="c04-t1" style="top:140px" data-palavras><span class="i">Pix na hora,</span></div>
+      <div class="titulo" id="c04-t2" style="top:186px" data-palavras><span class="a">a qualquer hora.</span></div>
+      <div id="c04-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
     </div>
   </section>
 
-  <!-- c05: claro, cartão + app juntos girando devagar -->
+  <!-- c05: claro, cartão + app (imagem enviada) com cards do app flutuando -->
   <section class="cena" id="c05">
     <div class="fundo f-claro"></div>
     <div class="camera" id="c05-cam" style="perspective:1200px">
-      <div id="c05-mancha" class="abs" style="width:420px;height:420px;border-radius:46% 54% 60% 40% / 50% 42% 58% 50%;background:radial-gradient(circle at 40% 40%,#7fdcff,#2EC4F7);opacity:.55;filter:blur(2px)"></div>
-      <img id="c05-img" class="abs" src="assets/cartao-app.png" style="width:440px">
-      <div class="titulo" id="c05-t1" style="top:600px;font-size:42px" data-palavras><span class="i">Seu dinheiro,</span></div>
-      <div class="titulo" id="c05-t2" style="top:644px;font-size:42px" data-palavras><span style="color:var(--azul2)">na palma da mão.</span></div>
+      <div id="c05-mancha" class="abs" style="width:420px;height:420px;border-radius:46% 54% 60% 40% / 50% 42% 58% 50%;background:radial-gradient(circle at 40% 40%,#7fdcff,#2EC4F7);opacity:.55"></div>
+      <img id="c05-img" class="abs" src="assets/cartao-app.png" style="width:430px">
+      <div id="c05-ui1" class="ui-card abs" style="width:210px;padding:12px 14px;display:flex;gap:10px;align-items:center">
+        <div style="width:38px;height:38px;border-radius:50%;background:#eef6ff;display:flex;align-items:center;justify-content:center"><img src="assets/visa.svg" style="width:26px"></div>
+        <div><div style="font:700 13px Inter">Cartão de crédito</div><div style="font:500 12px Inter;color:var(--verde);margin-top:2px">Sem anuidade</div></div>
+      </div>
+      <div id="c05-ui2" class="ui-card abs" style="width:220px;padding:12px 14px">
+        <div style="font:500 11px Inter;color:#777">Empréstimos</div>
+        <div style="font:800 17px Inter;margin-top:2px">Até R$ 35.000</div>
+        <div style="font:500 11px Inter;color:#777;margin-top:2px">disponíveis para comprar parcelado</div>
+      </div>
+      <div class="titulo" id="c05-t1" style="top:604px;font-size:42px" data-palavras><span class="i">Seu dinheiro,</span></div>
+      <div class="titulo" id="c05-t2" style="top:648px;font-size:42px" data-palavras><span class="a">na palma da mão.</span></div>
     </div>
-    <div id="c05-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:#1f5f8e"></div>
+    <div id="c05-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
   </section>
 
-  <!-- c06: azul da campanha, pílula amarela com o logo, assinatura -->
+  <!-- c06: azul do Mercado Pago, pílula branca com o logo, assinatura -->
   <section class="cena" id="c06">
-    <div class="fundo f-marinho"></div>
+    <div class="fundo f-azul"></div>
     <div class="camera" id="c06-cam">
-      <div id="c06-pilula" class="abs" style="width:400px;height:150px;border-radius:75px;background:var(--amarelo);box-shadow:0 26px 60px rgba(0,20,50,.35)"></div>
+      <div id="c06-pilula" class="abs" style="width:400px;height:150px;border-radius:75px;background:#fff;box-shadow:0 26px 60px rgba(0,40,90,.35)"></div>
       <img id="c06-oval" class="abs" src="assets/mp-oval.png" style="width:150px">
       <img id="c06-word" class="abs" src="assets/mp-wordmark.png" style="width:190px">
-      <div class="titulo" id="c06-t1" style="top:520px;font-size:40px" data-palavras><span class="b">Seu dinheiro,</span></div>
-      <div class="titulo" id="c06-t2" style="top:562px;font-size:40px" data-palavras><span class="y">do seu jeito.</span></div>
+      <div class="titulo" id="c06-t1" style="top:520px;font-size:40px" data-palavras><span class="w">Seu dinheiro,</span></div>
+      <div class="titulo" id="c06-t2" style="top:562px;font-size:40px" data-palavras><span class="w" style="opacity:.8">do seu jeito.</span></div>
     </div>
   </section>
 </div>
 
+<script src="assets/celular-3d.js"></script>
 <script>
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, a, b) => clamp((t - a) / (b - a));
@@ -131,25 +172,25 @@ const outCubic = (x) => 1 - Math.pow(1 - x, 3);
 const outBack = (x) => { const c = 1.3; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const lerp = (a, b, x) => a + (b - a) * x;
 const $ = (id) => document.getElementById(id);
-// posiciona pelo centro (cx, cy)
 function em(el, cx, cy, s = 1, extra = '') {
   const w = el.offsetWidth, h = el.offsetHeight;
   el.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) ${extra} scale(${s})`;
 }
-const CX = 255; // centro da área segura (esquerda 30 px, direita 60 px)
+const CX = 255;
+const reais = (v) => { const [i, c] = v.toFixed(2).split('.'); return [i.replace(/\B(?=(\d{3})+(?!\d))/g, '.'), c]; };
 
 window.SCENES = [
   { id: 'c01', start: 0.0,  end: 3.6,  key: 1.2 },
-  { id: 'c02', start: 3.3,  end: 7.6,  key: 6.4 },
-  { id: 'c03', start: 7.4,  end: 11.6, key: 10.2 },
-  { id: 'c04', start: 11.2, end: 15.4, key: 14.2 },
-  { id: 'c05', start: 15.2, end: 18.8, key: 17.6 },
-  { id: 'c06', start: 18.5, end: 21.5, key: 21.2 },
+  { id: 'c02', start: 3.3,  end: 8.4,  key: 6.8 },
+  { id: 'c03', start: 8.2,  end: 12.4, key: 11.0 },
+  { id: 'c04', start: 12.0, end: 18.0, key: 16.9 },
+  { id: 'c05', start: 17.8, end: 21.4, key: 20.2 },
+  { id: 'c06', start: 21.1, end: 24.5, key: 24.2 },
 ];
-window.VIDEO = { duration: 21.5, width: 540, height: 960 };
+window.VIDEO = { duration: 24.5, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
-// ---------- texto palavra por palavra (mantém spans de cor) ----------
+// ---------- texto palavra por palavra ----------
 document.querySelectorAll('[data-palavras]').forEach((el) => {
   const quebra = (no) => {
     [...no.childNodes].forEach((n) => {
@@ -176,52 +217,158 @@ function palavras(el, lt, t0, passo = 0.08, sai = null) {
   });
 }
 
-// ondas de aproximação (c03)
-const ondas = [0, 1, 2].map((i) => { const o = document.createElement('div'); o.className = 'onda'; $('c03-ondas').appendChild(o); return o; });
+// ---------- telas do app (recriadas das prints) ----------
+const cabecalho = `
+  <div class="topo"></div>
+  <div style="position:absolute;left:18px;top:56px;display:flex;gap:12px;align-items:center;color:#fff">
+    <div class="avatar"><img src="assets/mp-oval.png"></div>
+    <div><div style="font:700 19px Inter">Olá, Paulo</div><span class="meli">meli+</span></div>
+  </div>
+  <div style="position:absolute;right:18px;top:60px;display:flex;gap:10px">
+    <div class="btn-q"><svg><use href="#i-busca"/></svg></div><div class="btn-q"><svg><use href="#i-sino"/></svg></div>
+  </div>`;
+const navBar = (pix = 'PIX') => `
+  <div class="nav">
+    <div><svg><use href="#i-casa"/></svg>Início</div><div><svg><use href="#i-ativ"/></svg>Atividade</div>
+    <div><div class="pixbtn"><svg style="color:#fff;width:26px;height:26px"><use href="#i-qr"/></svg></div>${pix}</div>
+    <div><svg><use href="#i-benef"/></svg>Benefícios</div><div><svg><use href="#i-mais"/></svg>Mais</div>
+  </div>`;
+
+const TELA_SALDO = `<div class="app">${cabecalho}
+  <div class="abas"><span class="on">Saldo</span><span>Cofrinhos</span><span>Investimentos</span><span>Cripto</span></div>
+  <div class="bloco-b" id="s-card" style="position:absolute;left:14px;right:14px;top:148px;height:226px;padding:20px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font:800 34px Inter;letter-spacing:-.02em">R$ <span id="s-int">0</span><sup id="s-cent" style="font-size:18px;vertical-align:14px">00</sup>
+        <svg style="width:22px;height:22px;color:var(--botao);vertical-align:2px;margin-left:4px"><use href="#i-olho"/></svg></div>
+      <div style="font:700 15px Inter;color:var(--botao)">Extrato →</div>
+    </div>
+    <div style="font:700 14px Inter;color:var(--verde);margin-top:6px">↑ 105% do CDI</div>
+    <div style="margin-top:16px;background:#e1f6e6;border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px">
+      <div style="flex:1;font:500 13px/1.35 Inter;color:#222">Sua conta já rende <b style="color:var(--verde)">105% do CDI com Meli+</b>. Aproveite!</div>
+      <div style="background:var(--botao);color:#fff;font:700 13px Inter;padding:10px 12px;border-radius:10px">Depositar</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:18px;top:400px;font:800 19px Inter;display:flex;align-items:center;gap:8px">Cartão de crédito <img src="assets/visa.svg" style="width:42px"> <img src="assets/mp-oval.png" style="width:30px;filter:grayscale(1)"></div>
+  <div style="position:absolute;left:18px;top:430px;font:600 14px Inter;color:var(--botao)">Conhecer benefícios →</div>
+  <div style="position:absolute;left:14px;right:14px;top:466px;height:200px;border-radius:18px;background:#1f222b;overflow:hidden">
+    <div style="position:absolute;left:18px;top:26px;font:800 21px/1.18 Inter;color:#fff">Sem anuidade.<br>Com R$ 1.000<br>de limite</div>
+    <img src="assets/cartao-inclinado.png" style="position:absolute;right:-30px;top:-10px;width:210px;transform:rotate(18deg)">
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:684px;height:70px;border-radius:18px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 16px">
+    <svg style="width:24px;height:24px;color:#333"><use href="#i-dinheiro"/></svg><div style="font:700 15px Inter">Empréstimos</div><div style="margin-left:auto;color:var(--botao)">›</div>
+  </div>
+  ${navBar()}</div>`;
+
+const TELA_INICIO = `<div class="app">${cabecalho}
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:122px;height:96px;padding:16px 18px">
+    <div style="display:flex;align-items:center;gap:8px;font:600 14px Inter">Saldo <span style="background:var(--verde);color:#fff;font:700 11px Inter;padding:3px 8px;border-radius:9px">Rende 105% do CDI</span><span style="margin-left:auto;color:var(--botao)">Ir ao extrato ›</span></div>
+    <div style="font:800 30px Inter;margin-top:6px">R$ 200 <svg style="width:20px;height:20px;color:#555;vertical-align:1px"><use href="#i-olho"/></svg></div>
+  </div>
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:232px;height:118px;display:flex;justify-content:space-around;align-items:center">
+    <div class="acao" id="i-areapix"><div class="bola" id="i-areapix-bola"><img src="assets/pix.svg" style="width:28px"></div>Área Pix</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-transf"/></svg></div>Transferir</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-dep"/></svg></div>Depositar</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-saque"/></svg></div>Sacar</div>
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:364px;height:150px;border-radius:18px;background:#23262f;overflow:hidden;color:#fff">
+    <div style="position:absolute;left:18px;top:18px;display:flex;gap:10px;align-items:center"><img src="assets/visa-branco.svg" style="width:48px"><img src="assets/mp-oval.png" style="width:30px;filter:grayscale(1) brightness(2.2)"></div>
+    <div style="position:absolute;left:18px;top:74px;font:600 15px Inter">Ir para meu cartão ›</div>
+    <div style="position:absolute;right:96px;top:22px;text-align:center;font:500 11px Inter;width:70px"><div style="width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:#3a3e4a;display:flex;align-items:center;justify-content:center"><svg style="width:20px;height:20px;color:#fff"><use href="#i-dinheiro"/></svg></div>Cartão virtual</div>
+    <div style="position:absolute;right:16px;top:22px;text-align:center;font:500 11px Inter;width:76px"><div style="width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:#3a3e4a;display:flex;align-items:center;justify-content:center"><svg style="width:20px;height:20px;color:#fff"><use href="#i-nfc"/></svg></div>Aproxime e pague</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:#7b1fa2;font:600 12px Inter;display:flex;align-items:center;padding:0 16px">Use seu cartão e receba cashback ›</div>
+  </div>
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:530px;height:110px;padding:18px">
+    <div style="font:700 17px Inter">Empréstimos</div>
+    <div style="font:500 14px/1.4 Inter;color:#333;margin-top:8px">Até <b>R$ 35.000</b> disponíveis para comprar parcelado sem cartão.</div>
+  </div>
+  ${navBar()}</div>`;
+
+const TELA_PIX = `<div class="app" style="background:#fff">
+  <div style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,#00a7ef,#0091d6)"></div>
+  <div style="position:absolute;left:16px;top:62px;display:flex;gap:10px;align-items:center;color:#fff;font:700 19px Inter"><svg style="width:24px;height:24px;color:#fff"><use href="#i-volta"/></svg>Área Pix</div>
+  <div style="position:absolute;left:0;right:0;top:136px;text-align:center"><img src="assets/pix.svg" style="width:70px"></div>
+  <div style="position:absolute;left:0;right:0;top:222px;text-align:center;font:500 14px Inter;color:#555">O que você quer fazer?</div>
+  <div style="position:absolute;left:18px;right:18px;top:258px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    ${[['i-transf', 'Transferir'], ['i-qr', 'Pagar com QR'], ['i-copia', 'Pix Copia e Cola'], ['i-cobrar', 'Cobrar']].map(([ic, n], k) =>
+      `<div id="pix-op${k}" style="height:96px;border-radius:16px;background:#f2f4f7;padding:16px;font:700 14px Inter;color:#1d1d1f"><svg style="width:26px;height:26px;color:#32BCAD;display:block;margin-bottom:12px"><use href="#${ic}"/></svg>${n}</div>`).join('')}
+  </div>
+  <div style="position:absolute;left:18px;right:18px;top:494px;height:62px;border-radius:16px;background:#f2f4f7;display:flex;align-items:center;gap:12px;padding:0 16px;font:700 14px Inter"><svg style="width:24px;height:24px;color:#32BCAD"><use href="#i-chave"/></svg>Minhas chaves Pix<span style="margin-left:auto;color:var(--botao)">›</span></div>
+  ${navBar('Pix')}</div>`;
+
+// ---------- c02: celular com a tela de saldo + camadas que saltam ----------
+const cel2 = criarCelular($('c02-palco'), { escala: 0.64 });
+cel2.tela.innerHTML = TELA_SALDO;
+const pop2 = document.createElement('div'); pop2.className = 'pop'; $('c02-palco').appendChild(pop2);
+pop2.innerHTML = `
+  <div id="p2-saldo" class="ui-card" style="left:16px;top:150px;width:358px;height:110px;padding:20px 18px">
+    <div style="font:500 13px Inter;color:#777">Saldo na conta</div>
+    <div style="font:800 40px Inter;letter-spacing:-.02em;margin-top:2px">R$ <span id="p2-int">0</span><sup id="p2-cent" style="font-size:20px;vertical-align:17px">00</sup></div>
+  </div>
+  <div id="p2-cdi" class="ui-card" style="left:206px;top:282px;padding:10px 16px;font:800 16px Inter;color:var(--verde);border-radius:30px">↑ 105% do CDI</div>`;
+
+// ---------- c04: celular inicial → Pix ----------
+const cel4 = criarCelular($('c04-palco'), { escala: 0.64 });
+cel4.tela.innerHTML = `<div id="t-inicio" style="position:absolute;inset:0">${TELA_INICIO}</div><div id="t-pix" style="position:absolute;inset:0">${TELA_PIX}</div>
+  <div id="t-toque" style="position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(0,158,227,.35)"></div>`;
+const pop4 = document.createElement('div'); pop4.className = 'pop'; $('c04-palco').appendChild(pop4);
+pop4.innerHTML = `
+  <img id="p4-pix" src="assets/pix.svg" style="left:135px;top:120px;width:120px">
+  <div id="p4-ok" class="ui-card" style="left:20px;top:440px;width:350px;height:84px;display:flex;align-items:center;gap:14px;padding:0 16px">
+    <div style="width:46px;height:46px;border-radius:50%;background:#32BCAD;display:flex;align-items:center;justify-content:center;flex:none"><svg style="width:26px;height:26px;color:#fff"><use href="#i-check"/></svg></div>
+    <div><div style="font:800 17px Inter">Pix enviado</div><div style="font:500 13px Inter;color:#777;margin-top:2px">Na hora, direto do app</div></div>
+    <img src="assets/mp-oval.png" style="width:34px;margin-left:auto">
+  </div>`;
+
+const ondas = [0, 1, 2].map(() => { const o = document.createElement('div'); o.className = 'onda'; $('c03-ondas').appendChild(o); return o; });
 
 function vis(id, t) { const s = S[id]; return t >= s.start && t < s.end + 1e-6; }
 
+function esconder() { document.querySelectorAll('.pop > *').forEach((e) => { e.style.visibility = parseFloat(e.style.opacity || '1') > 0.001 ? 'visible' : 'hidden'; }); }
 window.setTime = function (t) {
+  setTimeTudo(t); esconder();
+};
+function setTimeTudo(t) {
   SCENES.forEach((s) => { $(s.id).style.display = vis(s.id, t) ? 'block' : 'none'; });
 
-  // c01 — logo já no 1º quadro; palavra sai; oval centraliza e a câmera mergulha nele
+  // c01 — logo no 1º quadro; nome sai; mergulho no oval
   if (vis('c01', t)) {
     const lt = t;
     const respira = lerp(0.94, 1, outCubic(prog(lt, 0, 1.4)));
     const junta = inOut(prog(lt, 1.5, 2.3));
-    const oval = $('c01-oval'), word = $('c01-word');
-    // lockup: oval 150 + gap 22 + palavra 236 = 408, centrado em CX
-    const ox = lerp(CX - 204 + 75, CX, junta), oy = 420;
-    em(oval, ox, oy, respira * lerp(1, 1.5, junta), `rotateY(${Math.sin(lt * 1.2) * 4 * (1 - junta)}deg)`);
-    em(word, CX - 204 + 172 + 118 + junta * 40, oy, respira);
+    const oval = $('c01-oval'), word = $('c01-word'), oy = 420;
+    em(oval, lerp(CX - 129, CX, junta), oy, respira * lerp(1, 1.5, junta), `rotateY(${Math.sin(lt * 1.2) * 4 * (1 - junta)}deg)`);
+    em(word, CX + 86 + junta * 40, oy, respira);
     word.style.opacity = 1 - junta; word.style.filter = `blur(${junta * 8}px)`;
-    // mergulho: zoom no centro do oval até o azul tomar a tela
     const mergulho = Math.pow(inOut(prog(lt, 2.4, 3.6)), 1.6);
     $('c01-cam').style.transformOrigin = `${CX}px ${oy}px`;
     $('c01-cam').style.transform = `scale(${lerp(1, 16, mergulho)})`;
     $('c01-tinta').style.opacity = inOut(prog(lt, 3.0, 3.5));
   }
 
-  // c02 — azul; celular sobe inclinado e endireita; chip salta da tela
+  // c02 — celular sobe em 3D; saldo conta até 200,50; o card do saldo e o selo saltam da tela
   if (vis('c02', t)) {
     const lt = t - S.c02.start;
-    $('c02').style.opacity = 1;
     palavras($('c02-t1'), lt, 0.35);
-    palavras($('c02-t2'), lt, 0.55);
-    const sobe = outCubic(prog(lt, 0.2, 1.6));
-    const cel = $('c02-cel');
+    palavras($('c02-t2'), lt, 0.6);
+    $('c02-nota').style.opacity = outCubic(prog(lt, 1.0, 1.5));
+    const sobe = outCubic(prog(lt, 0.15, 1.6));
     const flut = Math.sin(lt * 1.3) * 5;
-    em(cel, CX, lerp(1100, 640, sobe) + flut, 1, `rotateX(${lerp(38, 6, sobe)}deg) rotateY(${lerp(-16, -6, sobe) + Math.sin(lt * .8) * 3}deg)`);
-    const chip = $('c02-chip'), cp = outBack(prog(lt, 1.6, 2.2));
-    em(chip, CX + 85, lerp(470, 420, cp) + flut * 1.4, cp, `translateZ(40px)`);
-    chip.style.opacity = prog(lt, 1.6, 1.8);
-    // saída: câmera sobe e escurece para a cena do cartão
-    const sai = inOut(prog(lt, 3.7, 4.3));
-    $('c02-cam').style.transform = `translateY(${-sai * 140}px) scale(${lerp(1, 1.05, inOut(prog(lt, 0, 4.3)))})`;
+    const pose = { x: -15, y: lerp(720, 150, sobe) + flut, z: 0, rx: lerp(30, 8, sobe), ry: lerp(-34, -16, sobe) + Math.sin(lt * .8) * 4, rz: lerp(-8, -3, sobe) };
+    cel2.pose(pose);
+    pop2.style.transform = cel2.el.style.transform + ' translateZ(10px)';
+    const v = 200.5 * inOut(prog(lt, 1.3, 2.6)), [vi, vc] = reais(v);
+    $('s-int').textContent = vi; $('s-cent').textContent = vc; $('p2-int').textContent = vi; $('p2-cent').textContent = vc;
+    const salta = outBack(prog(lt, 1.1, 1.8));
+    const sc = $('p2-saldo'); sc.style.transform = `translateZ(${salta * 90}px) scale(${lerp(0.96, 1.04, salta)})`; sc.style.opacity = prog(lt, 1.1, 1.25);
+    $('s-card').style.opacity = 1 - prog(lt, 1.1, 1.25) * 0.85;
+    const cdi = outBack(prog(lt, 2.4, 3.0));
+    $('p2-cdi').style.transform = `translateZ(${cdi * 150}px) translateX(${(1 - cdi) * -30}px) scale(${cdi})`; $('p2-cdi').style.opacity = prog(lt, 2.4, 2.5);
+    const sai = inOut(prog(lt, 4.5, 5.1));
+    $('c02-cam').style.transform = `translateY(${-sai * 140}px) scale(${lerp(1, 1.05, inOut(prog(lt, 0, 5.1)))})`;
     $('c02').style.filter = `blur(${sai * 10}px) brightness(${1 - sai * .7})`;
   }
 
-  // c03 — cartão preto vira de lado para frente, brilho passa, ondas de aproximação; cortina amarela sobe
+  // c03 — cartão (aprovada): vira, brilho, ondas azuis; cortina branca
   if (vis('c03', t)) {
     const lt = t - S.c03.start;
     $('c03').style.opacity = inOut(prog(lt, 0, 0.3));
@@ -248,45 +395,59 @@ window.setTime = function (t) {
     $('c03-cortina').style.borderRadius = `${(1 - cort) * 50}% ${(1 - cort) * 50}% 0 0 / ${(1 - cort) * 12}% ${(1 - cort) * 12}% 0 0`;
   }
 
-  // c04 — amarelo; celular inclinado; atalhos saltam em profundidade
+  // c04 — tela inicial; toque em "Área Pix"; tela do Pix entra; logo Pix e "Pix enviado" saltam
   if (vis('c04', t)) {
     const lt = t - S.c04.start;
-    $('c04').style.opacity = 1;
-    palavras($('c04-t1'), lt, 0.35, 0.07);
-    palavras($('c04-t2'), lt, 0.6, 0.07);
-    const ent = outCubic(prog(lt, 0.1, 1.5));
-    const flut = Math.sin(lt * 1.2) * 6;
-    em($('c04-cel'), CX, lerp(900, 520, ent) + flut, lerp(0.9, 1, ent), `rotateY(${lerp(28, 12, ent) + Math.sin(lt * .7) * 3}deg) rotateX(${lerp(18, 4, ent)}deg)`);
-    [['c04-chip1', -125, 390, 1.4], ['c04-chip2', 115, 480, 1.6], ['c04-chip3', -115, 600, 1.8]].forEach(([id, dx, y, t0]) => {
-      const c = $(id), p = outBack(prog(lt, t0, t0 + 0.6));
-      em(c, CX + dx * lerp(0.6, 1, p), y + flut * 1.6, p, `translateZ(${p * 50}px)`);
-      c.style.opacity = prog(lt, t0, t0 + 0.15);
-    });
-    $('c04-cam').style.transform = `scale(${lerp(1, 1.05, inOut(prog(lt, 0, 4.2)))})`;
-    const sai = inOut(prog(lt, 3.8, 4.2));
-    $('c04').style.filter = `blur(${sai * 10}px)`;
-    $('c04').style.opacity = 1 - sai;
+    palavras($('c04-t1'), lt, 0.35);
+    palavras($('c04-t2'), lt, 0.6);
+    const ent = outCubic(prog(lt, 0.1, 1.4));
+    const flut = Math.sin(lt * 1.2) * 5;
+    cel4.pose({ x: -15, y: lerp(680, 150, ent) + flut, rx: lerp(26, 7, ent), ry: lerp(30, 16, ent) + Math.sin(lt * .7) * 3, rz: lerp(6, 3, ent) });
+    pop4.style.transform = cel4.el.style.transform + ' translateZ(10px)';
+    // toque em Área Pix (bola do ícone em ~ x 58, y 266 da tela)
+    const toque = prog(lt, 1.6, 2.1);
+    const tq = $('t-toque');
+    tq.style.transform = `translate(${58 - 40}px, ${268 - 40}px) scale(${lerp(0.3, 1.6, outCubic(toque))})`;
+    tq.style.opacity = toque > 0 && toque < 1 ? (1 - toque) : 0;
+    $('i-areapix-bola').style.transform = `scale(${1 - Math.sin(Math.PI * prog(lt, 1.6, 1.9)) * 0.12})`;
+    const troca = inOut(prog(lt, 2.1, 2.6));
+    $('t-inicio').style.transform = `translateX(${-troca * 30}%)`; $('t-inicio').style.opacity = 1 - troca * 0.6;
+    $('t-pix').style.transform = `translateX(${(1 - troca) * 100}%)`;
+    // logo Pix sai da tela em 3D
+    const px = outBack(prog(lt, 2.7, 3.4));
+    $('p4-pix').style.transform = `translateZ(${px * 140}px) rotateY(${(1 - px) * 90}deg) scale(${lerp(0.5, 1, px)})`;
+    $('p4-pix').style.opacity = prog(lt, 2.7, 2.8) * (1 - inOut(prog(lt, 4.0, 4.4)));
+    // toque em Transferir e notificação
+    $('pix-op0').style.transform = `scale(${1 - Math.sin(Math.PI * prog(lt, 3.7, 4.0)) * 0.06})`;
+    $('pix-op0').style.background = prog(lt, 3.8, 3.9) > 0 ? '#dff5f2' : '#f2f4f7';
+    const ok = outBack(prog(lt, 4.2, 4.8));
+    $('p4-ok').style.transform = `translateZ(${ok * 120}px) translateY(${(1 - ok) * 40}px) scale(${lerp(0.85, 1, ok)})`;
+    $('p4-ok').style.opacity = prog(lt, 4.2, 4.35);
+    $('c04-cam').style.transform = `scale(${lerp(1, 1.05, inOut(prog(lt, 0, 6)))})`;
+    const sai = inOut(prog(lt, 5.6, 6.0));
+    $('c04').style.filter = `blur(${sai * 10}px)`; $('c04').style.opacity = 1 - sai;
   }
 
-  // c05 — claro; cartão + app giram devagar; bola azul cresce para a assinatura
+  // c05 — cartão + app (aprovada) com cards do app flutuando; bola azul cresce
   if (vis('c05', t)) {
     const lt = t - S.c05.start;
     $('c05').style.opacity = inOut(prog(lt, 0, 0.4));
     const ent = outCubic(prog(lt, 0.1, 1.4));
     em($('c05-mancha'), CX, 360, lerp(0.7, 1, ent), `translateZ(-260px) rotate(${lt * 8}deg)`);
-    em($('c05-img'), CX, 370 + Math.sin(lt * 1.2) * 6, lerp(0.85, 1, ent), `rotateY(${lerp(-30, -6, ent) + Math.sin(lt * .8) * 4}deg) rotateX(${lerp(14, 4, ent)}deg)`);
+    em($('c05-img'), CX + 10, 370 + Math.sin(lt * 1.2) * 6, lerp(0.85, 1, ent), `rotateY(${lerp(-30, -6, ent) + Math.sin(lt * .8) * 4}deg) rotateX(${lerp(14, 4, ent)}deg)`);
     $('c05-img').style.opacity = ent;
+    const u1 = outBack(prog(lt, 0.8, 1.4)), u2 = outBack(prog(lt, 1.1, 1.7));
+    em($('c05-ui1'), 150, 210 + Math.sin(lt * 1.4) * 5, u1, `translateZ(${u1 * 90}px)`); $('c05-ui1').style.opacity = prog(lt, 0.8, 0.9);
+    em($('c05-ui2'), 350, 520 + Math.sin(lt * 1.1 + 1) * 5, u2, `translateZ(${u2 * 110}px)`); $('c05-ui2').style.opacity = prog(lt, 1.1, 1.2);
     palavras($('c05-t1'), lt, 0.9, 0.08, 2.75);
     palavras($('c05-t2'), lt, 1.1, 0.08, 2.8);
     $('c05-cam').style.transform = `scale(${lerp(1.04, 1, outCubic(prog(lt, 0, 3.6)))})`;
-    const cresce = inOut(prog(lt, 2.9, 3.6));
-    em($('c05-bola'), CX, 420, lerp(0, 24, cresce));
+    em($('c05-bola'), CX, 420, lerp(0, 24, inOut(prog(lt, 2.9, 3.6))));
   }
 
-  // c06 — azul da campanha; pílula amarela abre com o logo; assinatura
+  // c06 — azul do Mercado Pago; pílula branca abre com o logo
   if (vis('c06', t)) {
     const lt = t - S.c06.start;
-    $('c06').style.opacity = 1;
     const abre = outBack(prog(lt, 0.2, 0.9));
     const pil = $('c06-pilula');
     pil.style.width = lerp(150, 400, inOut(prog(lt, 0.5, 1.2))) + 'px';
@@ -298,9 +459,9 @@ window.setTime = function (t) {
     w.style.opacity = wp; w.style.filter = `blur(${(1 - wp) * 6}px)`;
     palavras($('c06-t1'), lt, 1.2);
     palavras($('c06-t2'), lt, 1.4);
-    $('c06-cam').style.transform = `scale(${lerp(1.05, 1, outCubic(prog(lt, 0, 3)))})`;
+    $('c06-cam').style.transform = `scale(${lerp(1.05, 1, outCubic(prog(lt, 0, 3.4)))})`;
   }
-};
+}
 document.fonts.ready.then(() => window.setTime(0));
 window.setTime(0);
 </script>
