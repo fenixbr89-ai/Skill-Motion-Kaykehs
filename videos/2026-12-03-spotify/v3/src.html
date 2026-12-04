@@ -248,7 +248,7 @@ window.setTime=function(t){
   // =============== C4: o play vira a tela verde; furo circular volta ao escuro ===============
   const verde=$('verde');
   if(show(verde,t>5.74&&t<8.32)){
-    const R=K(t,[[5.75,55],[6.35,720,'expo']]);
+    const R=K(t,[[5.75,55],[6.45,720,'io']]);
     verde.style.clipPath=`circle(${R}px at 50% 50%)`;
     const H=K(t,[[7.6,0],[8.3,760,'io']]);
     const m=H>.5?`radial-gradient(circle at 50% 50%, transparent ${H}px, #000 ${H+1.5}px)`:'none';
