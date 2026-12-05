@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mercado Pago — no seco</title>
+<style>
+  :root{--azul:#009EE3;--azul2:#2EC4F7;--escuro:#0b0d12;--branco:#f5f8fc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--branco)}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;overflow:hidden;display:none}
+  .abs{position:absolute;left:0;top:0}
+  .txt{position:absolute;left:0;width:540px;text-align:center;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:#fff}
+  .txt .p{display:inline-block;will-change:transform}
+  /* celular desenhado à mão */
+  .cel{position:absolute;left:0;top:0;width:260px;height:540px;border-radius:46px;background:#0d0f14;padding:10px;
+       box-shadow:inset 0 0 0 2px #2c3039,inset 0 0 0 4px #0d0f14,0 40px 80px rgba(0,20,60,.35)}
+  .cel .tela{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#f2f4f7;font-family:Inter,system-ui,sans-serif;color:#1b1d22}
+  .cel .ilha{position:absolute;top:19px;left:50%;width:76px;height:22px;margin-left:-38px;background:#000;border-radius:12px;z-index:5}
+  .cel .barra{position:absolute;bottom:9px;left:50%;width:90px;height:4px;margin-left:-45px;background:#1b1d22;border-radius:3px;z-index:5;opacity:.8}
+  .topo{background:var(--azul);color:#fff;padding:44px 16px 54px}
+  .topo .ola{display:flex;align-items:center;gap:8px;font:700 14px Inter}
+  .topo .av{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--azul);display:grid;place-items:center;font:800 12px Inter}
+  .bloco{background:#fff;border-radius:14px;margin:0 10px 10px;padding:12px 12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .sobe{margin-top:-42px}
+  .rot{font:600 10px Inter;color:#6b7280}
+  .val{font:800 24px Inter;letter-spacing:-.02em}
+  .val sup{font-size:12px}
+  .verde{color:#16a34a;font:700 10px Inter}
+  .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font:600 8.5px Inter;color:#374151}
+  .ic{width:40px;height:40px;border-radius:12px;background:#eef6fc;margin:0 auto 5px;display:grid;place-items:center}
+  .ic svg{width:20px;height:20px;color:var(--azul)}
+  .cartaoMini{background:#16181f;color:#fff;border-radius:12px;padding:12px;font:800 13px Inter;line-height:1.15;position:relative;overflow:hidden}
+  .cartaoMini small{display:block;font:600 9px Inter;opacity:.7;margin-top:4px}
+  .linha{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eef0f3;font:600 11px Inter}
+  .linha:last-child{border-bottom:0}
+  .chip{position:absolute;background:#fff;border-radius:40px;padding:10px 16px;font:800 15px Inter;box-shadow:0 18px 40px rgba(0,20,60,.3);white-space:nowrap}
+  .card-ui{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 20px 44px rgba(0,20,60,.28);display:flex;gap:10px;align-items:center;font-family:Inter;white-space:nowrap}
+  .card-ui b{display:block;font:700 13px Inter;color:#111}
+  .card-ui span{display:block;font:500 11px Inter;color:#6b7280}
+  .cartao{border-radius:16px;background:linear-gradient(155deg,#2a3142 0%,#151922 55%,#0b0d12 100%);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+  .cartao .chipc{position:absolute;left:14%;top:12%;width:20%;height:9%;border-radius:6px;background:linear-gradient(135deg,#e5e7eb,#9ca3af 50%,#d1d5db)}
+  .cartao .nfc{position:absolute;right:12%;top:12%;width:14%;color:rgba(255,255,255,.85)}
+  .cartao .nome{position:absolute;left:12%;bottom:9%;color:#fff;font:800 15px/0.9 'Inter Display',Inter;letter-spacing:-.03em}
+  .cartao .bandeira{position:absolute;right:11%;bottom:9%;color:#fff;font:italic 900 22px Inter;letter-spacing:-.02em}
+  .cartao .faixa{position:absolute;left:-30%;top:30%;width:160%;height:28%;background:rgba(0,177,234,.12);transform:rotate(-24deg)}
+  .bola{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-pix" viewBox="0 0 24 24"><path fill="currentColor" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-saque" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-nfc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 7c1.5 3 1.5 7 0 10M12 5c2.2 4.3 2.2 9.7 0 14M16 3c3 5.6 3 12.4 0 18"/></symbol>
+</svg>
+
+<div id="palco">
+
+  <!-- 0: logo -->
+  <section class="cena" id="s0" style="background:#fff">
+    <div id="s0-anel" class="abs" style="width:200px;height:200px;border-radius:50%;border:3px solid var(--azul)"></div>
+    <div id="s0-marca" class="abs" style="width:236px;height:104px;overflow:hidden"><img src="assets/mp-wordmark.png" style="width:236px;height:104px;display:block" id="s0-marca-img"></div>
+    <img id="s0-oval" class="abs" src="assets/mp-oval.png" style="width:150px;height:104px">
+    <div id="s0-onda" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
+  </section>
+
+  <!-- 1: 105% do CDI -->
+  <section class="cena" id="s1" style="background:radial-gradient(120% 70% at 50% 18%,#2ab6f0 0%,#009EE3 45%,#0084c8 100%)">
+    <div class="txt" id="s1-a" style="top:118px;font-size:34px"><span class="p">Sua</span> <span class="p">conta</span> <span class="p">rende</span></div>
+    <div class="txt" id="s1-num" style="top:156px;font-size:132px;font-weight:900;letter-spacing:-.05em">0%</div>
+    <div class="txt" id="s1-b" style="top:300px;font-size:40px;color:var(--escuro)"><span class="p">do</span> <span class="p">CDI.</span></div>
+    <div id="s1-cel" class="cel"><div class="tela" id="tela-saldo"></div><div class="ilha"></div><div class="barra"></div></div>
+    <div id="s1-chip" class="chip" style="color:#16a34a">↑ 105% do CDI</div>
+  </section>
+
+  <!-- 2: cartão sem anuidade -->
+  <section class="cena" id="s2" style="background:radial-gradient(90% 60% at 50% 60%,#1a2233 0%,#0b0d12 70%)">
+    <div class="txt" id="s2-a" style="top:112px;font-size:60px"><span class="p">Cartão</span></div>
+    <div class="txt" id="s2-b" style="top:176px;font-size:60px;color:var(--azul2)"><span class="p">sem</span> <span class="p">anuidade.</span></div>
+    <div id="s2-giro" class="abs" style="perspective:900px;width:540px;height:960px">
+      <div id="s2-cartao" class="abs cartao" style="width:224px;height:355px"></div>
+    </div>
+    <div id="s2-chip" class="chip" style="color:var(--escuro)">R$ 0 de anuidade</div>
+  </section>
+
+  <!-- 3: tirar do bolso -->
+  <section class="cena" id="s3" style="background:linear-gradient(#0b0d12,#141a26)">
+    <div class="txt" id="s3-a" style="top:112px;font-size:56px"><span class="p">É</span> <span class="p">só</span> <span class="p">tirar</span></div>
+    <div class="txt" id="s3-b" style="top:172px;font-size:56px;color:var(--azul2)"><span class="p">do</span> <span class="p">bolso,</span></div>
+    <div id="s3-cartao" class="abs cartao" style="width:212px;height:336px"></div>
+    <div id="s3-bolso" class="abs" style="left:60px;top:640px;width:420px;height:360px;border-radius:40px 40px 0 0;background:linear-gradient(#1f2a3d,#141b28);box-shadow:0 -20px 50px rgba(0,0,0,.5)">
+      <div style="position:absolute;inset:14px 14px 0;border:2px dashed rgba(255,255,255,.18);border-bottom:0;border-radius:30px 30px 0 0"></div>
+    </div>
+  </section>
+
+  <!-- 4: aproximar e pronto, aprovado -->
+  <section class="cena" id="s4" style="background:radial-gradient(90% 60% at 50% 70%,#1a2233 0%,#0b0d12 75%)">
+    <div class="txt" id="s4-a" style="top:112px;font-size:54px"><span class="p">Aproxime</span></div>
+    <div class="txt" id="s4-b" style="top:170px;font-size:54px;color:var(--azul2)"><span class="p">e</span> <span class="p">pronto.</span></div>
+    <div class="txt" id="s4-ok" style="top:128px;font-size:76px"><span class="p">Aprovado!</span></div>
+    <div id="s4-pos" class="abs" style="width:210px;height:330px;border-radius:30px;background:linear-gradient(#232836,#151922);box-shadow:inset 0 0 0 2px #313748,0 40px 70px rgba(0,0,0,.55)">
+      <div id="s4-visor" style="position:absolute;left:18px;top:18px;width:174px;height:140px;border-radius:16px;background:#0e1118;overflow:hidden;display:grid;place-items:center">
+        <div id="s4-visor-azul" style="position:absolute;inset:0;background:var(--azul)"></div>
+        <svg id="s4-visor-nfc" style="position:absolute;width:56px;height:56px;color:rgba(255,255,255,.55)"><use href="#i-nfc"/></svg>
+        <div id="s4-visor-ok" style="position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:800 16px Inter">
+          <svg style="width:46px;height:46px"><use href="#i-check"/></svg>Aprovado</div>
+      </div>
+      <div style="position:absolute;left:18px;top:178px;width:174px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+        <i style="height:26px;border-radius:8px;background:#2b3142"></i><i style="height:26px;border-radius:8px;background:#2b3142"></i><i style="height:26px;border-radius:8px;background:#2b3142"></i>
+        <i style="height:26px;border-radius:8px;background:#2b3142"></i><i style="height:26px;border-radius:8px;background:#2b3142"></i><i style="height:26px;border-radius:8px;background:#2b3142"></i>
+        <i style="height:26px;border-radius:8px;background:#2b3142"></i><i style="height:26px;border-radius:8px;background:var(--azul)"></i><i style="height:26px;border-radius:8px;background:#2b3142"></i>
+      </div>
+    </div>
+    <div id="s4-ondas"></div>
+    <div id="s4-cartao" class="abs cartao" style="width:170px;height:269px"></div>
+    <div id="s4-flash" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--branco)"></div>
+  </section>
+
+  <!-- 5: app (tudo num app só / um toque e você está no Pix) -->
+  <section class="cena" id="s5" style="background:var(--branco)">
+    <div class="txt" id="s5-a" style="top:112px;font-size:50px;color:var(--escuro)"><span class="p">Tudo</span> <span class="p">num</span> <span class="p" style="color:var(--azul)">app</span> <span class="p" style="color:var(--azul)">só.</span></div>
+    <div class="txt" id="s5-b" style="top:104px;font-size:48px;color:var(--escuro)"><span class="p">Um</span> <span class="p">toque</span></div>
+    <div class="txt" id="s5-c" style="top:158px;font-size:48px;color:var(--escuro)"><span class="p">e</span> <span class="p">você</span> <span class="p">está</span> <span class="p" style="color:var(--azul)">no</span> <span class="p" style="color:var(--azul)">Pix.</span></div>
+    <div id="s5-o1" class="card-ui"><div class="bola" style="background:#e6f6fd;color:var(--azul)"><svg style="width:18px;height:18px"><use href="#i-pix"/></svg></div><div><b>Pix</b><span>na hora</span></div></div>
+    <div id="s5-o2" class="card-ui"><div class="bola" style="background:#16181f"><i style="width:14px;height:22px;border-radius:3px;background:linear-gradient(160deg,#3a4256,#0b0d12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)"></i></div><div><b>Cartão</b><span>sem anuidade</span></div></div>
+    <div id="s5-o3" class="card-ui"><div class="bola" style="background:#e6f6fd;color:var(--azul);font:900 15px Inter">R$</div><div><b>Empréstimos</b><span>até R$ 35.000</span></div></div>
+    <div id="s5-cel" class="cel"><div class="tela"><div id="s5-trilho" style="position:absolute;left:0;top:0;width:200%;height:100%;display:flex"><div id="tela-inicio" style="position:relative;width:50%;height:100%"></div><div id="tela-pix" style="position:relative;width:50%;height:100%"></div></div>
+      <div id="s5-toque" style="position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(0,158,227,.35);border:2px solid var(--azul);z-index:6"></div></div><div class="ilha"></div><div class="barra"></div></div>
+  </section>
+
+  <!-- 6: Pix na hora, a qualquer hora -->
+  <section class="cena" id="s6" style="background:radial-gradient(120% 70% at 50% 30%,#2ab6f0 0%,#009EE3 45%,#0084c8 100%)">
+    <div class="txt" id="s6-a" style="top:112px;font-size:56px"><span class="p">Pix</span> <span class="p">na</span> <span class="p">hora,</span></div>
+    <div class="txt" id="s6-b" style="top:172px;font-size:56px;color:var(--escuro)"><span class="p">a</span> <span class="p">qualquer</span> <span class="p">hora.</span></div>
+    <div id="s6-relogio" class="abs" style="width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 40px 80px rgba(0,40,90,.35)">
+      <div id="s6-marcas"></div>
+      <div id="s6-h" class="abs" style="left:146px;top:70px;width:8px;height:84px;border-radius:4px;background:var(--escuro);transform-origin:4px 80px"></div>
+      <div id="s6-m" class="abs" style="left:148px;top:36px;width:4px;height:118px;border-radius:3px;background:var(--azul);transform-origin:2px 114px"></div>
+      <div class="abs" style="left:122px;top:122px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #eef6fc;display:grid;place-items:center;color:var(--azul)"><svg style="width:30px;height:30px"><use href="#i-pix"/></svg></div>
+    </div>
+    <div id="s6-not" class="card-ui" style="width:330px"><div class="bola" style="background:var(--azul);color:#fff"><svg style="width:18px;height:18px"><use href="#i-pix"/></svg></div><div style="flex:1"><b>Pix enviado</b><span>R$ 50,00 · Transferência concluída</span></div><span style="font:600 10px Inter;color:#9ca3af;align-self:flex-start">agora</span></div>
+  </section>
+
+  <!-- 7: empréstimos -->
+  <section class="cena" id="s7" style="background:radial-gradient(90% 60% at 50% 40%,#132036 0%,#0b0d12 75%)">
+    <div id="s7-barras"></div>
+    <div class="txt" id="s7-a" style="top:250px;font-size:38px"><span class="p">Empréstimos</span> <span class="p">de</span> <span class="p">até</span></div>
+    <div class="txt" id="s7-num" style="top:300px;font-size:96px;font-weight:900;letter-spacing:-.04em;color:var(--azul2)">R$ 0</div>
+    <div id="s7-card" class="card-ui" style="width:360px;white-space:normal"><div class="bola" style="background:#e6f6fd;color:var(--azul);font:900 13px Inter">R$</div><div><b>Até R$ 35.000 disponíveis</b><span>para comprar parcelado sem cartão</span></div></div>
+  </section>
+
+  <!-- 8: na palma da mão -->
+  <section class="cena" id="s8" style="background:radial-gradient(90% 60% at 50% 40%,#ffffff 0%,#e9f3fb 80%)">
+    <div id="s8-bolha" class="abs" style="width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd6f9,#009EE3)"></div>
+    <div id="s8-3d" class="abs" style="width:540px;height:960px;perspective:1100px">
+      <div id="s8-cartao" class="abs cartao" style="width:190px;height:300px"></div>
+      <div id="s8-cel" class="cel"><div class="tela" id="tela-saldo2"></div><div class="ilha"></div><div class="barra"></div></div>
+    </div>
+    <div id="s8-ui" class="card-ui"><div class="bola" style="background:var(--azul);color:#fff"><svg style="width:18px;height:18px"><use href="#i-check"/></svg></div><div><b>Pix enviado</b><span>Na hora</span></div></div>
+    <div class="txt" id="s8-a" style="top:722px;font-size:46px;color:var(--escuro)"><span class="p">Seu</span> <span class="p">dinheiro,</span></div>
+    <div class="txt" id="s8-b" style="top:774px;font-size:46px;color:var(--azul)"><span class="p">na</span> <span class="p">palma</span> <span class="p">da</span> <span class="p">mão.</span></div>
+  </section>
+
+  <!-- 9: do seu jeito -->
+  <section class="cena" id="s9" style="background:var(--azul)">
+    <div id="s9-disco" class="abs" style="width:210px;height:210px;border-radius:50%;background:#fff;box-shadow:0 30px 70px rgba(0,40,90,.3);display:grid;place-items:center"><img src="assets/mp-oval.png" style="width:150px;height:104px"></div>
+    <div class="txt" id="s9-a" style="top:560px;font-size:48px"><span class="p">Seu</span> <span class="p">dinheiro,</span></div>
+    <div class="txt" id="s9-b" style="top:614px;font-size:48px;color:var(--escuro)"><span class="p">do</span> <span class="p">seu</span> <span class="p">jeito.</span></div>
+  </section>
+
+  <!-- 10: convite -->
+  <section class="cena" id="s10" style="background:radial-gradient(120% 80% at 50% 35%,#18b0ee 0%,#009EE3 50%,#007fc2 100%)">
+    <div id="s10-cam" class="abs" style="width:540px;height:960px">
+      <div class="txt" id="s10-a" style="top:268px;font-size:46px"><span class="p">Quer</span> <span class="p">aprender</span> <span class="p">a</span> <span class="p">fazer</span></div>
+      <div class="txt" id="s10-b" style="top:320px;font-size:46px"><span class="p">motion</span> <span class="p">igual</span> <span class="p">esse</span></div>
+      <div class="txt" id="s10-c" style="top:372px;font-size:46px"><span class="p">no</span> <span class="p" style="color:var(--escuro)">Claude?</span></div>
+      <div id="s10-pill" class="abs" style="height:62px;border-radius:40px;background:var(--escuro);color:#fff;font:800 30px 'Inter Display',Inter;display:flex;align-items:center;padding:0 28px;white-space:nowrap">Me segue</div>
+      <div class="txt" id="s10-d" style="top:560px;font-size:34px"><span class="p">que</span> <span class="p">eu</span> <span class="p">vou</span> <span class="p">te</span> <span class="p">ensinar.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ---------- utilidades ----------
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const em = (el, cx, cy, s = 1, extra = '') => {
+  el.style.transform = `translate(${cx - el.offsetWidth / 2}px, ${cy - el.offsetHeight / 2}px) ${extra} scale(${s})`;
+};
+// palavras entram uma a uma, subindo
+function palavras(el, t, t0, passo = 0.07, sai = null) {
+  const ps = el.querySelectorAll('.p');
+  const fora = sai == null ? 0 : inOut(prog(t, sai, sai + 0.25));
+  ps.forEach((p, i) => {
+    const x = outCubic(prog(t, t0 + i * passo, t0 + i * passo + 0.35));
+    p.style.opacity = clamp(x * 1.4) * (1 - fora);
+    p.style.transform = `translateY(${(1 - x) * 36 + fora * -20}px)`;
+  });
+}
+
+// ---------- telas do app (sem amarelo; valores das telas reais) ----------
+const ICONE = (id, nome) => `<div><div class="ic"><svg><use href="#${id}"/></svg></div>${nome}</div>`;
+const TOPO = `<div class="topo"><div class="ola">Olá!</div></div>`;
+const SALDO = `${TOPO}
+  <div class="bloco sobe"><div class="rot">Saldo</div><div class="val">R$ 1.250<sup>00</sup></div><div class="verde">↑ 105% do CDI</div>
+    <div style="margin-top:8px;background:#ecfdf3;border-radius:10px;padding:8px 10px;font:600 9.5px Inter;color:#14532d">Seu dinheiro rende 105% do CDI todos os dias.</div></div>
+  <div class="bloco"><div style="font:700 12px Inter;margin-bottom:8px">Cartão de crédito <span style="color:#1a1f71;font-weight:900;font-style:italic">VISA</span></div>
+    <div class="cartaoMini">Cartão de crédito<br>sem anuidade<small>Peça o seu</small></div></div>
+  <div class="bloco"><div style="font:700 12px Inter">Empréstimos</div><div class="rot" style="margin-top:4px">Até R$ 35.000 disponíveis para comprar parcelado sem cartão.</div></div>`;
+const INICIO = `${TOPO}
+  <div class="bloco sobe"><div class="rot">Saldo</div><div class="val">R$ 1.250<sup>00</sup></div><div class="verde">↑ Rende 105% do CDI</div></div>
+  <div class="bloco"><div class="grade">${ICONE('i-pix', 'Área Pix')}${ICONE('i-seta', 'Transferir')}${ICONE('i-mais', 'Depositar')}${ICONE('i-saque', 'Sacar')}</div></div>
+  <div class="bloco"><div class="cartaoMini" style="display:flex;justify-content:space-between;align-items:center">Ir para meu cartão<span style="color:#fff;font-style:italic;font-weight:900">VISA</span></div></div>
+  <div class="bloco"><div style="font:700 12px Inter">Empréstimos</div><div class="rot" style="margin-top:4px">Até R$ 35.000 disponíveis para comprar parcelado sem cartão.</div></div>`;
+const PIX = `<div class="topo" style="padding-bottom:20px"><div class="ola">‹&nbsp; Área Pix</div></div>
+  <div style="display:grid;place-items:center;padding:18px 0 8px;color:var(--azul)"><svg style="width:54px;height:54px"><use href="#i-pix"/></svg><div style="font:700 12px Inter;color:#1b1d22;margin-top:8px">O que você quer fazer?</div></div>
+  <div class="bloco">
+    <div class="linha"><div class="ic" style="margin:0;width:30px;height:30px"><svg style="width:16px;height:16px"><use href="#i-seta"/></svg></div>Transferir</div>
+    <div class="linha"><div class="ic" style="margin:0;width:30px;height:30px"><svg style="width:16px;height:16px"><use href="#i-qr"/></svg></div>Pagar com QR</div>
+    <div class="linha"><div class="ic" style="margin:0;width:30px;height:30px"><svg style="width:16px;height:16px"><use href="#i-pix"/></svg></div>Pix Copia e Cola</div>
+    <div class="linha"><div class="ic" style="margin:0;width:30px;height:30px"><svg style="width:16px;height:16px"><use href="#i-mais"/></svg></div>Cobrar</div>
+  </div>`;
+document.querySelectorAll('.cartao').forEach((c) => {
+  c.innerHTML = '<div class="faixa"></div><div class="chipc"></div><svg class="nfc" viewBox="0 0 24 24"><use href="#i-nfc"/></svg><div class="nome">mercado<br>pago</div><div class="bandeira">VISA</div>';
+  const k = parseFloat(c.style.width) / 224;  // a cena pode estar escondida: usa a largura declarada c.querySelector('.nome').style.fontSize = `${15 * k}px`; c.querySelector('.bandeira').style.fontSize = `${22 * k}px`;
+});
+$('tela-saldo').innerHTML = SALDO; $('tela-saldo2').innerHTML = SALDO; $('tela-inicio').innerHTML = INICIO; $('tela-pix').innerHTML = PIX;
+
+// marcas do relógio, barras e ondas NFC
+for (let i = 0; i < 12; i++) {
+  const m = document.createElement('div'); m.className = 'abs';
+  Object.assign(m.style, { left: '148px', top: '14px', width: '4px', height: i % 3 ? '12px' : '22px', borderRadius: '2px', background: i % 3 ? '#cbd5e1' : '#0b0d12', transformOrigin: '2px 136px', transform: `rotate(${i * 30}deg)` });
+  $('s6-marcas').appendChild(m);
+}
+const barras = [0.35, 0.5, 0.42, 0.66, 0.58, 0.8, 0.72, 1].map((h, i) => {
+  const b = document.createElement('div'); b.className = 'abs';
+  Object.assign(b.style, { left: `${38 + i * 60}px`, width: '44px', borderRadius: '10px 10px 0 0', background: 'linear-gradient(#2EC4F7,rgba(0,158,227,.15))', opacity: '.22' });
+  b.dataset.h = h; $('s7-barras').appendChild(b); return b;
+});
+const ondas = [0, 1, 2].map(() => {
+  const o = document.createElement('div'); o.className = 'abs';
+  Object.assign(o.style, { width: '120px', height: '120px', borderRadius: '50%', border: '3px solid #2EC4F7' });
+  $('s4-ondas').appendChild(o); return o;
+});
+
+// ---------- linha do tempo (segue a narração, que começa em 1,6 s) ----------
+const CENAS = [
+  ['s0', 0.0, 1.65], ['s1', 1.65, 4.95], ['s2', 4.95, 6.85], ['s3', 6.85, 8.3], ['s4', 8.3, 11.3],
+  ['s5', 11.3, 14.7], ['s6', 14.7, 17.0], ['s7', 17.0, 19.7], ['s8', 19.7, 21.8], ['s9', 21.8, 24.05], ['s10', 24.05, 29.0],
+];
+window.VIDEO = { duration: 29.0, width: 540, height: 960 };
+window.SCENES = CENAS.map(([id, start, end]) => ({ id, start, end }));
+
+function quadro(t) {
+  for (const [id, a, b] of CENAS) $(id).style.display = t >= a && t < b ? 'block' : 'none';
+
+  // 0 — logo: oval surge, nome sai de trás dele, onda azul cobre a tela
+  if (t < 1.65) {
+    const pop = outBack(prog(t, 0.05, 0.5)), vai = inOut(prog(t, 0.55, 1.0));
+    const ox = lerp(270, 270 - 124, vai);
+    em($('s0-oval'), ox, 470, pop);
+    em($('s0-anel'), 270, 470, lerp(0.6, 2.4, outCubic(prog(t, 0.15, 0.9))));
+    $('s0-anel').style.opacity = (1 - prog(t, 0.15, 0.9)) * (t > 0.15 ? 1 : 0);
+    const abre = inOut(prog(t, 0.65, 1.1));
+    const m = $('s0-marca'); m.style.width = `${236 * abre}px`;
+    m.style.transform = `translate(${ox + 75 + 6}px, ${470 - 52}px)`;
+    $('s0-marca-img').style.transform = `translateX(${(1 - abre) * -40}px)`;
+    const onda = Math.pow(inOut(prog(t, 1.25, 1.65)), 1.3);
+    em($('s0-onda'), ox, 470, onda * 24);
+  }
+
+  // 1 — Sua conta rende 105% do CDI
+  if (t >= 1.65 && t < 4.95) {
+    const sai = inOut(prog(t, 4.7, 4.95));
+    palavras($('s1-a'), t, 1.7);
+    const n = outCubic(prog(t, 2.0, 3.2)), num = $('s1-num');
+    num.textContent = `${Math.round(105 * n)}%`;
+    num.style.opacity = clamp(prog(t, 1.95, 2.15));
+    num.style.transform = `scale(${lerp(0.7, 1, outBack(prog(t, 1.95, 2.4)))})`;
+    palavras($('s1-b'), t, 3.25);
+    const sobe = outCubic(prog(t, 1.9, 2.75));
+    em($('s1-cel'), 270, lerp(1300, 690, sobe) + Math.sin(t * 1.6) * 5, 0.8, `rotate(${lerp(10, -3, sobe)}deg)`);
+    const c = outBack(prog(t, 3.5, 3.85));
+    em($('s1-chip'), 400, 610, c);
+    $('s1-chip').style.opacity = clamp(c * 2);
+    $('s1').style.transform = `scale(${1 + sai * 0.25})`;
+  }
+
+  // 2 — Cartão sem anuidade
+  if (t >= 4.95 && t < 6.85) {
+    palavras($('s2-a'), t, 5.0); palavras($('s2-b'), t, 5.3, 0.09);
+    const g = outCubic(prog(t, 4.95, 5.65));
+    em($('s2-cartao'), lerp(620, 270, g), 560 + Math.sin(t * 1.5) * 6, 1,
+      `rotateY(${lerp(75, -14, g) + Math.sin(t * 1.1) * 5}deg) rotateZ(${lerp(-20, -6, g)}deg)`);
+    const c = outBack(prog(t, 5.9, 6.25));
+    em($('s2-chip'), 270, 790, c); $('s2-chip').style.opacity = clamp(c * 2);
+    const sai = inOut(prog(t, 6.65, 6.85));
+    $('s2').style.transform = `translateY(${-sai * 120}px)`;
+    $('s2').style.filter = `blur(${sai * 6}px)`;
+  }
+
+  // 3 — É só tirar do bolso
+  if (t >= 6.85 && t < 8.3) {
+    palavras($('s3-a'), t, 6.92); palavras($('s3-b'), t, 7.3);
+    const tira = outCubic(prog(t, 7.25, 7.95));
+    em($('s3-cartao'), 270 + tira * 10, lerp(800, 470, tira), 1, `rotate(${lerp(0, -8, tira)}deg)`);
+    $('s3-bolso').style.transform = `translateY(${outCubic(prog(t, 7.6, 8.2)) * 120}px)`;
+    const sai = inOut(prog(t, 8.1, 8.3));
+    $('s3').style.filter = `blur(${sai * 6}px)`;
+  }
+
+  // 4 — Aproxime e pronto. Aprovado!
+  if (t >= 8.3 && t < 11.3) {
+    const ok = prog(t, 10.15, 10.2);
+    palavras($('s4-a'), t, 8.35, 0.07, 10.0); palavras($('s4-b'), t, 9.2, 0.08, 10.0);
+    palavras($('s4-ok'), t, 10.15);
+    $('s4-ok').style.transform = `scale(${lerp(1.25, 1, outBack(prog(t, 10.15, 10.5)))})`;
+    em($('s4-pos'), 270, 735, 1);
+    const vem = inOut(prog(t, 8.3, 9.25));
+    const toca = Math.sin(Math.PI * prog(t, 9.9, 10.3)) * 14;
+    em($('s4-cartao'), lerp(330, 270, vem), lerp(250, 470, vem) + toca, 1, `rotateZ(${lerp(28, -8, vem)}deg)`);
+    ondas.forEach((o, i) => {
+      const f = ((t - 9.2) / 0.9 + i / 3) % 1, on = t > 9.2 && t < 10.3 ? 1 : 0;
+      em(o, 270, 650, lerp(0.6, 2.2, f)); o.style.opacity = on * Math.sin(Math.PI * f) * 0.9;
+    });
+    $('s4-visor-azul').style.opacity = inOut(prog(t, 10.1, 10.25));
+    $('s4-visor-nfc').style.opacity = 1 - ok;
+    $('s4-visor-ok').style.opacity = ok;
+    $('s4-visor-ok').style.transform = `scale(${lerp(0.5, 1, outBack(prog(t, 10.15, 10.45)))})`;
+    const fl = Math.pow(inOut(prog(t, 10.95, 11.3)), 1.4);
+    em($('s4-flash'), 270, 650, fl * 22);
+    $('s4').style.transform = `scale(${lerp(1, 1.06, inOut(prog(t, 10.1, 11.3)))})`;
+  }
+
+  // 5 — Tudo num app só / Um toque e você está no Pix
+  if (t >= 11.3 && t < 14.7) {
+    palavras($('s5-a'), t, 11.36, 0.08, 12.65);
+    palavras($('s5-b'), t, 12.8); palavras($('s5-c'), t, 13.25, 0.07);
+    const zoom = inOut(prog(t, 12.65, 13.4));
+    const s = lerp(lerp(0.9, 0.86, outCubic(prog(t, 11.3, 12.0))), 1.05, zoom);
+    em($('s5-cel'), 270, lerp(640, 600, zoom) + Math.sin(t * 1.4) * 4, s);
+    // cards orbitando
+    [['s5-o1', 95, 420, 11.6], ['s5-o2', 450, 520, 11.75], ['s5-o3', 110, 760, 11.9]].forEach(([id, x, y, t0]) => {
+      const e = outBack(prog(t, t0, t0 + 0.4)), fora = inOut(prog(t, 12.55, 12.85));
+      em($(id), lerp(x, 270, fora * 0.4), y + Math.sin(t * 1.3 + x) * 5, e * (1 - fora * 0.3));
+      $(id).style.opacity = clamp(e * 2) * (1 - fora);
+    });
+    // toque na Área Pix e troca de tela
+    const tq = prog(t, 13.55, 13.95);
+    const toque = $('s5-toque');
+    toque.style.left = '13px'; toque.style.top = '232px';
+    toque.style.opacity = tq > 0 && tq < 1 ? 1 - tq : 0;
+    toque.style.transform = `scale(${lerp(0.6, 1.8, tq)})`;
+    $('s5-trilho').style.transform = `translateX(${-50 * inOut(prog(t, 13.85, 14.25))}%)`;
+    const sai = inOut(prog(t, 14.5, 14.7));
+    $('s5').style.transform = `scale(${1 + sai * 0.3})`;
+    $('s5').style.filter = `blur(${sai * 8}px)`;
+  }
+
+  // 6 — Pix na hora, a qualquer hora
+  if (t >= 14.7 && t < 17.0) {
+    palavras($('s6-a'), t, 14.78); palavras($('s6-b'), t, 15.55, 0.09);
+    const r = outBack(prog(t, 14.75, 15.2));
+    em($('s6-relogio'), 270, 520, r);
+    const gira = outCubic(prog(t, 14.8, 16.6));
+    $('s6-m').style.transform = `rotate(${gira * 1440}deg)`;
+    $('s6-h').style.transform = `rotate(${gira * 120 + 60}deg)`;
+    const n = outBack(prog(t, 15.9, 16.3));
+    em($('s6-not'), 270, lerp(1010, 800, n), 1);
+    const sai = inOut(prog(t, 16.8, 17.0));
+    $('s6').style.transform = `translateY(${-sai * 140}px)`;
+    $('s6').style.filter = `blur(${sai * 6}px)`;
+  }
+
+  // 7 — Empréstimos de até R$ 35.000
+  if (t >= 17.0 && t < 19.7) {
+    palavras($('s7-a'), t, 17.05);
+    const n = outCubic(prog(t, 17.5, 18.7)), num = $('s7-num');
+    num.textContent = `R$ ${(Math.round(35000 * n / 100) * 100).toLocaleString('pt-BR')}`;
+    num.style.opacity = clamp(prog(t, 17.45, 17.65));
+    num.style.transform = `scale(${lerp(0.8, 1, outBack(prog(t, 17.45, 17.9)))})`;
+    barras.forEach((b, i) => {
+      const h = outCubic(prog(t, 17.2 + i * 0.08, 18.4 + i * 0.08)) * b.dataset.h * 460;
+      b.style.top = `${960 - h}px`; b.style.height = `${h}px`;
+    });
+    const c = outBack(prog(t, 18.75, 19.1));
+    em($('s7-card'), 270, 500, c); $('s7-card').style.opacity = clamp(c * 2);
+    $('s7').style.transform = `scale(${lerp(1, 1.04, prog(t, 17, 19.7))})`;
+    const sai = inOut(prog(t, 19.5, 19.7));
+    $('s7').style.filter = `blur(${sai * 6}px)`;
+  }
+
+  // 8 — Seu dinheiro, na palma da mão
+  if (t >= 19.7 && t < 21.8) {
+    const e = outCubic(prog(t, 19.7, 20.4));
+    em($('s8-bolha'), 270, 380, lerp(0.3, 1, outBack(prog(t, 19.7, 20.2))));
+    em($('s8-cel'), 300, lerp(700, 380, e) + Math.sin(t * 1.5) * 5, 0.78, `rotateY(${lerp(-30, -14, e)}deg) rotateZ(${lerp(8, 4, e)}deg)`);
+    em($('s8-cartao'), lerp(80, 160, e), lerp(560, 330, e) + Math.sin(t * 1.2 + 1) * 6, 0.9, `rotateZ(${lerp(-30, -12, e)}deg)`);
+    const u = outBack(prog(t, 20.5, 20.85));
+    em($('s8-ui'), 410, 560, u); $('s8-ui').style.opacity = clamp(u * 2);
+    palavras($('s8-a'), t, 19.85); palavras($('s8-b'), t, 20.45);
+    const sai = inOut(prog(t, 21.6, 21.8));
+    $('s8').style.filter = `blur(${sai * 6}px)`;
+  }
+
+  // 9 — Seu dinheiro, do seu jeito.
+  if (t >= 21.8 && t < 24.05) {
+    const d = outBack(prog(t, 21.8, 22.25));
+    palavras($('s9-a'), t, 21.9, 0.07); palavras($('s9-b'), t, 22.55, 0.08);
+    // no fim, logo e frase se juntam e encolhem num ponto que vira a próxima tela
+    const junta = inOut(prog(t, 23.45, 23.85));
+    const abre = Math.pow(inOut(prog(t, 23.75, 24.05)), 1.4);
+    em($('s9-disco'), 270, lerp(400 + Math.sin(t * 2.2) * 6, 480, junta), d * lerp(1, 0.2, junta) * lerp(1, 1.05, prog(t, 22.2, 23.45)));
+    ['s9-a', 's9-b'].forEach((id) => {
+      const el = $(id);
+      el.style.transform = `translateY(${-junta * 110 - prog(t, 22.2, 23.45) * 10}px) scale(${lerp(1, 0.2, junta)})`;
+      el.style.opacity = 1 - prog(t, 23.55, 23.8);
+    });
+    $('s9').style.background = abre > 0 ? `radial-gradient(circle at 270px 480px, #18b0ee ${abre * 1100}px, #009EE3 ${abre * 1100 + 2}px)` : 'var(--azul)';
+  }
+
+  // 10 — convite final
+  if (t >= 24.05) {
+    palavras($('s10-a'), t, 24.12, 0.12); palavras($('s10-b'), t, 24.85, 0.14); palavras($('s10-c'), t, 25.7, 0.16);
+    const p = outBack(prog(t, 27.0, 27.35));
+    em($('s10-pill'), 270, 502, p); $('s10-pill').style.opacity = clamp(p * 2);
+    palavras($('s10-d'), t, 27.35, 0.09);
+    $('s10-cam').style.transform = `scale(${lerp(1.06, 1, outCubic(prog(t, 24.05, 29)))}) translateY(${Math.sin(t * 1.1) * 4}px)`;
+  }
+}
+
+window.setTime = function (t) { quadro(t); };
+document.fonts.ready.then(() => window.setTime(0));
+window.setTime(0);
+</script>
+</body>
+</html>
