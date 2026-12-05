@@ -328,6 +328,7 @@ const SCENES = [
   { id: 'c12', start: 26.8, end: 29.6, key: 28.9 },
   { id: 'c13', start: 29.3, end: 33.5, key: 32.6 },
 ];
+SCENES.forEach((c, i) => { const n = SCENES[i + 1]; if (n) c.end = Math.max(c.end, n.start + 0.62); });
 window.SCENES = SCENES;
 window.VIDEO = { duration: 33.5, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
@@ -468,7 +469,7 @@ function quadro(t) {
   if (vis('c09', t)) {   // story com o roteiro sendo escrito
     const lt = t - S.c09.start; entra('c09', lt, 'fade');
     palavras($('c09-t1'), lt, 0.2); palavras($('c09-t2'), lt, 0.6);
-    em($('c09-story'), CX, 520, lerp(0.92, 1, outCubic(prog(lt, 0, 0.8))), `rotateY(${lerp(-22, -8, outCubic(prog(lt, 0, 2)))}deg) rotateX(6deg)`);
+    em($('c09-story'), CX, 520 + Math.sin(lt * 1.6) * 8, lerp(0.92, 1, outCubic(prog(lt, 0, 0.8))) + lt * 0.015, `rotateY(${lerp(-22, -8, outCubic(prog(lt, 0, 2))) + Math.sin(lt * 1.1) * 4}deg) rotateX(6deg)`);
     document.querySelectorAll('#c09-story .bar').forEach((b, i) => {
       b.style.background = `linear-gradient(90deg,#fff ${clamp((lt - 0.4 - i * 0.6) / 0.6) * 100}%,rgba(255,255,255,.3) 0)`;
     });
@@ -480,9 +481,9 @@ function quadro(t) {
   if (vis('c10', t)) {   // notificação: vídeo pronto
     const lt = t - S.c10.start; entra('c10', lt, 'circulo', CX, 560);
     palavras($('c10-t1'), lt, 0.2); palavras($('c10-t2'), lt, 0.45);
-    cel10.pose({ x: CX - 270, y: lerp(260, 170, outCubic(prog(lt, 0, 1))), rx: 10, ry: -14 + Math.sin(lt) * 3, rz: -3 });
+    cel10.pose({ x: CX - 270, y: lerp(260, 170, outCubic(prog(lt, 0, 1))) - lt * 10, rx: 10, ry: -14 + Math.sin(lt * 1.4) * 6, rz: -3 + Math.sin(lt) * 1.5 });
     const n = outBack(prog(lt, 0.9, 1.35));
-    em($('c10-not'), CX, lerp(380, 470, n), lerp(0.7, 1, n), `translateZ(120px)`); $('c10-not').style.opacity = clamp(n * 2);
+    em($('c10-not'), CX, lerp(380, 470, n) + Math.sin(lt * 2) * 5, lerp(0.7, 1, n), `translateZ(120px)`); $('c10-not').style.opacity = clamp(n * 2);
   }
   if (vis('c11', t)) {   // parede de fotos de negócios
     const lt = t - S.c11.start; entra('c11', lt, 'fade');
@@ -504,13 +505,13 @@ function quadro(t) {
   if (vis('c13', t)) {   // conversa no WhatsApp + botão
     const lt = t - S.c13.start; entra('c13', lt, 'circulo', CX, 480);
     palavras($('c13-t1'), lt, 0.2); palavras($('c13-t2'), lt, 0.55);
-    pop($('c13-b1'), lt, 0.6, 300, 360);
+    pop($('c13-b1'), lt, 0.6, 300, 360 + Math.sin(lt * 1.7) * 5);
     const dig = prog(lt, 1.1, 1.15) * (1 - prog(lt, 1.8, 1.85));
     em($('c13-dig'), 120, 450, 1); $('c13-dig').style.opacity = dig;
     $('c13-dig').querySelectorAll('i').forEach((p, i) => { p.style.transform = `translateY(${Math.sin(lt * 9 - i * 0.9) * 4}px)`; });
-    pop($('c13-b2'), lt, 1.85, 190, 450);
+    pop($('c13-b2'), lt, 1.85, 190, 450 + Math.sin(lt * 1.5 + 1) * 5);
     const b = outBack(prog(lt, 2.3, 2.7));
-    em($('c13-botao'), CX, 620, b * (1 + Math.sin(Math.max(0, lt - 2.7) * 3) * 0.02)); $('c13-botao').style.opacity = clamp(b * 2);
+    em($('c13-botao'), CX, 620, b * (1 + Math.sin(Math.max(0, lt - 2.7) * 4) * 0.045)); $('c13-botao').style.opacity = clamp(b * 2);
   }
 }
 window.setTime = function (t) { quadro(t); };
