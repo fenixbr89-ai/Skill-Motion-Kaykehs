@@ -221,15 +221,15 @@
     <div id="c11-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
   </section>
 
-  <!-- 12: pílula branca com o logo, assinatura -->
+  <!-- 12: só fundo azul; convite para seguir -->
   <section class="cena" id="c12">
     <div class="fundo f-azul"></div>
     <div class="camera" id="c12-cam">
-      <div id="c12-pilula" class="abs" style="width:400px;height:150px;border-radius:75px;background:#fff;box-shadow:0 26px 60px rgba(0,40,90,.35)"></div>
-      <img id="c12-oval" class="abs" src="assets/mp-oval.png" style="width:150px">
-      <img id="c12-word" class="abs" src="assets/mp-wordmark.png" style="width:190px">
-      <div class="titulo" id="c12-t1" style="top:520px;font-size:40px" data-palavras><span class="w">Seu dinheiro,</span></div>
-      <div class="titulo" id="c12-t2" style="top:562px;font-size:40px" data-palavras><span class="w" style="opacity:.8">do seu jeito.</span></div>
+      <div class="titulo" id="c12-t1" style="top:300px;font-size:40px" data-palavras><span class="w">Quer aprender a fazer</span></div>
+      <div class="titulo" id="c12-t2" style="top:344px;font-size:40px" data-palavras><span class="w">motion igual esse</span></div>
+      <div class="titulo" id="c12-t3" style="top:388px;font-size:40px" data-palavras><span class="w">no</span> <span class="ac">Claude?</span></div>
+      <div class="titulo" id="c12-t4" style="top:480px;font-size:30px" data-palavras><span class="w" style="opacity:.85">Me segue que eu</span></div>
+      <div class="titulo" id="c12-t5" style="top:514px;font-size:30px" data-palavras><span class="ac">vou te ensinar.</span></div>
     </div>
   </section>
 </div>
@@ -264,9 +264,9 @@ window.SCENES = [
   { id: 'c09', start: 16.2, end: 18.3, key: 17.9 },
   { id: 'c10', start: 18.2, end: 20.3, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
-  { id: 'c12', start: 22.3, end: 24.5, key: 24.3 },
+  { id: 'c12', start: 22.3, end: 26.0, key: 25.6 },
 ];
-window.VIDEO = { duration: 24.5, width: 540, height: 960 };
+window.VIDEO = { duration: 26.0, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
 document.querySelectorAll('[data-palavras]').forEach((el) => {
@@ -300,7 +300,7 @@ const cabecalho = `
   <div class="topo"></div>
   <div style="position:absolute;left:18px;top:56px;display:flex;gap:12px;align-items:center;color:#fff">
     <div class="avatar"><img src="assets/mp-oval.png"></div>
-    <div><div style="font:700 19px Inter">Olá, Paulo</div><span class="meli">meli+</span></div>
+    <div><div style="font:700 19px Inter">Olá, Kayke</div><span class="meli">meli+</span></div>
   </div>
   <div style="position:absolute;right:18px;top:60px;display:flex;gap:10px">
     <div class="btn-q"><svg><use href="#i-busca"/></svg></div><div class="btn-q"><svg><use href="#i-sino"/></svg></div>
@@ -616,16 +616,12 @@ function quadro(t) {
     em($('c11-bola'), CX, 420, lerp(0, 24, inOut(prog(lt, 1.6, 2.2))));
   }
 
-  // 12 — pílula branca com o logo; assinatura
+  // 12 — fundo azul; pergunta e convite
   if (vis('c12', t)) {
     const lt = t - S.c12.start;
-    const abre = outBack(prog(lt, 0.05, 0.6)), lado = inOut(prog(lt, 0.3, 0.9));
-    const pil = $('c12-pilula'); pil.style.width = lerp(150, 400, lado) + 'px'; em(pil, CX, 360, abre);
-    em($('c12-oval'), lerp(CX, CX - 105, lado), 360, abre * lerp(0.75, 0.82, lado));
-    const w = $('c12-word'), wp = outCubic(prog(lt, 0.6, 1.05));
-    em(w, CX + 70 + (1 - wp) * 20, 360, 1); w.style.opacity = wp; w.style.filter = `blur(${(1 - wp) * 6}px)`;
-    palavras($('c12-t1'), lt, 0.8); palavras($('c12-t2'), lt, 0.95);
-    $('c12-cam').style.transform = `scale(${lerp(1.05, 1, outCubic(prog(lt, 0, 2.2)))})`;
+    palavras($('c12-t1'), lt, 0.15); palavras($('c12-t2'), lt, 0.4); palavras($('c12-t3'), lt, 0.65);
+    palavras($('c12-t4'), lt, 1.4); palavras($('c12-t5'), lt, 1.65);
+    $('c12-cam').style.transform = `scale(${lerp(1.04, 1, outCubic(prog(lt, 0, 3.7)))})`;
   }
 }
 document.fonts.ready.then(() => window.setTime(0));
