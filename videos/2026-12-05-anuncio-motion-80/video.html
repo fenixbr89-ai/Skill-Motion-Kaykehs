@@ -4,170 +4,190 @@
 <meta charset="utf-8">
 <title>Anúncio — motion por R$ 80</title>
 <style>
-  :root{--escuro:#07080d;--azul:#2f6bff;--azul2:#7aa6ff;--claro:#f3f5fa;--texto:#0b0d14}
+  :root{--preto:#07080c;--azul:#2f6bff;--azul2:#7aa6ff;--branco:#ffffff;--cinza:#8a90a0;--texto:#0b0d14}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:540px;height:960px;overflow:hidden;background:var(--escuro)}
+  html,body{width:540px;height:960px;overflow:hidden;background:#fff}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   #palco{position:absolute;inset:0;overflow:hidden}
-  .cena{position:absolute;inset:0;overflow:hidden;display:none;will-change:transform}
+  .cena{position:absolute;inset:0;overflow:hidden;display:none}
   .fundo{position:absolute;inset:0}
-  .f-escuro{background:radial-gradient(70% 45% at 50% 52%,#14204a 0%,#0a0d1a 55%,#07080d 100%)}
-  .f-claro{background:radial-gradient(80% 55% at 50% 45%,#ffffff 0%,#eef2fa 70%,#e3e9f5 100%)}
-  .f-azul{background:radial-gradient(90% 60% at 50% 35%,#4f86ff 0%,#2f6bff 50%,#1d4fd8 100%)}
-  .palco3d{position:absolute;inset:0;perspective:1400px;transform-style:preserve-3d}
+  .f-branco{background:radial-gradient(80% 55% at 50% 50%,#ffffff 0%,#f6f8fc 65%,#eaeef6 100%)}
+  .f-preto{background:radial-gradient(70% 45% at 50% 55%,#132150 0%,#0a0d1a 55%,#050608 100%)}
+  .p3d{position:absolute;inset:0;perspective:1300px;transform-style:preserve-3d}
   .abs{position:absolute;left:0;top:0}
-  .tit{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.02;color:#fff}
+  .tit{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.03;color:var(--texto)}
   .tit .p{display:inline-block}
-  .claro .tit{color:var(--texto)}
-  .ac{color:var(--azul2)}
-  .claro .ac{color:var(--azul)}
-  .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(5,12,40,.35);font-family:Inter,system-ui,sans-serif;color:#0b0d14}
-  .vidro{position:absolute;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 30px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;font-family:Inter,system-ui,sans-serif}
-  .pilula{position:absolute;white-space:nowrap;border-radius:40px;padding:11px 18px;font:700 16px Inter;color:#fff;
-    background:rgba(47,107,255,.18);border:1px solid rgba(122,166,255,.45);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-  /* telas de exemplo dentro dos celulares */
-  .ex{position:absolute;inset:0;overflow:hidden;font-family:"Inter Display",Inter;color:#fff}
-  .ex .t{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:.95}
-  .ex .s{position:absolute;left:0;right:0;text-align:center;font:600 22px Inter;opacity:.85}
-  .ex .btn{position:absolute;left:50%;width:220px;margin-left:-110px;height:58px;border-radius:30px;display:grid;place-items:center;font:800 22px Inter}
+  .escura .tit{color:#fff}
+  .az{color:var(--azul)} .escura .az{color:var(--azul2)}
+  .cz{color:var(--cinza)}
+  .foto{position:absolute;overflow:hidden;border-radius:18px;background:#ddd;box-shadow:0 24px 50px rgba(10,20,50,.28)}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 22px 46px rgba(10,20,60,.25);font-family:Inter,system-ui,sans-serif;color:#0b0d14;white-space:nowrap}
+  .chip{position:absolute;white-space:nowrap;border-radius:40px;padding:11px 18px;font:800 16px Inter;background:#fff;color:var(--texto);box-shadow:0 16px 34px rgba(10,20,60,.22)}
+  .chip.az{background:var(--azul);color:#fff}
+  .linha-item{position:absolute;display:flex;align-items:center;gap:12px;width:224px;height:68px;border-radius:12px;background:#fff;
+    box-shadow:0 10px 24px rgba(10,20,60,.12);font:700 15px Inter;color:var(--texto);overflow:hidden}
+  .linha-item img{width:68px;height:68px;object-fit:cover}
+  .ex{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:"Inter Display",Inter}
+  .ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ex .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
+  .ex .t{position:absolute;left:0;right:0;top:110px;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:60px}
+  .ex .btn{position:absolute;left:50%;bottom:110px;width:230px;margin-left:-115px;height:62px;border-radius:32px;background:#fff;color:#111;display:grid;place-items:center;font:800 24px Inter}
+  .bolha{position:absolute;max-width:330px;padding:14px 18px;border-radius:22px;font:600 18px/1.3 Inter;white-space:normal}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-balao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z"/></symbol>
-  <symbol id="i-caneta" viewBox="0 0 24 24"><path fill="currentColor" d="M15.2 4.3l4.5 4.5L9 19.5l-5 1 1-5zM16.6 2.9a2 2 0 0 1 2.8 0l1.7 1.7a2 2 0 0 1 0 2.8l-.9.9-4.5-4.5z"/></symbol>
-  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-som" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3" fill="currentColor"/><path fill="currentColor" d="M17 10.5l4-2.5v8l-4-2.5z"/></symbol>
 </svg>
 
 <div id="palco">
 
-  <!-- 01 gancho: feed rolando com posts parados -->
+  <!-- 01 branco: feed rolando -->
   <section class="cena" id="c01">
-    <div class="fundo f-escuro"></div>
-    <div class="tit" id="c01-t1" style="top:112px;font-size:44px"><span class="p">Seu</span> <span class="p">anúncio</span></div>
-    <div class="tit" id="c01-t2" style="top:160px;font-size:44px"><span class="p ac">tá</span> <span class="p ac">passando</span> <span class="p ac">batido?</span></div>
-    <div class="palco3d" id="c01-3d"></div>
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c01-t1" style="top:112px;font-size:46px"><span class="p">Seu</span> <span class="p">anúncio</span></div>
+    <div class="tit" id="c01-t2" style="top:162px;font-size:46px"><span class="p az">tá</span> <span class="p az">passando</span> <span class="p az">batido?</span></div>
+    <div class="p3d" id="c01-3d"></div>
   </section>
 
-  <!-- 02 foto parada não prende -->
+  <!-- 02 branco: pilha de fotos paradas -->
   <section class="cena" id="c02">
-    <div class="fundo f-escuro"></div>
-    <div class="tit" id="c02-t1" style="top:112px;font-size:46px"><span class="p">Foto</span> <span class="p">parada</span></div>
-    <div class="tit" id="c02-t2" style="top:162px;font-size:46px;color:#8b93a7"><span class="p">não</span> <span class="p">prende</span> <span class="p">ninguém.</span></div>
-    <div class="palco3d"><div id="c02-post" class="card" style="width:300px;height:360px;overflow:hidden">
-      <div style="height:250px;background:linear-gradient(160deg,#b9bfcc,#8e95a6);display:grid;place-items:center">
-        <div style="width:120px;height:120px;border-radius:18px;background:#d7dbe4;box-shadow:0 10px 20px rgba(0,0,0,.15)"></div></div>
-      <div style="padding:16px 18px"><div style="height:14px;width:70%;border-radius:7px;background:#dfe3ea"></div>
-        <div style="height:14px;width:45%;border-radius:7px;background:#eceff4;margin-top:10px"></div></div>
-    </div></div>
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c02-t1" style="top:112px;font-size:48px"><span class="p">Foto</span> <span class="p">parada</span></div>
+    <div class="tit" id="c02-t2" style="top:164px;font-size:48px"><span class="p cz">não</span> <span class="p cz">prende</span> <span class="p cz">ninguém.</span></div>
+    <div class="p3d" id="c02-pilha"></div>
   </section>
 
-  <!-- 03 motion prende (virada) -->
-  <section class="cena" id="c03">
-    <div class="fundo f-azul"></div>
-    <div class="tit" id="c03-t1" style="top:112px;font-size:64px"><span class="p">Motion</span></div>
-    <div class="tit" id="c03-t2" style="top:178px;font-size:64px;color:var(--escuro)"><span class="p">prende.</span></div>
-    <div class="palco3d"><div id="c03-post" class="card" style="width:300px;height:360px;overflow:hidden;background:#0b0f22">
-      <div id="c03-bola1" class="abs" style="width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb4ff,#2f6bff)"></div>
-      <div id="c03-bola2" class="abs" style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#9fbcff)"></div>
-      <div id="c03-txt" class="abs" style="left:0;width:300px;text-align:center;top:250px;font:900 44px 'Inter Display';letter-spacing:-.04em;color:#fff">OFERTA</div>
-      <div id="c03-barra" class="abs" style="left:40px;top:312px;width:220px;height:8px;border-radius:4px;background:#2f6bff;transform-origin:0 50%"></div>
-    </div></div>
-  </section>
-
-  <!-- 04 cara de marca grande -->
-  <section class="cena claro" id="c04">
-    <div class="fundo f-claro"></div>
-    <div class="tit" id="c04-t1" style="top:112px;font-size:44px"><span class="p">Vídeo</span> <span class="p">com</span> <span class="p">cara</span></div>
-    <div class="tit" id="c04-t2" style="top:160px;font-size:44px"><span class="p ac">de</span> <span class="p ac">marca</span> <span class="p ac">grande</span></div>
-    <div class="palco3d" id="c04-3d"></div>
-  </section>
-
-  <!-- 05 pro seu negócio: três exemplos -->
-  <section class="cena claro" id="c05">
-    <div class="fundo f-claro"></div>
-    <div class="tit" id="c05-t1" style="top:112px;font-size:46px"><span class="p">pro</span> <span class="p">seu</span> <span class="p ac">negócio.</span></div>
-    <div class="palco3d" id="c05-3d"></div>
-  </section>
-
-  <!-- 06 até 1 minuto -->
-  <section class="cena" id="c06">
-    <div class="fundo f-escuro"></div>
-    <div class="tit" id="c06-t1" style="top:112px;font-size:52px"><span class="p">Até</span> <span class="p ac">1</span> <span class="p ac">minuto</span></div>
-    <div class="tit" id="c06-t2" style="top:168px;font-size:52px"><span class="p">de</span> <span class="p">vídeo.</span></div>
-    <div class="palco3d"><div id="c06-player" class="vidro" style="width:400px;height:300px">
-      <div id="c06-tela" style="position:absolute;left:18px;top:18px;width:364px;height:200px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1b2a5c,#2f6bff)">
-        <div id="c06-forma" class="abs" style="width:90px;height:90px;border-radius:24px;background:rgba(255,255,255,.9)"></div>
-        <div style="position:absolute;inset:0;display:grid;place-items:center"><div style="width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff"><svg style="width:28px;height:28px"><use href="#i-play"/></svg></div></div>
+  <!-- 03 preto: motion prende -->
+  <section class="cena escura" id="c03">
+    <div class="fundo f-preto"></div>
+    <div id="c03-brilho" class="abs" style="width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,107,255,.5),rgba(47,107,255,0))"></div>
+    <div class="tit" id="c03-t1" style="top:112px;font-size:68px"><span class="p">Motion</span></div>
+    <div class="tit" id="c03-t2" style="top:180px;font-size:68px"><span class="p az">prende.</span></div>
+    <div class="p3d">
+      <div id="c03-card" class="abs" style="width:270px;height:340px;transform-style:preserve-3d">
+        <div class="foto" style="inset:0;width:270px;height:340px"><img src="assets/fotos/hamburguer.jpg"></div>
+        <div id="c03-pop1" class="chip az" style="left:-40px;top:30px">Combo do dia</div>
+        <div id="c03-pop2" class="foto" style="left:180px;top:200px;width:130px;height:110px;border:4px solid #fff"><img src="assets/fotos/combo.jpg"></div>
+        <div id="c03-pop3" class="chip" style="left:40px;top:300px">Peça já →</div>
       </div>
-      <div style="position:absolute;left:18px;top:240px;width:364px;height:8px;border-radius:4px;background:rgba(255,255,255,.15)"></div>
-      <div id="c06-barra" style="position:absolute;left:18px;top:240px;width:364px;height:8px;border-radius:4px;background:var(--azul2);transform-origin:0 50%"></div>
-      <div style="position:absolute;left:18px;top:258px;font:700 16px Inter;color:#fff" id="c06-tempo">0:00</div>
-      <div style="position:absolute;right:18px;top:258px;font:700 16px Inter;color:rgba(255,255,255,.6)">1:00</div>
+    </div>
+  </section>
+
+  <!-- 04 branco: celular com anúncio de marca grande -->
+  <section class="cena" id="c04">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c04-t1" style="top:112px;font-size:46px"><span class="p">Vídeo</span> <span class="p">com</span> <span class="p">cara</span></div>
+    <div class="tit" id="c04-t2" style="top:162px;font-size:46px"><span class="p az">de</span> <span class="p az">marca</span> <span class="p az">grande.</span></div>
+    <div class="p3d" id="c04-3d"></div>
+  </section>
+
+  <!-- 05 branco: lista de negócios (toque) -->
+  <section class="cena" id="c05">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c05-t1" style="top:112px;font-size:46px"><span class="p">Seja</span> <span class="p">qual</span> <span class="p">for</span></div>
+    <div class="tit" id="c05-t2" style="top:162px;font-size:46px"><span class="p az">o</span> <span class="p az">seu</span> <span class="p az">negócio.</span></div>
+    <div id="c05-lista" class="abs" style="width:540px;height:960px"></div>
+    <div id="c05-toque" class="abs" style="width:54px;height:54px;border-radius:50%;background:rgba(47,107,255,.25);border:3px solid var(--azul)"></div>
+  </section>
+
+  <!-- 06 branco: três celulares com exemplos -->
+  <section class="cena" id="c06">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c06-t1" style="top:112px;font-size:46px"><span class="p">Cada</span> <span class="p">um</span> <span class="p">com</span></div>
+    <div class="tit" id="c06-t2" style="top:162px;font-size:46px"><span class="p az">o</span> <span class="p az">seu</span> <span class="p az">vídeo.</span></div>
+    <div class="p3d" id="c06-3d"></div>
+  </section>
+
+  <!-- 07 preto: até 1 minuto -->
+  <section class="cena escura" id="c07">
+    <div class="fundo f-preto"></div>
+    <div class="tit" id="c07-t1" style="top:112px;font-size:54px"><span class="p">Até</span> <span class="p az">1</span> <span class="p az">minuto</span></div>
+    <div class="tit" id="c07-t2" style="top:170px;font-size:54px"><span class="p">de</span> <span class="p">vídeo.</span></div>
+    <div id="c07-anel" class="abs" style="width:240px;height:240px"><svg width="240" height="240" viewBox="0 0 240 240">
+      <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
+      <circle id="c07-arco" cx="120" cy="120" r="104" fill="none" stroke="#7aa6ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="653.5" stroke-dashoffset="653.5" transform="rotate(-90 120 120)"/>
+    </svg></div>
+    <div id="c07-botao" class="abs" style="width:150px;height:150px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;box-shadow:0 20px 60px rgba(47,107,255,.5)">
+      <svg id="c07-play" style="width:62px;height:62px;position:absolute"><use href="#i-play"/></svg><svg id="c07-pausa" style="width:62px;height:62px;position:absolute"><use href="#i-pausa"/></svg></div>
+    <div class="tit" id="c07-tempo" style="top:560px;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums">0:00</div>
+    <div id="c07-fita" class="abs" style="top:660px;height:96px;display:flex;gap:10px"></div>
+  </section>
+
+  <!-- 08 branco: narração e efeitos -->
+  <section class="cena" id="c08">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c08-t1" style="top:112px;font-size:50px"><span class="p">Com</span> <span class="p az">narração</span></div>
+    <div class="tit" id="c08-t2" style="top:166px;font-size:50px"><span class="p">e</span> <span class="p">efeitos</span> <span class="p">sonoros.</span></div>
+    <div id="c08-mic" class="abs" style="width:140px;height:140px;border-radius:50%;background:var(--preto);display:grid;place-items:center;color:#fff;box-shadow:0 30px 60px rgba(10,20,60,.3)"><svg style="width:64px;height:64px"><use href="#i-mic"/></svg></div>
+    <div id="c08-onda" class="abs" style="width:460px;height:150px"></div>
+    <div id="c08-s1" class="chip"><svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--azul)"><use href="#i-som"/></svg>whoosh</div>
+    <div id="c08-s2" class="chip"><svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--azul)"><use href="#i-som"/></svg>pop</div>
+    <div id="c08-s3" class="chip az"><svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><use href="#i-som"/></svg>clique</div>
+  </section>
+
+  <!-- 09 branco: roteiro em story -->
+  <section class="cena" id="c09">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c09-t1" style="top:112px;font-size:50px"><span class="p">Não</span> <span class="p">tem</span> <span class="p">roteiro?</span></div>
+    <div class="tit" id="c09-t2" style="top:166px;font-size:50px"><span class="p az">Eu</span> <span class="p az">escrevo.</span></div>
+    <div class="p3d"><div id="c09-story" class="abs" style="width:290px;height:470px;border-radius:26px;background:linear-gradient(160deg,#16204a,#07080c 70%);box-shadow:0 40px 80px rgba(10,20,60,.4);overflow:hidden;color:#fff;font-family:Inter">
+      <div style="position:absolute;left:16px;right:16px;top:16px;display:flex;gap:6px"><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+      <div style="position:absolute;left:22px;top:46px;font:800 26px 'Inter Display';letter-spacing:-.02em;line-height:1.05">Roteiro do<br>seu anúncio</div>
+      <div id="c09-cenas" style="position:absolute;left:22px;right:22px;top:132px"></div>
     </div></div>
   </section>
 
-  <!-- 07 narração e efeitos sonoros -->
-  <section class="cena" id="c07">
-    <div class="fundo f-escuro"></div>
-    <div class="tit" id="c07-t1" style="top:112px;font-size:48px"><span class="p">Com</span> <span class="p ac">narração</span></div>
-    <div class="tit" id="c07-t2" style="top:164px;font-size:48px"><span class="p">e</span> <span class="p">efeitos</span> <span class="p">sonoros.</span></div>
-    <div id="c07-mic" class="abs" style="width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7aa6ff,#2f6bff);display:grid;place-items:center;color:#fff;box-shadow:0 30px 60px rgba(47,107,255,.45)"><svg style="width:60px;height:60px"><use href="#i-mic"/></svg></div>
-    <div id="c07-onda" class="abs" style="width:440px;height:160px"></div>
-    <div id="c07-som" class="pilula"><svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><use href="#i-som"/></svg>efeitos sonoros</div>
+  <!-- 10 preto: entrega no mesmo dia (notificação) -->
+  <section class="cena escura" id="c10">
+    <div class="fundo f-preto"></div>
+    <div class="tit" id="c10-t1" style="top:112px;font-size:56px"><span class="p">Entrega</span> <span class="p">no</span></div>
+    <div class="tit" id="c10-t2" style="top:172px;font-size:56px"><span class="p az">mesmo</span> <span class="p az">dia.</span></div>
+    <div class="p3d" id="c10-3d"></div>
+    <div id="c10-not" class="card" style="width:330px;padding:14px 16px;display:flex;gap:12px;align-items:center;border-radius:20px;background:rgba(255,255,255,.96)">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--azul);color:#fff;display:grid;place-items:center;flex:none"><svg style="width:24px;height:24px"><use href="#i-video"/></svg></div>
+      <div style="flex:1"><b style="display:block;font:800 15px Inter">Seu vídeo ficou pronto! 🎬</b><span style="font:500 13px Inter;color:#6b7280">Toque para assistir</span></div>
+      <span style="font:600 11px Inter;color:#9ca3af;align-self:flex-start">agora</span></div>
   </section>
 
-  <!-- 08 roteiro -->
-  <section class="cena claro" id="c08">
-    <div class="fundo f-claro"></div>
-    <div class="tit" id="c08-t1" style="top:112px;font-size:48px"><span class="p">Não</span> <span class="p">tem</span> <span class="p">roteiro?</span></div>
-    <div class="tit" id="c08-t2" style="top:164px;font-size:48px"><span class="p ac">Eu</span> <span class="p ac">escrevo.</span></div>
-    <div class="palco3d"><div id="c08-doc" class="card" style="width:330px;height:400px;padding:28px 26px">
-      <div style="font:800 22px 'Inter Display';letter-spacing:-.02em">Roteiro</div>
-      <div style="font:600 13px Inter;color:#6b7280;margin-top:4px">Anúncio · 30 s</div>
-      <div id="c08-linhas" style="margin-top:22px"></div>
-    </div>
-    <div id="c08-caneta" class="abs" style="width:70px;height:70px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;box-shadow:0 20px 40px rgba(47,107,255,.45)"><svg style="width:32px;height:32px"><use href="#i-caneta"/></svg></div></div>
-  </section>
-
-  <!-- 09 entrega no mesmo dia -->
-  <section class="cena" id="c09">
-    <div class="fundo f-azul"></div>
-    <div class="tit" id="c09-t1" style="top:112px;font-size:54px"><span class="p">Entrega</span> <span class="p">no</span></div>
-    <div class="tit" id="c09-t2" style="top:170px;font-size:54px;color:var(--escuro)"><span class="p">mesmo</span> <span class="p">dia.</span></div>
-    <div class="palco3d"><div id="c09-cal" class="card" style="width:260px;height:280px;overflow:hidden;text-align:center">
-      <div style="height:70px;background:var(--escuro);color:#fff;display:grid;place-items:center;font:800 24px 'Inter Display';letter-spacing:.06em">HOJE</div>
-      <div id="c09-check" style="width:120px;height:120px;border-radius:50%;margin:44px auto 0;background:var(--azul);color:#fff;display:grid;place-items:center"><svg style="width:70px;height:70px"><use href="#i-check"/></svg></div>
-    </div>
-    <div id="c09-pill" class="card" style="padding:12px 18px;border-radius:40px;display:flex;gap:8px;align-items:center;font:800 17px Inter;white-space:nowrap"><svg style="width:20px;height:20px;color:var(--azul)"><use href="#i-relogio"/></svg>Pronto no mesmo dia</div></div>
-  </section>
-
-  <!-- 10 preço -->
-  <section class="cena" id="c10">
-    <div class="fundo f-escuro"></div>
-    <div id="c10-brilho" class="abs" style="width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,107,255,.55),rgba(47,107,255,0))"></div>
-    <div class="tit" id="c10-t1" style="top:250px;font-size:40px"><span class="p">Tudo</span> <span class="p">isso</span> <span class="p">por</span></div>
-    <div class="tit" id="c10-preco" style="top:300px;font-size:150px;font-weight:900;letter-spacing:-.05em"><span style="font-size:60px;vertical-align:58px;margin-right:14px;color:var(--azul2)">R$</span><span id="c10-num">0</span></div>
-    <div id="c10-c1" class="pilula">Roteiro</div>
-    <div id="c10-c2" class="pilula">Narração</div>
-    <div id="c10-c3" class="pilula">Efeitos sonoros</div>
-    <div id="c10-c4" class="pilula">Até 1 minuto</div>
-  </section>
-
-  <!-- 11 chamada -->
+  <!-- 11 branco: parede de fotos -->
   <section class="cena" id="c11">
-    <div class="fundo f-azul"></div>
-    <div class="tit" id="c11-t1" style="top:112px;font-size:50px"><span class="p">Chama</span> <span class="p">no</span><br><span class="p">WhatsApp</span></div>
-    <div class="tit" id="c11-t2" style="top:216px;font-size:50px;color:var(--escuro)"><span class="p">e</span> <span class="p">pede</span> <span class="p">o</span> <span class="p">seu.</span></div>
-    <div id="c11-balao" class="abs" style="width:190px;height:190px;color:#fff;filter:drop-shadow(0 30px 40px rgba(0,20,80,.4))"><svg style="width:190px;height:190px"><use href="#i-balao"/></svg>
-      <div id="c11-pontos" style="position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;gap:12px"><i></i><i></i><i></i></div></div>
-    <div id="c11-msg" class="card" style="padding:14px 20px;border-radius:22px 22px 6px 22px;font:700 20px Inter;white-space:nowrap">Quero meu vídeo! 🎬</div>
-    <div id="c11-botao" class="abs" style="width:300px;height:68px;border-radius:40px;background:var(--escuro);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:800 23px 'Inter Display';box-shadow:0 20px 40px rgba(0,20,80,.4)"><svg style="width:26px;height:26px"><use href="#i-balao"/></svg>Pedir meu vídeo</div>
+    <div class="fundo f-branco"></div>
+    <div class="p3d"><div id="c11-parede" class="abs" style="width:900px;height:1500px;transform-style:preserve-3d"></div></div>
+    <div class="abs" style="width:540px;height:420px;background:linear-gradient(#ffffff 55%,rgba(255,255,255,0))"></div>
+    <div class="tit" id="c11-t1" style="top:112px;font-size:48px"><span class="p">Seu</span> <span class="p">negócio</span></div>
+    <div class="tit" id="c11-t2" style="top:164px;font-size:48px"><span class="p az">parando</span> <span class="p az">o</span> <span class="p az">dedo.</span></div>
+  </section>
+
+  <!-- 12 branco: preço -->
+  <section class="cena" id="c12">
+    <div class="fundo f-branco"></div>
+    <div class="tit" id="c12-t1" style="top:250px;font-size:42px"><span class="p">Tudo</span> <span class="p">isso</span> <span class="p">por</span></div>
+    <div class="tit" id="c12-preco" style="top:300px;font-size:156px;font-weight:900;letter-spacing:-.05em"><span style="font-size:62px;vertical-align:60px;margin-right:14px;color:var(--azul)">R$</span><span id="c12-num">0</span></div>
+    <div id="c12-c1" class="chip">Roteiro</div>
+    <div id="c12-c2" class="chip az">Narração</div>
+    <div id="c12-c3" class="chip">Efeitos sonoros</div>
+    <div id="c12-c4" class="chip">Até 1 minuto</div>
+    <div id="c12-c5" class="chip az">Mesmo dia</div>
+  </section>
+
+  <!-- 13 preto: chamada no WhatsApp -->
+  <section class="cena escura" id="c13">
+    <div class="fundo f-preto"></div>
+    <div class="tit" id="c13-t1" style="top:112px;font-size:50px"><span class="p">Chama</span> <span class="p">no</span><br><span class="p az">WhatsApp</span></div>
+    <div class="tit" id="c13-t2" style="top:216px;font-size:50px"><span class="p">e</span> <span class="p">pede</span> <span class="p">o</span> <span class="p">seu.</span></div>
+    <div id="c13-b1" class="bolha" style="background:var(--azul);color:#fff;border-bottom-right-radius:6px">Oi! Quero um vídeo pro meu negócio 🎬</div>
+    <div id="c13-dig" class="bolha" style="background:#fff;border-bottom-left-radius:6px;padding:16px 20px;display:flex;gap:8px"><i></i><i></i><i></i></div>
+    <div id="c13-b2" class="bolha" style="background:#fff;color:#0b0d14;border-bottom-left-radius:6px">Bora! Me manda as fotos 😉</div>
+    <div id="c13-botao" class="abs" style="width:310px;height:70px;border-radius:40px;background:#fff;color:var(--texto);display:flex;align-items:center;justify-content:center;gap:10px;font:800 24px 'Inter Display';box-shadow:0 20px 50px rgba(47,107,255,.45)"><svg style="width:26px;height:26px;color:var(--azul)"><use href="#i-balao"/></svg>Pedir meu vídeo</div>
   </section>
 </div>
 
@@ -183,7 +203,8 @@ const outBack = (x) => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) 
 const em = (el, cx, cy, s = 1, extra = '') => {
   el.style.transform = `translate(${cx - el.offsetWidth / 2}px, ${cy - el.offsetHeight / 2}px) ${extra} scale(${s})`;
 };
-const CX = 255;   // centro da área segura (os botões do app ficam à direita)
+const CX = 255;
+const F = (n) => `assets/fotos/${n}.jpg`;
 function palavras(el, lt, t0, passo = 0.07) {
   el.querySelectorAll('.p').forEach((p, i) => {
     const x = outCubic(prog(lt, t0 + i * passo, t0 + i * passo + 0.45));
@@ -192,183 +213,252 @@ function palavras(el, lt, t0, passo = 0.07) {
     p.style.filter = `blur(${(1 - x) * 6}px)`;
   });
 }
+const pop = (el, lt, t0, cx, cy, extra = '') => {
+  const e = outBack(prog(lt, t0, t0 + 0.4));
+  em(el, cx, cy, e, extra); el.style.opacity = clamp(e * 2);
+};
 
-// ---------- telas dos celulares ----------
-const POST = (cor, titulo) => `<div style="margin:14px 16px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)">
-  <div style="display:flex;align-items:center;gap:10px;padding:12px 14px"><i style="width:34px;height:34px;border-radius:50%;background:#d7dbe4"></i><i style="height:12px;width:120px;border-radius:6px;background:#e3e6ec"></i></div>
-  <div style="height:300px;background:${cor};display:grid;place-items:center;font:800 30px Inter;color:rgba(255,255,255,.75)">${titulo}</div>
-  <div style="padding:14px"><i style="display:block;height:12px;width:70%;border-radius:6px;background:#e3e6ec"></i></div></div>`;
+// ---------- conteúdo ----------
+// feed (cena 1)
+const POST = (foto) => `<div style="margin:12px 14px;border-radius:16px;background:#fff;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:10px;padding:12px"><img src="${F(foto)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover"><i style="height:11px;width:120px;border-radius:6px;background:#e3e6ec"></i></div>
+  <img src="${F(foto)}" style="width:100%;height:330px;object-fit:cover;display:block">
+  <div style="padding:12px;display:flex;gap:12px;color:#c4c8d0"><svg style="width:24px;height:24px"><use href="#i-coracao"/></svg><i style="height:11px;width:60%;border-radius:6px;background:#e3e6ec;margin-top:6px"></i></div></div>`;
 const FEED = `<div style="position:absolute;inset:0;background:#f1f3f7"><div id="feed" style="padding-top:58px">${
-  [['linear-gradient(160deg,#b9bfcc,#8e95a6)', 'PROMOÇÃO'], ['linear-gradient(160deg,#c8ccd6,#9aa1b0)', ''], ['linear-gradient(160deg,#aeb4c2,#868d9e)', 'OFERTA'], ['linear-gradient(160deg,#c3c8d2,#959cab)', ''], ['linear-gradient(160deg,#b9bfcc,#8e95a6)', 'PROMOÇÃO']]
-    .map(([c, t]) => POST(c, t)).join('')}</div></div>`;
-// exemplos de motion (negócios fictícios, sem marca)
-const EX_LANCHE = `<div class="ex" style="background:radial-gradient(80% 60% at 50% 45%,#ff8a3d,#d9480f)">
-  <div class="t" style="top:120px;font-size:64px">COMBO<br>DO DIA</div>
-  <div class="abs ex-hamb" style="left:94px;top:360px;width:180px;height:150px">
-    <div style="position:absolute;left:0;top:0;width:180px;height:70px;border-radius:90px 90px 16px 16px;background:#f4b25c"></div>
-    <div style="position:absolute;left:-6px;top:66px;width:192px;height:16px;border-radius:8px;background:#5fbf4a"></div>
-    <div style="position:absolute;left:4px;top:80px;width:172px;height:34px;border-radius:14px;background:#6b3a1e"></div>
-    <div style="position:absolute;left:0;top:112px;width:180px;height:36px;border-radius:12px 12px 40px 40px;background:#e9a14e"></div></div>
-  <div class="btn" style="top:600px;background:#fff;color:#d9480f">Peça já</div></div>`;
-const EX_LOJA = `<div class="ex" style="background:radial-gradient(80% 60% at 50% 45%,#2b2b31,#0d0d10)">
-  <div class="t" style="top:120px;font-size:58px">NOVA<br>COLEÇÃO</div>
-  <svg class="abs" style="left:84px;top:330px;width:200px;height:200px" viewBox="0 0 24 24"><path fill="#f3f3f3" d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/></svg>
-  <div class="btn" style="top:600px;background:#fff;color:#111">Confira</div></div>`;
-const EX_CLINICA = `<div class="ex" style="background:radial-gradient(80% 60% at 50% 45%,#22c3a6,#0f8a74)">
-  <div class="t" style="top:120px;font-size:56px">SEU<br>SORRISO</div>
-  <svg class="abs" style="left:94px;top:340px;width:180px;height:180px" viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
-  <div class="btn" style="top:600px;background:#fff;color:#0f8a74">Agende</div></div>`;
+  ['pizza', 'loja', 'salada', 'cafe', 'imovel', 'pizza', 'loja', 'salada'].map(POST).join('')}</div></div>`;
+// anúncio de exemplo (tela do celular)
+const AD = (foto, titulo, botao) => `<div class="ex"><img src="${F(foto)}" class="ex-img"><div class="sombra"></div>
+  <div class="t ex-t">${titulo}</div><div class="btn">${botao}</div></div>`;
 
-const cel1 = criarCelular($('c01-3d'), { escala: 0.62 }); cel1.tela.innerHTML = FEED;
-const cel4 = criarCelular($('c04-3d'), { escala: 0.66 }); cel4.tela.innerHTML = EX_LANCHE;
-const celL = criarCelular($('c05-3d'), { escala: 0.5 }); celL.tela.innerHTML = EX_LOJA;
-const celR = criarCelular($('c05-3d'), { escala: 0.5 }); celR.tela.innerHTML = EX_CLINICA;
-const celC = criarCelular($('c05-3d'), { escala: 0.5 }); celC.tela.innerHTML = EX_LANCHE;
+const cel1 = criarCelular($('c01-3d'), { escala: 0.6 }); cel1.tela.innerHTML = FEED;
+const cel4 = criarCelular($('c04-3d'), { escala: 0.64 }); cel4.tela.innerHTML = AD('combo', 'COMBO<br>DO DIA', 'Peça já');
+const pops4 = document.createElement('div'); pops4.className = 'abs'; pops4.style.cssText = 'width:540px;height:960px;transform-style:preserve-3d';
+pops4.innerHTML = `<div id="c04-p1" class="card" style="padding:10px 14px 10px 10px;display:flex;gap:10px;align-items:center;font:800 15px Inter"><img src="${F('hamburguer')}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">Hamburgueria</div>
+  <div id="c04-p2" class="chip az">🔥 Mais pedido</div>`;
+$('c04-3d').appendChild(pops4);
+const celA = criarCelular($('c06-3d'), { escala: 0.48 }); celA.tela.innerHTML = AD('barbearia', 'CORTE<br>+ BARBA', 'Agende');
+const celB = criarCelular($('c06-3d'), { escala: 0.48 }); celB.tela.innerHTML = AD('cafe', 'CAFÉ DA<br>MANHÃ', 'Venha');
+const celC = criarCelular($('c06-3d'), { escala: 0.48 }); celC.tela.innerHTML = AD('loja', 'NOVA<br>COLEÇÃO', 'Confira');
+const cel10 = criarCelular($('c10-3d'), { escala: 0.6 });
+cel10.tela.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#4f86ff,#1d3fa8 60%,#0b1640)"></div>
+  <div style="position:absolute;top:120px;left:0;right:0;text-align:center;color:#fff;font:600 22px Inter;opacity:.85">sexta-feira</div>
+  <div style="position:absolute;top:146px;left:0;right:0;text-align:center;color:#fff;font:300 120px 'Inter Display';letter-spacing:-.04em">9:41</div>`;
 
-// ondas de áudio e linhas do roteiro
-const barras = Array.from({ length: 28 }, (_, i) => {
+// pilha de fotos (cena 2)
+const pilha = ['loja', 'pizza', 'cafe', 'salao', 'hamburguer'].map((n, i) => {
+  const d = document.createElement('div'); d.className = 'foto'; d.style.cssText = 'width:250px;height:250px';
+  d.innerHTML = `<img src="${F(n)}">`; $('c02-pilha').appendChild(d); return d;
+});
+// lista de negócios (cena 5)
+const NEG = [['hamburguer', 'Hamburgueria'], ['barbearia', 'Barbearia'], ['loja', 'Loja de roupas'], ['salao', 'Salão'],
+  ['cafe', 'Cafeteria'], ['pizza', 'Pizzaria'], ['estetica', 'Estética'], ['imovel', 'Imobiliária']];
+const itens = NEG.map(([f, nome], i) => {
+  const d = document.createElement('div'); d.className = 'linha-item';
+  d.innerHTML = `<img src="${F(f)}"><span>${nome}</span>`; $('c05-lista').appendChild(d); return d;
+});
+// fita de quadros (cena 7)
+const fita = ['combo', 'barbearia', 'cafe', 'loja', 'salao', 'pizza', 'estetica', 'imovel', 'hamburguer', 'lojinha'].map((n) => {
+  const d = document.createElement('div'); d.style.cssText = 'width:96px;height:96px;border-radius:12px;overflow:hidden;flex:none;opacity:.9';
+  d.innerHTML = `<img src="${F(n)}" style="width:100%;height:100%;object-fit:cover">`; $('c07-fita').appendChild(d); return d;
+});
+// onda (cena 8)
+const barras = Array.from({ length: 30 }, (_, i) => {
   const b = document.createElement('div'); b.className = 'abs';
-  Object.assign(b.style, { left: `${i * 15.7 + 2}px`, top: '0px', width: '9px', height: '160px', borderRadius: '5px', background: 'linear-gradient(#7aa6ff,#2f6bff)', transformOrigin: '50% 50%' });
-  $('c07-onda').appendChild(b); return b;
+  Object.assign(b.style, { left: `${i * 15.4 + 2}px`, width: '9px', height: '150px', borderRadius: '5px', background: i % 5 === 2 ? '#2f6bff' : '#0b0d14' });
+  $('c08-onda').appendChild(b); return b;
 });
-const linhas = [0.92, 0.78, 0.86, 0.6, 0.9, 0.7, 0.82, 0.5].map((w, i) => {
-  const l = document.createElement('div');
-  Object.assign(l.style, { height: '12px', width: `${w * 100}%`, borderRadius: '6px', background: i % 4 === 0 ? '#2f6bff' : '#dfe4ee', marginBottom: '16px', transformOrigin: '0 50%' });
-  $('c08-linhas').appendChild(l); return l;
+// roteiro (cena 9)
+document.querySelectorAll('#c09-story .bar').forEach((b) => Object.assign(b.style, { flex: '1', height: '4px', borderRadius: '2px', background: 'rgba(255,255,255,.3)', display: 'block', overflow: 'hidden' }));
+const ROT = [['Cena 1', 'Gancho que para o dedo'], ['Cena 2', 'O que você vende'], ['Cena 3', 'Por que escolher você'], ['Cena 4', 'Chamada pro WhatsApp']];
+const rot = ROT.map(([a, b]) => {
+  const d = document.createElement('div'); d.style.cssText = 'margin-bottom:18px';
+  d.innerHTML = `<div style="font:700 12px Inter;color:#7aa6ff;letter-spacing:.06em;text-transform:uppercase">${a}</div><div class="rt" style="font:700 17px Inter;margin-top:4px;white-space:nowrap;overflow:hidden">${b}</div>`;
+  $('c09-cenas').appendChild(d); return d;
 });
-$('c11-pontos').querySelectorAll('i').forEach((p) => Object.assign(p.style, { width: '18px', height: '18px', borderRadius: '50%', background: '#2f6bff', display: 'block' }));
+// parede de fotos (cena 11)
+const TODAS = ['hamburguer', 'barbearia', 'loja', 'salao', 'cafe', 'pizza', 'estetica', 'imovel', 'salada', 'lojinha', 'compras', 'restaurante', 'cabelo', 'combo'];
+for (let r = 0; r < 9; r++) for (let c = 0; c < 6; c++) {
+  const d = document.createElement('div'); d.className = 'foto';
+  d.style.cssText = `left:${c * 150}px;top:${r * 165}px;width:138px;height:152px;border-radius:14px;box-shadow:0 10px 20px rgba(10,20,50,.18)`;
+  d.innerHTML = `<img src="${F(TODAS[(r * 6 + c * 5) % TODAS.length])}">`; $('c11-parede').appendChild(d);
+}
+$('c13-dig').querySelectorAll('i').forEach((p) => Object.assign(p.style, { width: '10px', height: '10px', borderRadius: '50%', background: '#9ca3af', display: 'block' }));
 
 // ---------- tempos (ajustados depois à narração) ----------
 const SCENES = [
   { id: 'c01', start: 0.0,  end: 2.9,  key: 1.9 },
-  { id: 'c02', start: 2.6,  end: 5.3,  key: 4.5 },
+  { id: 'c02', start: 2.6,  end: 5.3,  key: 4.4 },
   { id: 'c03', start: 5.0,  end: 7.7,  key: 6.9 },
-  { id: 'c04', start: 7.4,  end: 10.2, key: 9.3 },
-  { id: 'c05', start: 9.9,  end: 12.7, key: 11.8 },
-  { id: 'c06', start: 12.4, end: 15.0, key: 14.3 },
-  { id: 'c07', start: 14.7, end: 17.3, key: 16.5 },
-  { id: 'c08', start: 17.0, end: 19.7, key: 19.0 },
-  { id: 'c09', start: 19.4, end: 22.0, key: 21.3 },
-  { id: 'c10', start: 21.7, end: 24.6, key: 23.9 },
-  { id: 'c11', start: 24.3, end: 28.5, key: 27.4 },
+  { id: 'c04', start: 7.4,  end: 10.2, key: 9.4 },
+  { id: 'c05', start: 9.9,  end: 12.7, key: 12.1 },
+  { id: 'c06', start: 12.4, end: 15.1, key: 14.4 },
+  { id: 'c07', start: 14.8, end: 17.5, key: 16.6 },
+  { id: 'c08', start: 17.2, end: 19.9, key: 19.2 },
+  { id: 'c09', start: 19.6, end: 22.3, key: 21.7 },
+  { id: 'c10', start: 22.0, end: 24.7, key: 24.0 },
+  { id: 'c11', start: 24.4, end: 27.1, key: 26.4 },
+  { id: 'c12', start: 26.8, end: 29.6, key: 28.9 },
+  { id: 'c13', start: 29.3, end: 33.5, key: 32.6 },
 ];
 window.SCENES = SCENES;
-window.VIDEO = { duration: 28.5, width: 540, height: 960 };
+window.VIDEO = { duration: 33.5, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 const vis = (id, t) => t >= S[id].start && t < S[id].end;
-const ENTRADA = 0.6;   // a cena nova entra por cima da anterior (que continua inteira embaixo)
+// a cena nova entra POR CIMA da anterior (que continua inteira embaixo): nunca aparece fundo vazio
 function entra(id, lt, tipo, cx = 270, cy = 480) {
-  const x = inOut(prog(lt, 0, ENTRADA)), el = $(id);
-  if (S[id].start === 0) { el.style.clipPath = 'none'; el.style.opacity = 1; return; }
-  if (tipo === 'circulo') { el.style.clipPath = x >= 1 ? 'none' : `circle(${x * 1150}px at ${cx}px ${cy}px)`; el.style.opacity = 1; }
-  else { el.style.clipPath = 'none'; el.style.opacity = x; el.style.transform = `scale(${lerp(1.06, 1, x)})`; }
+  const x = inOut(prog(lt, 0, 0.6)), el = $(id);
+  if (S[id].start === 0) return;
+  if (tipo === 'circulo') { el.style.clipPath = x >= 1 ? 'none' : `circle(${x * 1150}px at ${cx}px ${cy}px)`; el.style.opacity = 1; el.style.transform = 'none'; }
+  else { el.style.clipPath = 'none'; el.style.opacity = x; el.style.transform = `scale(${lerp(1.05, 1, x)})`; }
 }
 
 function quadro(t) {
   SCENES.forEach((s) => { $(s.id).style.display = vis(s.id, t) ? 'block' : 'none'; });
 
-  if (vis('c01', t)) {
+  if (vis('c01', t)) {   // feed rolando rápido: tudo parece igual
     const lt = t - S.c01.start;
     palavras($('c01-t1'), lt, 0.0); palavras($('c01-t2'), lt, 0.2);
-    $('feed').style.transform = `translateY(${-((lt * 520) % 1500)}px)`;
-    cel1.pose({ x: CX - 270, y: 120, rx: 10, ry: lerp(-22, -12, lt / 2.9), rz: -3 });
+    $('feed').style.transform = `translateY(${-(lt * 620) % 1860}px)`;
+    $('feed').style.filter = `blur(${1.2}px)`;
+    cel1.pose({ x: CX - 270, y: 125, rx: 12, ry: lerp(-24, -12, lt / 2.9), rz: -4 });
   }
-  if (vis('c02', t)) {
+  if (vis('c02', t)) {   // pilha de fotos parada, perdendo cor e caindo pra trás
     const lt = t - S.c02.start; entra('c02', lt, 'fade');
     palavras($('c02-t1'), lt, 0.15); palavras($('c02-t2'), lt, 0.55);
-    const cai = inOut(prog(lt, 0.9, 2.5));
-    const p = $('c02-post');
-    em(p, CX, 540, lerp(1.0, 0.86, cai), `rotateX(${lerp(8, 34, cai)}deg) rotateZ(${lerp(-3, 6, cai)}deg) translateZ(${lerp(0, -140, cai)}px)`);
-    p.style.filter = `grayscale(1) brightness(${lerp(1, 0.6, cai)})`;
+    const cai = inOut(prog(lt, 0.8, 2.6));
+    pilha.forEach((d, i) => {
+      const k = i - 2;
+      em(d, CX + k * 34, 540 + Math.abs(k) * 10, 1 - Math.abs(k) * 0.06,
+        `translateZ(${-Math.abs(k) * 60 - cai * 120}px) rotateX(${lerp(14, 48, cai)}deg) rotateZ(${k * 7 + cai * k * 3}deg)`);
+      d.style.filter = `grayscale(${lerp(0.2, 1, cai)}) brightness(${lerp(1, 0.8, cai)})`;
+      d.style.zIndex = 10 - Math.abs(k);
+    });
   }
-  if (vis('c03', t)) {
+  if (vis('c03', t)) {   // a foto ganha vida: camadas saltam da imagem
     const lt = t - S.c03.start; entra('c03', lt, 'circulo', CX, 560);
-    palavras($('c03-t1'), lt, 0.3); palavras($('c03-t2'), lt, 0.55);
-    em($('c03-post'), CX, 560, lerp(0.9, 1.04, outBack(prog(lt, 0.2, 0.9))), `rotateY(${Math.sin(lt * 1.3) * 10}deg) rotateX(6deg)`);
-    em($('c03-bola1'), 150 + Math.sin(lt * 2.2) * 60, 120 + Math.cos(lt * 1.7) * 30, 1);
-    em($('c03-bola2'), 200 + Math.cos(lt * 2.6) * 50, 150 + Math.sin(lt * 2.1) * 40, 1);
-    const o = outBack(prog(lt, 0.5, 0.95));
-    $('c03-txt').style.transform = `translateY(${(1 - o) * 60}px) scale(${lerp(0.8, 1, o)})`; $('c03-txt').style.opacity = clamp(o * 1.5);
-    $('c03-barra').style.transform = `scaleX(${inOut(prog(lt, 0.8, 1.6))})`;
+    palavras($('c03-t1'), lt, 0.3); palavras($('c03-t2'), lt, 0.5);
+    em($('c03-brilho'), CX, 560, lerp(0.6, 1.05, outCubic(prog(lt, 0.2, 1.4))));
+    em($('c03-card'), CX, 560, lerp(0.85, 1, outBack(prog(lt, 0.15, 0.8))), `rotateY(${-16 + Math.sin(lt * 1.2) * 8}deg) rotateX(${8 + Math.sin(lt * 0.9) * 3}deg)`);
+    [['c03-pop1', 0.6, 90], ['c03-pop2', 0.8, 120], ['c03-pop3', 1.0, 70]].forEach(([id, t0, z]) => {
+      const e = outBack(prog(lt, t0, t0 + 0.45)), el = $(id);
+      el.style.transform = `translateZ(${e * z}px) scale(${lerp(0.6, 1, e)})`; el.style.opacity = clamp(e * 2);
+    });
   }
-  if (vis('c04', t)) {
+  if (vis('c04', t)) {   // celular 3D com anúncio rodando e cards saltando
     const lt = t - S.c04.start; entra('c04', lt, 'fade');
     palavras($('c04-t1'), lt, 0.2); palavras($('c04-t2'), lt, 0.45);
     const sobe = outCubic(prog(lt, 0, 1.0));
-    cel4.pose({ x: CX - 270, y: lerp(300, 130, sobe), rx: 10, ry: lerp(-35, -14, sobe) + Math.sin(lt) * 3, rz: -4 });
-    const h = cel4.tela.querySelector('.ex-hamb');
-    h.style.transform = `translateY(${Math.sin(lt * 3) * 8}px) rotate(${Math.sin(lt * 2) * 4}deg) scale(${lerp(0.6, 1, outBack(prog(lt, 0.4, 1.0)))})`;
+    const pose = { x: CX - 270, y: lerp(330, 140, sobe), rx: 10, ry: lerp(-34, -16, sobe) + Math.sin(lt * 0.9) * 3, rz: -4 };
+    cel4.pose(pose);
+    const tela = cel4.tela;
+    tela.querySelector('.ex-img').style.transform = `scale(${lerp(1.25, 1.05, outCubic(prog(lt, 0.2, 2.6)))})`;
+    const tt = outBack(prog(lt, 0.5, 0.95)), tx = tela.querySelector('.ex-t');
+    tx.style.transform = `translateY(${(1 - tt) * 40}px) scale(${lerp(0.8, 1, tt)})`; tx.style.opacity = clamp(tt * 2);
+    pops4.style.transform = `translate3d(${pose.x}px,${pose.y}px,0) rotateX(${pose.rx}deg) rotateY(${pose.ry}deg) rotateZ(${pose.rz}deg)`;
+    const a = outBack(prog(lt, 0.9, 1.3)), b = outBack(prog(lt, 1.2, 1.6));
+    em($('c04-p1'), 190, 430, a, `translateZ(${a * 110}px)`); $('c04-p1').style.opacity = clamp(a * 2);
+    em($('c04-p2'), 365, 575, b, `translateZ(${b * 130}px)`); $('c04-p2').style.opacity = clamp(b * 2);
   }
-  if (vis('c05', t)) {
+  if (vis('c05', t)) {   // lista de negócios, um toque destaca
     const lt = t - S.c05.start; entra('c05', lt, 'fade');
-    palavras($('c05-t1'), lt, 0.2);
-    const ab = outCubic(prog(lt, 0.1, 1.1));
-    celL.pose({ x: CX - 270 - 150 * ab, y: 150, z: -60, rx: 8, ry: 24 * ab, rz: -6 * ab });
-    celR.pose({ x: CX - 270 + 150 * ab, y: 150, z: -60, rx: 8, ry: -24 * ab, rz: 6 * ab });
-    celC.pose({ x: CX - 270, y: 130 + Math.sin(lt * 1.4) * 5, z: 40, rx: 8, ry: Math.sin(lt * 0.9) * 6, rz: 0 });
+    palavras($('c05-t1'), lt, 0.2); palavras($('c05-t2'), lt, 0.45);
+    itens.forEach((d, i) => {
+      const col = i % 2, lin = Math.floor(i / 2);
+      const e = outCubic(prog(lt, 0.35 + i * 0.07, 0.75 + i * 0.07));
+      em(d, col ? 375 : 137, 320 + lin * 90 + (1 - e) * 30, 1); d.style.opacity = e;
+      const on = i === 1 ? inOut(prog(lt, 1.75, 1.95)) : 0;
+      d.style.background = on > 0.5 ? '#2f6bff' : '#fff'; d.style.color = on > 0.5 ? '#fff' : '#0b0d14';
+      d.style.transform += ` scale(${1 + Math.sin(Math.PI * prog(lt, 1.6, 1.9)) * (i === 1 ? -0.05 : 0) + on * (i === 1 ? 0.06 : 0)})`;
+    });
+    const tq = prog(lt, 1.55, 2.0), toque = $('c05-toque');
+    em(toque, 375, 320, lerp(0.5, 1.6, tq)); toque.style.opacity = tq > 0 && tq < 1 ? 1 - tq : 0;
   }
-  if (vis('c06', t)) {
-    const lt = t - S.c06.start; entra('c06', lt, 'circulo', CX, 520);
+  if (vis('c06', t)) {   // leque de três celulares com anúncios
+    const lt = t - S.c06.start; entra('c06', lt, 'fade');
     palavras($('c06-t1'), lt, 0.2); palavras($('c06-t2'), lt, 0.45);
-    em($('c06-player'), CX, 520, lerp(0.92, 1, outCubic(prog(lt, 0, 0.8))), `rotateX(${lerp(14, 6, outCubic(prog(lt, 0, 1.5)))}deg)`);
-    const p = inOut(prog(lt, 0.6, 2.2));
-    $('c06-barra').style.transform = `scaleX(${p})`;
-    const seg = Math.round(p * 60);
-    $('c06-tempo').textContent = seg >= 60 ? '1:00' : `0:${String(seg).padStart(2, '0')}`;
-    em($('c06-forma'), 182 + Math.sin(lt * 2.4) * 110, 100 + Math.cos(lt * 1.9) * 40, 1, `rotate(${lt * 90}deg)`);
+    const ab = outCubic(prog(lt, 0.1, 1.1));
+    celA.pose({ x: CX - 270 - 150 * ab, y: 160, z: -70, rx: 8, ry: 26 * ab, rz: -7 * ab });
+    celC.pose({ x: CX - 270 + 150 * ab, y: 160, z: -70, rx: 8, ry: -26 * ab, rz: 7 * ab });
+    celB.pose({ x: CX - 270, y: 140 + Math.sin(lt * 1.4) * 5, z: 40, rx: 8, ry: Math.sin(lt * 0.9) * 6, rz: 0 });
+    [celA, celB, celC].forEach((c, i) => {
+      c.tela.querySelector('.ex-img').style.transform = `scale(${1.2 - outCubic(prog(lt, 0.3 + i * 0.1, 2.6)) * 0.15})`;
+      const tx = c.tela.querySelector('.ex-t'), e = outBack(prog(lt, 0.6 + i * 0.12, 1.0 + i * 0.12));
+      tx.style.transform = `translateY(${(1 - e) * 40}px)`; tx.style.opacity = clamp(e * 2);
+    });
   }
-  if (vis('c07', t)) {
-    const lt = t - S.c07.start; entra('c07', lt, 'fade');
+  if (vis('c07', t)) {   // play vira pause, anel enche até 1:00
+    const lt = t - S.c07.start; entra('c07', lt, 'circulo', CX, 400);
     palavras($('c07-t1'), lt, 0.2); palavras($('c07-t2'), lt, 0.45);
-    em($('c07-mic'), CX, 360, outBack(prog(lt, 0.1, 0.6)));
-    em($('c07-onda'), CX, 560, 1);
+    em($('c07-anel'), CX, 400, outBack(prog(lt, 0.1, 0.6)));
+    em($('c07-botao'), CX, 400, outBack(prog(lt, 0.15, 0.6)) * (1 - Math.sin(Math.PI * prog(lt, 0.6, 0.8)) * 0.08));
+    const tocando = prog(lt, 0.7, 0.75);
+    $('c07-play').style.opacity = 1 - tocando; $('c07-pausa').style.opacity = tocando;
+    const p = inOut(prog(lt, 0.75, 2.4));
+    $('c07-arco').setAttribute('stroke-dashoffset', 653.5 * (1 - p));
+    const seg = Math.round(p * 60);
+    $('c07-tempo').textContent = seg >= 60 ? '1:00' : `0:${String(seg).padStart(2, '0')}`;
+    $('c07-tempo').style.opacity = clamp(prog(lt, 0.5, 0.8));
+    $('c07-fita').style.transform = `translateX(${60 - lt * 160}px)`;
+    $('c07-fita').style.opacity = clamp(prog(lt, 0.5, 0.9)) * 0.8;
+  }
+  if (vis('c08', t)) {   // microfone, onda e efeitos saltando
+    const lt = t - S.c08.start; entra('c08', lt, 'fade');
+    palavras($('c08-t1'), lt, 0.2); palavras($('c08-t2'), lt, 0.5);
+    em($('c08-mic'), CX, 370, outBack(prog(lt, 0.1, 0.55)));
+    em($('c08-onda'), CX, 560, 1);
     const liga = inOut(prog(lt, 0.3, 0.9));
     barras.forEach((b, i) => {
-      const v = 0.12 + liga * (0.45 + 0.4 * Math.sin(lt * 7 + i * 0.7) * Math.cos(lt * 3.1 + i * 0.31));
+      const v = 0.1 + liga * (0.5 + 0.42 * Math.sin(lt * 7 + i * 0.7) * Math.cos(lt * 3.1 + i * 0.31));
       b.style.transform = `scaleY(${clamp(v, 0.08, 1)})`;
     });
-    const s = outBack(prog(lt, 0.9, 1.3));
-    em($('c07-som'), CX, 700, s); $('c07-som').style.opacity = clamp(s * 2);
+    pop($('c08-s1'), lt, 1.0, 120, 690); pop($('c08-s2'), lt, 1.15, 255, 720); pop($('c08-s3'), lt, 1.3, 390, 690);
   }
-  if (vis('c08', t)) {
-    const lt = t - S.c08.start; entra('c08', lt, 'circulo', CX, 540);
-    palavras($('c08-t1'), lt, 0.2); palavras($('c08-t2'), lt, 0.6);
-    em($('c08-doc'), CX, 540, 1, `rotateX(8deg) rotateZ(${lerp(-6, -3, outCubic(prog(lt, 0, 2)))}deg)`);
-    linhas.forEach((l, i) => { l.style.transform = `scaleX(${outCubic(prog(lt, 0.5 + i * 0.16, 0.8 + i * 0.16))})`; });
-    const k = Math.min(7, Math.floor(clamp((lt - 0.5) / 0.16, 0, 7.99)));
-    const fx = 0.5 + k * 0.16, fp = outCubic(prog(lt, fx, fx + 0.3));
-    em($('c08-caneta'), lerp(130, 130 + 260 * [0.92, 0.78, 0.86, 0.6, 0.9, 0.7, 0.82, 0.5][k], fp), 455 + k * 28, outBack(prog(lt, 0.3, 0.7)), 'translateZ(80px)');
-  }
-  if (vis('c09', t)) {
+  if (vis('c09', t)) {   // story com o roteiro sendo escrito
     const lt = t - S.c09.start; entra('c09', lt, 'fade');
-    palavras($('c09-t1'), lt, 0.2); palavras($('c09-t2'), lt, 0.45);
-    em($('c09-cal'), CX, 500, lerp(0.9, 1, outBack(prog(lt, 0, 0.6))), `rotateY(${lerp(-25, -8, outCubic(prog(lt, 0, 1.6)))}deg) rotateX(8deg)`);
-    $('c09-check').style.transform = `scale(${outBack(prog(lt, 0.7, 1.1))})`;
-    const p = outBack(prog(lt, 1.1, 1.5));
-    em($('c09-pill'), CX, 700, p); $('c09-pill').style.opacity = clamp(p * 2);
+    palavras($('c09-t1'), lt, 0.2); palavras($('c09-t2'), lt, 0.6);
+    em($('c09-story'), CX, 520, lerp(0.92, 1, outCubic(prog(lt, 0, 0.8))), `rotateY(${lerp(-22, -8, outCubic(prog(lt, 0, 2)))}deg) rotateX(6deg)`);
+    document.querySelectorAll('#c09-story .bar').forEach((b, i) => {
+      b.style.background = `linear-gradient(90deg,#fff ${clamp((lt - 0.4 - i * 0.6) / 0.6) * 100}%,rgba(255,255,255,.3) 0)`;
+    });
+    rot.forEach((d, i) => {
+      d.style.opacity = clamp(prog(lt, 0.5 + i * 0.35, 0.7 + i * 0.35));
+      d.querySelector('.rt').style.width = `${outCubic(prog(lt, 0.55 + i * 0.35, 0.9 + i * 0.35)) * 100}%`;
+    });
   }
-  if (vis('c10', t)) {
-    const lt = t - S.c10.start; entra('c10', lt, 'circulo', CX, 400);
-    palavras($('c10-t1'), lt, 0.15);
-    em($('c10-brilho'), CX, 420, lerp(0.6, 1, outCubic(prog(lt, 0.3, 1.2))));
+  if (vis('c10', t)) {   // notificação: vídeo pronto
+    const lt = t - S.c10.start; entra('c10', lt, 'circulo', CX, 560);
+    palavras($('c10-t1'), lt, 0.2); palavras($('c10-t2'), lt, 0.45);
+    cel10.pose({ x: CX - 270, y: lerp(260, 170, outCubic(prog(lt, 0, 1))), rx: 10, ry: -14 + Math.sin(lt) * 3, rz: -3 });
+    const n = outBack(prog(lt, 0.9, 1.35));
+    em($('c10-not'), CX, lerp(380, 470, n), lerp(0.7, 1, n), `translateZ(120px)`); $('c10-not').style.opacity = clamp(n * 2);
+  }
+  if (vis('c11', t)) {   // parede de fotos de negócios
+    const lt = t - S.c11.start; entra('c11', lt, 'fade');
+    palavras($('c11-t1'), lt, 0.2); palavras($('c11-t2'), lt, 0.45);
+    $('c11-parede').style.transform = `translate(${-180}px, ${120 - lt * 70}px) rotateX(38deg) rotateZ(-12deg) translateZ(${-60 + lt * 20}px)`;
+  }
+  if (vis('c12', t)) {   // preço
+    const lt = t - S.c12.start; entra('c12', lt, 'fade');
+    palavras($('c12-t1'), lt, 0.15);
     const n = outCubic(prog(lt, 0.45, 1.25));
-    $('c10-num').textContent = Math.round(80 * n);
-    $('c10-preco').style.opacity = clamp(prog(lt, 0.4, 0.6));
-    $('c10-preco').style.transform = `scale(${lerp(0.8, 1, outBack(prog(lt, 0.4, 0.9)))})`;
-    [['c10-c1', 130, 560, 1.2], ['c10-c2', 380, 590, 1.35], ['c10-c3', 150, 650, 1.5], ['c10-c4', 370, 680, 1.65]].forEach(([id, x, y, t0]) => {
+    $('c12-num').textContent = Math.round(80 * n);
+    $('c12-preco').style.opacity = clamp(prog(lt, 0.4, 0.6));
+    $('c12-preco').style.transform = `scale(${lerp(0.8, 1, outBack(prog(lt, 0.4, 0.9)))})`;
+    [['c12-c1', 120, 560, 1.2], ['c12-c2', 380, 585, 1.32], ['c12-c3', 160, 645, 1.44], ['c12-c4', 385, 660, 1.56], ['c12-c5', 255, 708, 1.68]].forEach(([id, x, y, t0]) => {
       const e = outBack(prog(lt, t0, t0 + 0.35));
       em($(id), x, y + Math.sin(lt * 1.5 + x) * 4, e); $(id).style.opacity = clamp(e * 2);
     });
   }
-  if (vis('c11', t)) {
-    const lt = t - S.c11.start; entra('c11', lt, 'fade');
-    palavras($('c11-t1'), lt, 0.2); palavras($('c11-t2'), lt, 0.55);
-    em($('c11-balao'), CX, 440 + Math.sin(lt * 1.6) * 6, outBack(prog(lt, 0.2, 0.7)));
-    $('c11-pontos').querySelectorAll('i').forEach((p, i) => { p.style.transform = `translateY(${Math.sin(lt * 6 - i * 0.8) * 6}px)`; });
-    const m = outBack(prog(lt, 1.2, 1.6));
-    em($('c11-msg'), CX + 60, 590, m); $('c11-msg').style.opacity = clamp(m * 2);
-    const b = outBack(prog(lt, 1.7, 2.1));
-    em($('c11-botao'), CX, 700, b * (1 + Math.sin(Math.max(0, lt - 2.1) * 3) * 0.02)); $('c11-botao').style.opacity = clamp(b * 2);
+  if (vis('c13', t)) {   // conversa no WhatsApp + botão
+    const lt = t - S.c13.start; entra('c13', lt, 'circulo', CX, 480);
+    palavras($('c13-t1'), lt, 0.2); palavras($('c13-t2'), lt, 0.55);
+    pop($('c13-b1'), lt, 0.6, 300, 360);
+    const dig = prog(lt, 1.1, 1.15) * (1 - prog(lt, 1.8, 1.85));
+    em($('c13-dig'), 120, 450, 1); $('c13-dig').style.opacity = dig;
+    $('c13-dig').querySelectorAll('i').forEach((p, i) => { p.style.transform = `translateY(${Math.sin(lt * 9 - i * 0.9) * 4}px)`; });
+    pop($('c13-b2'), lt, 1.85, 190, 450);
+    const b = outBack(prog(lt, 2.3, 2.7));
+    em($('c13-botao'), CX, 620, b * (1 + Math.sin(Math.max(0, lt - 2.7) * 3) * 0.02)); $('c13-botao').style.opacity = clamp(b * 2);
   }
 }
 window.setTime = function (t) { quadro(t); };
