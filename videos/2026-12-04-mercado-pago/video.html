@@ -266,15 +266,15 @@ window.SCENES = [
   { id: 'c09', start: 16.2, end: 18.3, key: 17.9 },
   { id: 'c10', start: 18.2, end: 20.3, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
-  { id: 'c12', start: 22.3, end: 25.42, key: 23.6 },
-  { id: 'c13', start: 25.4, end: 28.9, key: 28.5 },
+  { id: 'c12', start: 22.3, end: 25.12, key: 23.6 },
+  { id: 'c13', start: 25.1, end: 28.75, key: 28.35 },
 ];
 // a cena 02 saiu: depois da abertura (T0) o vídeo pula direto para o tempo interno da cena 03
 const T0 = 2.6, DELTA = 4.1 - T0;
 const interno = (t) => (t < T0 ? t : t + DELTA);
 const S = Object.fromEntries(SCENES.map((s) => [s.id, { ...s }]));
 window.SCENES = SCENES.map((s) => s.id === 'c01' ? s : { ...s, start: Math.max(T0, s.start - DELTA), end: s.end - DELTA, key: s.key - DELTA });
-window.VIDEO = { duration: 28.9 - DELTA, width: 540, height: 960 };
+window.VIDEO = { duration: 28.75 - DELTA, width: 540, height: 960 };
 
 document.querySelectorAll('[data-palavras]').forEach((el) => {
   const quebra = (no) => {
@@ -628,15 +628,15 @@ function quadro(t) {
     });
     $('c12-cam').style.transform = `scale(${lerp(1.04, 1, Math.min(1, lt / 1.6))})`;
     // bolinha azul nasce no ponto de encontro, respira e abre a cena final
-    const nasce = outBack(prog(lt, 1.95, 2.3)), abre = Math.pow(inOut(prog(lt, 2.45, 3.1)), 1.3);
-    em($('c12-bola'), CX, 450, nasce * 0.34 * (1 + Math.sin(Math.PI * prog(lt, 2.3, 2.45)) * 0.08) + abre * 24);
+    const nasce = outBack(prog(lt, 1.95, 2.3)), abre = Math.pow(inOut(prog(lt, 2.25, 3.1)), 1.6);
+    em($('c12-bola'), CX, 450, nasce * 0.34 + abre * 24);
   }
 
   // 13 — fundo azul; pergunta e convite
   if (vis('c13', t)) {
     const lt = t - S.c13.start;
     $('c13-liso').style.opacity = 1 - inOut(prog(lt, 0, 0.8));
-    palavras($('c13-t1'), lt, 0.15); palavras($('c13-t2'), lt, 0.4); palavras($('c13-t3'), lt, 0.65);
+    palavras($('c13-t1'), lt, 0.05); palavras($('c13-t2'), lt, 0.3); palavras($('c13-t3'), lt, 0.55);
     palavras($('c13-t4'), lt, 1.4); palavras($('c13-t5'), lt, 1.65);
     $('c13-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
   }
