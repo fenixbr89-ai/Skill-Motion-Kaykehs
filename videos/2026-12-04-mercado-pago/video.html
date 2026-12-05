@@ -149,14 +149,14 @@
     <div class="fundo f-escuro"></div>
     <div class="camera" id="c06-cam" style="perspective:1000px">
       <div id="c06-pos" class="pos">
-        <div class="visor" id="c06-visor"><svg id="c06-check" style="width:44px;height:44px;color:#fff"><use href="#i-check"/></svg><span id="c06-vtxt">Aproxime</span></div>
+        <div class="visor" id="c06-visor"><div id="c06-azul" style="position:absolute;inset:0;background:#009EE3;opacity:0"></div><span id="c06-v1" style="position:absolute;font:600 14px Inter;color:rgba(255,255,255,.7)">Aproxime</span><div id="c06-v2" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg id="c06-check" style="width:44px;height:44px;color:#fff"><use href="#i-check"/></svg><span>Aprovado</span></div></div>
       </div>
       <div id="c06-ondas"></div>
       <div id="c06-giro" class="abs" style="transform-style:preserve-3d"><div class="cartao"><div class="brilho"></div></div></div>
       <div class="titulo" id="c06-t1" style="top:150px" data-palavras><span class="w">Pagamento</span></div>
       <div class="titulo" id="c06-t2" style="top:196px" data-palavras><span style="color:var(--azul-claro)">aprovado.</span></div>
     </div>
-    <div id="c06-cortina" class="abs" style="width:540px;height:1000px;background:#fff"></div>
+    <div id="c06-cortina" class="abs" style="width:540px;height:1000px;background:#fff;will-change:transform"></div>
   </section>
 
   <!-- 07: três celulares abrem em leque (Saldo, Início, Pix); o do meio vira a cena 08 -->
@@ -517,11 +517,11 @@ function quadro(t) {
     const lt = t - S.c06.start;
     $('c06-giro').style.transform = poseCartao(t);
     const pos = $('c06-pos'), pin = outCubic(prog(lt, 0, 0.7));
-    pos.style.transform = `translate(${CX + 40 - 90}px, ${lerp(1000, 560, pin)}px) rotateX(18deg) rotateZ(4deg)`;
+    pos.style.transform = `translate(${CX + 40 - 90}px, ${lerp(1000, 560, pin)}px) translateZ(-140px) scale(1.14) rotateX(18deg) rotateZ(4deg)`;
     const ok = prog(lt, 0.85, 0.95), okS = outBack(prog(lt, 0.85, 1.25));
-    $('c06-visor').style.background = ok > 0 ? '#009EE3' : '#0c0e12';
-    $('c06-check').style.transform = `scale(${okS})`; $('c06-check').style.opacity = ok;
-    $('c06-vtxt').textContent = ok > 0 ? 'Aprovado' : 'Aproxime';
+    const azul = inOut(prog(lt, 0.8, 1.05));
+    $('c06-azul').style.opacity = azul; $('c06-v1').style.opacity = 1 - azul;
+    $('c06-v2').style.opacity = prog(lt, 0.9, 1.05); $('c06-check').style.transform = `scale(${okS})`;
     ondas6.forEach((o, i) => {
       const f = ((lt - 0.4 - i * 0.18) % 0.6 + 0.6) % 0.6 / 0.6, on = lt > 0.4 + i * 0.18 && lt < 1.0 ? 1 : 0;
       const r = lerp(30, 110, f); o.style.width = o.style.height = r * 2 + 'px';
@@ -531,7 +531,7 @@ function quadro(t) {
     palavras($('c06-t1'), lt, 0.9); palavras($('c06-t2'), lt, 1.05);
     const cort = inOut(prog(lt, 1.55, 2.1));
     $('c06-cortina').style.transform = `translateY(${lerp(980, -20, cort)}px)`;
-    $('c06-cortina').style.borderRadius = `${(1 - cort) * 50}% ${(1 - cort) * 50}% 0 0 / ${(1 - cort) * 12}% ${(1 - cort) * 12}% 0 0`;
+    $('c06-cortina').style.borderRadius = `${(1 - cort) * 270}px ${(1 - cort) * 270}px 0 0 / ${(1 - cort) * 120}px ${(1 - cort) * 120}px 0 0`;
   }
 
   // 07 — três celulares sobem juntos e abrem em leque; laterais saem; o do meio assume a pose da cena 08
@@ -621,7 +621,7 @@ function quadro(t) {
     const lt = t - S.c12.start;
     palavras($('c12-t1'), lt, 0.15); palavras($('c12-t2'), lt, 0.4); palavras($('c12-t3'), lt, 0.65);
     palavras($('c12-t4'), lt, 1.4); palavras($('c12-t5'), lt, 1.65);
-    $('c12-cam').style.transform = `scale(${lerp(1.04, 1, outCubic(prog(lt, 0, 3.7)))})`;
+    $('c12-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
   }
 }
 document.fonts.ready.then(() => window.setTime(0));
