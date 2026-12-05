@@ -237,6 +237,7 @@
 
   <section class="cena" id="c13">
     <div class="fundo f-azul"></div>
+    <div id="c13-liso" class="abs" style="width:540px;height:960px;background:var(--azul)"></div>
     <div class="camera" id="c13-cam">
       <div class="titulo" id="c13-t1" style="top:300px;font-size:40px" data-palavras><span class="w">Quer aprender a fazer</span></div>
       <div class="titulo" id="c13-t2" style="top:344px;font-size:40px" data-palavras><span class="w">motion igual esse</span></div>
@@ -278,7 +279,7 @@ window.SCENES = [
   { id: 'c10', start: 18.2, end: 20.3, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
   { id: 'c12', start: 22.3, end: 25.0, key: 24.2 },
-  { id: 'c13', start: 24.8, end: 28.5, key: 28.1 },
+  { id: 'c13', start: 24.98, end: 28.5, key: 28.1 },
 ];
 window.VIDEO = { duration: 28.5, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
@@ -647,6 +648,7 @@ function quadro(t) {
   // 13 — fundo azul; pergunta e convite
   if (vis('c13', t)) {
     const lt = t - S.c13.start;
+    $('c13-liso').style.opacity = 1 - inOut(prog(lt, 0, 0.8));
     palavras($('c13-t1'), lt, 0.15); palavras($('c13-t2'), lt, 0.4); palavras($('c13-t3'), lt, 0.65);
     palavras($('c13-t4'), lt, 1.4); palavras($('c13-t5'), lt, 1.65);
     $('c13-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
