@@ -70,7 +70,7 @@ await page.setViewportSize({ width: v.width, height: v.height });
 for (let i = 0; i < scenes.length; i++) {
   const s = scenes[i];
   const t = s.key ?? s.start + (s.end - s.start) * Number(o.at);
-  await page.evaluate((tt) => window.setTime(tt), t);
+  await page.evaluate((tt) => { window.setTime(tt); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
   const f = join(o.out, `${String(i + 1).padStart(2, '0')}_${s.id}.png`);
   await page.screenshot({ path: f });
   console.log(`${f}  (t=${t.toFixed(2)}s)`);

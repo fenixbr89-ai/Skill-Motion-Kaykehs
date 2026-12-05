@@ -96,10 +96,11 @@
   <section class="cena" id="c01">
     <div class="fundo f-branco"></div>
     <div class="camera" id="c01-cam">
-      <img id="c01-oval" class="abs" src="assets/mp-oval.png" style="width:150px">
-      <img id="c01-word" class="abs" src="assets/mp-wordmark.png" style="width:236px">
+      <div id="c01-halo" class="abs" style="width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,158,227,.28),rgba(0,158,227,0) 70%)"></div>
+      <img id="c01-oval" class="abs" src="assets/mp-oval.png" style="width:150px;filter:drop-shadow(0 14px 22px rgba(0,60,140,.25))">
+      <div id="c01-wbox" class="abs" style="width:236px;height:104px;overflow:hidden"><img id="c01-word" src="assets/mp-wordmark.png" style="width:236px;display:block"></div>
     </div>
-    <div id="c01-tinta" class="abs" style="width:540px;height:960px;background:var(--azul);opacity:0"></div>
+    <div id="c01-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
   </section>
 
   <!-- 02: saldo gigante contando no azul -->
@@ -206,7 +207,7 @@
     <div class="fundo f-claro"></div>
     <div class="camera" id="c11-cam" style="perspective:1200px">
       <div id="c11-mancha" class="abs" style="width:420px;height:420px;border-radius:46% 54% 60% 40% / 50% 42% 58% 50%;background:radial-gradient(circle at 40% 40%,#7fdcff,#2EC4F7);opacity:.55"></div>
-      <img id="c11-img" class="abs" src="assets/cartao-app.png" style="width:430px">
+      <img id="c11-img" class="abs" src="assets/cartao-app.png" style="width:430px;-webkit-mask-image:linear-gradient(#000 74%,transparent 86%);mask-image:linear-gradient(#000 74%,transparent 86%)">
       <div id="c11-ui1" class="ui-card abs" style="width:210px;padding:12px 14px;display:flex;gap:10px;align-items:center">
         <div style="width:38px;height:38px;border-radius:50%;background:#eef6ff;display:flex;align-items:center;justify-content:center"><img src="assets/visa.svg" style="width:26px"></div>
         <div><div style="font:700 13px Inter">Cartão de crédito</div><div style="font:500 12px Inter;color:var(--verde);margin-top:2px">Sem anuidade</div></div>
@@ -218,18 +219,30 @@
       <div class="titulo" id="c11-t1" style="top:604px;font-size:42px" data-palavras><span class="i">Seu dinheiro,</span></div>
       <div class="titulo" id="c11-t2" style="top:648px;font-size:42px" data-palavras><span class="a">na palma da mão.</span></div>
     </div>
-    <div id="c11-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
+    <div id="c11-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:#fff"></div>
   </section>
 
   <!-- 12: só fundo azul; convite para seguir -->
+  <!-- 12: fechamento da marca -->
   <section class="cena" id="c12">
-    <div class="fundo f-azul"></div>
+    <div class="fundo f-branco"></div>
     <div class="camera" id="c12-cam">
-      <div class="titulo" id="c12-t1" style="top:300px;font-size:40px" data-palavras><span class="w">Quer aprender a fazer</span></div>
-      <div class="titulo" id="c12-t2" style="top:344px;font-size:40px" data-palavras><span class="w">motion igual esse</span></div>
-      <div class="titulo" id="c12-t3" style="top:388px;font-size:40px" data-palavras><span class="w">no</span> <span class="ac">Claude?</span></div>
-      <div class="titulo" id="c12-t4" style="top:480px;font-size:30px" data-palavras><span class="w" style="opacity:.85">Me segue que eu</span></div>
-      <div class="titulo" id="c12-t5" style="top:514px;font-size:30px" data-palavras><span class="ac">vou te ensinar.</span></div>
+      <img id="c12-oval" class="abs" src="assets/mp-oval.png" style="width:190px;filter:drop-shadow(0 18px 26px rgba(0,60,140,.25))">
+      <div id="c12-wbox" class="abs" style="width:300px;height:132px;overflow:hidden"><img src="assets/mp-wordmark.png" style="width:300px;display:block"></div>
+      <div class="titulo" id="c12-t1" style="top:560px;font-size:36px" data-palavras><span class="i">Seu dinheiro,</span></div>
+      <div class="titulo" id="c12-t2" style="top:600px;font-size:36px" data-palavras><span class="a">do seu jeito.</span></div>
+    </div>
+    <div id="c12-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
+  </section>
+
+  <section class="cena" id="c13">
+    <div class="fundo f-azul"></div>
+    <div class="camera" id="c13-cam">
+      <div class="titulo" id="c13-t1" style="top:300px;font-size:40px" data-palavras><span class="w">Quer aprender a fazer</span></div>
+      <div class="titulo" id="c13-t2" style="top:344px;font-size:40px" data-palavras><span class="w">motion igual esse</span></div>
+      <div class="titulo" id="c13-t3" style="top:388px;font-size:40px" data-palavras><span class="w">no</span> <span class="ac">Claude?</span></div>
+      <div class="titulo" id="c13-t4" style="top:480px;font-size:30px" data-palavras><span class="w" style="opacity:.85">Me segue que eu</span></div>
+      <div class="titulo" id="c13-t5" style="top:514px;font-size:30px" data-palavras><span class="ac">vou te ensinar.</span></div>
     </div>
   </section>
 </div>
@@ -253,7 +266,7 @@ const reais = (v) => { const [i, c] = v.toFixed(2).split('.'); return [i.replace
 
 // 12 acontecimentos, um a cada ~2 s
 window.SCENES = [
-  { id: 'c01', start: 0.0,  end: 2.2,  key: 0.6 },
+  { id: 'c01', start: 0.0,  end: 2.2,  key: 1.0 },
   { id: 'c02', start: 2.1,  end: 4.2,  key: 3.5 },
   { id: 'c03', start: 4.1,  end: 6.2,  key: 5.9 },
   { id: 'c04', start: 6.2,  end: 8.3,  key: 7.6 },
@@ -264,9 +277,10 @@ window.SCENES = [
   { id: 'c09', start: 16.2, end: 18.3, key: 17.9 },
   { id: 'c10', start: 18.2, end: 20.3, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
-  { id: 'c12', start: 22.3, end: 26.0, key: 25.6 },
+  { id: 'c12', start: 22.3, end: 25.0, key: 24.2 },
+  { id: 'c13', start: 24.8, end: 28.5, key: 28.1 },
 ];
-window.VIDEO = { duration: 26.0, width: 540, height: 960 };
+window.VIDEO = { duration: 28.5, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
 document.querySelectorAll('[data-palavras]').forEach((el) => {
@@ -437,18 +451,22 @@ window.setTime = function (t) { quadro(t); esconder(); };
 function quadro(t) {
   SCENES.forEach((s) => { $(s.id).style.display = vis(s.id, t) ? 'block' : 'none'; });
 
-  // 01 — logo no 1º quadro; nome sai; mergulho no oval
+  // 01 — oval entra com mola, nome se revela da esquerda; lockup sobe e um círculo azul abre a tela
   if (vis('c01', t)) {
     const lt = t, oy = 420;
-    const respira = lerp(0.95, 1, outCubic(prog(lt, 0, 0.8)));
-    const junta = inOut(prog(lt, 0.5, 1.05));
-    em($('c01-oval'), lerp(CX - 129, CX, junta), oy, respira * lerp(1, 1.5, junta));
-    const w = $('c01-word'); em(w, CX + 86 + junta * 40, oy, respira);
-    w.style.opacity = 1 - junta; w.style.filter = `blur(${junta * 8}px)`;
-    const mergulho = Math.pow(inOut(prog(lt, 1.1, 2.15)), 1.6);
-    $('c01-cam').style.transformOrigin = `${CX}px ${oy}px`;
-    $('c01-cam').style.transform = `scale(${lerp(1, 16, mergulho)})`;
-    $('c01-tinta').style.opacity = inOut(prog(lt, 1.75, 2.1));
+    const pop = outBack(prog(lt, 0.0, 0.55)), rev = inOut(prog(lt, 0.35, 0.95));
+    const sobe = inOut(prog(lt, 1.0, 1.6));
+    const y = oy - sobe * 30, s1 = lerp(1, 0.9, sobe);
+    em($('c01-halo'), CX - 129, y, lerp(0.6, 1.2, outCubic(prog(lt, 0, 1.2))));
+    $('c01-halo').style.opacity = 1 - sobe;
+    em($('c01-oval'), CX - 129 + (1 - rev) * 0, y, lerp(0.7, 1, pop) * s1, `rotate(${(1 - pop) * -12}deg)`);
+    $('c01-oval').style.opacity = clamp(pop * 1.5);
+    const wb = $('c01-wbox'); em(wb, CX + 86, y, s1);
+    wb.style.clipPath = `inset(0 ${(1 - rev) * 100}% 0 0)`;
+    $('c01-word').style.transform = `translateX(${(1 - rev) * -30}px)`;
+    $('c01-cam').style.opacity = 1 - inOut(prog(lt, 1.25, 1.6));
+    $('c01-cam').style.filter = `blur(${inOut(prog(lt, 1.25, 1.6)) * 6}px)`;
+    em($('c01-bola'), CX, oy, lerp(0, 22, Math.pow(inOut(prog(lt, 1.45, 2.15)), 1.3)));
   }
 
   // 02 — saldo gigante conta; selo do CDI; o número desce para virar o celular
@@ -477,7 +495,6 @@ function quadro(t) {
     const salta = outBack(prog(lt, 0.7, 1.15));
     $('a3p-saldo').style.transform = `translateZ(${salta * 90}px) scale(${lerp(0.96, 1.04, salta)})`;
     $('a3p-saldo').style.opacity = prog(lt, 0.7, 0.8) * (1 - inOut(prog(lt, 1.7, 2.0)));
-    $('a3-card').style.opacity = 1 - prog(lt, 0.7, 0.8) * 0.85 * (1 - inOut(prog(lt, 1.7, 2.0)));
     const cdi = outBack(prog(lt, 1.0, 1.4));
     $('a3p-cdi').style.transform = `translateZ(${cdi * 150}px) scale(${cdi})`;
     $('a3p-cdi').style.opacity = prog(lt, 1.0, 1.1) * (1 - inOut(prog(lt, 1.7, 2.0)));
@@ -616,12 +633,23 @@ function quadro(t) {
     em($('c11-bola'), CX, 420, lerp(0, 24, inOut(prog(lt, 1.6, 2.2))));
   }
 
-  // 12 — fundo azul; pergunta e convite
+  // 12 — fechamento: oval e nome entram, frase; círculo azul abre o convite
   if (vis('c12', t)) {
     const lt = t - S.c12.start;
-    palavras($('c12-t1'), lt, 0.15); palavras($('c12-t2'), lt, 0.4); palavras($('c12-t3'), lt, 0.65);
-    palavras($('c12-t4'), lt, 1.4); palavras($('c12-t5'), lt, 1.65);
-    $('c12-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
+    const pop = outBack(prog(lt, 0.0, 0.6)), rev = inOut(prog(lt, 0.3, 0.9));
+    em($('c12-oval'), CX, 330, lerp(0.7, 1, pop)); $('c12-oval').style.opacity = clamp(pop * 1.5);
+    const wb = $('c12-wbox'); em(wb, CX, 470, 1); wb.style.clipPath = `inset(0 ${(1 - rev) * 100}% 0 0)`;
+    palavras($('c12-t1'), lt, 0.7); palavras($('c12-t2'), lt, 0.9);
+    $('c12-cam').style.transform = `scale(${lerp(1.04, 1, lt / 2.7)})`;
+    em($('c12-bola'), CX, 330, lerp(0, 24, Math.pow(inOut(prog(lt, 2.0, 2.7)), 1.2)));
+  }
+
+  // 13 — fundo azul; pergunta e convite
+  if (vis('c13', t)) {
+    const lt = t - S.c13.start;
+    palavras($('c13-t1'), lt, 0.15); palavras($('c13-t2'), lt, 0.4); palavras($('c13-t3'), lt, 0.65);
+    palavras($('c13-t4'), lt, 1.4); palavras($('c13-t5'), lt, 1.65);
+    $('c13-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
   }
 }
 document.fonts.ready.then(() => window.setTime(0));

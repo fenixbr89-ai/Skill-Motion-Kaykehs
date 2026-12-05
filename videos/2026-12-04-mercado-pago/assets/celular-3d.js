@@ -23,15 +23,15 @@
     background:linear-gradient(135deg,#c7cace,#5a5c60 28%,#dfe1e4 50%,#55575b 74%,#b4b7bb);padding:9px;
     box-sizing:border-box;transform-style:preserve-3d}
   .cel3d .bezel{position:absolute;inset:9px;border-radius:${R}px;background:#050505;padding:11px;box-sizing:border-box}
-  .cel3d .tela{position:absolute;inset:11px;border-radius:${R - 11}px;overflow:hidden;background:#f4f4f2;
+  .cel3d .tela{position:absolute;inset:20px;border-radius:${R - 11}px;overflow:hidden;background:#f4f4f2;
     color:#111;font-family:Inter,system-ui,sans-serif}
   .cel3d .status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;
     align-items:center;padding:6px 34px 0;box-sizing:border-box;font:600 16px Inter,system-ui,sans-serif;z-index:5}
-  .cel3d .ilha{position:absolute;top:12px;left:50%;width:120px;height:35px;margin-left:-60px;border-radius:20px;
+  .cel3d .ilha{position:absolute;top:30px;left:50%;width:120px;height:35px;margin-left:-60px;border-radius:20px;
     background:#000;z-index:6}
-  .cel3d .home{position:absolute;bottom:9px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;
+  .cel3d .home{position:absolute;bottom:28px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;
     background:rgba(0,0,0,.85);z-index:6}
-  .cel3d .reflexo{position:absolute;inset:11px;border-radius:${R - 11}px;pointer-events:none;z-index:7;
+  .cel3d .reflexo{position:absolute;inset:20px;border-radius:${R - 11}px;pointer-events:none;z-index:7;
     background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 28%,rgba(255,255,255,0) 42%)}
   `;
   if (!document.getElementById('cel3d-css')) {

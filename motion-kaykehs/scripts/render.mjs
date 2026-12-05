@@ -71,7 +71,8 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
   const started = Date.now();
   for (let i = 0; i < n; i++) {
     const t = t0 + i / rate;
-    await page.evaluate((tt) => window.setTime(tt), t);
+    // espera 2 quadros de pintura: sem isso o Chrome às vezes grava cenas 3D pintadas pela metade
+    await page.evaluate((tt) => { window.setTime(tt); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
     const buf = await page.screenshot({ type: 'jpeg', quality: o.quality });
     if (!ff.p.stdin.write(buf)) await new Promise((r) => ff.p.stdin.once('drain', r));
     if (i % (rate * 2) === 0) {
