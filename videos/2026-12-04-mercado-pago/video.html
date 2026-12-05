@@ -1,0 +1,674 @@
+<!doctype html>
+<!--
+  Mercado Pago (2026-12-04). Motion 9:16, cores da marca: azul, branco e preto (sem amarelo).
+  Telas do app recriadas em HTML a partir das prints enviadas (valores reais das prints), dentro de
+  um celular 3D inteiro (motion-kaykehs/assets/celular-3d.js). Logo, cartão e composição cartão+app
+  são as imagens enviadas; ícones Pix e Visa do pacote simple-icons.
+  Viewport 540x960 → 1080x1920. 24,5 s, 12 acontecimentos (um a cada ~2 s, ritmo da referência do Spotify). Tudo é função de t (setTime).
+  Projeto não oficial / feito com IA.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --azul:#009EE3; --azul-claro:#2EC4F7; --indigo:#0C027F; --botao:#3F4BE0; --verde:#1a9a4b; --preto:#0b0d12; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .f-branco{background:radial-gradient(60% 40% at 50% 44%, #e3f5ff 0%, #ffffff 70%)}
+  .f-azul{background:radial-gradient(75% 50% at 50% 30%, #3cc6ff 0%, var(--azul) 55%, #0077c2 100%)}
+  .f-escuro{background:radial-gradient(60% 40% at 50% 38%, #18202e 0%, var(--preto) 72%)}
+  .f-claro{background:radial-gradient(70% 50% at 50% 40%, #ffffff 0%, #eef4fa 100%)}
+  .camera{position:absolute;inset:0;transform-origin:255px 420px;transform-style:preserve-3d}
+  .abs{position:absolute;left:0;top:0}
+  .titulo{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.035em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .nota{position:absolute;left:75px;width:360px;text-align:center;font:500 14px Inter,system-ui,sans-serif}
+  .w{color:#fff} .i{color:var(--indigo)} .a{color:var(--azul)} .ac{color:#bfeeff}
+  .cartao{position:absolute;left:0;top:0;width:212px;height:336px;border-radius:16px;overflow:hidden;
+    background:url(assets/cartao-frente.png) center/100% 100%;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.18);backface-visibility:hidden}
+  .brilho{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%)}
+  .onda{position:absolute;left:0;top:0;border:4px solid transparent;border-right-color:var(--azul-claro);border-radius:50%}
+  /* camadas que saltam da tela (mesma pose do celular) */
+  .pop{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform-style:preserve-3d;pointer-events:none}
+  .pop > *{position:absolute}
+  .ui-card{background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(0,30,70,.28);font-family:Inter,system-ui,sans-serif;color:#1d1d1f}
+  /* ---------- telas do app ---------- */
+  .app{position:absolute;inset:0;background:#f2f4f7;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;overflow:hidden}
+  .app .topo{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,#00a7ef,#0091d6)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+  .avatar img{width:34px}
+  .meli{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:9px;background:#e8114b;color:#fff;font:800 11px Inter}
+  .btn-q{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+  .btn-q svg{width:20px;height:20px;color:#fff}
+  .abas{position:absolute;left:0;right:0;top:118px;display:flex;gap:22px;padding:0 18px;font-size:15px;color:rgba(255,255,255,.9)}
+  .abas .on{background:#f2f4f7;color:#1d1d1f;font-weight:700;padding:10px 14px 18px;margin:-10px -4px 0;border-radius:16px 16px 0 0}
+  .bloco-b{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .acao{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#333}
+  .acao .bola{width:56px;height:56px;border-radius:50%;background:#eef1f5;display:flex;align-items:center;justify-content:center}
+  .acao svg{width:26px;height:26px;color:#333}
+  .nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #e6e8ec;display:flex;justify-content:space-around;padding-top:12px;font-size:11px;color:#555}
+  .nav > div{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+  .nav svg{width:22px;height:22px;color:#555}
+  .nav .pixbtn{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,158,227,.45)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-transf" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.5" cy="12" r="1.8" fill="currentColor"/><path d="M15 5h6m-2.5-2.5L21 5l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dep" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="2" fill="currentColor"/><path d="M12 2v6m-2.5-2.5L12 8l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-saque" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2" fill="currentColor"/><path d="M12 14v8m-2.5-2.5L12 22l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ativ" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h10M7 14h6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-benef" viewBox="0 0 24 24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 15l6-6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 18h2v3h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 16V5a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-cobrar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9m-3 0v3m-3-3v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M7 8a6 6 0 0 1 0 8M11 5.5a10 10 0 0 1 0 13M15 3a14 14 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<style>
+  .numero{position:absolute;left:30px;width:450px;text-align:center;font-weight:900;letter-spacing:-.05em;line-height:1}
+  .tile{position:absolute;width:100px;height:100px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 28px rgba(0,40,90,.18);font-family:Inter,system-ui,sans-serif;font-weight:800;text-align:center}
+  .pos{position:absolute;left:0;top:0;width:180px;height:332px;background:url(assets/maquininha.png) center/100% 100% no-repeat;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+  .pos .visor{position:absolute;left:17px;top:17px;width:146px;height:118px;border-radius:12px;background:#000;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 14px Inter;color:#fff}
+  .pos .tecla{position:absolute;width:36px;height:22px;border-radius:7px;background:#2a2e37;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+</style>
+<div id="palco">
+
+  <!-- 01: logo no branco; nome sai; mergulho no oval -->
+  <section class="cena" id="c01">
+    <div class="fundo f-branco"></div>
+    <div class="camera" id="c01-cam">
+      <div id="c01-halo" class="abs" style="width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,158,227,.28),rgba(0,158,227,0) 70%)"></div>
+      <div id="c01-wbox" class="abs" style="width:236px;height:104px;overflow:hidden"><img id="c01-word" src="assets/mp-wordmark.png" style="width:236px;display:block"></div>
+      <img id="c01-oval" class="abs" src="assets/mp-oval.png" style="width:150px;filter:drop-shadow(0 14px 22px rgba(0,60,140,.25))">
+    </div>
+    <div id="c01-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
+  </section>
+
+  <!-- 03: celular com o saldo sobe; card do saldo e selo saltam -->
+  <section class="cena" id="c03">
+    <div class="fundo f-azul"></div>
+    <div class="camera" id="c03-cam" style="perspective:1300px">
+      <div class="titulo" id="c03-t1" style="top:140px" data-palavras><span class="w">Sua conta rende</span></div>
+      <div class="titulo" id="c03-t2" style="top:186px" data-palavras><span class="w">105% do</span> <span class="ac">CDI.</span></div>
+      <div id="c03-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    </div>
+  </section>
+
+  <!-- 04: a tela rola até o cartão; "Sem anuidade" salta -->
+  <section class="cena" id="c04">
+    <div class="fundo f-azul"></div>
+    <div class="camera" id="c04-cam" style="perspective:1300px">
+      <div class="titulo" id="c04-t1" style="top:140px" data-palavras><span class="w">Cartão sem</span></div>
+      <div class="titulo" id="c04-t2" style="top:186px" data-palavras><span class="ac">anuidade.</span></div>
+      <div id="c04-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    </div>
+    <div id="c04-tinta" class="abs" style="width:540px;height:960px;background:var(--preto);opacity:0"></div>
+  </section>
+
+  <!-- 05: cartão preto vira em 3D -->
+  <section class="cena" id="c05">
+    <div class="fundo f-escuro"></div>
+    <div class="camera" id="c05-cam" style="perspective:1000px">
+      <div id="c05-giro" class="abs" style="transform-style:preserve-3d"><div class="cartao"><div class="brilho" id="c05-brilho"></div></div></div>
+      <div id="c05-sombra" class="abs" style="width:300px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(14px)"></div>
+      <div class="titulo" id="c05-t1" style="top:590px" data-palavras><span class="w">Aproxime</span></div>
+      <div class="titulo" id="c05-t2" style="top:636px" data-palavras><span style="color:var(--azul-claro)">e pague.</span></div>
+    </div>
+  </section>
+
+  <!-- 06: cartão encosta na maquininha; aprovado; cortina branca -->
+  <section class="cena" id="c06">
+    <div class="fundo f-escuro"></div>
+    <div class="camera" id="c06-cam" style="perspective:1000px">
+      <div id="c06-pos" class="pos">
+        <div class="visor" id="c06-visor"><div id="c06-azul" style="position:absolute;inset:0;background:#009EE3;opacity:0"></div><span id="c06-v1" style="position:absolute;font:600 14px Inter;color:rgba(255,255,255,.7)">Aproxime</span><div id="c06-v2" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg id="c06-check" style="width:44px;height:44px;color:#fff"><use href="#i-check"/></svg><span>Aprovado</span></div></div>
+      </div>
+      <div id="c06-ondas"></div>
+      <div id="c06-giro" class="abs" style="transform-style:preserve-3d"><div class="cartao"><div class="brilho"></div></div></div>
+      <div class="titulo" id="c06-t1" style="top:150px" data-palavras><span class="w">Pagamento</span></div>
+      <div class="titulo" id="c06-t2" style="top:196px" data-palavras><span style="color:var(--azul-claro)">aprovado.</span></div>
+    </div>
+    <div id="c06-cortina" class="abs" style="width:540px;height:1000px;background:#fff;will-change:transform"></div>
+  </section>
+
+  <!-- 07: três celulares abrem em leque (Saldo, Início, Pix); o do meio vira a cena 08 -->
+  <section class="cena" id="c07">
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c07-cam" style="perspective:1300px">
+      <div class="titulo" id="c07-t1" style="top:140px" data-palavras><span class="i">Tudo num</span> <span class="a">app só.</span></div>
+      <div id="c07-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    </div>
+  </section>
+
+  <!-- 08: celular na tela inicial; toque em Área Pix -->
+  <section class="cena" id="c08">
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c08-cam" style="perspective:1300px">
+      <div class="titulo" id="c08-t1" style="top:140px" data-palavras><span class="i">Um toque</span></div>
+      <div class="titulo" id="c08-t2" style="top:186px" data-palavras><span class="i">e você está</span> <span class="a">no Pix.</span></div>
+      <div id="c08-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    </div>
+  </section>
+
+  <!-- 09: tela do Pix; logo Pix salta; Pix enviado -->
+  <section class="cena" id="c09">
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c09-cam" style="perspective:1300px">
+      <div class="titulo" id="c09-t1" style="top:140px" data-palavras><span class="i">Pix na hora,</span></div>
+      <div class="titulo" id="c09-t2" style="top:186px" data-palavras><span class="a">a qualquer hora.</span></div>
+      <div id="c09-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    </div>
+  </section>
+
+  <!-- 10: "Até R$ 35.000" em tipografia grande -->
+  <section class="cena" id="c10">
+    <div class="fundo f-branco"></div>
+    <div class="camera" id="c10-cam">
+      <div class="nota" id="c10-ate" style="top:300px;font:700 26px Inter;color:var(--indigo)">Empréstimos de até</div>
+      <div class="numero" id="c10-num" style="top:344px;font-size:70px;color:var(--azul)">R$ <span id="c10-val">0</span></div>
+      <div class="ui-card abs" id="c10-card" style="width:330px;padding:16px 18px;display:flex;gap:12px;align-items:center">
+        <div style="width:44px;height:44px;border-radius:50%;background:#e8f6ff;display:flex;align-items:center;justify-content:center;flex:none"><img src="assets/mp-oval.png" style="width:32px"></div>
+        <div style="font:500 14px/1.35 Inter;color:#333">disponíveis para comprar <b>parcelado sem cartão</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11: cartão + app (imagem enviada) com cards flutuando -->
+  <section class="cena" id="c11">
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c11-cam" style="perspective:1200px">
+      <div id="c11-mancha" class="abs" style="width:420px;height:420px;border-radius:46% 54% 60% 40% / 50% 42% 58% 50%;background:radial-gradient(circle at 40% 40%,#7fdcff,#2EC4F7);opacity:.55"></div>
+      <img id="c11-img" class="abs" src="assets/cartao-app.png" style="width:430px;-webkit-mask-image:linear-gradient(#000 74%,transparent 86%);mask-image:linear-gradient(#000 74%,transparent 86%)">
+      <div id="c11-ui1" class="ui-card abs" style="width:210px;padding:12px 14px;display:flex;gap:10px;align-items:center">
+        <div style="width:38px;height:38px;border-radius:50%;background:#eef6ff;display:flex;align-items:center;justify-content:center"><img src="assets/visa.svg" style="width:26px"></div>
+        <div><div style="font:700 13px Inter">Cartão de crédito</div><div style="font:500 12px Inter;color:var(--verde);margin-top:2px">Sem anuidade</div></div>
+      </div>
+      <div id="c11-ui2" class="ui-card abs" style="width:200px;padding:12px 14px;display:flex;gap:10px;align-items:center">
+        <div style="width:38px;height:38px;border-radius:50%;background:#e5f8f5;display:flex;align-items:center;justify-content:center"><img src="assets/pix.svg" style="width:22px"></div>
+        <div><div style="font:700 13px Inter">Pix enviado</div><div style="font:500 12px Inter;color:#777;margin-top:2px">Na hora</div></div>
+      </div>
+      <div class="titulo" id="c11-t1" style="top:604px;font-size:42px" data-palavras><span class="i">Seu dinheiro,</span></div>
+      <div class="titulo" id="c11-t2" style="top:648px;font-size:42px" data-palavras><span class="a">na palma da mão.</span></div>
+    </div>
+    <div id="c11-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:#fff"></div>
+  </section>
+
+  <!-- 12: só fundo azul; convite para seguir -->
+  <!-- 12: fechamento da marca -->
+  <section class="cena" id="c12">
+    <div class="fundo f-branco"></div>
+    <div class="camera" id="c12-cam">
+      <img id="c12-oval" class="abs" src="assets/mp-oval.png" style="width:160px;filter:drop-shadow(0 18px 26px rgba(0,60,140,.25))">
+      <div class="titulo" id="c12-t1" style="top:470px;font-size:38px" data-palavras><span class="i">Seu dinheiro,</span></div>
+      <div class="titulo" id="c12-t2" style="top:512px;font-size:38px" data-palavras><span class="a">do seu jeito.</span></div>
+    </div>
+    <div id="c12-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
+  </section>
+
+  <section class="cena" id="c13">
+    <div class="fundo f-azul"></div>
+    <div id="c13-liso" class="abs" style="width:540px;height:960px;background:var(--azul)"></div>
+    <div class="camera" id="c13-cam">
+      <div class="titulo" id="c13-t1" style="top:300px;font-size:40px" data-palavras><span class="w">Quer aprender a fazer</span></div>
+      <div class="titulo" id="c13-t2" style="top:344px;font-size:40px" data-palavras><span class="w">motion igual esse</span></div>
+      <div class="titulo" id="c13-t3" style="top:388px;font-size:40px" data-palavras><span class="w">no</span> <span class="ac">Claude?</span></div>
+      <div class="titulo" id="c13-t4" style="top:480px;font-size:30px" data-palavras><span class="w" style="opacity:.85">Me segue que eu</span></div>
+      <div class="titulo" id="c13-t5" style="top:514px;font-size:30px" data-palavras><span class="ac">vou te ensinar.</span></div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/celular-3d.js"></script>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outBack = (x) => { const c = 1.3; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = (id) => document.getElementById(id);
+function em(el, cx, cy, s = 1, extra = '') {
+  const w = el.offsetWidth, h = el.offsetHeight;
+  el.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) ${extra} scale(${s})`;
+}
+const CX = 255;
+const reais = (v) => { const [i, c] = v.toFixed(2).split('.'); return [i.replace(/\B(?=(\d{3})+(?!\d))/g, '.'), c]; };
+
+// 12 acontecimentos, um a cada ~2 s
+window.SCENES = [
+  { id: 'c01', start: 0.0,  end: 2.65, key: 1.6 },
+  { id: 'c03', start: 4.1,  end: 6.2,  key: 5.9 },
+  { id: 'c04', start: 6.2,  end: 8.3,  key: 7.6 },
+  { id: 'c05', start: 8.2,  end: 10.2, key: 9.9 },
+  { id: 'c06', start: 10.2, end: 12.3, key: 11.6 },
+  { id: 'c07', start: 12.2, end: 14.3, key: 13.4 },
+  { id: 'c08', start: 14.2, end: 16.2, key: 15.6 },
+  { id: 'c09', start: 16.2, end: 18.45, key: 17.9 },
+  { id: 'c10', start: 18.2, end: 20.5, key: 19.8 },
+  { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
+  { id: 'c12', start: 22.3, end: 25.12, key: 23.6 },
+  { id: 'c13', start: 25.1, end: 29.5, key: 28.35 },
+];
+// a cena 02 saiu: depois da abertura (T0) o vídeo pula direto para o tempo interno da cena 03.
+// Depois disso o tempo segue a narração: pares (tempo do vídeo, tempo interno), ligados em linha reta.
+const T0 = 2.6;
+const MAPA = [
+  [2.6, 4.1], [3.8, 5.3], [5.6, 5.8], [6.0, 6.2],      // 03 "Sua conta rende 105% do CDI"
+  [7.85, 8.2],                                         // 04 "Cartão sem anuidade"
+  [9.3, 10.2],                                         // 05 "É só tirar do bolso,"
+  [11.2, 11.05], [12.2, 12.2],                         // 06 "aproximar e pronto, aprovado!"
+  [13.7, 14.2],                                        // 07 "Tudo num app só"
+  [15.6, 16.2],                                        // 08 "Um toque e você está no Pix"
+  [17.95, 18.2],                                       // 09 "Pix na hora, a qualquer hora"
+  [20.7, 20.2],                                        // 10 "Empréstimos de até 35 mil reais"
+  [22.75, 22.3],                                       // 11 "Seu dinheiro, na palma da mão"
+  [24.65, 23.9], [25.45, 25.1],                        // 12 "Seu dinheiro, do seu jeito"
+  [26.55, 26.2], [28.35, 26.5], [30.35, 28.5],         // 13 convite
+];
+const liga = (x, pares, de, para) => {
+  if (x <= pares[0][de]) return pares[0][para] + (x - pares[0][de]);
+  for (let i = 1; i < pares.length; i++) {
+    const [a, b] = [pares[i - 1], pares[i]];
+    if (x <= b[de]) return a[para] + (b[para] - a[para]) * (x - a[de]) / (b[de] - a[de]);
+  }
+  const z = pares[pares.length - 1]; return z[para] + (x - z[de]);
+};
+const interno = (t) => (t < T0 ? t : liga(t, MAPA, 0, 1));
+const externo = (i) => (i < T0 ? i : Math.max(T0, liga(i, MAPA, 1, 0)));
+const S = Object.fromEntries(SCENES.map((s) => [s.id, { ...s }]));
+window.SCENES = SCENES.map((s) => s.id === 'c01' ? s : { ...s, start: externo(s.start), end: externo(s.end), key: externo(s.key) });
+window.VIDEO = { duration: 30.4, width: 540, height: 960 };
+
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const quebra = (no) => {
+    [...no.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const s = document.createElement('span'); s.className = 'p'; s.textContent = w; frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else quebra(n);
+    });
+  };
+  quebra(el);
+});
+function palavras(el, lt, t0, passo = 0.06, sai = null) {
+  const out = sai == null ? 0 : inOut(prog(lt, sai, sai + 0.3));
+  el.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.5));
+    p.style.opacity = x * (1 - out);
+    p.style.filter = `blur(${(1 - x) * 10 + out * 8}px)`;
+    p.style.transform = `translateY(${(1 - x) * 18 - out * 12}px)`;
+  });
+}
+</script>
+<script>
+const cabecalho = `
+  <div class="topo"></div>
+  <div style="position:absolute;left:18px;top:56px;display:flex;gap:12px;align-items:center;color:#fff">
+    <div class="avatar"><img src="assets/mp-oval.png"></div>
+    <div><div style="font:700 19px Inter">Olá, Kayke</div><span class="meli">meli+</span></div>
+  </div>
+  <div style="position:absolute;right:18px;top:60px;display:flex;gap:10px">
+    <div class="btn-q"><svg><use href="#i-busca"/></svg></div><div class="btn-q"><svg><use href="#i-sino"/></svg></div>
+  </div>`;
+const navBar = (pix = 'PIX') => `
+  <div class="nav">
+    <div><svg><use href="#i-casa"/></svg>Início</div><div><svg><use href="#i-ativ"/></svg>Atividade</div>
+    <div><div class="pixbtn"><svg style="color:#fff;width:26px;height:26px"><use href="#i-qr"/></svg></div>${pix}</div>
+    <div><svg><use href="#i-benef"/></svg>Benefícios</div><div><svg><use href="#i-mais"/></svg>Mais</div>
+  </div>`;
+
+const TELA_SALDO = `<div class="app">${cabecalho}
+  <div class="abas"><span class="on">Saldo</span><span>Cofrinhos</span><span>Investimentos</span><span>Cripto</span></div>
+  <div class="bloco-b" id="s-card" style="position:absolute;left:14px;right:14px;top:148px;height:226px;padding:20px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font:800 34px Inter;letter-spacing:-.02em">R$ <span id="s-int">0</span><sup id="s-cent" style="font-size:18px;vertical-align:14px">00</sup>
+        <svg style="width:22px;height:22px;color:var(--botao);vertical-align:2px;margin-left:4px"><use href="#i-olho"/></svg></div>
+      <div style="font:700 15px Inter;color:var(--botao)">Extrato →</div>
+    </div>
+    <div style="font:700 14px Inter;color:var(--verde);margin-top:6px">↑ 105% do CDI</div>
+    <div style="margin-top:16px;background:#e1f6e6;border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px">
+      <div style="flex:1;font:500 13px/1.35 Inter;color:#222">Sua conta já rende <b style="color:var(--verde)">105% do CDI com Meli+</b>. Aproveite!</div>
+      <div style="background:var(--botao);color:#fff;font:700 13px Inter;padding:10px 12px;border-radius:10px">Depositar</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:18px;top:400px;font:800 19px Inter;display:flex;align-items:center;gap:8px">Cartão de crédito <img src="assets/visa.svg" style="width:42px"> <img src="assets/mp-oval.png" style="width:30px;filter:grayscale(1)"></div>
+  <div style="position:absolute;left:18px;top:430px;font:600 14px Inter;color:var(--botao)">Conhecer benefícios →</div>
+  <div style="position:absolute;left:14px;right:14px;top:466px;height:200px;border-radius:18px;background:#1f222b;overflow:hidden">
+    <div style="position:absolute;left:18px;top:26px;font:800 21px/1.18 Inter;color:#fff">Sem anuidade.<br>Com R$ 1.000<br>de limite</div>
+    <img src="assets/cartao-inclinado.png" style="position:absolute;right:-30px;top:-10px;width:210px;transform:rotate(18deg)">
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:684px;height:70px;border-radius:18px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 16px">
+    <svg style="width:24px;height:24px;color:#333"><use href="#i-dinheiro"/></svg><div style="font:700 15px Inter">Empréstimos</div><div style="margin-left:auto;color:var(--botao)">›</div>
+  </div>
+  ${navBar()}</div>`;
+
+const TELA_INICIO = `<div class="app">${cabecalho}
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:122px;height:96px;padding:16px 18px">
+    <div style="display:flex;align-items:center;gap:8px;font:600 14px Inter">Saldo <span style="background:var(--verde);color:#fff;font:700 11px Inter;padding:3px 8px;border-radius:9px">Rende 105% do CDI</span><span style="margin-left:auto;color:var(--botao)">Ir ao extrato ›</span></div>
+    <div style="font:800 30px Inter;margin-top:6px">R$ 200 <svg style="width:20px;height:20px;color:#555;vertical-align:1px"><use href="#i-olho"/></svg></div>
+  </div>
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:232px;height:118px;display:flex;justify-content:space-around;align-items:center">
+    <div class="acao" id="i-areapix"><div class="bola" id="i-areapix-bola"><img src="assets/pix.svg" style="width:28px"></div>Área Pix</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-transf"/></svg></div>Transferir</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-dep"/></svg></div>Depositar</div>
+    <div class="acao"><div class="bola"><svg><use href="#i-saque"/></svg></div>Sacar</div>
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:364px;height:150px;border-radius:18px;background:#23262f;overflow:hidden;color:#fff">
+    <div style="position:absolute;left:18px;top:18px;display:flex;gap:10px;align-items:center"><img src="assets/visa-branco.svg" style="width:48px"><img src="assets/mp-oval.png" style="width:30px;filter:grayscale(1) brightness(2.2)"></div>
+    <div style="position:absolute;left:18px;top:74px;font:600 15px Inter">Ir para meu cartão ›</div>
+    <div style="position:absolute;right:96px;top:22px;text-align:center;font:500 11px Inter;width:70px"><div style="width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:#3a3e4a;display:flex;align-items:center;justify-content:center"><svg style="width:20px;height:20px;color:#fff"><use href="#i-dinheiro"/></svg></div>Cartão virtual</div>
+    <div style="position:absolute;right:16px;top:22px;text-align:center;font:500 11px Inter;width:76px"><div style="width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:#3a3e4a;display:flex;align-items:center;justify-content:center"><svg style="width:20px;height:20px;color:#fff"><use href="#i-nfc"/></svg></div>Aproxime e pague</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:#7b1fa2;font:600 12px Inter;display:flex;align-items:center;padding:0 16px">Use seu cartão e receba cashback ›</div>
+  </div>
+  <div class="bloco-b" style="position:absolute;left:14px;right:14px;top:530px;height:110px;padding:18px">
+    <div style="font:700 17px Inter">Empréstimos</div>
+    <div style="font:500 14px/1.4 Inter;color:#333;margin-top:8px">Até <b>R$ 35.000</b> disponíveis para comprar parcelado sem cartão.</div>
+  </div>
+  ${navBar()}</div>`;
+
+const TELA_PIX = `<div class="app" style="background:#fff">
+  <div style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,#00a7ef,#0091d6)"></div>
+  <div style="position:absolute;left:16px;top:62px;display:flex;gap:10px;align-items:center;color:#fff;font:700 19px Inter"><svg style="width:24px;height:24px;color:#fff"><use href="#i-volta"/></svg>Área Pix</div>
+  <div style="position:absolute;left:0;right:0;top:136px;text-align:center"><img src="assets/pix.svg" style="width:70px"></div>
+  <div style="position:absolute;left:0;right:0;top:222px;text-align:center;font:500 14px Inter;color:#555">O que você quer fazer?</div>
+  <div style="position:absolute;left:18px;right:18px;top:258px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    ${[['i-transf', 'Transferir'], ['i-qr', 'Pagar com QR'], ['i-copia', 'Pix Copia e Cola'], ['i-cobrar', 'Cobrar']].map(([ic, n], k) =>
+      `<div id="pix-op${k}" style="height:96px;border-radius:16px;background:#f2f4f7;padding:16px;font:700 14px Inter;color:#1d1d1f"><svg style="width:26px;height:26px;color:#32BCAD;display:block;margin-bottom:12px"><use href="#${ic}"/></svg>${n}</div>`).join('')}
+  </div>
+  <div style="position:absolute;left:18px;right:18px;top:494px;height:62px;border-radius:16px;background:#f2f4f7;display:flex;align-items:center;gap:12px;padding:0 16px;font:700 14px Inter"><svg style="width:24px;height:24px;color:#32BCAD"><use href="#i-chave"/></svg>Minhas chaves Pix<span style="margin-left:auto;color:var(--botao)">›</span></div>
+  ${navBar('Pix')}</div>`;
+
+
+// ---------- objetos ----------
+function popCamada(palco, html) { const p = document.createElement('div'); p.className = 'pop'; p.innerHTML = html; palco.appendChild(p); return p; }
+const BANNER = `<div style="position:absolute;inset:0;border-radius:18px;background:#1f222b;overflow:hidden">
+    <div style="position:absolute;left:18px;top:26px;font:800 21px/1.18 Inter;color:#fff">Sem anuidade.<br>Com R$ 1.000<br>de limite</div>
+    <img src="assets/cartao-inclinado.png" style="position:absolute;right:-30px;top:-10px;width:210px;transform:rotate(18deg)"></div>`;
+
+// celular A (saldo): cenas 03 e 04, mesma pose contínua
+const celA3 = criarCelular($('c03-palco'), { escala: 0.64 });
+celA3.tela.innerHTML = TELA_SALDO.replace(/id="s-/g, 'id="a3-');
+const popA3 = popCamada($('c03-palco'), `
+  <div id="a3p-saldo" class="ui-card" style="left:16px;top:150px;width:358px;height:110px;padding:20px 18px">
+    <div style="font:500 13px Inter;color:#777">Saldo na conta</div>
+    <div style="font:800 40px Inter;letter-spacing:-.02em;margin-top:2px">R$ 200<sup style="font-size:20px;vertical-align:17px">50</sup></div></div>
+  <div id="a3p-cdi" class="ui-card" style="left:206px;top:282px;padding:10px 16px;font:800 16px Inter;color:var(--verde);border-radius:30px">↑ 105% do CDI</div>`);
+const celA4 = criarCelular($('c04-palco'), { escala: 0.64 });
+celA4.tela.innerHTML = `<div id="a4-rola" style="position:absolute;inset:0">${TELA_SALDO.replace(/id="s-/g, 'id="a4-')}</div>`;
+const popA4 = popCamada($('c04-palco'), `<div id="a4p-banner" style="left:14px;top:236px;width:362px;height:200px;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:18px">${BANNER}</div>`);
+['a3', 'a4'].forEach((p) => { $(p + '-int').textContent = '200'; $(p + '-cent').textContent = '50'; });
+
+function poseA(t) {
+  const sobe = outCubic(prog(t, 4.1, 4.9)), k = inOut(prog(t, 6.2, 7.0));
+  return { x: -15, y: lerp(720, 150, sobe) + Math.sin(t * 1.3) * 5 - k * 40, rx: lerp(30, 8, sobe) - k * 3,
+    ry: lerp(lerp(-34, -16, sobe), -8, k) + Math.sin(t * .8) * 4, rz: lerp(-8, -3, sobe) + k * 2, s: 1 + k * 0.12 };
+}
+// celular B (início → Pix): cenas 08 e 09
+const TELA_B = (p) => `<div id="${p}-inicio" style="position:absolute;inset:0">${TELA_INICIO.replace(/id="i-areapix/g, `id="${p}-areapix`)}</div>
+  <div id="${p}-pix" style="position:absolute;inset:0">${TELA_PIX.replace(/id="pix-op/g, `id="${p}-op`)}</div>
+  <div id="${p}-toque" style="position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(0,158,227,.35);opacity:0"></div>`;
+const celB8 = criarCelular($('c08-palco'), { escala: 0.64 }); celB8.tela.innerHTML = TELA_B('b8');
+const celB9 = criarCelular($('c09-palco'), { escala: 0.64 }); celB9.tela.innerHTML = TELA_B('b9');
+const popB9 = popCamada($('c09-palco'), `
+  <img id="b9p-pix" src="assets/pix.svg" style="left:135px;top:120px;width:120px">
+  <div id="b9p-ok" class="ui-card" style="left:20px;top:440px;width:350px;height:84px;display:flex;align-items:center;gap:14px;padding:0 16px">
+    <div style="width:46px;height:46px;border-radius:50%;background:#32BCAD;display:flex;align-items:center;justify-content:center;flex:none"><svg style="width:26px;height:26px;color:#fff"><use href="#i-check"/></svg></div>
+    <div><div style="font:800 17px Inter">Pix enviado</div><div style="font:500 13px Inter;color:#777;margin-top:2px">Transferência concluída</div></div>
+    <img src="assets/mp-oval.png" style="width:34px;margin-left:auto"></div>`);
+function poseB(t) {
+  const ent = 1, k = inOut(prog(t, 16.2, 16.8));
+  return { x: -15, y: lerp(680, 150, ent) + Math.sin(t * 1.2) * 5, rx: lerp(26, 7, ent),
+    ry: lerp(lerp(30, 16, ent), 8, k) + Math.sin(t * .7) * 3, rz: lerp(6, 3, ent) - k, s: 1 + k * 0.06 };
+}
+// cartão: cenas 05 e 06
+function poseCartao(t) {
+  const vira = outCubic(prog(t, 8.2, 9.0)), m = inOut(prog(t, 10.2, 11.0));
+  const cx = lerp(CX, CX - 30, m), cy = lerp(350 + (1 - vira) * 40, 540, m) + Math.sin(t * 1.2) * 6 * (1 - m);
+  const s = lerp(1, 0.72, m);
+  return `translate(${cx - 106}px, ${cy - 168}px) rotateX(${lerp(lerp(20, 8, vira), 38, m)}deg) rotateY(${lerp(-95, -14, vira) + Math.sin(t * 0.9) * 6 * (1 - m) - m * 8}deg) rotateZ(${lerp(lerp(-10, -4, vira), -16, m)}deg) scale(${s})`;
+}
+const ondas6 = [0, 1, 2].map(() => { const o = document.createElement('div'); o.className = 'onda'; $('c06-ondas').appendChild(o); return o; });
+
+// leque de celulares (cena 07)
+const celL7 = criarCelular($('c07-palco'), { escala: 0.5 }); celL7.tela.innerHTML = TELA_SALDO.replace(/id="s-/g, 'id="l7-');
+const celR7 = criarCelular($('c07-palco'), { escala: 0.5 }); celR7.tela.innerHTML = TELA_PIX.replace(/id="pix-op/g, 'id="r7-op');
+const celC7 = criarCelular($('c07-palco'), { escala: 0.5 }); celC7.tela.innerHTML = TELA_INICIO.replace(/id="i-areapix/g, 'id="c7-areapix');
+$('l7-int').textContent = '200'; $('l7-cent').textContent = '50';
+
+function vis(id, t) { const s = S[id]; return t >= s.start && t < s.end + 1e-6; }
+function esconder() { document.querySelectorAll('.pop > *').forEach((e) => { e.style.visibility = parseFloat(e.style.opacity || '1') > 0.001 ? 'visible' : 'hidden'; }); }
+let TOUT = 0;  // tempo do vídeo (a câmera final anda no tempo real, mesmo quando o texto espera a voz)
+window.setTime = function (t) { TOUT = t; quadro(interno(t)); esconder(); };
+
+function quadro(t) {
+  Object.keys(S).forEach((id) => { $(id).style.display = vis(id, t) && (id === 'c01' ? t < T0 : true) ? 'block' : 'none'; });
+
+  // 01 — oval sozinho no centro; desliza para a esquerda e o nome "mercado pago" abre ao lado; círculo azul abre a tela
+  if (vis('c01', t)) {
+    const lt = t, oy = 420;
+    const pop = outBack(prog(lt, 0.0, 0.55));
+    const vai = inOut(prog(lt, 0.7, 1.3)), rev = inOut(prog(lt, 1.05, 1.65));
+    const ox = lerp(CX, CX - 129, vai);
+    em($('c01-halo'), ox, oy, lerp(0.6, 1.2, outCubic(prog(lt, 0, 1.2))));
+    em($('c01-oval'), ox, oy, lerp(0.7, 1, pop) * lerp(1.25, 1, vai), `rotate(${(1 - pop) * -12}deg)`);
+    $('c01-oval').style.opacity = clamp(pop * 1.5);
+    const wb = $('c01-wbox'); em(wb, CX + 86, oy, 1);
+    wb.style.clipPath = `inset(0 ${(1 - rev) * 100}% 0 0)`;
+    $('c01-word').style.transform = `translateX(${(1 - rev) * -40}px)`;
+    const some = inOut(prog(lt, 1.85, 2.15));
+    $('c01-cam').style.opacity = 1 - some; $('c01-cam').style.filter = `blur(${some * 6}px)`;
+    $('c01-halo').style.opacity = 1 - some;
+    em($('c01-bola'), CX, oy, lerp(0, 22, Math.pow(inOut(prog(lt, 1.95, 2.6)), 1.3)));
+  }
+
+  // 03 — celular sobe; card do saldo e selo saltam da tela
+  if (vis('c03', t)) {
+    const lt = t - S.c03.start;
+    $('c03').style.opacity = 1;
+    celA3.pose(poseA(t)); popA3.style.transform = celA3.el.style.transform + ' translateZ(10px)';
+    palavras($('c03-t1'), lt, 0.25); palavras($('c03-t2'), lt, 0.4, 0.06, 1.75);
+    $('c03-t1').style.opacity = 1 - inOut(prog(lt, 1.75, 2.05));
+    const salta = outBack(prog(lt, 0.7, 1.15));
+    $('a3p-saldo').style.transform = `translateZ(${salta * 90}px) scale(${lerp(0.96, 1.04, salta)})`;
+    $('a3p-saldo').style.opacity = prog(lt, 0.7, 0.8) * (1 - inOut(prog(lt, 1.7, 2.0)));
+    const cdi = outBack(prog(lt, 1.0, 1.4));
+    $('a3p-cdi').style.transform = `translateZ(${cdi * 150}px) scale(${cdi})`;
+    $('a3p-cdi').style.opacity = prog(lt, 1.0, 1.1) * (1 - inOut(prog(lt, 1.7, 2.0)));
+  }
+
+  // 04 — a tela rola até o cartão; o banner "Sem anuidade" salta; mergulho no cartão
+  if (vis('c04', t)) {
+    const lt = t - S.c04.start;
+    celA4.pose(poseA(t)); popA4.style.transform = celA4.el.style.transform + ' translateZ(10px)';
+    const rola = inOut(prog(lt, 0.05, 0.75));
+    $('a4-rola').style.transform = `translateY(${-rola * 230}px)`;
+    palavras($('c04-t1'), lt, 0.3); palavras($('c04-t2'), lt, 0.45);
+    const b = outBack(prog(lt, 0.8, 1.3));
+    $('a4p-banner').style.transform = `translateZ(${b * 120}px) scale(${lerp(1, 1.1, b)})`;
+    $('a4p-banner').style.opacity = prog(lt, 0.8, 0.85);
+    const mergulho = Math.pow(inOut(prog(lt, 1.5, 2.1)), 1.5);
+    $('c04-cam').style.transformOrigin = `300px 540px`;
+    $('c04-cam').style.transform = `scale(${lerp(1, 5, mergulho)})`;
+    $('c04-tinta').style.opacity = inOut(prog(lt, 1.75, 2.1));
+  }
+
+  // 05 — cartão preto vira de lado para frente; brilho
+  if (vis('c05', t)) {
+    const lt = t - S.c05.start;
+    $('c05').style.opacity = 1;
+    $('c05-giro').style.transform = poseCartao(t);
+    $('c05-brilho').style.transform = `translateX(${lerp(-120, 120, inOut(prog(lt, 0.7, 1.5)))}%)`;
+    const vira = outCubic(prog(lt, 0, 0.8));
+    em($('c05-sombra'), CX, 545, lerp(0.4, 1, vira)); $('c05-sombra').style.opacity = vira * 0.8;
+    palavras($('c05-t1'), lt, 0.5); palavras($('c05-t2'), lt, 0.7, 0.06, 1.7);
+    $('c05-t1').style.opacity = 1 - inOut(prog(lt, 1.7, 2.0));
+    $('c05-cam').style.transform = `scale(${lerp(1.04, 1, outCubic(prog(lt, 0, 2)))})`;
+  }
+
+  // 06 — cartão encosta na maquininha; aprovado; cortina branca sobe
+  if (vis('c06', t)) {
+    const lt = t - S.c06.start;
+    $('c06-giro').style.transform = poseCartao(t);
+    document.querySelector('#c06-giro .brilho').style.transform = 'translateX(120%)';  // o brilho já passou na cena 05
+    const pos = $('c06-pos'), pin = outCubic(prog(lt, 0, 0.7));
+    pos.style.transform = `translate(${CX + 40 - 90}px, ${lerp(1000, 560, pin)}px) translateZ(-140px) scale(1.14) rotateX(18deg) rotateZ(4deg)`;
+    const ok = prog(lt, 0.85, 0.95), okS = outBack(prog(lt, 0.85, 1.25));
+    const azul = inOut(prog(lt, 0.8, 1.05));
+    $('c06-azul').style.opacity = azul; $('c06-v1').style.opacity = 1 - azul;
+    $('c06-v2').style.opacity = prog(lt, 0.9, 1.05); $('c06-check').style.transform = `scale(${okS})`;
+    ondas6.forEach((o, i) => {
+      const f = ((lt - 0.4 - i * 0.18) % 0.6 + 0.6) % 0.6 / 0.6, on = lt > 0.4 + i * 0.18 && lt < 1.0 ? 1 : 0;
+      const r = lerp(30, 110, f); o.style.width = o.style.height = r * 2 + 'px';
+      o.style.transform = `translate(${CX + 40 - r}px, ${620 - r}px) rotate(-90deg)`;
+      o.style.opacity = on * Math.sin(Math.PI * f) * 0.9;
+    });
+    palavras($('c06-t1'), lt, 0.9); palavras($('c06-t2'), lt, 1.05);
+    const cort = inOut(prog(lt, 1.55, 2.1));
+    $('c06-cortina').style.transform = `translateY(${lerp(980, -20, cort)}px)`;
+    $('c06-cortina').style.borderRadius = `${(1 - cort) * 270}px ${(1 - cort) * 270}px 0 0 / ${(1 - cort) * 120}px ${(1 - cort) * 120}px 0 0`;
+  }
+
+  // 07 — três celulares sobem juntos e abrem em leque; laterais saem; o do meio assume a pose da cena 08
+  if (vis('c07', t)) {
+    const lt = t - S.c07.start;
+    const sobe = outCubic(prog(lt, 0, 0.7)), abre = inOut(prog(lt, 0.35, 1.0)), sai = inOut(prog(lt, 1.45, 2.1));
+    const flut = Math.sin(t * 1.2) * 5;
+    [[celL7, -1], [celR7, 1]].forEach(([c, lado]) => {
+      c.pose({ x: -15 + lado * (lerp(0, 150, abre) + sai * 260), y: lerp(760, 90, sobe) + flut + abre * 20, z: -abre * 90,
+        rx: 6, ry: -lado * lerp(0, 24, abre), rz: lado * lerp(0, 7, abre), s: 1 });
+      c.el.style.opacity = 1 - sai;
+    });
+    const b = poseB(t);
+    const fan = { x: -15, y: lerp(760, 70, sobe) + flut, rx: 6, ry: 0, rz: 0, s: 1 };
+    celC7.pose({ x: lerp(fan.x, b.x, sai), y: lerp(fan.y, b.y, sai), z: lerp(abre * 60, 0, sai), rx: lerp(fan.rx, b.rx, sai),
+      ry: lerp(fan.ry, b.ry, sai), rz: lerp(fan.rz, b.rz, sai), s: lerp(1, 1.28, sai) });
+    palavras($('c07-t1'), lt, 0.3, 0.07, 1.6);
+  }
+
+  // 08 — celular na tela inicial; toque em "Área Pix"
+  if (vis('c08', t)) {
+    const lt = t - S.c08.start;
+    celB8.pose(poseB(t));
+    palavras($('c08-t1'), lt, 0.25); palavras($('c08-t2'), lt, 0.4, 0.06, 1.7);
+    $('c08-t1').style.opacity = 1 - inOut(prog(lt, 1.7, 2.0));
+    const toque = prog(lt, 1.15, 1.65), tq = $('b8-toque');
+    tq.style.transform = `translate(${58 - 40}px, ${268 - 40}px) scale(${lerp(0.3, 1.6, outCubic(toque))})`;
+    tq.style.opacity = toque > 0 && toque < 1 ? 1 - toque : 0;
+    $('b8-areapix-bola').style.transform = `scale(${1 - Math.sin(Math.PI * prog(lt, 1.15, 1.45)) * 0.14})`;
+    $('b8-pix').style.transform = 'translateX(100%)';
+  }
+
+  // 09 — tela do Pix entra; logo Pix salta; toque em Transferir; Pix enviado
+  if (vis('c09', t)) {
+    const lt = t - S.c09.start;
+    celB9.pose(poseB(t)); popB9.style.transform = celB9.el.style.transform + ' translateZ(10px)';
+    const troca = inOut(prog(lt, 0, 0.45));
+    $('b9-inicio').style.transform = `translateX(${-troca * 30}%)`; $('b9-inicio').style.opacity = 1 - troca * 0.6;
+    $('b9-pix').style.transform = `translateX(${(1 - troca) * 100}%)`;
+    palavras($('c09-t1'), lt, 0.2); palavras($('c09-t2'), lt, 0.35);
+    const px = outBack(prog(lt, 0.45, 0.9));
+    $('b9p-pix').style.transform = `translateZ(${px * 140}px) rotateY(${(1 - px) * 90}deg) scale(${lerp(0.5, 1, px)})`;
+    $('b9p-pix').style.opacity = prog(lt, 0.45, 0.55) * (1 - inOut(prog(lt, 1.1, 1.35)));
+    $('b9-op0').style.transform = `scale(${1 - Math.sin(Math.PI * prog(lt, 1.05, 1.3)) * 0.06})`;
+    $('b9-op0').style.background = prog(lt, 1.15, 1.2) > 0 ? '#dff5f2' : '#f2f4f7';
+    const ok = outBack(prog(lt, 1.3, 1.7));
+    $('b9p-ok').style.transform = `translateZ(${ok * 120}px) translateY(${(1 - ok) * 40}px) scale(${lerp(0.85, 1, ok)})`;
+    $('b9p-ok').style.opacity = prog(lt, 1.3, 1.4);
+    const sai = inOut(prog(lt, 1.8, 2.1));
+    $('c09').style.opacity = 1; $('c09').style.filter = `blur(${sai * 10}px)`;
+  }
+
+  // 10 — "Empréstimos de até R$ 35.000"
+  if (vis('c10', t)) {
+    const lt = t - S.c10.start;
+    $('c10').style.opacity = inOut(prog(lt, 0, 0.2));
+    const v = Math.round(35000 * outCubic(prog(lt, 0.15, 1.05)) / 100) * 100;
+    $('c10-val').textContent = v.toLocaleString('pt-BR');
+    const ent = outExpo(prog(lt, 0.1, 0.5));
+    const num = $('c10-num'); num.style.opacity = ent; num.style.filter = `blur(${(1 - ent) * 12}px)`;
+    num.style.transform = `scale(${lerp(1.2, 1, ent)})`;
+    $('c10-ate').style.opacity = outCubic(prog(lt, 0.05, 0.4));
+    const c = outBack(prog(lt, 0.9, 1.35));
+    em($('c10-card'), CX, 520, c); $('c10-card').style.opacity = prog(lt, 0.9, 1.0);
+    const sai = inOut(prog(lt, 1.8, 2.1));
+    $('c10-cam').style.transform = `scale(${lerp(1, 1.04, prog(lt, 0, 1.8)) * lerp(1, 1.3, sai)})`;
+    $('c10-cam').style.opacity = 1;
+  }
+
+  // 11 — cartão + app com cards flutuando; bola azul cresce
+  if (vis('c11', t)) {
+    const lt = t - S.c11.start;
+    $('c11').style.opacity = inOut(prog(lt, 0, 0.25));
+    const ent = outCubic(prog(lt, 0, 0.8));
+    em($('c11-mancha'), CX, 360, lerp(0.7, 1, ent), `translateZ(-260px) rotate(${lt * 10}deg)`);
+    em($('c11-img'), CX + 10, 370 + Math.sin(lt * 1.2) * 6, lerp(0.85, 1, ent), `rotateY(${lerp(-30, -6, ent) + Math.sin(lt) * 4}deg) rotateX(${lerp(14, 4, ent)}deg)`);
+    $('c11-img').style.opacity = ent;
+    const u1 = outBack(prog(lt, 0.45, 0.85)), u2 = outBack(prog(lt, 0.65, 1.05));
+    em($('c11-ui1'), 150, 210 + Math.sin(lt * 1.4) * 5, u1, `translateZ(${u1 * 90}px)`); $('c11-ui1').style.opacity = prog(lt, 0.45, 0.55);
+    em($('c11-ui2'), 360, 525 + Math.sin(lt * 1.1 + 1) * 5, u2, `translateZ(${u2 * 110}px)`); $('c11-ui2').style.opacity = prog(lt, 0.65, 0.75);
+    palavras($('c11-t1'), lt, 0.5, 0.06, 1.65); palavras($('c11-t2'), lt, 0.65, 0.06, 1.7);
+    em($('c11-bola'), CX, 420, lerp(0, 24, inOut(prog(lt, 1.6, 2.2))));
+  }
+
+  // 12 — fechamento: oval e nome entram, frase; círculo azul abre o convite
+  if (vis('c12', t)) {
+    const lt = t - S.c12.start;
+    const pop = outBack(prog(lt, 0.0, 0.6));
+    const funde = inOut(prog(lt, 1.6, 2.15));           // logo e frase se juntam diminuindo
+    const ly = lerp(380 + Math.sin(lt * 1.3) * 4, 450, funde);  // ponto de encontro entre logo e frase
+    em($('c12-oval'), CX, ly, lerp(0.7, 1, pop) * lerp(1, 0.05, funde), `rotate(${(1 - pop) * -10 + funde * 25}deg)`);
+    $('c12-oval').style.opacity = clamp(pop * 1.5) * (1 - prog(lt, 1.95, 2.15));
+    palavras($('c12-t1'), lt, 0.5); palavras($('c12-t2'), lt, 0.7);
+    [['c12-t1', 491], ['c12-t2', 533]].forEach(([id, cy]) => {
+      const el = $(id);
+      el.style.transformOrigin = `50% 50%`;
+      el.style.transform = `translateY(${(450 - cy) * funde}px) scale(${lerp(1, 0.04, funde)})`;
+      el.style.opacity = 1 - prog(lt, 1.9, 2.1);
+      el.style.filter = `blur(${funde * 4}px)`;
+    });
+    $('c12-cam').style.transform = `scale(${lerp(1.04, 1, Math.min(1, lt / 1.6))})`;
+    // bolinha azul nasce no ponto de encontro, respira e abre a cena final
+    const nasce = outBack(prog(lt, 1.95, 2.3)), abre = Math.pow(inOut(prog(lt, 2.25, 3.1)), 1.6);
+    em($('c12-bola'), CX, 450, nasce * 0.34 + abre * 24);
+  }
+
+  // 13 — fundo azul; pergunta e convite
+  if (vis('c13', t)) {
+    const lt = t - S.c13.start;
+    $('c13-liso').style.opacity = 1 - inOut(prog(lt, 0, 0.8));
+    palavras($('c13-t1'), lt, 0.05); palavras($('c13-t2'), lt, 0.3); palavras($('c13-t3'), lt, 0.55);
+    palavras($('c13-t4'), lt, 1.4); palavras($('c13-t5'), lt, 1.65);
+    const lo = Math.max(0, TOUT - externo(S.c13.start));
+    $('c13-cam').style.transform = `scale(${lerp(1.07, 1, clamp(lo / 4.9))}) translateY(${Math.sin(lo * 1.1) * 5}px)`;
+  }
+}
+document.fonts.ready.then(() => window.setTime(0));
+window.setTime(0);
+</script>
+</body>
+</html>
