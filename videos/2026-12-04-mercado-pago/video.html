@@ -267,14 +267,14 @@ window.SCENES = [
   { id: 'c10', start: 18.2, end: 20.5, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
   { id: 'c12', start: 22.3, end: 25.12, key: 23.6 },
-  { id: 'c13', start: 25.1, end: 28.75, key: 28.35 },
+  { id: 'c13', start: 25.1, end: 29.5, key: 28.35 },
 ];
 // a cena 02 saiu: depois da abertura (T0) o vídeo pula direto para o tempo interno da cena 03
 const T0 = 2.6, DELTA = 4.1 - T0;
 const interno = (t) => (t < T0 ? t : t + DELTA);
 const S = Object.fromEntries(SCENES.map((s) => [s.id, { ...s }]));
 window.SCENES = SCENES.map((s) => s.id === 'c01' ? s : { ...s, start: Math.max(T0, s.start - DELTA), end: s.end - DELTA, key: s.key - DELTA });
-window.VIDEO = { duration: 28.75 - DELTA, width: 540, height: 960 };
+window.VIDEO = { duration: 29.5 - DELTA, width: 540, height: 960 };
 
 document.querySelectorAll('[data-palavras]').forEach((el) => {
   const quebra = (no) => {
