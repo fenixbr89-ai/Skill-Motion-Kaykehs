@@ -263,8 +263,8 @@ window.SCENES = [
   { id: 'c06', start: 10.2, end: 12.3, key: 11.6 },
   { id: 'c07', start: 12.2, end: 14.3, key: 13.4 },
   { id: 'c08', start: 14.2, end: 16.2, key: 15.6 },
-  { id: 'c09', start: 16.2, end: 18.3, key: 17.9 },
-  { id: 'c10', start: 18.2, end: 20.3, key: 19.8 },
+  { id: 'c09', start: 16.2, end: 18.45, key: 17.9 },
+  { id: 'c10', start: 18.2, end: 20.5, key: 19.8 },
   { id: 'c11', start: 20.2, end: 22.4, key: 21.7 },
   { id: 'c12', start: 22.3, end: 25.12, key: 23.6 },
   { id: 'c13', start: 25.1, end: 28.75, key: 28.35 },
@@ -465,7 +465,7 @@ function quadro(t) {
   // 03 — celular sobe; card do saldo e selo saltam da tela
   if (vis('c03', t)) {
     const lt = t - S.c03.start;
-    $('c03').style.opacity = inOut(prog(lt, 0, 0.15));
+    $('c03').style.opacity = 1;
     celA3.pose(poseA(t)); popA3.style.transform = celA3.el.style.transform + ' translateZ(10px)';
     palavras($('c03-t1'), lt, 0.25); palavras($('c03-t2'), lt, 0.4, 0.06, 1.75);
     $('c03-t1').style.opacity = 1 - inOut(prog(lt, 1.75, 2.05));
@@ -575,7 +575,7 @@ function quadro(t) {
     $('b9p-ok').style.transform = `translateZ(${ok * 120}px) translateY(${(1 - ok) * 40}px) scale(${lerp(0.85, 1, ok)})`;
     $('b9p-ok').style.opacity = prog(lt, 1.3, 1.4);
     const sai = inOut(prog(lt, 1.8, 2.1));
-    $('c09').style.opacity = 1 - sai; $('c09').style.filter = `blur(${sai * 10}px)`;
+    $('c09').style.opacity = 1; $('c09').style.filter = `blur(${sai * 10}px)`;
   }
 
   // 10 — "Empréstimos de até R$ 35.000"
@@ -592,7 +592,7 @@ function quadro(t) {
     em($('c10-card'), CX, 520, c); $('c10-card').style.opacity = prog(lt, 0.9, 1.0);
     const sai = inOut(prog(lt, 1.8, 2.1));
     $('c10-cam').style.transform = `scale(${lerp(1, 1.04, prog(lt, 0, 1.8)) * lerp(1, 1.3, sai)})`;
-    $('c10-cam').style.opacity = 1 - sai;
+    $('c10-cam').style.opacity = 1;
   }
 
   // 11 — cartão + app com cards flutuando; bola azul cresce
