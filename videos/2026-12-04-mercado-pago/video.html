@@ -269,12 +269,35 @@ window.SCENES = [
   { id: 'c12', start: 22.3, end: 25.12, key: 23.6 },
   { id: 'c13', start: 25.1, end: 29.5, key: 28.35 },
 ];
-// a cena 02 saiu: depois da abertura (T0) o vídeo pula direto para o tempo interno da cena 03
-const T0 = 2.6, DELTA = 4.1 - T0;
-const interno = (t) => (t < T0 ? t : t + DELTA);
+// a cena 02 saiu: depois da abertura (T0) o vídeo pula direto para o tempo interno da cena 03.
+// Depois disso o tempo segue a narração: pares (tempo do vídeo, tempo interno), ligados em linha reta.
+const T0 = 2.6;
+const MAPA = [
+  [2.6, 4.1], [3.8, 5.3], [5.6, 5.8], [6.0, 6.2],      // 03 "Sua conta rende 105% do CDI"
+  [7.85, 8.2],                                         // 04 "Cartão sem anuidade"
+  [9.3, 10.2],                                         // 05 "É só tirar do bolso,"
+  [11.2, 11.05], [12.2, 12.2],                         // 06 "aproximar e pronto, aprovado!"
+  [13.7, 14.2],                                        // 07 "Tudo num app só"
+  [15.6, 16.2],                                        // 08 "Um toque e você está no Pix"
+  [17.95, 18.2],                                       // 09 "Pix na hora, a qualquer hora"
+  [20.7, 20.2],                                        // 10 "Empréstimos de até 35 mil reais"
+  [22.75, 22.3],                                       // 11 "Seu dinheiro, na palma da mão"
+  [24.65, 23.9], [25.45, 25.1],                        // 12 "Seu dinheiro, do seu jeito"
+  [26.55, 26.2], [28.35, 26.5], [30.35, 28.5],         // 13 convite
+];
+const liga = (x, pares, de, para) => {
+  if (x <= pares[0][de]) return pares[0][para] + (x - pares[0][de]);
+  for (let i = 1; i < pares.length; i++) {
+    const [a, b] = [pares[i - 1], pares[i]];
+    if (x <= b[de]) return a[para] + (b[para] - a[para]) * (x - a[de]) / (b[de] - a[de]);
+  }
+  const z = pares[pares.length - 1]; return z[para] + (x - z[de]);
+};
+const interno = (t) => (t < T0 ? t : liga(t, MAPA, 0, 1));
+const externo = (i) => (i < T0 ? i : Math.max(T0, liga(i, MAPA, 1, 0)));
 const S = Object.fromEntries(SCENES.map((s) => [s.id, { ...s }]));
-window.SCENES = SCENES.map((s) => s.id === 'c01' ? s : { ...s, start: Math.max(T0, s.start - DELTA), end: s.end - DELTA, key: s.key - DELTA });
-window.VIDEO = { duration: 29.5 - DELTA, width: 540, height: 960 };
+window.SCENES = SCENES.map((s) => s.id === 'c01' ? s : { ...s, start: externo(s.start), end: externo(s.end), key: externo(s.key) });
+window.VIDEO = { duration: 30.4, width: 540, height: 960 };
 
 document.querySelectorAll('[data-palavras]').forEach((el) => {
   const quebra = (no) => {
@@ -439,7 +462,8 @@ $('l7-int').textContent = '200'; $('l7-cent').textContent = '50';
 
 function vis(id, t) { const s = S[id]; return t >= s.start && t < s.end + 1e-6; }
 function esconder() { document.querySelectorAll('.pop > *').forEach((e) => { e.style.visibility = parseFloat(e.style.opacity || '1') > 0.001 ? 'visible' : 'hidden'; }); }
-window.setTime = function (t) { quadro(interno(t)); esconder(); };
+let TOUT = 0;  // tempo do vídeo (a câmera final anda no tempo real, mesmo quando o texto espera a voz)
+window.setTime = function (t) { TOUT = t; quadro(interno(t)); esconder(); };
 
 function quadro(t) {
   Object.keys(S).forEach((id) => { $(id).style.display = vis(id, t) && (id === 'c01' ? t < T0 : true) ? 'block' : 'none'; });
@@ -510,6 +534,7 @@ function quadro(t) {
   if (vis('c06', t)) {
     const lt = t - S.c06.start;
     $('c06-giro').style.transform = poseCartao(t);
+    document.querySelector('#c06-giro .brilho').style.transform = 'translateX(120%)';  // o brilho já passou na cena 05
     const pos = $('c06-pos'), pin = outCubic(prog(lt, 0, 0.7));
     pos.style.transform = `translate(${CX + 40 - 90}px, ${lerp(1000, 560, pin)}px) translateZ(-140px) scale(1.14) rotateX(18deg) rotateZ(4deg)`;
     const ok = prog(lt, 0.85, 0.95), okS = outBack(prog(lt, 0.85, 1.25));
@@ -638,7 +663,8 @@ function quadro(t) {
     $('c13-liso').style.opacity = 1 - inOut(prog(lt, 0, 0.8));
     palavras($('c13-t1'), lt, 0.05); palavras($('c13-t2'), lt, 0.3); palavras($('c13-t3'), lt, 0.55);
     palavras($('c13-t4'), lt, 1.4); palavras($('c13-t5'), lt, 1.65);
-    $('c13-cam').style.transform = `scale(${lerp(1.06, 1, lt / 3.7)}) translateY(${Math.sin(lt * 1.1) * 4}px)`;
+    const lo = Math.max(0, TOUT - externo(S.c13.start));
+    $('c13-cam').style.transform = `scale(${lerp(1.07, 1, clamp(lo / 4.9))}) translateY(${Math.sin(lo * 1.1) * 5}px)`;
   }
 }
 document.fonts.ready.then(() => window.setTime(0));
