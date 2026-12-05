@@ -159,14 +159,12 @@
     <div id="c06-cortina" class="abs" style="width:540px;height:1000px;background:#fff"></div>
   </section>
 
-  <!-- 07: parede 3D de blocos do app -->
+  <!-- 07: três celulares abrem em leque (Saldo, Início, Pix); o do meio vira a cena 08 -->
   <section class="cena" id="c07">
-    <div class="fundo f-branco"></div>
-    <div class="camera" id="c07-cam">
-      <div id="c07-vista" class="abs" style="width:540px;height:960px;perspective:900px;-webkit-mask-image:linear-gradient(#000 52%,transparent 70%);mask-image:linear-gradient(#000 52%,transparent 70%)">
-        <div id="c07-parede" class="abs" style="left:255px;top:330px;transform-style:preserve-3d"></div>
-      </div>
-      <div class="titulo" id="c07-t1" style="top:620px" data-palavras><span class="i">Tudo num</span> <span class="a">app só.</span></div>
+    <div class="fundo f-claro"></div>
+    <div class="camera" id="c07-cam" style="perspective:1300px">
+      <div class="titulo" id="c07-t1" style="top:140px" data-palavras><span class="i">Tudo num</span> <span class="a">app só.</span></div>
+      <div id="c07-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
     </div>
   </section>
 
@@ -413,7 +411,7 @@ const popB9 = popCamada($('c09-palco'), `
     <div><div style="font:800 17px Inter">Pix enviado</div><div style="font:500 13px Inter;color:#777;margin-top:2px">Transferência concluída</div></div>
     <img src="assets/mp-oval.png" style="width:34px;margin-left:auto"></div>`);
 function poseB(t) {
-  const ent = outCubic(prog(t, 14.2, 15.0)), k = inOut(prog(t, 16.2, 16.8));
+  const ent = 1, k = inOut(prog(t, 16.2, 16.8));
   return { x: -15, y: lerp(680, 150, ent) + Math.sin(t * 1.2) * 5, rx: lerp(26, 7, ent),
     ry: lerp(lerp(30, 16, ent), 8, k) + Math.sin(t * .7) * 3, rz: lerp(6, 3, ent) - k, s: 1 + k * 0.06 };
 }
@@ -426,27 +424,11 @@ function poseCartao(t) {
 }
 const ondas6 = [0, 1, 2].map(() => { const o = document.createElement('div'); o.className = 'onda'; $('c06-ondas').appendChild(o); return o; });
 
-// parede de blocos (cena 07)
-const blocos = [];
-(function () {
-  let seed = 23; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const tipos = [
-    ['#ffffff', '<img src="assets/pix.svg" style="width:50px">'],
-    ['#009EE3', '<img src="assets/mp-oval.png" style="width:74px">'],
-    ['#1f222b', '<img src="assets/visa-branco.svg" style="width:58px">'],
-    ['#ffffff', '<div style="font-size:19px;color:#1d1d1f">R$ 200<sup style="font-size:11px">50</sup></div>'],
-    ['#32BCAD', '<svg style="width:46px;height:46px;color:#fff"><use href="#i-check"/></svg>'],
-    ['#ffffff', '<div style="font-size:14px;color:#1a9a4b;line-height:1.15">↑ 105%<br>do CDI</div>'],
-    ['#0b0d12', '<div style="width:52px;height:82px;border-radius:7px;background:url(assets/cartao-frente.png) center/cover"></div>'],
-    ['#e8f6ff', '<svg style="width:44px;height:44px;color:#009EE3"><use href="#i-qr"/></svg>'],
-  ];
-  const par = $('c07-parede');
-  for (let row = -5; row <= 5; row++) for (let col = -4; col <= 4; col++) {
-    const [bg, html] = tipos[Math.floor(r() * tipos.length)];
-    const el = document.createElement('div'); el.className = 'tile'; el.dataset.foraDaArea = ''; el.style.background = bg; el.innerHTML = html;
-    par.appendChild(el); blocos.push({ el, x: col * 114 - 50, y: row * 114 - 50, d: Math.hypot(col, row) });
-  }
-})();
+// leque de celulares (cena 07)
+const celL7 = criarCelular($('c07-palco'), { escala: 0.5 }); celL7.tela.innerHTML = TELA_SALDO.replace(/id="s-/g, 'id="l7-');
+const celR7 = criarCelular($('c07-palco'), { escala: 0.5 }); celR7.tela.innerHTML = TELA_PIX.replace(/id="pix-op/g, 'id="r7-op');
+const celC7 = criarCelular($('c07-palco'), { escala: 0.5 }); celC7.tela.innerHTML = TELA_INICIO.replace(/id="i-areapix/g, 'id="c7-areapix');
+$('l7-int').textContent = '200'; $('l7-cent').textContent = '50';
 
 function vis(id, t) { const s = S[id]; return t >= s.start && t < s.end + 1e-6; }
 function esconder() { document.querySelectorAll('.pop > *').forEach((e) => { e.style.visibility = parseFloat(e.style.opacity || '1') > 0.001 ? 'visible' : 'hidden'; }); }
@@ -552,18 +534,21 @@ function quadro(t) {
     $('c06-cortina').style.borderRadius = `${(1 - cort) * 50}% ${(1 - cort) * 50}% 0 0 / ${(1 - cort) * 12}% ${(1 - cort) * 12}% 0 0`;
   }
 
-  // 07 — parede 3D de blocos do app passando
+  // 07 — três celulares sobem juntos e abrem em leque; laterais saem; o do meio assume a pose da cena 08
   if (vis('c07', t)) {
     const lt = t - S.c07.start;
-    const sai = inOut(prog(lt, 1.6, 2.1));
-    $('c07-parede').style.transform = `rotateX(52deg) rotateZ(-26deg) translateY(${-lt * 90}px) scale(${lerp(1.05, 1.6, sai)})`;
-    blocos.forEach((b) => {
-      const e = outCubic(prog(lt, b.d * 0.04, 0.45 + b.d * 0.04));
-      b.el.style.transform = `translate(${b.x}px, ${b.y}px) translateZ(${(1 - e) * -220}px)`;
-      b.el.style.opacity = e;
+    const sobe = outCubic(prog(lt, 0, 0.7)), abre = inOut(prog(lt, 0.35, 1.0)), sai = inOut(prog(lt, 1.45, 2.1));
+    const flut = Math.sin(t * 1.2) * 5;
+    [[celL7, -1], [celR7, 1]].forEach(([c, lado]) => {
+      c.pose({ x: -15 + lado * (lerp(0, 150, abre) + sai * 260), y: lerp(760, 90, sobe) + flut + abre * 20, z: -abre * 90,
+        rx: 6, ry: -lado * lerp(0, 24, abre), rz: lado * lerp(0, 7, abre), s: 1 });
+      c.el.style.opacity = 1 - sai;
     });
-    $('c07-vista').style.opacity = 1 - sai; $('c07-vista').style.filter = `blur(${sai * 8}px)`;
-    palavras($('c07-t1'), lt, 0.35, 0.07, 1.6);
+    const b = poseB(t);
+    const fan = { x: -15, y: lerp(760, 70, sobe) + flut, rx: 6, ry: 0, rz: 0, s: 1 };
+    celC7.pose({ x: lerp(fan.x, b.x, sai), y: lerp(fan.y, b.y, sai), z: lerp(abre * 60, 0, sai), rx: lerp(fan.rx, b.rx, sai),
+      ry: lerp(fan.ry, b.ry, sai), rz: lerp(fan.rz, b.rz, sai), s: lerp(1, 1.28, sai) });
+    palavras($('c07-t1'), lt, 0.3, 0.07, 1.6);
   }
 
   // 08 — celular na tela inicial; toque em "Área Pix"
