@@ -15,7 +15,7 @@
   .f-preto{background:radial-gradient(70% 45% at 50% 55%,#132150 0%,#0a0d1a 55%,#050608 100%)}
   .p3d{position:absolute;inset:0;perspective:1300px;transform-style:preserve-3d}
   .abs{position:absolute;left:0;top:0}
-  .tit{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.03;color:var(--texto)}
+  .tit{z-index:5;position:absolute;left:30px;width:450px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.03;color:var(--texto)}
   .tit .p{display:inline-block}
   .escura .tit{color:#fff}
   .az{color:var(--azul)} .escura .az{color:var(--azul2)}
@@ -33,6 +33,12 @@
   .ex .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
   .ex .t{position:absolute;left:0;right:0;top:110px;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:60px}
   .ex .btn{position:absolute;left:50%;bottom:110px;width:230px;margin-left:-115px;height:62px;border-radius:32px;background:#fff;color:#111;display:grid;place-items:center;font:800 24px Inter}
+  .cam{position:absolute}
+  .dedo{width:56px;height:56px;border-radius:50%;background:rgba(47,107,255,.22);border:3px solid var(--azul);box-shadow:0 8px 20px rgba(47,107,255,.3)}
+  .flyer{width:290px;height:390px;border-radius:18px;background:#fff;box-shadow:0 26px 50px rgba(10,20,60,.22);overflow:hidden;font-family:Inter}
+  .tag{position:absolute;white-space:nowrap;border-radius:40px;padding:14px 22px;font:800 20px Inter;background:#fff;color:var(--texto);box-shadow:0 10px 24px rgba(10,20,60,.12)}
+  .tag.esc{background:var(--preto);color:#fff}
+  .tag.cont{background:transparent;box-shadow:inset 0 0 0 2px #d5dae4;color:#5b6272}
   .bolha{position:absolute;max-width:330px;padding:14px 18px;border-radius:22px;font:600 18px/1.3 Inter;white-space:normal}
 </style>
 </head>
@@ -53,9 +59,11 @@
   <!-- 01 branco: feed rolando -->
   <section class="cena" id="c01">
     <div class="fundo f-branco"></div>
+    <div class="p3d"><div id="c01-plano" class="abs" style="width:540px;height:2400px;transform-style:preserve-3d"></div></div>
+    <div class="abs" style="width:540px;height:300px;background:linear-gradient(#fff 62%,rgba(255,255,255,0))"></div>
     <div class="tit" id="c01-t1" style="top:112px;font-size:46px"><span class="p">Seu</span> <span class="p">anúncio</span></div>
     <div class="tit" id="c01-t2" style="top:162px;font-size:46px"><span class="p az">tá</span> <span class="p az">passando</span> <span class="p az">batido?</span></div>
-    <div class="p3d" id="c01-3d"></div>
+    <div id="c01-dedo" class="abs dedo"></div>
   </section>
 
   <!-- 02 branco: pilha de fotos paradas -->
@@ -63,7 +71,10 @@
     <div class="fundo f-branco"></div>
     <div class="tit" id="c02-t1" style="top:112px;font-size:48px"><span class="p">Foto</span> <span class="p">parada</span></div>
     <div class="tit" id="c02-t2" style="top:164px;font-size:48px"><span class="p cz">não</span> <span class="p cz">prende</span> <span class="p cz">ninguém.</span></div>
-    <div class="p3d" id="c02-pilha"></div>
+    <div class="p3d"><div id="c02-prox" class="abs flyer"></div><div id="c02-fly" class="abs flyer"></div></div>
+    <div id="c02-tempo" class="chip az" style="font-variant-numeric:tabular-nums">0,0s</div>
+    <div id="c02-pulou" class="chip">Pulou ↑</div>
+    <div id="c02-dedo" class="abs dedo"></div>
   </section>
 
   <!-- 03 preto: motion prende -->
@@ -73,11 +84,13 @@
     <div class="tit" id="c03-t1" style="top:112px;font-size:68px"><span class="p">Motion</span></div>
     <div class="tit" id="c03-t2" style="top:180px;font-size:68px"><span class="p az">prende.</span></div>
     <div class="p3d">
-      <div id="c03-card" class="abs" style="width:270px;height:340px;transform-style:preserve-3d">
-        <div class="foto" style="inset:0;width:270px;height:340px"><img src="assets/fotos/hamburguer.jpg"></div>
-        <div id="c03-pop1" class="chip az" style="left:-40px;top:30px">Combo do dia</div>
-        <div id="c03-pop2" class="foto" style="left:180px;top:200px;width:130px;height:110px;border:4px solid #fff"><img src="assets/fotos/combo.jpg"></div>
-        <div id="c03-pop3" class="chip" style="left:40px;top:300px">Peça já →</div>
+      <div id="c03-card" class="abs" style="width:270px;height:380px;transform-style:preserve-3d">
+        <div class="cam" style="inset:0;border-radius:24px;background:linear-gradient(160deg,#2f6bff,#1238b0 70%,#0b1f6e);box-shadow:0 40px 80px rgba(0,0,0,.5)"></div>
+        <div class="cam foto" style="left:18px;top:18px;width:234px;height:200px;border-radius:16px"><img src="assets/fotos/tech.jpg"></div>
+        <div class="cam" style="left:0;right:0;top:232px;text-align:center;color:#fff;font:900 38px/0.95 'Inter Display';letter-spacing:-.04em">SEU SITE<br>NO AR</div>
+        <div class="cam" style="left:55px;top:318px;width:160px;height:44px;border-radius:24px;background:#fff;color:#0b0d14;display:grid;place-items:center;font:800 17px Inter">Saiba mais →</div>
+        <div class="cam chip" style="left:-46px;top:34px;position:absolute"><svg style="width:14px;height:14px;vertical-align:-2px;margin-right:6px;color:var(--azul)"><use href="#i-play"/></svg>0:15</div>
+        <div class="cam chip az" style="left:190px;top:170px;position:absolute"><svg style="width:15px;height:15px;vertical-align:-2px;margin-right:6px"><use href="#i-coracao"/></svg>2,4 mil</div>
       </div>
     </div>
   </section>
@@ -95,7 +108,7 @@
     <div class="fundo f-branco"></div>
     <div class="tit" id="c05-t1" style="top:112px;font-size:46px"><span class="p">Seja</span> <span class="p">qual</span> <span class="p">for</span></div>
     <div class="tit" id="c05-t2" style="top:162px;font-size:46px"><span class="p az">o</span> <span class="p az">seu</span> <span class="p az">negócio.</span></div>
-    <div id="c05-lista" class="abs" style="width:540px;height:960px"></div>
+    <div id="c05-lista" class="abs" style="width:540px;height:960px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"></div>
     <div id="c05-toque" class="abs" style="width:54px;height:54px;border-radius:50%;background:rgba(47,107,255,.25);border:3px solid var(--azul)"></div>
   </section>
 
@@ -219,45 +232,60 @@ const pop = (el, lt, t0, cx, cy, extra = '') => {
 };
 
 // ---------- conteúdo ----------
-// feed (cena 1)
-const POST = (foto) => `<div style="margin:12px 14px;border-radius:16px;background:#fff;overflow:hidden">
-  <div style="display:flex;align-items:center;gap:10px;padding:12px"><img src="${F(foto)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover"><i style="height:11px;width:120px;border-radius:6px;background:#e3e6ec"></i></div>
-  <img src="${F(foto)}" style="width:100%;height:330px;object-fit:cover;display:block">
-  <div style="padding:12px;display:flex;gap:12px;color:#c4c8d0"><svg style="width:24px;height:24px"><use href="#i-coracao"/></svg><i style="height:11px;width:60%;border-radius:6px;background:#e3e6ec;margin-top:6px"></i></div></div>`;
-const FEED = `<div style="position:absolute;inset:0;background:#f1f3f7"><div id="feed" style="padding-top:58px">${
-  ['pizza', 'loja', 'salada', 'cafe', 'imovel', 'pizza', 'loja', 'salada'].map(POST).join('')}</div></div>`;
+// panfleto genérico (cenas 1 e 2): tudo igual, sem vida
+const PANF = ['PROMOÇÃO', 'OFERTA', '20% OFF', 'NOVIDADE', 'CONFIRA', 'SÓ HOJE'];
+const FLY = (i, w = 150, h = 195) => `<div style="position:absolute;inset:0;padding:${w * 0.08}px">
+  <div style="font:900 ${w * 0.13}px Inter;color:#9aa1ae;letter-spacing:-.02em">${PANF[i % PANF.length]}</div>
+  <div style="margin-top:${w * 0.05}px;height:${h * 0.45}px;border-radius:${w * 0.06}px;background:#e4e8ef;position:relative;overflow:hidden">
+    <i style="position:absolute;left:18%;top:22%;width:${w * 0.12}px;height:${w * 0.12}px;border-radius:50%;background:#cfd5df"></i>
+    <i style="position:absolute;left:-10%;bottom:-30%;width:80%;height:80%;background:#d3d9e2;transform:rotate(45deg)"></i>
+    <i style="position:absolute;right:-20%;bottom:-40%;width:80%;height:80%;background:#c9cfd9;transform:rotate(45deg)"></i></div>
+  <i style="display:block;margin-top:${w * 0.07}px;height:${w * 0.05}px;width:85%;border-radius:9px;background:#e4e8ef"></i>
+  <i style="display:block;margin-top:${w * 0.04}px;height:${w * 0.05}px;width:60%;border-radius:9px;background:#e4e8ef"></i></div>`;
 // anúncio de exemplo (tela do celular)
 const AD = (foto, titulo, botao) => `<div class="ex"><img src="${F(foto)}" class="ex-img"><div class="sombra"></div>
   <div class="t ex-t">${titulo}</div><div class="btn">${botao}</div></div>`;
 
-const cel1 = criarCelular($('c01-3d'), { escala: 0.6 }); cel1.tela.innerHTML = FEED;
-const cel4 = criarCelular($('c04-3d'), { escala: 0.64 }); cel4.tela.innerHTML = AD('combo', 'COMBO<br>DO DIA', 'Peça já');
+const cel4 = criarCelular($('c04-3d'), { escala: 0.64 }); cel4.tela.innerHTML = AD('treino', 'AULA<br>GRÁTIS', 'Agendar');
 const pops4 = document.createElement('div'); pops4.className = 'abs'; pops4.style.cssText = 'width:540px;height:960px;transform-style:preserve-3d';
-pops4.innerHTML = `<div id="c04-p1" class="card" style="padding:10px 14px 10px 10px;display:flex;gap:10px;align-items:center;font:800 15px Inter"><img src="${F('hamburguer')}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">Hamburgueria</div>
-  <div id="c04-p2" class="chip az">🔥 Mais pedido</div>`;
+pops4.innerHTML = `<div id="c04-p1" class="card" style="padding:10px 14px 10px 10px;display:flex;gap:10px;align-items:center;font:800 15px Inter"><img src="${F('personal')}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">Academia</div>
+  <div id="c04-p2" class="chip az">🔥 +120 alunos</div>`;
 $('c04-3d').appendChild(pops4);
-const celA = criarCelular($('c06-3d'), { escala: 0.48 }); celA.tela.innerHTML = AD('barbearia', 'CORTE<br>+ BARBA', 'Agende');
-const celB = criarCelular($('c06-3d'), { escala: 0.48 }); celB.tela.innerHTML = AD('cafe', 'CAFÉ DA<br>MANHÃ', 'Venha');
+const celA = criarCelular($('c06-3d'), { escala: 0.48 }); celA.tela.innerHTML = AD('clinica', 'AGENDA<br>ABERTA', 'Marcar');
+const celB = criarCelular($('c06-3d'), { escala: 0.48 }); celB.tela.innerHTML = AD('tech', 'SEU APP<br>NO AR', 'Baixar');
 const celC = criarCelular($('c06-3d'), { escala: 0.48 }); celC.tela.innerHTML = AD('loja', 'NOVA<br>COLEÇÃO', 'Confira');
 const cel10 = criarCelular($('c10-3d'), { escala: 0.6 });
 cel10.tela.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#4f86ff,#1d3fa8 60%,#0b1640)"></div>
   <div style="position:absolute;top:120px;left:0;right:0;text-align:center;color:#fff;font:600 22px Inter;opacity:.85">sexta-feira</div>
   <div style="position:absolute;top:146px;left:0;right:0;text-align:center;color:#fff;font:300 120px 'Inter Display';letter-spacing:-.04em">9:41</div>`;
 
-// pilha de fotos (cena 2)
-const pilha = ['loja', 'pizza', 'cafe', 'salao', 'hamburguer'].map((n, i) => {
-  const d = document.createElement('div'); d.className = 'foto'; d.style.cssText = 'width:250px;height:250px';
-  d.innerHTML = `<img src="${F(n)}">`; $('c02-pilha').appendChild(d); return d;
+// rio de panfletos (cena 1)
+const rio = Array.from({ length: 55 }, (_, i) => {
+  const d = document.createElement('div'); d.className = 'flyer abs'; d.style.cssText = 'width:150px;height:195px;border-radius:14px';
+  d.innerHTML = FLY(i); $('c01-plano').appendChild(d); return d;
 });
-// lista de negócios (cena 5)
-const NEG = [['hamburguer', 'Hamburgueria'], ['barbearia', 'Barbearia'], ['loja', 'Loja de roupas'], ['salao', 'Salão'],
-  ['cafe', 'Cafeteria'], ['pizza', 'Pizzaria'], ['estetica', 'Estética'], ['imovel', 'Imobiliária']];
-const itens = NEG.map(([f, nome], i) => {
-  const d = document.createElement('div'); d.className = 'linha-item';
-  d.innerHTML = `<img src="${F(f)}"><span>${nome}</span>`; $('c05-lista').appendChild(d); return d;
+// panfleto parado (cena 2)
+$('c02-fly').innerHTML = FLY(0, 290, 390); $('c02-prox').innerHTML = FLY(4, 290, 390);
+// tipos de negócio (cena 5): só texto, sem fotos
+const LINHAS = [
+  ['Internet', 'Loja', 'Clínica', 'Academia', 'Oficina', 'Advocacia', 'Pet shop'],
+  ['Cursos', 'Imobiliária', 'Tecnologia', 'Salão', 'Contabilidade', 'Dentista', 'Moda'],
+  ['Infoproduto', 'Barbearia', 'Eventos', 'Restaurante', 'Escola', 'Turismo', 'Estética'],
+  ['Consultoria', 'Fotografia', 'Arquitetura', 'Psicologia', 'Marketing', 'Delivery', 'Igreja'],
+  ['Mercado', 'Construção', 'Personal', 'Ótica', 'Farmácia', 'Seguros', 'Startup'],
+];
+const ALVO = 'Tecnologia';
+const linhas = LINHAS.map((nomes, r) => {
+  const row = document.createElement('div'); row.className = 'abs'; row.style.cssText = 'height:56px;width:3000px';
+  let x = 0; const tags = [];
+  [...nomes, ...nomes].forEach((n, i) => {
+    const d = document.createElement('div'); d.className = 'tag' + ((i + r) % 4 === 1 ? ' esc' : (i + r) % 4 === 3 ? ' cont' : '');
+    d.textContent = n; row.appendChild(d); tags.push(d);
+  });
+  $('c05-lista').appendChild(row); return { row, tags, dir: r % 2 ? 1 : -1 };
 });
 // fita de quadros (cena 7)
-const fita = ['combo', 'barbearia', 'cafe', 'loja', 'salao', 'pizza', 'estetica', 'imovel', 'hamburguer', 'lojinha'].map((n) => {
+const fita = ['tech', 'academia', 'clinica', 'loja', 'imovel', 'salao', 'oficina', 'escritorio', 'barbearia', 'estetica'].map((n) => {
   const d = document.createElement('div'); d.style.cssText = 'width:96px;height:96px;border-radius:12px;overflow:hidden;flex:none;opacity:.9';
   d.innerHTML = `<img src="${F(n)}" style="width:100%;height:100%;object-fit:cover">`; $('c07-fita').appendChild(d); return d;
 });
@@ -276,7 +304,7 @@ const rot = ROT.map(([a, b]) => {
   $('c09-cenas').appendChild(d); return d;
 });
 // parede de fotos (cena 11)
-const TODAS = ['hamburguer', 'barbearia', 'loja', 'salao', 'cafe', 'pizza', 'estetica', 'imovel', 'salada', 'lojinha', 'compras', 'restaurante', 'cabelo', 'combo'];
+const TODAS = ['tech', 'barbearia', 'loja', 'academia', 'clinica', 'imovel', 'salao', 'oficina', 'escritorio', 'estetica', 'codigo', 'personal', 'restaurante', 'consultoria', 'compras', 'treino'];
 for (let r = 0; r < 9; r++) for (let c = 0; c < 6; c++) {
   const d = document.createElement('div'); d.className = 'foto';
   d.style.cssText = `left:${c * 150}px;top:${r * 165}px;width:138px;height:152px;border-radius:14px;box-shadow:0 10px 20px rgba(10,20,50,.18)`;
@@ -287,7 +315,7 @@ $('c13-dig').querySelectorAll('i').forEach((p) => Object.assign(p.style, { width
 // ---------- tempos (ajustados depois à narração) ----------
 const SCENES = [
   { id: 'c01', start: 0.0,  end: 2.9,  key: 1.9 },
-  { id: 'c02', start: 2.6,  end: 5.3,  key: 4.4 },
+  { id: 'c02', start: 2.6,  end: 5.3,  key: 3.9 },
   { id: 'c03', start: 5.0,  end: 7.7,  key: 6.9 },
   { id: 'c04', start: 7.4,  end: 10.2, key: 9.4 },
   { id: 'c05', start: 9.9,  end: 12.7, key: 12.1 },
@@ -315,33 +343,47 @@ function entra(id, lt, tipo, cx = 270, cy = 480) {
 function quadro(t) {
   SCENES.forEach((s) => { $(s.id).style.display = vis(s.id, t) ? 'block' : 'none'; });
 
-  if (vis('c01', t)) {   // feed rolando rápido: tudo parece igual
+  if (vis('c01', t)) {   // panfletos iguais passando rápido num rio inclinado
     const lt = t - S.c01.start;
     palavras($('c01-t1'), lt, 0.0); palavras($('c01-t2'), lt, 0.2);
-    $('feed').style.transform = `translateY(${-(lt * 620) % 1860}px)`;
-    $('feed').style.filter = `blur(${1.2}px)`;
-    cel1.pose({ x: CX - 270, y: 125, rx: 12, ry: lerp(-24, -12, lt / 2.9), rz: -4 });
+    const vel = 520 + 260 * Math.sin(Math.min(lt, 2.9) * 0.6);
+    $('c01-plano').style.transform = `translate(40px, -40px) rotateX(46deg) rotateZ(-16deg)`;
+    const rolou = lt * 650;
+    rio.forEach((d, i) => {
+      const col = i % 5, lin = Math.floor(i / 5);
+      const y = ((lin * 215 + col * 70 - rolou) % 2365 + 2365) % 2365 - 200;
+      d.style.transform = `translate(${-150 + col * 170}px, ${y}px)`;
+      d.style.filter = `blur(${lt < 0.3 ? 0 : 1.6}px)`;
+    });
+    const g = (lt % 0.7) / 0.7;   // dedo rolando sem parar
+    em($('c01-dedo'), 430, lerp(760, 520, inOut(g)), 1); $('c01-dedo').style.opacity = Math.sin(Math.PI * g) * clamp(lt / 0.4);
   }
-  if (vis('c02', t)) {   // pilha de fotos parada, perdendo cor e caindo pra trás
+  if (vis('c02', t)) {   // panfleto parado: 0,4 s de atenção e o dedo pula
     const lt = t - S.c02.start; entra('c02', lt, 'fade');
     palavras($('c02-t1'), lt, 0.15); palavras($('c02-t2'), lt, 0.55);
-    const cai = inOut(prog(lt, 0.8, 2.6));
-    pilha.forEach((d, i) => {
-      const k = i - 2;
-      em(d, CX + k * 34, 540 + Math.abs(k) * 10, 1 - Math.abs(k) * 0.06,
-        `translateZ(${-Math.abs(k) * 60 - cai * 120}px) rotateX(${lerp(14, 48, cai)}deg) rotateZ(${k * 7 + cai * k * 3}deg)`);
-      d.style.filter = `grayscale(${lerp(0.2, 1, cai)}) brightness(${lerp(1, 0.8, cai)})`;
-      d.style.zIndex = 10 - Math.abs(k);
-    });
+    const vai = inOut(prog(lt, 1.6, 2.1));
+    em($('c02-fly'), CX, 560 - vai * 760, lerp(0.95, 1, outCubic(prog(lt, 0, 0.7))), `rotateX(${8 + vai * 25}deg) rotateZ(${-3 - vai * 10}deg)`);
+    $('c02-fly').style.filter = `blur(${vai * 4}px)`;
+    em($('c02-prox'), CX, 560, lerp(0.88, 0.95, vai), `translateZ(-60px) rotateX(8deg) rotateZ(4deg)`);
+    $('c02-prox').style.opacity = 0.7 + 0.3 * vai;
+    const tp = prog(lt, 0.7, 1.5);
+    $('c02-tempo').textContent = `${(tp * 0.4).toFixed(1).replace('.', ',')}s`;
+    pop($('c02-tempo'), lt, 0.6, 390, 380 - vai * 760);
+    const dd = $('c02-dedo'), dg = prog(lt, 1.35, 2.1);
+    em(dd, 300, lerp(700, 420, inOut(prog(lt, 1.55, 2.05))), 1); dd.style.opacity = Math.sin(Math.PI * dg);
+    pop($('c02-pulou'), lt, 2.0, CX, 300);
   }
-  if (vis('c03', t)) {   // a foto ganha vida: camadas saltam da imagem
+  if (vis('c03', t)) {   // o anúncio ganha vida: camadas se separam em 3D
     const lt = t - S.c03.start; entra('c03', lt, 'circulo', CX, 560);
     palavras($('c03-t1'), lt, 0.3); palavras($('c03-t2'), lt, 0.5);
     em($('c03-brilho'), CX, 560, lerp(0.6, 1.05, outCubic(prog(lt, 0.2, 1.4))));
-    em($('c03-card'), CX, 560, lerp(0.85, 1, outBack(prog(lt, 0.15, 0.8))), `rotateY(${-16 + Math.sin(lt * 1.2) * 8}deg) rotateX(${8 + Math.sin(lt * 0.9) * 3}deg)`);
-    [['c03-pop1', 0.6, 90], ['c03-pop2', 0.8, 120], ['c03-pop3', 1.0, 70]].forEach(([id, t0, z]) => {
-      const e = outBack(prog(lt, t0, t0 + 0.45)), el = $(id);
-      el.style.transform = `translateZ(${e * z}px) scale(${lerp(0.6, 1, e)})`; el.style.opacity = clamp(e * 2);
+    const ab = outBack(prog(lt, 0.55, 1.35));
+    em($('c03-card'), CX, 570, lerp(0.85, 1, outBack(prog(lt, 0.15, 0.8))),
+      `rotateY(${lerp(0, -32, ab) + Math.sin(lt * 1.3) * 7}deg) rotateX(${lerp(4, 14, ab) + Math.sin(lt * 0.9) * 3}deg)`);
+    [0, 30, 70, 100, 150, 130].forEach((z, i) => {
+      const el = $('c03-card').children[i];
+      el.style.transform = `translateZ(${ab * z}px)`;
+      if (i >= 4) { const e = outBack(prog(lt, 0.9 + (i - 4) * 0.2, 1.3 + (i - 4) * 0.2)); el.style.transform += ` scale(${e})`; el.style.opacity = clamp(e * 2); }
     });
   }
   if (vis('c04', t)) {   // celular 3D com anúncio rodando e cards saltando
@@ -359,19 +401,29 @@ function quadro(t) {
     em($('c04-p1'), 190, 430, a, `translateZ(${a * 110}px)`); $('c04-p1').style.opacity = clamp(a * 2);
     em($('c04-p2'), 365, 575, b, `translateZ(${b * 130}px)`); $('c04-p2').style.opacity = clamp(b * 2);
   }
-  if (vis('c05', t)) {   // lista de negócios, um toque destaca
+  if (vis('c05', t)) {   // faixas de tipos de negócio correndo; um toque destaca Tecnologia
     const lt = t - S.c05.start; entra('c05', lt, 'fade');
     palavras($('c05-t1'), lt, 0.2); palavras($('c05-t2'), lt, 0.45);
-    itens.forEach((d, i) => {
-      const col = i % 2, lin = Math.floor(i / 2);
-      const e = outCubic(prog(lt, 0.35 + i * 0.07, 0.75 + i * 0.07));
-      em(d, col ? 375 : 137, 320 + lin * 90 + (1 - e) * 30, 1); d.style.opacity = e;
-      const on = i === 1 ? inOut(prog(lt, 1.75, 1.95)) : 0;
-      d.style.background = on > 0.5 ? '#2f6bff' : '#fff'; d.style.color = on > 0.5 ? '#fff' : '#0b0d14';
-      d.style.transform += ` scale(${1 + Math.sin(Math.PI * prog(lt, 1.6, 1.9)) * (i === 1 ? -0.05 : 0) + on * (i === 1 ? 0.06 : 0)})`;
+    const TQ = 1.7;
+    linhas.forEach(({ row, tags, dir }, r) => {
+      let x = 0; tags.forEach((d) => { d.style.left = `${x}px`; x += d.offsetWidth + 12; });
+      const meio = x / 2;
+      const alvo = tags.find((d) => d.textContent === ALVO);
+      const base = alvo ? CX - (alvo.offsetLeft + alvo.offsetWidth / 2) - dir * 70 * TQ : -r * 90 - 100;
+      let off = base + dir * 70 * lt; if (!alvo) off = ((off % meio) - meio) % meio;
+      const e = outCubic(prog(lt, 0.3 + r * 0.08, 0.8 + r * 0.08));
+      row.style.transform = `translate(${off + (1 - e) * dir * -120}px, ${330 + r * 82}px)`; row.style.opacity = e;
+      if (alvo) {
+        const on = prog(lt, TQ, TQ + 0.12);
+        tags.forEach((d) => { if (d.textContent === ALVO) {
+          d.style.background = on ? '#2f6bff' : ''; d.style.color = on ? '#fff' : '';
+          d.style.transform = `scale(${1 - Math.sin(Math.PI * prog(lt, TQ - 0.15, TQ + 0.1)) * 0.08 + outBack(prog(lt, TQ, TQ + 0.35)) * 0.12})`;
+          d.style.boxShadow = on ? '0 16px 34px rgba(47,107,255,.45)' : ''; d.style.zIndex = 2;
+        } });
+      }
     });
-    const tq = prog(lt, 1.55, 2.0), toque = $('c05-toque');
-    em(toque, 375, 320, lerp(0.5, 1.6, tq)); toque.style.opacity = tq > 0 && tq < 1 ? 1 - tq : 0;
+    const tq = prog(lt, TQ - 0.15, TQ + 0.4), toque = $('c05-toque');
+    em(toque, CX, 330 + 2 * 82 + 28, lerp(0.5, 1.7, tq)); toque.style.opacity = tq > 0 && tq < 1 ? 1 - tq : 0;
   }
   if (vis('c06', t)) {   // leque de três celulares com anúncios
     const lt = t - S.c06.start; entra('c06', lt, 'fade');
