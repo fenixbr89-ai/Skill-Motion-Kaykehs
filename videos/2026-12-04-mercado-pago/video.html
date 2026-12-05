@@ -217,10 +217,9 @@
   <section class="cena" id="c12">
     <div class="fundo f-branco"></div>
     <div class="camera" id="c12-cam">
-      <img id="c12-oval" class="abs" src="assets/mp-oval.png" style="width:190px;filter:drop-shadow(0 18px 26px rgba(0,60,140,.25))">
-      <div id="c12-wbox" class="abs" style="width:300px;height:132px;overflow:hidden"><img src="assets/mp-wordmark.png" style="width:300px;display:block"></div>
-      <div class="titulo" id="c12-t1" style="top:560px;font-size:36px" data-palavras><span class="i">Seu dinheiro,</span></div>
-      <div class="titulo" id="c12-t2" style="top:600px;font-size:36px" data-palavras><span class="a">do seu jeito.</span></div>
+      <img id="c12-oval" class="abs" src="assets/mp-oval.png" style="width:230px;filter:drop-shadow(0 18px 26px rgba(0,60,140,.25))">
+      <div class="titulo" id="c12-t1" style="top:500px;font-size:40px" data-palavras><span class="i">Seu dinheiro,</span></div>
+      <div class="titulo" id="c12-t2" style="top:544px;font-size:40px" data-palavras><span class="a">do seu jeito.</span></div>
     </div>
     <div id="c12-bola" class="abs" style="width:100px;height:100px;border-radius:50%;background:var(--azul)"></div>
   </section>
@@ -615,11 +614,10 @@ function quadro(t) {
   if (vis('c12', t)) {
     const lt = t - S.c12.start;
     const pop = outBack(prog(lt, 0.0, 0.6)), rev = inOut(prog(lt, 0.3, 0.9));
-    em($('c12-oval'), CX, 330, lerp(0.7, 1, pop)); $('c12-oval').style.opacity = clamp(pop * 1.5);
-    const wb = $('c12-wbox'); em(wb, CX, 470, 1); wb.style.clipPath = `inset(0 ${(1 - rev) * 100}% 0 0)`;
-    palavras($('c12-t1'), lt, 0.7); palavras($('c12-t2'), lt, 0.9);
+    em($('c12-oval'), CX, 360 + Math.sin(lt * 1.3) * 4, lerp(0.7, 1, pop), `rotate(${(1 - pop) * -10}deg)`); $('c12-oval').style.opacity = clamp(pop * 1.5);
+    palavras($('c12-t1'), lt, 0.5); palavras($('c12-t2'), lt, 0.7);
     $('c12-cam').style.transform = `scale(${lerp(1.04, 1, lt / 2.7)})`;
-    em($('c12-bola'), CX, 330, lerp(0, 24, Math.pow(inOut(prog(lt, 2.0, 2.7)), 1.2)));
+    em($('c12-bola'), CX, 360, lerp(0, 24, Math.pow(inOut(prog(lt, 2.0, 2.7)), 1.2)));
   }
 
   // 13 — fundo azul; pergunta e convite
