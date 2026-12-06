@@ -5,7 +5,7 @@
   sem "transições, efeitos sonoros e narração". Preço R$ 80 no começo, no meio e no fim.
   01 0,0–2,5  hamburgueria já animando + "Seu vídeo em motion por R$ 80"
   02 1,9–5,3  câmera mergulha no celular: o vídeo pronto em tela cheia + selo R$ 80 / WhatsApp
-  03 4,7–10,3 chat: "você manda a ideia" → "a gente entrega pronto em 2 dias"
+  03 4,7–10,3 chat: "você manda a ideia" → "a gente entrega pronto no mesmo dia"
   04 9,7–15,0 CTA: "Quer o seu? Chama no WhatsApp" + R$ 80 + botão
 -->
 <html lang="pt-BR">
@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- 03: chat - você manda a ideia / a gente entrega em 2 dias -->
+  <!-- 03: chat - você manda a ideia / a gente entrega no mesmo dia -->
   <section class="cena" id="c03">
     <div class="fundo claro"></div>
     <div class="camera">
@@ -93,8 +93,8 @@
         <div data-palavras>a <span class="serif" style="font-size:66px">ideia,</span></div>
       </div>
       <div id="c03-tb" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
-        <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">a gente entrega</div>
-        <div data-palavras>pronto em <span class="serif" style="font-size:66px">2 dias.</span></div>
+        <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">a gente entrega pronto</div>
+        <div data-palavras>no <span class="serif" style="font-size:66px">mesmo dia.</span></div>
       </div>
       <div class="chat" id="c03-chat">
         <div style="position:absolute;left:0;right:0;top:0;height:66px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;padding:0 20px">
@@ -105,7 +105,7 @@
         </div>
         <div id="c03-msgs" style="position:absolute;left:0;right:0;top:66px;bottom:62px;overflow:hidden">
           <div id="c03-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--limao)">Quero um vídeo pra minha hamburgueria</div>
-          <div id="c03-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#f1f1ef;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">2 DIAS DEPOIS</div>
+          <div id="c03-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#f1f1ef;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">HOJE, ALGUMAS HORAS DEPOIS</div>
           <div id="c03-resp" class="bolha" style="left:16px;top:122px;width:226px;background:#f3f3f1;padding:8px 8px 12px">
             <div id="c03-thumb" style="position:relative;width:210px;height:136px;border-radius:14px;overflow:hidden;background:#111"></div>
             <div style="padding:9px 6px 0">Seu vídeo tá pronto ✅</div>
@@ -117,11 +117,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="#D4F55A"/></svg></div>
         </div>
       </div>
-      <div id="c03-selo" class="vidro" style="left:282px;top:612px;width:222px;height:84px;border-radius:22px;background:#0d0d0d;display:flex;align-items:center;gap:14px;padding:0 18px">
+      <div id="c03-selo" class="vidro" style="left:226px;top:662px;width:240px;height:84px;border-radius:22px;background:#0d0d0d;display:flex;align-items:center;gap:14px;padding:0 18px">
         <div style="width:48px;height:48px;border-radius:14px;background:var(--limao);display:flex;align-items:center;justify-content:center">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-        <div><div style="font:600 13px Inter;color:rgba(255,255,255,.6)">entregue em</div>
-          <div style="font:900 26px 'Inter Display';letter-spacing:-.03em">2 dias</div></div>
+        <div><div style="font:600 13px Inter;color:rgba(255,255,255,.6)">entregue</div>
+          <div style="font:900 24px 'Inter Display';letter-spacing:-.03em;white-space:nowrap">no mesmo dia</div></div>
       </div>
     </div>
   </section>
@@ -145,7 +145,7 @@
         <svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0a0a0a"/></svg>
         Chamar no WhatsApp
       </div>
-      <div id="c04-rodape" class="tit fino" style="top:676px;color:rgba(255,255,255,.55);font-size:18px;letter-spacing:0">vídeo pronto em 2 dias</div>
+      <div id="c04-rodape" class="tit fino" style="top:676px;color:rgba(255,255,255,.55);font-size:18px;letter-spacing:0">vídeo pronto no mesmo dia</div>
     </div>
   </section>
 
@@ -313,9 +313,9 @@ const RENDER = {
     const ent = inOut(prog(lt, 0, 0.6));
     el.style.transform = ent < 1 ? `translateY(${960 * (1 - ent)}px)` : 'none';
     el.style.filter = ent > 0 && ent < 1 ? `blur(${Math.sin(ent * Math.PI) * 6}px)` : 'none';
-    // câmera lenta; no fim aproxima do selo "2 dias" (que vira o fundo da cena 4)
+    // câmera lenta; no fim aproxima do selo "mesmo dia" (que vira o fundo da cena 4)
     const fim = inCubic(prog(lt, dur - 0.6, dur));
-    el.querySelector('.camera').style.transform = zoom(393, lerp(470, 654, prog(lt, 3, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
+    el.querySelector('.camera').style.transform = zoom(346, lerp(470, 704, prog(lt, 3, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
     // frase A até 2,8 s; frase B depois
     const ta = el.querySelector('#c03-ta'), tb = el.querySelector('#c03-tb');
     palavras(ta, lt, 0.35, 0.08);
@@ -336,7 +336,7 @@ const RENDER = {
     bEu.style.opacity = clamp(eu * 2);
     bEu.style.transformOrigin = '100% 100%';
     bEu.style.transform = `translateY(${(1 - eu) * 40}px) scale(${lerp(0.7, 1, eu)})`;
-    // 2 dias depois: divisor, resposta com o vídeo e selo
+    // mais tarde no mesmo dia: divisor, resposta com o vídeo e selo
     const dia = outCubic(prog(lt, 2.9, 3.4));
     const dv = el.querySelector('#c03-dia');
     dv.style.opacity = dia; dv.style.transform = `translateX(-50%) translateY(${(1 - dia) * 14}px)`;
@@ -351,7 +351,7 @@ const RENDER = {
     selo.style.transform = `translateY(${(1 - sl) * 50 + Math.sin(Math.max(0, lt - 4.5) * 2.2) * 3 * (1 - fim)}px) scale(${lerp(0.8, 1, sl)})`;
   },
   c04(el, lt, dur) {
-    // entrada conectada: o selo escuro "2 dias" cresce e vira o fundo
+    // entrada conectada: o selo escuro "mesmo dia" cresce e vira o fundo
     const e = inOut(prog(lt, 0, 0.6));
     if (e < 1) {
       const r = document.getElementById('c03-selo').getBoundingClientRect();
