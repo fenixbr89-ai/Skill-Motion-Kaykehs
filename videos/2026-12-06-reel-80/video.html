@@ -34,18 +34,8 @@
   .ad{position:absolute;left:0;top:0;width:368px;height:822px;background:radial-gradient(70% 40% at 50% 55%,#2a2a1c,#111 70%);overflow:hidden;color:#fff;font-family:"Inter Display",Inter,sans-serif}
   .ad .rot{position:absolute;left:34px;top:168px;font:700 13px Inter;letter-spacing:.24em;color:rgba(255,255,255,.55)}
   .ad .nome{position:absolute;left:30px;top:190px;font:900 62px/0.92 "Inter Display";letter-spacing:-.04em}
-  .ad .camadas{position:absolute;left:0;right:0;top:0;height:822px}
+  .ad .bola{position:absolute;left:50%;top:395px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(60% 60% at 40% 35%,#e6ff8a,#D4F55A 55%,#b8db3c);box-shadow:0 30px 70px rgba(212,245,90,.28)}
   .ad .cam{position:absolute;left:50%}
-  .ad .pao-top{width:236px;height:82px;margin-left:-118px;border-radius:118px 118px 18px 18px/82px 82px 18px 18px;
-    background:radial-gradient(60% 50% at 40% 30%,#ffbf62,#e48a2c 70%,#c56d1c)}
-  .ad .gergelim{position:absolute;width:9px;height:5px;border-radius:50%;background:#fff3d6}
-  .ad .alface{width:258px;height:20px;margin-left:-129px;background:var(--limao);
-    border-radius:10px;-webkit-mask:radial-gradient(10px 9px at 10px 100%,#0000 98%,#000) -10px 0/20px 100%}
-  .ad .queijo{width:248px;height:16px;margin-left:-124px;background:#ffc93c;border-radius:4px}
-  .ad .queijo::after{content:"";position:absolute;left:30px;top:12px;width:190px;height:22px;
-    background:linear-gradient(135deg,transparent 50%,#ffc93c 50%) 0 0/30px 22px,linear-gradient(225deg,transparent 50%,#ffc93c 50%) 0 0/30px 22px;opacity:.95}
-  .ad .carne{width:250px;height:46px;margin-left:-125px;border-radius:24px;background:linear-gradient(#6b3720,#4a2414)}
-  .ad .pao-base{width:236px;height:40px;margin-left:-118px;border-radius:10px 10px 30px 30px;background:linear-gradient(#f0a046,#c9701f)}
   .ad .cta-ad{position:absolute;left:34px;top:640px;height:46px;padding:0 24px;border-radius:24px;background:#fff;color:#111;
     font:800 17px Inter;white-space:nowrap;display:flex;align-items:center;letter-spacing:-.01em}
   .ad .barra{position:absolute;left:34px;right:34px;top:742px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
@@ -114,7 +104,7 @@
             <div style="font:500 12px Inter;color:#7a7a7a">online</div></div>
         </div>
         <div id="c03-msgs" style="position:absolute;left:0;right:0;top:66px;bottom:62px;overflow:hidden">
-          <div id="c03-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--limao)">Quero um vídeo pra minha hamburgueria 🍔</div>
+          <div id="c03-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--limao)">Quero um vídeo pra minha hamburgueria</div>
           <div id="c03-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#f1f1ef;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">2 DIAS DEPOIS</div>
           <div id="c03-resp" class="bolha" style="left:16px;top:122px;width:226px;background:#f3f3f1;padding:8px 8px 12px">
             <div id="c03-thumb" style="position:relative;width:210px;height:136px;border-radius:14px;overflow:hidden;background:#111"></div>
@@ -223,18 +213,10 @@ function saiPalavras(raiz, lt, t0, dur = 0.4) {   // saída suave para cima com 
 const AD_HTML = `
   <div class="rot">HAMBURGUERIA</div>
   <div class="nome"><span class="w1" style="display:inline-block">NOVO</span><br><span class="w2" style="display:inline-block">SABOR</span></div>
-  <div class="sombra-burg" style="top:586px"></div>
-  <div class="camadas">
-    <div class="cam pao-base"></div><div class="cam carne"></div><div class="cam queijo"></div>
-    <div class="cam alface"></div><div class="cam pao-top">${
-      [[60,22],[92,14],[128,10],[160,18],[196,26],[78,40],[112,34],[146,38],[180,44],[44,48]]
-        .map(([x, y]) => `<i class="gergelim" style="left:${x}px;top:${y}px;transform:rotate(${(x * 7) % 50 - 25}deg)"></i>`).join('')}</div>
-  </div>
+  <div class="sombra-burg" style="top:572px"></div>
+  <div class="bola"></div>
   <div class="cta-ad">Peça agora →</div>
   <div class="barra"><i></i></div>`;
-// altura de cada camada e a base empilhada (de baixo para cima)
-const CAMADAS = [['pao-base', 40], ['carne', 46], ['queijo', 16], ['alface', 20], ['pao-top', 82]];
-const BASE = 590;
 function criarAd(pai) {
   const d = document.createElement('div');
   d.className = 'ad';
@@ -243,20 +225,13 @@ function criarAd(pai) {
   return d;
 }
 // t = tempo global (o mesmo anúncio aparece em várias cenas e precisa bater na emenda)
-// abre = 0..1 separa as camadas (vista explodida)
+// abre = 0..1 a bola cresce (destaque do produto)
 function animarAd(ad, t, abre = 0) {
-  let y = BASE;
-  const bob = Math.sin(t * 2.6) * 4;
-  CAMADAS.forEach(([cls, h], i) => {
-    const el = ad.querySelector('.' + cls);
-    y -= h - (cls === 'queijo' || cls === 'alface' ? 6 : 0);
-    const cai = i === 0 ? 1 : spring(t + 0.25 - i * 0.16, 0.72, 10);   // camadas caindo no começo
-    const sep = (i - 2) * 28 * abre;
-    el.style.top = '0px';
-    el.style.zIndex = 10 - i;
-    el.style.transform = `translateY(${y - (1 - cai) * 320 - sep + bob * (0.4 + i * 0.15)}px)`;
-    el.style.opacity = clamp(cai * 3);
-  });
+  const bob = Math.sin(t * 2.6) * 5;
+  const entra = spring(t + 0.3, 0.72, 9);
+  const bola = ad.querySelector('.bola');
+  bola.style.opacity = clamp(entra * 3);
+  bola.style.transform = `translateY(${bob}px) scale(${lerp(0.4, 1, entra) * (1 + 0.1 * abre)})`;
   ad.querySelector('.sombra-burg').style.transform = `scale(${1 + abre * 0.25})`;
   const w1 = ad.querySelector('.w1'), w2 = ad.querySelector('.w2');
   [w1, w2].forEach((w, i) => {
@@ -283,7 +258,7 @@ document.getElementById('c03-thumb').insertAdjacentHTML('beforeend',
   `<div style="position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#0a0a0a"/></svg></div>
    <div style="position:absolute;right:8px;bottom:6px;font:700 11px Inter;color:#fff">0:15</div>`);
 const CEL_Y = 750;          // centro do celular na cena 1
-const MSG = 'Quero um vídeo pra minha hamburgueria 🍔';
+const MSG = 'Quero um vídeo pra minha hamburgueria';
 
 // ---------- cenas ----------
 let telaRect = null;        // retângulo da tela do celular (cena 1) para a emenda com a cena 2
@@ -320,7 +295,7 @@ const RENDER = {
       const ins = [lerp(r.top, 0, e), lerp(540 - r.right, 0, e), lerp(960 - r.bottom, 0, e), lerp(r.left, 0, e)];
       el.style.clipPath = `inset(${ins.map((v) => v.toFixed(2) + 'px').join(' ')} round ${lerp(36, 0, e)}px)`;
     } else el.style.clipPath = 'none';
-    // o vídeo "tocando": camadas abrem e fecham
+    // o vídeo "tocando": a bola cresce e volta
     const abre = inOutSine(prog(lt, 0.7, 1.4)) - inOutSine(prog(lt, 2.0, 2.7));
     animarAd(adFull, T0 + lt, abre);
     adFull.querySelector('.cta-ad').style.opacity = 1 - inOut(prog(lt, 0.3, 0.7));
