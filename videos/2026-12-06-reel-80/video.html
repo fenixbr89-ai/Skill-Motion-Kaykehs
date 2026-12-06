@@ -1,12 +1,12 @@
 <!doctype html>
 <!--
   Reel de anúncio "Seu vídeo em motion por R$ 80" (15 s, 1080x1920, 30 fps).
-  Recorte do reel_50_v13 (34 s): sem abertura de celular com play, sem os 4 passos,
-  sem "transições, efeitos sonoros e narração". Preço R$ 80 no começo, no meio e no fim.
-  01 0,0–2,5  hamburgueria já animando + "Seu vídeo em motion por R$ 80"
-  02 1,9–5,3  câmera mergulha no celular: o vídeo pronto em tela cheia + selo R$ 80 / WhatsApp
-  03 4,7–10,3 chat: "você manda a ideia" → "a gente entrega pronto no mesmo dia"
-  04 9,7–15,0 CTA: "Quer o seu? Chama no WhatsApp" + R$ 80 + botão
+  O exemplo de vídeo pronto é um trecho do vídeo Spotify Wrapped do Kayke (0,0–5,4 s do original, o começo),
+  extraído em assets/trecho/ e desenhado quadro a quadro num canvas.
+  01 0,0–5,3  celular já tocando o trecho + "Seu vídeo em motion por R$ 80";
+              depois o mesmo celular sobe e cresce: "o seu vídeo pronto" + cards de preço/CTA
+  02 4,7–10,3 chat: "você manda a ideia" → "a gente entrega pronto no mesmo dia"
+  03 9,7–15,0 CTA: ícone 3D, "Quer o seu?", card R$ 80, botão "Chamar no WhatsApp"
 -->
 <html lang="pt-BR">
 <head>
@@ -18,9 +18,10 @@
   html,body{width:540px;height:960px;overflow:hidden;background:#000}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   #palco{position:absolute;inset:0;overflow:hidden}
+  #pre{position:absolute;width:0;height:0;overflow:hidden}
   .cena{position:absolute;inset:0;display:none;overflow:hidden}
   .fundo{position:absolute;inset:0}
-  .fundo.escuro{background:radial-gradient(55% 38% at 50% 62%, rgba(212,245,90,.22), rgba(212,245,90,0) 70%),var(--escuro)}
+  .fundo.escuro{background:radial-gradient(55% 38% at 50% 62%, rgba(212,245,90,.2), rgba(212,245,90,0) 70%),var(--escuro)}
   .fundo.claro{background:radial-gradient(45% 30% at 22% 18%, rgba(212,245,90,.55), rgba(212,245,90,0) 70%),
     radial-gradient(60% 40% at 50% 60%, #ffffff, rgba(255,255,255,0) 70%),var(--claro)}
   .camera{position:absolute;inset:0;transform-origin:0 0}
@@ -29,95 +30,100 @@
   .tit{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.02}
   .tit .p{display:inline-block;white-space:pre}
   .fino{font-weight:500;letter-spacing:-.01em}
-
-  /* anúncio da hamburgueria (368x822 = tela do celular) */
-  .ad{position:absolute;left:0;top:0;width:368px;height:822px;background:radial-gradient(70% 40% at 50% 55%,#2a2a1c,#111 70%);overflow:hidden;color:#fff;font-family:"Inter Display",Inter,sans-serif}
-  .ad .rot{position:absolute;left:34px;top:168px;font:700 13px Inter;letter-spacing:.24em;color:rgba(255,255,255,.55)}
-  .ad .nome{position:absolute;left:30px;top:190px;font:900 62px/0.92 "Inter Display";letter-spacing:-.04em}
-  .ad .bola{position:absolute;left:50%;top:395px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(60% 60% at 40% 35%,#e6ff8a,#D4F55A 55%,#b8db3c);box-shadow:0 30px 70px rgba(212,245,90,.28)}
-  .ad .cam{position:absolute;left:50%}
-  .ad .cta-ad{position:absolute;left:34px;top:640px;height:46px;padding:0 24px;border-radius:24px;background:#fff;color:#111;
-    font:800 17px Inter;white-space:nowrap;display:flex;align-items:center;letter-spacing:-.01em}
-  .ad .barra{position:absolute;left:34px;right:34px;top:742px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
-  .ad .barra i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#fff}
-  .ad .sombra-burg{position:absolute;left:50%;width:250px;height:30px;margin-left:-125px;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(212,245,90,.35),rgba(212,245,90,0))}
-
-  .vidro{position:absolute;border-radius:24px;background:rgba(18,18,18,.78);border:1px solid rgba(255,255,255,.12);
-    box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(14px);color:#fff}
+  .vidro{position:absolute;border-radius:24px;background:rgba(22,22,22,.82);border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);color:#fff;font-family:Inter,sans-serif}
   .chat{position:absolute;left:46px;width:448px;top:300px;height:440px;border-radius:30px;background:#fff;
     box-shadow:0 30px 70px rgba(0,0,0,.14);overflow:hidden;font-family:Inter,sans-serif;color:#111}
   .bolha{position:absolute;border-radius:20px;padding:12px 16px;font:600 17px/1.3 Inter;letter-spacing:-.01em}
-  .botao-cta{position:absolute;left:62px;right:62px;height:78px;border-radius:40px;background:var(--limao);color:#0a0a0a;
+  .botao-cta{position:absolute;left:58px;right:58px;height:80px;border-radius:40px;background:var(--limao);color:#0a0a0a;
     display:flex;align-items:center;justify-content:center;gap:12px;font:800 26px Inter;letter-spacing:-.02em;
-    box-shadow:0 18px 50px rgba(212,245,90,.25)}
+    box-shadow:0 18px 50px rgba(212,245,90,.28)}
+  .icone3d{position:absolute;border-radius:30%;background:linear-gradient(160deg,#ecff9c,#D4F55A 45%,#a9cc2e);
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 14px rgba(0,0,0,.12),0 26px 60px rgba(212,245,90,.35);
+    display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
+<div id="pre"></div>
+<script>
+  // quadros do trecho: <img> no DOM para segurar o evento load até carregarem
+  const NQ = 162;
+  document.getElementById('pre').innerHTML =
+    Array.from({ length: NQ }, (_, i) => `<img src="assets/trecho/f${String(i + 1).padStart(3, '0')}.jpg">`).join('');
+</script>
 <div id="palco">
 
-  <!-- 01: hamburgueria já animando + gancho -->
+  <!-- 01: celular tocando o trecho + gancho; depois o vídeo pronto -->
   <section class="cena" id="c01">
     <div class="fundo escuro"></div>
     <div class="camera">
-      <div class="tit" style="top:122px;color:#fff;font-size:46px">
-        <div data-palavras>Seu vídeo em <span class="serif lim" style="font-size:60px">motion</span></div>
+      <div id="c01-ga">
+        <div class="tit" style="top:122px;color:#fff;font-size:46px">
+          <div data-palavras>Seu vídeo em <span class="serif lim" style="font-size:60px">motion</span></div>
+        </div>
+        <div class="tit" style="top:186px;color:#fff;line-height:1">
+          <span id="c01-por" class="fino" style="display:inline-block;font-size:34px;opacity:.8;margin-right:10px">por</span><span id="c01-preco" class="lim" style="display:inline-block;font-size:124px;font-weight:900;letter-spacing:-.05em;transform-origin:50% 60%"><span style="font-size:56px;letter-spacing:-.02em">R$ </span>80</span>
+        </div>
       </div>
-      <div class="tit" style="top:186px;color:#fff;line-height:1">
-        <span id="c01-por" class="fino" style="display:inline-block;font-size:34px;opacity:.8;margin-right:10px">por</span><span id="c01-preco" class="lim" style="display:inline-block;font-size:124px;font-weight:900;letter-spacing:-.05em;transform-origin:50% 60%"><span style="font-size:56px;letter-spacing:-.02em">R$ </span>80</span>
+      <div id="c01-gb" class="tit" style="top:130px;color:#fff;font-size:48px">
+        <div class="fino" data-palavras style="font-size:28px;opacity:.7;margin-bottom:4px">olha como fica</div>
+        <div data-palavras>o seu vídeo <span class="serif lim" style="font-size:62px">pronto.</span></div>
       </div>
       <div id="c01-cel" style="position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px"></div>
-    </div>
-  </section>
-
-  <!-- 02: o vídeo pronto em tela cheia -->
-  <section class="cena" id="c02">
-    <div class="fundo" style="background:#111"></div>
-    <div id="c02-ad" style="position:absolute;left:0;top:0;width:368px;height:822px;transform-origin:0 0"></div>
-    <div id="c02-preco" class="vidro" style="left:70px;right:70px;top:678px;height:78px;display:flex;align-items:center;gap:14px;padding:0 14px 0 22px">
-      <div style="font:900 38px 'Inter Display';letter-spacing:-.04em;color:var(--limao)"><span style="font-size:20px;vertical-align:10px">R$ </span>80</div>
-      <div style="width:1px;height:34px;background:rgba(255,255,255,.18)"></div>
-      <div style="flex:1;font:700 17px/1.15 Inter;letter-spacing:-.01em">Chama no<br>WhatsApp</div>
-      <div style="width:50px;height:50px;border-radius:50%;background:var(--limao);display:flex;align-items:center;justify-content:center">
-        <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0a0a0a"/></svg>
+      <div id="c01-ok" class="vidro" style="left:30px;top:300px;height:58px;padding:0 18px 0 10px;display:flex;align-items:center;gap:10px;border-radius:29px;white-space:nowrap">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--limao);display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="font:700 16px Inter;letter-spacing:-.01em">Pronto pra postar</div>
+      </div>
+      <div id="c01-preco2" class="vidro" style="left:70px;right:70px;top:674px;height:72px;display:flex;align-items:center;gap:14px;padding:0 14px 0 22px">
+        <div style="font:900 40px 'Inter Display';letter-spacing:-.04em;color:var(--limao);white-space:nowrap"><span style="font-size:20px;vertical-align:12px">R$ </span>80</div>
+        <div style="width:1px;height:34px;background:rgba(255,255,255,.18)"></div>
+        <div style="flex:1;font:700 17px/1.15 Inter;letter-spacing:-.01em">Chama no<br>WhatsApp</div>
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--limao);display:flex;align-items:center;justify-content:center">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0a0a0a"/></svg>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 03: chat - você manda a ideia / a gente entrega no mesmo dia -->
-  <section class="cena" id="c03">
+  <!-- 02: chat - você manda a ideia / a gente entrega no mesmo dia -->
+  <section class="cena" id="c02">
     <div class="fundo claro"></div>
     <div class="camera">
-      <div id="c03-ta" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
+      <div id="c02-ta" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
         <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">Você manda</div>
         <div data-palavras>a <span class="serif" style="font-size:66px">ideia,</span></div>
       </div>
-      <div id="c03-tb" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
+      <div id="c02-tb" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
         <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">a gente entrega pronto</div>
         <div data-palavras>no <span class="serif" style="font-size:66px">mesmo dia.</span></div>
       </div>
-      <div class="chat" id="c03-chat">
+      <div class="chat" id="c02-chat">
         <div style="position:absolute;left:0;right:0;top:0;height:66px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;padding:0 20px">
           <div style="width:38px;height:38px;border-radius:50%;background:#0a0a0a;display:flex;align-items:center;justify-content:center">
             <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#D4F55A"/></svg></div>
           <div><div style="font:800 16px Inter;letter-spacing:-.01em">Vídeo em motion</div>
             <div style="font:500 12px Inter;color:#7a7a7a">online</div></div>
         </div>
-        <div id="c03-msgs" style="position:absolute;left:0;right:0;top:66px;bottom:62px;overflow:hidden">
-          <div id="c03-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--limao)">Quero um vídeo pra minha hamburgueria</div>
-          <div id="c03-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#f1f1ef;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">HOJE, ALGUMAS HORAS DEPOIS</div>
-          <div id="c03-resp" class="bolha" style="left:16px;top:122px;width:226px;background:#f3f3f1;padding:8px 8px 12px">
-            <div id="c03-thumb" style="position:relative;width:210px;height:136px;border-radius:14px;overflow:hidden;background:#111"></div>
+        <div style="position:absolute;left:0;right:0;top:66px;bottom:62px;overflow:hidden">
+          <div id="c02-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--limao)">Quero um vídeo pro meu negócio</div>
+          <div id="c02-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#f1f1ef;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">HOJE, ALGUMAS HORAS DEPOIS</div>
+          <div id="c02-resp" class="bolha" style="left:16px;top:122px;width:226px;background:#f3f3f1;padding:8px 8px 12px">
+            <div style="position:relative;width:210px;height:136px;border-radius:14px;overflow:hidden;background:#111">
+              <img src="assets/trecho/capa.jpg" style="position:absolute;left:0;top:-118px;width:210px;height:373px;object-fit:cover">
+              <div style="position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#0a0a0a"/></svg></div>
+              <div style="position:absolute;right:8px;bottom:6px;font:700 11px Inter;color:#fff">0:15</div>
+            </div>
             <div style="padding:9px 6px 0">Seu vídeo tá pronto ✅</div>
           </div>
         </div>
         <div style="position:absolute;left:14px;right:14px;bottom:12px;height:42px;border-radius:21px;background:#f3f3f1;display:flex;align-items:center;padding:0 6px 0 16px">
-          <div id="c03-digita" style="flex:1;font:500 14px Inter;color:#333;white-space:nowrap;overflow:hidden"></div>
+          <div id="c02-digita" style="flex:1;font:500 14px Inter;color:#333;white-space:nowrap;overflow:hidden"></div>
           <div style="width:32px;height:32px;border-radius:50%;background:#0a0a0a;display:flex;align-items:center;justify-content:center">
             <svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="#D4F55A"/></svg></div>
         </div>
       </div>
-      <div id="c03-selo" class="vidro" style="left:226px;top:662px;width:240px;height:84px;border-radius:22px;background:#0d0d0d;display:flex;align-items:center;gap:14px;padding:0 18px">
+      <div id="c02-selo" class="vidro" style="left:226px;top:662px;width:240px;height:84px;border-radius:22px;background:#0d0d0d;display:flex;align-items:center;gap:14px;padding:0 18px">
         <div style="width:48px;height:48px;border-radius:14px;background:var(--limao);display:flex;align-items:center;justify-content:center">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
         <div><div style="font:600 13px Inter;color:rgba(255,255,255,.6)">entregue</div>
@@ -126,26 +132,32 @@
     </div>
   </section>
 
-  <!-- 04: CTA -->
-  <section class="cena" id="c04">
+  <!-- 03: CTA -->
+  <section class="cena" id="c03">
     <div class="fundo" style="background:#0d0d0d"></div>
-    <div class="fundo escuro" id="c04-brilho" style="background:radial-gradient(55% 34% at 50% 48%, rgba(212,245,90,.24), rgba(212,245,90,0) 70%)"></div>
+    <div class="fundo" id="c03-brilho" style="background:radial-gradient(55% 30% at 50% 30%, rgba(212,245,90,.22), rgba(212,245,90,0) 70%)"></div>
+    <!-- ícones grandes desfocados nos cantos (profundidade) -->
+    <div id="c03-d1" class="icone3d" style="left:-70px;top:70px;width:170px;height:170px;filter:blur(16px);opacity:.35"></div>
+    <div id="c03-d2" class="icone3d" style="right:-80px;top:760px;width:200px;height:200px;filter:blur(18px);opacity:.3"></div>
     <div class="camera">
-      <div class="tit" style="top:150px;color:#fff;font-size:62px">
-        <div data-palavras>Quer o <span class="serif lim" style="font-size:80px">seu?</span></div>
+      <div id="c03-icone" class="icone3d" style="left:212px;top:120px;width:116px;height:116px">
+        <svg width="60" height="60" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0a0a0a"/></svg>
       </div>
-      <div class="tit" style="top:236px;color:#fff;font-size:34px">
-        <div data-palavras><span class="fino" style="opacity:.75">Chama no</span> <span class="serif lim" style="font-size:44px">WhatsApp</span></div>
+      <div class="tit" style="top:262px;color:#fff;font-size:64px">
+        <div data-palavras>Quer o <span class="serif lim" style="font-size:82px">seu?</span></div>
       </div>
-      <div class="tit" style="top:330px;color:#fff">
-        <div id="c04-por" class="fino" style="font-size:24px;opacity:.6">por apenas</div>
-        <div id="c04-preco" class="lim" style="font-size:150px;font-weight:900;letter-spacing:-.055em;line-height:1"><span style="font-size:64px;vertical-align:58px;letter-spacing:-.02em">R$ </span>80</div>
+      <div class="tit" style="top:346px;color:#fff;font-size:30px">
+        <div data-palavras><span class="fino" style="opacity:.75">Chama no</span> <span class="serif lim" style="font-size:40px">WhatsApp.</span></div>
       </div>
-      <div id="c04-botao" class="botao-cta" style="top:576px">
+      <div id="c03-card" class="vidro" style="left:58px;right:58px;top:430px;height:116px;border-radius:28px;display:flex;align-items:center;padding:0 26px;gap:20px">
+        <div style="font:900 64px 'Inter Display';letter-spacing:-.05em;color:var(--limao);white-space:nowrap;line-height:1"><span style="font-size:28px;vertical-align:26px;letter-spacing:-.02em">R$ </span>80</div>
+        <div style="width:1px;height:58px;background:rgba(255,255,255,.16)"></div>
+        <div style="font:700 17px/1.3 Inter;letter-spacing:-.01em">Vídeo em motion<br><span style="font-weight:500;color:rgba(255,255,255,.6)">pronto no mesmo dia</span></div>
+      </div>
+      <div id="c03-botao" class="botao-cta" style="top:580px">
         <svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0a0a0a"/></svg>
         Chamar no WhatsApp
       </div>
-      <div id="c04-rodape" class="tit fino" style="top:676px;color:rgba(255,255,255,.55);font-size:18px;letter-spacing:0">vídeo pronto no mesmo dia</div>
     </div>
   </section>
 
@@ -170,19 +182,17 @@ const zoom = (px, py, s) => `translate(${px}px,${py}px) scale(${s}) translate(${
 
 // ---------- linha do tempo ----------
 const TL = [
-  { id: 'c01', start: 0.0, end: 2.5 },
-  { id: 'c02', start: 1.9, end: 5.3 },
-  { id: 'c03', start: 4.7, end: 10.3 },
-  { id: 'c04', start: 9.7, end: 15.0 },
+  { id: 'c01', start: 0.0, end: 5.3 },
+  { id: 'c02', start: 4.7, end: 10.3 },
+  { id: 'c03', start: 9.7, end: 15.0 },
 ];
 window.VIDEO = { duration: 15.0, width: 540, height: 960 };
-// keyframes para aprovação (o chat tem duas falas)
-window.SCENES = [
-  { id: 'c01', start: 0, end: 2.5, key: 1.35 },
-  { id: 'c02', start: 1.9, end: 5.3, key: 3.2 },
-  { id: 'c03', start: 4.7, end: 10.3, key: 6.9 },
-  { id: 'c03', start: 4.7, end: 10.3, key: 9.2 },
-  { id: 'c04', start: 9.7, end: 15, key: 13.0 },
+window.SCENES = [                       // keyframes para aprovação
+  { id: 'c01', start: 0, end: 5.3, key: 1.35 },
+  { id: 'c01', start: 0, end: 5.3, key: 3.9 },
+  { id: 'c02', start: 4.7, end: 10.3, key: 6.9 },
+  { id: 'c02', start: 4.7, end: 10.3, key: 9.2 },
+  { id: 'c03', start: 9.7, end: 15, key: 13.0 },
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -202,179 +212,133 @@ function palavras(raiz, lt, t0, passo = 0.06, dur = 0.55) {
     p.style.transform = `translateY(${(1 - x) * 24}px)`;
   });
 }
-function saiPalavras(raiz, lt, t0, dur = 0.4) {   // saída suave para cima com desfoque
+function sai(raiz, lt, t0, dur = 0.4) {   // saída suave para cima com desfoque
   const x = inOut(prog(lt, t0, t0 + dur));
   raiz.style.opacity = 1 - x;
   raiz.style.filter = x > 0 ? `blur(${x * 8}px)` : 'none';
   raiz.style.transform = `translateY(${-18 * x}px)`;
 }
-
-// ---------- anúncio da hamburgueria ----------
-const AD_HTML = `
-  <div class="rot">HAMBURGUERIA</div>
-  <div class="nome"><span class="w1" style="display:inline-block">NOVO</span><br><span class="w2" style="display:inline-block">SABOR</span></div>
-  <div class="sombra-burg" style="top:572px"></div>
-  <div class="bola"></div>
-  <div class="cta-ad">Peça agora →</div>
-  <div class="barra"><i></i></div>`;
-function criarAd(pai) {
-  const d = document.createElement('div');
-  d.className = 'ad';
-  d.innerHTML = AD_HTML;
-  pai.appendChild(d);
-  return d;
-}
-// t = tempo global (o mesmo anúncio aparece em várias cenas e precisa bater na emenda)
-// abre = 0..1 a bola cresce (destaque do produto)
-function animarAd(ad, t, abre = 0) {
-  const bob = Math.sin(t * 2.6) * 5;
-  const entra = spring(t + 0.3, 0.72, 9);
-  const bola = ad.querySelector('.bola');
-  bola.style.opacity = clamp(entra * 3);
-  bola.style.transform = `translateY(${bob}px) scale(${lerp(0.4, 1, entra) * (1 + 0.1 * abre)})`;
-  ad.querySelector('.sombra-burg').style.transform = `scale(${1 + abre * 0.25})`;
-  const w1 = ad.querySelector('.w1'), w2 = ad.querySelector('.w2');
-  [w1, w2].forEach((w, i) => {
-    const x = outExpo(prog(t, -0.2 + i * 0.12, 0.4 + i * 0.12));
-    w.style.opacity = x; w.style.transform = `translateY(${(1 - x) * 20}px)`;
-  });
-  const b = spring(t - 0.6, 0.75, 9);
-  const pulso = 1 + 0.025 * Math.sin(Math.max(0, t - 1.2) * 4.2);
-  ad.querySelector('.cta-ad').style.transform = `scale(${lerp(0.6, 1, b) * pulso})`;
-  ad.querySelector('.cta-ad').style.opacity = clamp(b * 2);
-  ad.querySelector('.barra i').style.width = `${clamp(t / 5.3) * 100}%`;
+function pop(el, lt, t0, { y = 40, s0 = 0.85, bal = 0 } = {}) {   // card saltando com mola, depois balanço leve
+  const p = spring(lt - t0, 0.8, 9);
+  const b = bal ? Math.sin(Math.max(0, lt - t0 - 0.6) * 2.1) * bal * prog(lt, t0 + 0.6, t0 + 1.1) : 0;
+  el.style.opacity = clamp(p * 1.6);
+  el.style.transform = `translateY(${(1 - p) * y + b}px) scale(${lerp(s0, 1, p)})`;
 }
 
-// ---------- montagem ----------
-const cel = criarCelular(document.getElementById('c01-cel'), { escala: 0.68 });
-cel.tela.style.background = '#111';
-const adCel = criarAd(cel.tela);
-const adFull = criarAd(document.getElementById('c02-ad'));
-const adThumb = criarAd(document.getElementById('c03-thumb'));
-adThumb.style.transform = 'translate(45px,-53px) scale(0.33)';
-adThumb.style.transformOrigin = '0 0';
-adThumb.insertAdjacentHTML('beforeend', '');
-document.getElementById('c03-thumb').insertAdjacentHTML('beforeend',
-  `<div style="position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#0a0a0a"/></svg></div>
-   <div style="position:absolute;right:8px;bottom:6px;font:700 11px Inter;color:#fff">0:15</div>`);
-const CEL_Y = 750;          // centro do celular na cena 1
-const MSG = 'Quero um vídeo pra minha hamburgueria';
+// ---------- trecho do vídeo no celular ----------
+const QUADROS = [...document.querySelectorAll('#pre img')];
+const cel = criarCelular(document.getElementById('c01-cel'), { escala: 1 });
+const tela = document.createElement('canvas');
+tela.width = 736; tela.height = 1644;           // 368x822 em 2x
+tela.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+cel.tela.appendChild(tela);
+const ctx = tela.getContext('2d');
+function desenhaTrecho(t) {                      // t em segundos dentro do trecho (cover, centralizado)
+  const img = QUADROS[clamp(Math.floor(t * 30), 0, NQ - 1)];
+  const sw = img.naturalWidth, sh = img.naturalHeight;
+  // fundo: o mesmo quadro ampliado e desfocado; frente: o quadro inteiro na largura da tela
+  const kc = Math.max(tela.width / sw, tela.height / sh) * 1.1;
+  ctx.filter = 'blur(28px) brightness(.7)';
+  ctx.drawImage(img, (tela.width - sw * kc) / 2, (tela.height - sh * kc) / 2, sw * kc, sh * kc);
+  ctx.filter = 'none';
+  const k = tela.width / sw, h = sh * k;
+  ctx.drawImage(img, 0, (tela.height - h) / 2, tela.width, h);
+}
+cel.el.querySelector('.status').style.color = '#fff';
+cel.el.querySelector('.home').style.background = 'rgba(255,255,255,.8)';
+const MSG = 'Quero um vídeo pro meu negócio';
 
 // ---------- cenas ----------
-let telaRect = null;        // retângulo da tela do celular (cena 1) para a emenda com a cena 2
 const RENDER = {
   c01(el, lt, dur) {
-    // câmera: zoom lento e, no fim, mergulho na tela do celular (vira a cena 2)
-    const mer = inCubic(prog(lt, 1.75, dur));
-    const s = (1 + 0.05 * lt / dur) * lerp(1, 2.3, mer);
-    el.querySelector('.camera').style.transform = zoom(270, lerp(560, CEL_Y - 20, prog(lt, 1.4, dur)), s);
-    palavras(el.querySelector('.tit'), lt, -0.15, 0.07, 0.45);
-    const pr = spring(lt - 0.25, 0.78, 10), po = outExpo(prog(lt, 0.1, 0.5));
+    // fase A (0–2,3): gancho. Fase B (2,3–5,3): o mesmo celular sobe e cresce, cards de preço e CTA
+    const b = inOut(prog(lt, 2.1, 3.0));
+    el.querySelector('.camera').style.transform = zoom(270, 520, 1 + 0.04 * lt / dur);
+    const ga = el.querySelector('#c01-ga');
+    palavras(ga, lt, -0.15, 0.07, 0.45);
+    sai(ga, lt, 2.0);
+    const pr = spring(lt - 0.25, 0.78, 10);
     const preco = el.querySelector('#c01-preco');
     preco.style.opacity = clamp(pr * 2);
     preco.style.transform = `scale(${lerp(0.7, 1, pr)})`;
     preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    el.querySelector('#c01-por').style.opacity = 0.8 * po;
-    // celular reto, subindo com mola leve desde o quadro 0
+    el.querySelector('#c01-por').style.opacity = 0.8 * outExpo(prog(lt, 0.1, 0.5));
+    palavras(el.querySelector('#c01-gb'), lt, 2.45, 0.07);
+    // celular reto: sobe com mola desde o quadro 0; na fase B sobe e cresce
     const sobe = spring(lt + 0.35, 0.85, 7);
-    cel.pose({ y: CEL_Y - 480 + (1 - sobe) * 160, rx: 0, ry: 0, rz: 0 });
-    animarAd(adCel, lt);
-    telaRect = cel.tela.getBoundingClientRect();
+    cel.pose({ y: lerp(750, 565, b) - 480 + (1 - sobe) * 160, rx: 0, ry: 0, rz: 0, s: lerp(0.68, 0.72, b) });
+    desenhaTrecho(lt);
+    pop(el.querySelector('#c01-ok'), lt, 3.0, { y: 30, bal: 3 });
+    pop(el.querySelector('#c01-preco2'), lt, 3.35, { y: 50, bal: 3 });
+    // saída: chicote para cima (a cena 2 vem junto, mesma curva)
+    const s = inOut(prog(lt, dur - 0.6, dur));
+    el.style.transform = `translateY(${-960 * s}px)`;
+    el.style.filter = s > 0 && s < 1 ? `blur(${Math.sin(s * Math.PI) * 6}px)` : 'none';
   },
   c02(el, lt, dur) {
-    const T0 = 1.9;
-    // entrada conectada: a tela do celular cresce até a tela cheia
-    const e = inOut(prog(lt, 0, 0.6));
-        const r = telaRect || { left: 0, top: 0, width: 540, height: 960 };
-    const s0 = r.width / 368;
-    const s = lerp(s0, 1.3, e) * (1 + 0.04 * prog(lt, 0.6, dur));
-    const cx = lerp(r.left + r.width / 2, 270, e), cy = lerp(r.top + r.height / 2, 455, e);
-    const ad = document.getElementById('c02-ad');
-    ad.style.transform = `translate(${cx - 184 * s}px,${cy - 411 * s}px) scale(${s})`;
-    if (e < 1) {
-      const ins = [lerp(r.top, 0, e), lerp(540 - r.right, 0, e), lerp(960 - r.bottom, 0, e), lerp(r.left, 0, e)];
-      el.style.clipPath = `inset(${ins.map((v) => v.toFixed(2) + 'px').join(' ')} round ${lerp(36, 0, e)}px)`;
-    } else el.style.clipPath = 'none';
-    // o vídeo "tocando": a bola cresce e volta
-    const abre = inOutSine(prog(lt, 0.7, 1.4)) - inOutSine(prog(lt, 2.0, 2.7));
-    animarAd(adFull, T0 + lt, abre);
-    adFull.querySelector('.cta-ad').style.opacity = 1 - inOut(prog(lt, 0.3, 0.7));
-    // selo de preço + CTA no meio do vídeo
-    const p = spring(lt - 0.75, 0.8, 8.5);
-    const selo = el.querySelector('#c02-preco');
-    selo.style.opacity = clamp(p * 1.6);
-    selo.style.transform = `translateY(${(1 - p) * 50 + Math.sin(Math.max(0, lt - 1.4) * 2) * 3}px) scale(${lerp(0.85, 1, p)})`;
-    // saída: chicote para cima (a cena 3 vem junto, mesma curva)
-    const sai = inOut(prog(lt, dur - 0.6, dur));
-    el.style.transform = `translateY(${-960 * sai}px)`;
-    el.style.filter = sai > 0 && sai < 1 ? `blur(${Math.sin(sai * Math.PI) * 6}px)` : 'none';
-  },
-  c03(el, lt, dur) {
     const ent = inOut(prog(lt, 0, 0.6));
     el.style.transform = ent < 1 ? `translateY(${960 * (1 - ent)}px)` : 'none';
     el.style.filter = ent > 0 && ent < 1 ? `blur(${Math.sin(ent * Math.PI) * 6}px)` : 'none';
-    // câmera lenta; no fim aproxima do selo "mesmo dia" (que vira o fundo da cena 4)
+    // câmera lenta; no fim aproxima do selo (que vira o fundo da cena 3)
     const fim = inCubic(prog(lt, dur - 0.6, dur));
     el.querySelector('.camera').style.transform = zoom(346, lerp(470, 704, prog(lt, 3, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
-    // frase A até 2,8 s; frase B depois
-    const ta = el.querySelector('#c03-ta'), tb = el.querySelector('#c03-tb');
+    const ta = el.querySelector('#c02-ta'), tb = el.querySelector('#c02-tb');
     palavras(ta, lt, 0.35, 0.08);
-    saiPalavras(ta, lt, 2.6);
+    sai(ta, lt, 2.6);
     palavras(tb, lt, 2.85, 0.08);
-    // chat sobe com mola
     const c = spring(lt - 0.15, 0.85, 7.5);
-    const chat = el.querySelector('#c03-chat');
+    const chat = el.querySelector('#c02-chat');
     chat.style.transform = `translateY(${(1 - c) * 120}px)`;
     chat.style.opacity = clamp(c * 1.5);
-    // digitando a mensagem e enviando
-    const n = Math.round(MSG.length * prog(lt, 0.7, 1.7));
+    const n = Math.round(MSG.length * prog(lt, 0.7, 1.6));
     const enviou = lt > 1.85;
-    el.querySelector('#c03-digita').textContent = enviou ? 'Mensagem' : MSG.slice(0, n) + (lt > 0.6 ? '|' : '');
-    el.querySelector('#c03-digita').style.color = enviou ? '#aaa' : '#333';
+    const dg = el.querySelector('#c02-digita');
+    dg.textContent = enviou ? 'Mensagem' : MSG.slice(0, n) + (lt > 0.6 ? '|' : '');
+    dg.style.color = enviou ? '#aaa' : '#333';
     const eu = spring(lt - 1.85, 0.8, 10);
-    const bEu = el.querySelector('#c03-eu');
+    const bEu = el.querySelector('#c02-eu');
     bEu.style.opacity = clamp(eu * 2);
     bEu.style.transformOrigin = '100% 100%';
     bEu.style.transform = `translateY(${(1 - eu) * 40}px) scale(${lerp(0.7, 1, eu)})`;
-    // mais tarde no mesmo dia: divisor, resposta com o vídeo e selo
     const dia = outCubic(prog(lt, 2.9, 3.4));
-    const dv = el.querySelector('#c03-dia');
+    const dv = el.querySelector('#c02-dia');
     dv.style.opacity = dia; dv.style.transform = `translateX(-50%) translateY(${(1 - dia) * 14}px)`;
     const rp = spring(lt - 3.3, 0.8, 9);
-    const br = el.querySelector('#c03-resp');
+    const br = el.querySelector('#c02-resp');
     br.style.opacity = clamp(rp * 2); br.style.transformOrigin = '0 100%';
     br.style.transform = `translateY(${(1 - rp) * 40}px) scale(${lerp(0.7, 1, rp)})`;
-    animarAd(adThumb, 4.7 + lt);
     const sl = spring(lt - 3.9, 0.78, 9);
-    const selo = el.querySelector('#c03-selo');
+    const selo = el.querySelector('#c02-selo');
     selo.style.opacity = clamp(sl * 2);
     selo.style.transform = `translateY(${(1 - sl) * 50 + Math.sin(Math.max(0, lt - 4.5) * 2.2) * 3 * (1 - fim)}px) scale(${lerp(0.8, 1, sl)})`;
   },
-  c04(el, lt, dur) {
-    // entrada conectada: o selo escuro "mesmo dia" cresce e vira o fundo
+  c03(el, lt, dur) {
+    // entrada conectada: o selo escuro da cena 2 cresce e vira o fundo
     const e = inOut(prog(lt, 0, 0.6));
     if (e < 1) {
-      const r = document.getElementById('c03-selo').getBoundingClientRect();
+      const r = document.getElementById('c02-selo').getBoundingClientRect();
       const ins = [lerp(r.top, 0, e), lerp(540 - r.right, 0, e), lerp(960 - r.bottom, 0, e), lerp(r.left, 0, e)];
-      el.style.clipPath = `inset(${ins.map((v) => v.toFixed(2) + 'px').join(' ')} round ${lerp(28, 0, e)}px)`;
+      el.style.clipPath = `inset(${ins.map((v) => v.toFixed(2) + 'px').join(' ')} round ${lerp(22, 0, e)}px)`;
     } else el.style.clipPath = 'none';
-    el.querySelector('#c04-brilho').style.opacity = inOut(prog(lt, 0.2, 1.0));
-    el.querySelector('.camera').style.transform = zoom(270, 420, 1 + 0.06 * inOutSine(lt / dur));
+    el.querySelector('#c03-brilho').style.opacity = inOut(prog(lt, 0.2, 1.0));
+    el.querySelector('.camera').style.transform = zoom(270, 420, 1 + 0.05 * inOutSine(lt / dur));
+    // ícones de fundo flutuando devagar
+    el.querySelector('#c03-d1').style.transform = `translateY(${Math.sin(lt * 1.1) * 10}px)`;
+    el.querySelector('#c03-d2').style.transform = `translateY(${Math.cos(lt * 0.9) * 12}px)`;
+    // ícone 3D sobe com mola e flutua
+    const ic = spring(lt - 0.35, 0.72, 9);
+    const icone = el.querySelector('#c03-icone');
+    icone.style.opacity = clamp(ic * 2);
+    icone.style.transform = `translateY(${(1 - ic) * 60 + Math.sin(Math.max(0, lt - 1) * 2) * 5}px) scale(${lerp(0.5, 1, ic)})`;
     const tits = el.querySelectorAll('.tit');
-    palavras(tits[0], lt, 0.4, 0.09);
-    palavras(tits[1], lt, 0.85, 0.08);
-    const pr = spring(lt - 1.35, 0.78, 9);
-    const preco = el.querySelector('#c04-preco');
-    preco.style.opacity = clamp(pr * 2);
-    preco.style.transform = `scale(${lerp(0.75, 1, pr)})`;
-    preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    el.querySelector('#c04-por').style.opacity = 0.6 * outExpo(prog(lt, 1.25, 1.7));
+    palavras(tits[0], lt, 0.6, 0.09);
+    palavras(tits[1], lt, 1.0, 0.08);
+    pop(el.querySelector('#c03-card'), lt, 1.45, { y: 50, bal: 3 });
     const b = spring(lt - 1.9, 0.8, 9);
     const pulso = 1 + 0.022 * Math.sin(Math.max(0, lt - 2.6) * 3.6) * prog(lt, 2.6, 3.0);
-    const bt = el.querySelector('#c04-botao');
+    const bt = el.querySelector('#c03-botao');
     bt.style.opacity = clamp(b * 1.6);
     bt.style.transform = `translateY(${(1 - b) * 40}px) scale(${lerp(0.9, 1, b) * pulso})`;
-    el.querySelector('#c04-rodape').style.opacity = outCubic(prog(lt, 2.4, 2.9));
   },
 };
 
@@ -387,7 +351,7 @@ window.setTime = function (t) {
     if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
   });
 };
-window.setTime(0);
+window.addEventListener('load', () => window.setTime(0));
 </script>
 </body>
 </html>
