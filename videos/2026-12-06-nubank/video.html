@@ -279,7 +279,7 @@ $('c04-nu').appendChild(nuFrente);
 
 // cena 05: símbolo do Pix extrudado
 for (let i = 0; i < 12; i++) {
-  const im = document.createElement('img'); im.src = 'assets/pix.svg';
+  const im = document.createElement('img'); im.src = 'assets/pix-roxo.svg';
   im.style.cssText = `position:absolute;inset:0;width:100%;transform:translateZ(${-i * 2}px);filter:brightness(${i ? 0.72 - i * 0.02 : 1})`;
   $('c05-pix').appendChild(im);
 }
@@ -323,7 +323,7 @@ window.setTime = function (t) {
 
   em($('c05-pix'), CX, 300, 1, 'rotateX(10deg) rotateY(-32deg) rotateZ(4deg)');
   em($('c05-sombra'), CX, 405);
-  $('c05-cam').style.transform = 'rotate(-2deg)';
+  $('c05-cam').style.transform = 'none'; // letras retas
 
   LEQUE.forEach(([, x, y, rz], i) => em(lequeEls[i], x - 15, y, 0.8, `rotateX(16deg) rotateY(-22deg) rotateZ(${rz}deg)`));
   $('c06-cam').style.transform = 'scale(1)';
