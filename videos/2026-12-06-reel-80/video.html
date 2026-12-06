@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Reel de anúncio "Seu vídeo em motion por R$ 80" (15 s, 1080x1920, 30 fps).
+  Reel de anúncio "Seu vídeo em motion por R$ 80" (12,5 s, tempos presos à narração, 1080x1920, 30 fps).
   O exemplo de vídeo pronto é um trecho do vídeo Spotify Wrapped do Kayke (0,0–5,4 s do original, o começo),
   extraído em assets/trecho/ e desenhado quadro a quadro num canvas.
   01 0,0–5,3  celular já tocando o trecho + "Seu vídeo em motion por R$ 80";
@@ -210,17 +210,17 @@ const zoom = (px, py, s) => `translate(${px}px,${py}px) scale(${s}) translate(${
 // ---------- linha do tempo ----------
 const CTA = (location.hash.match(/cta=([abc])/) || [])[1] || 'b';
 const TL = [
-  { id: 'c01', start: 0.0, end: 5.3 },
-  { id: 'c02', start: 4.7, end: 10.3 },
-  { id: 'c03' + CTA, start: 9.7, end: 15.0 },
+  { id: 'c01', start: 0.0, end: 4.9 },
+  { id: 'c02', start: 4.3, end: 8.7 },
+  { id: 'c03' + CTA, start: 8.1, end: 12.5 },
 ];
-window.VIDEO = { duration: 15.0, width: 540, height: 960 };
+window.VIDEO = { duration: 12.5, width: 540, height: 960 };
 window.SCENES = [                       // keyframes para aprovação
-  { id: 'c01', start: 0, end: 5.3, key: 1.35 },
-  { id: 'c01', start: 0, end: 5.3, key: 3.9 },
-  { id: 'c02', start: 4.7, end: 10.3, key: 6.9 },
-  { id: 'c02', start: 4.7, end: 10.3, key: 9.2 },
-  { id: 'c03' + CTA, start: 9.7, end: 15, key: 13.0 },
+  { id: 'c01', start: 0, end: 4.9, key: 2.3 },
+  { id: 'c01', start: 0, end: 4.9, key: 4.1 },
+  { id: 'c02', start: 4.3, end: 8.7, key: 5.6 },
+  { id: 'c02', start: 4.3, end: 8.7, key: 8.0 },
+  { id: 'c03' + CTA, start: 8.1, end: 12.5, key: 11.3 },
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -309,10 +309,10 @@ function entradaCTA(el, lt) {
   } else el.style.clipPath = 'none';
   const br = el.querySelector('.brilho');
   if (br) br.style.opacity = inOut(prog(lt, 0.2, 1.0));
-  el.querySelector('.camera').style.transform = zoom(270, 420, 1 + 0.05 * inOutSine(lt / 5.3));
+  el.querySelector('.camera').style.transform = zoom(270, 420, 1 + 0.05 * inOutSine(lt / 4.4));
   const tits = el.querySelectorAll('.tit');
-  palavras(tits[0], lt, 0.5, 0.09);
-  palavras(tits[1], lt, 0.9, 0.08);
+  palavras(tits[0], lt, 0.45, 0.09);
+  palavras(tits[1], lt, 1.15, 0.08);
 }
 function botaoCTA(el, lt, t0) {
   const b = spring(lt - t0, 0.8, 9);
@@ -325,25 +325,25 @@ function botaoCTA(el, lt, t0) {
 // ---------- cenas ----------
 const RENDER = {
   c01(el, lt, dur) {
-    // fase A (0–2,3): gancho. Fase B (2,3–5,3): o mesmo celular sobe e cresce, cards de preço e CTA
-    const b = inOut(prog(lt, 2.1, 3.0));
+    // tempos presos à narração. Fase A (0–2,6): gancho. Fase B (2,6–4,9): o mesmo celular sobe e cresce, cards de preço e CTA
+    const b = inOut(prog(lt, 2.6, 3.5));
     el.querySelector('.camera').style.transform = zoom(270, 520, 1 + 0.04 * lt / dur);
     const ga = el.querySelector('#c01-ga');
     palavras(ga, lt, -0.15, 0.07, 0.45);
-    sai(ga, lt, 2.0);
-    const pr = spring(lt - 0.25, 0.78, 10);
+    sai(ga, lt, 2.5);
+    const pr = spring(lt - 1.65, 0.78, 10);
     const preco = el.querySelector('#c01-preco');
     preco.style.opacity = clamp(pr * 2);
     preco.style.transform = `scale(${lerp(0.7, 1, pr)})`;
     preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    el.querySelector('#c01-por').style.opacity = 0.8 * outExpo(prog(lt, 0.1, 0.5));
-    palavras(el.querySelector('#c01-gb'), lt, 2.45, 0.07);
+    el.querySelector('#c01-por').style.opacity = 0.8 * outExpo(prog(lt, 1.5, 1.9));
+    palavras(el.querySelector('#c01-gb'), lt, 2.8, 0.07);
     // celular reto: sobe com mola desde o quadro 0; na fase B sobe e cresce
     const sobe = spring(lt + 0.35, 0.85, 7);
     cel.pose({ y: lerp(750, 565, b) - 480 + (1 - sobe) * 160, rx: 0, ry: 0, rz: 0, s: lerp(0.68, 0.72, b) });
     desenhaTrecho(ctx1, lt);
-    pop(el.querySelector('#c01-ok'), lt, 3.0, { y: 30, bal: 3 });
-    pop(el.querySelector('#c01-preco2'), lt, 3.35, { y: 50, bal: 3 });
+    pop(el.querySelector('#c01-ok'), lt, 3.3, { y: 30, bal: 3 });
+    pop(el.querySelector('#c01-preco2'), lt, 3.6, { y: 50, bal: 3 });
     // saída: chicote para cima (a cena 2 vem junto, mesma curva)
     const s = inOut(prog(lt, dur - 0.6, dur));
     el.style.transform = `translateY(${-960 * s}px)`;
@@ -355,36 +355,36 @@ const RENDER = {
     el.style.filter = ent > 0 && ent < 1 ? `blur(${Math.sin(ent * Math.PI) * 6}px)` : 'none';
     // câmera lenta; no fim aproxima do selo (que vira o fundo da cena 3)
     const fim = inCubic(prog(lt, dur - 0.6, dur));
-    el.querySelector('.camera').style.transform = zoom(346, lerp(470, 704, prog(lt, 3, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
+    el.querySelector('.camera').style.transform = zoom(346, lerp(470, 704, prog(lt, 2.2, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
     const ta = el.querySelector('#c02-ta'), tb = el.querySelector('#c02-tb');
-    palavras(ta, lt, 0.35, 0.08);
-    sai(ta, lt, 2.6);
-    palavras(tb, lt, 2.85, 0.08);
+    palavras(ta, lt, 0.4, 0.08);
+    sai(ta, lt, 1.45);
+    palavras(tb, lt, 1.75, 0.08);
     const c = spring(lt - 0.15, 0.85, 7.5);
     const chat = el.querySelector('#c02-chat');
     chat.style.transform = `translateY(${(1 - c) * 120}px)`;
     chat.style.opacity = clamp(c * 1.5);
-    const n = Math.round(MSG.length * prog(lt, 0.7, 1.6));
-    const enviou = lt > 1.85;
+    const n = Math.round(MSG.length * prog(lt, 0.55, 1.2));
+    const enviou = lt > 1.3;
     const dg = el.querySelector('#c02-digita');
-    dg.textContent = enviou ? 'Mensagem' : MSG.slice(0, n) + (lt > 0.6 ? '|' : '');
+    dg.textContent = enviou ? 'Mensagem' : MSG.slice(0, n) + (lt > 0.5 ? '|' : '');
     dg.style.color = enviou ? '#aaa' : '#333';
-    const eu = spring(lt - 1.85, 0.8, 10);
+    const eu = spring(lt - 1.3, 0.8, 10);
     const bEu = el.querySelector('#c02-eu');
     bEu.style.opacity = clamp(eu * 2);
     bEu.style.transformOrigin = '100% 100%';
     bEu.style.transform = `translateY(${(1 - eu) * 40}px) scale(${lerp(0.7, 1, eu)})`;
-    const dia = outCubic(prog(lt, 2.9, 3.4));
+    const dia = outCubic(prog(lt, 1.95, 2.35));
     const dv = el.querySelector('#c02-dia');
     dv.style.opacity = dia; dv.style.transform = `translateX(-50%) translateY(${(1 - dia) * 14}px)`;
-    const rp = spring(lt - 3.3, 0.8, 9);
+    const rp = spring(lt - 2.2, 0.8, 9);
     const br = el.querySelector('#c02-resp');
     br.style.opacity = clamp(rp * 2); br.style.transformOrigin = '0 100%';
     br.style.transform = `translateY(${(1 - rp) * 40}px) scale(${lerp(0.7, 1, rp)})`;
-    const sl = spring(lt - 3.9, 0.78, 9);
+    const sl = spring(lt - 2.7, 0.78, 9);
     const selo = el.querySelector('#c02-selo');
     selo.style.opacity = clamp(sl * 2);
-    selo.style.transform = `translateY(${(1 - sl) * 50 + Math.sin(Math.max(0, lt - 4.5) * 2.2) * 3 * (1 - fim)}px) scale(${lerp(0.8, 1, sl)})`;
+    selo.style.transform = `translateY(${(1 - sl) * 50 + Math.sin(Math.max(0, lt - 3.3) * 2.2) * 3 * (1 - fim)}px) scale(${lerp(0.8, 1, sl)})`;
   },
   c03a(el, lt, dur) {
     entradaCTA(el, lt);
@@ -413,13 +413,13 @@ const RENDER = {
   c03b(el, lt, dur) {
     entradaCTA(el, lt);
     el.querySelector('.escurecer').style.opacity = 1 - inOut(prog(lt, 0.15, 0.75));
-    const pr = spring(lt - 1.2, 0.78, 9);
+    const pr = spring(lt - 1.55, 0.78, 9);
     const preco = el.querySelector('.preco');
     preco.style.opacity = clamp(pr * 2);
     preco.style.transform = `scale(${lerp(0.75, 1, pr)})`;
     preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    botaoCTA(el, lt, 1.8);
-    el.querySelector('.rod').style.opacity = outCubic(prog(lt, 2.3, 2.8));
+    botaoCTA(el, lt, 2.0);
+    el.querySelector('.rod').style.opacity = outCubic(prog(lt, 2.5, 3.0));
   },
   c03c(el, lt, dur) {
     entradaCTA(el, lt);
