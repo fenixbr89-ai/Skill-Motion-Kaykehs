@@ -131,27 +131,25 @@
     </div>
   </section>
 
-  <!-- 04: aproximar e aprovado -->
+  <!-- 04: o roxinho gira e vira o "nu" gigante em 3D, que atravessa a tela -->
   <section class="cena" id="c04">
     <div class="fundo f-escuro"></div>
-    <div class="camera" id="c04-cam" style="perspective:1000px">
-      <div class="titulo" id="c04-t1" style="top:126px"><span class="w">Aproximou,</span></div>
-      <div class="titulo" id="c04-t2" style="top:172px"><span class="rc">aprovado.</span></div>
-      <div id="c04-pos" class="pos">
-        <div class="visor"><svg style="width:46px;height:46px;color:#fff"><use href="#i-check"/></svg>Aprovado</div>
-      </div>
-      <div id="c04-ondas"></div>
+    <div class="camera" id="c04-cam" style="perspective:1100px">
+      <div id="c04-brilho" class="abs" style="width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(130,10,209,.6),rgba(130,10,209,0) 70%)"></div>
       <div id="c04-giro" class="abs" style="width:212px;height:336px;transform-style:preserve-3d"></div>
+      <div id="c04-nu" class="abs" style="width:400px;height:221px;transform-style:preserve-3d"></div>
     </div>
   </section>
 
-  <!-- 05: Pix -->
+  <!-- 05: Pix em tipografia, símbolo do Pix girando em 3D -->
   <section class="cena" id="c05">
     <div class="fundo f-claro"></div>
-    <div class="camera" id="c05-cam">
-      <div class="titulo" id="c05-t1" style="top:118px"><span class="k">Pix na hora,</span></div>
-      <div class="titulo" id="c05-t2" style="top:164px"><span class="r">a qualquer hora.</span></div>
-      <div id="c05-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
+    <div class="camera" id="c05-cam" style="perspective:1100px">
+      <div id="c05-sombra" class="abs" style="width:170px;height:24px;border-radius:50%;background:rgba(60,0,100,.22);filter:blur(10px)"></div>
+      <div id="c05-pix" class="abs" style="width:170px;height:170px;transform-style:preserve-3d"></div>
+      <div class="titulo" id="c05-t0" style="top:430px;font-size:132px;letter-spacing:-.05em;line-height:1"><span class="r">Pix</span></div>
+      <div class="titulo" id="c05-t1" style="top:582px"><span class="k">na hora,</span></div>
+      <div class="titulo" id="c05-t2" style="top:628px"><span class="r">a qualquer hora.</span></div>
     </div>
   </section>
 
@@ -269,25 +267,22 @@ const pop2 = popCamada($('c02-palco'), `
 // cena 03 / 04: cartão roxinho
 $('c03-giro').appendChild(cartao('roxinho'));
 $('c04-giro').appendChild(cartao('roxinho'));
-// teclas da maquininha
-for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
-  const k = document.createElement('div'); k.className = 'tecla';
-  k.style.left = `${22 + c * 52}px`; k.style.top = `${172 + r * 38}px`; $('c04-pos').appendChild(k);
+// "nu" extrudado: camadas roxas atrás, frente branca
+for (let i = 0; i < 16; i++) {
+  const im = document.createElement('img'); im.src = 'assets/nu-roxo.svg';
+  im.style.cssText = `position:absolute;inset:0;width:100%;transform:translateZ(${-2 - i * 2.2}px);filter:brightness(${0.95 - i * 0.035})`;
+  $('c04-nu').appendChild(im);
 }
-for (let i = 0; i < 3; i++) {
-  const o = document.createElement('div'); o.className = 'abs';
-  o.style.cssText += `width:${60 + i * 34}px;height:${60 + i * 34}px;border-radius:50%;border:4px solid transparent;border-right-color:rgba(214,170,255,${0.9 - i * 0.25})`;
-  $('c04-ondas').appendChild(o);
-}
+const nuFrente = document.createElement('img'); nuFrente.src = 'assets/nu-branco.svg';
+nuFrente.style.cssText = 'position:absolute;inset:0;width:100%;transform:translateZ(4px)';
+$('c04-nu').appendChild(nuFrente);
 
-// cena 05
-const cel5 = criarCelular($('c05-palco'), { escala: 0.66 });
-cel5.tela.innerHTML = TELA_PIX;
-const pop5 = popCamada($('c05-palco'), `
-  <img src="assets/pix.svg" style="left:250px;top:-40px;width:120px;transform:translateZ(140px);filter:drop-shadow(0 18px 24px rgba(0,60,50,.25))">
-  <div class="ui-card" style="left:-4px;top:520px;width:360px;height:90px;display:flex;align-items:center;gap:14px;padding:0 18px;transform:translateZ(110px)">
-    <div style="width:50px;height:50px;border-radius:50%;background:var(--roxo);display:flex;align-items:center;justify-content:center;flex:none"><svg style="width:28px;height:28px;color:#fff"><use href="#i-check"/></svg></div>
-    <div><div style="font:800 19px Inter">Pix enviado</div><div style="font:500 14px Inter;color:#777;margin-top:3px">Transferência concluída</div></div></div>`);
+// cena 05: símbolo do Pix extrudado
+for (let i = 0; i < 12; i++) {
+  const im = document.createElement('img'); im.src = 'assets/pix.svg';
+  im.style.cssText = `position:absolute;inset:0;width:100%;transform:translateZ(${-i * 2}px);filter:brightness(${i ? 0.72 - i * 0.02 : 1})`;
+  $('c05-pix').appendChild(im);
+}
 
 // cena 06: leque
 const LEQUE = [['global', 335, 590, 14], ['business', 295, 515, 8], ['ultra', 255, 440, 2], ['roxinho', 215, 365, -4]];
@@ -320,13 +315,15 @@ window.setTime = function (t) {
   em($('c03-giro'), CX, 360, 1, 'rotateX(12deg) rotateY(-24deg) rotateZ(-6deg)');
   $('c03-cam').style.transform = 'rotateX(6deg)';
 
-  em($('c04-pos'), CX - 20, 590, 1, 'rotateX(14deg) rotateY(10deg)');
-  em($('c04-giro'), CX + 80, 400, 0.62, 'rotateX(30deg) rotateY(-30deg) rotateZ(-22deg)');
-  [...$('c04-ondas').children].forEach((o) => em(o, CX + 30, 470, 1, 'rotate(-30deg)'));
-  $('c04-cam').style.transform = 'rotate(-2deg)';
+  em($('c04-brilho'), CX, 430);
+  em($('c04-giro'), CX - 120, 250, 0.42, 'rotateX(30deg) rotateY(-60deg) rotateZ(-18deg)');
+  $('c04-giro').style.opacity = 0; // o cartão só aparece na animação, virando o nu
+  em($('c04-nu'), CX, 450, 1, 'rotateX(16deg) rotateY(-30deg) rotateZ(-4deg)');
+  $('c04-cam').style.transform = 'rotate(-3deg)';
 
-  posar(cel5, pop5, { x: 0, y: 150, rx: 9, ry: 20, rz: 4 });
-  $('c05-cam').style.transform = 'translateX(-10px)';
+  em($('c05-pix'), CX, 300, 1, 'rotateX(10deg) rotateY(-32deg) rotateZ(4deg)');
+  em($('c05-sombra'), CX, 405);
+  $('c05-cam').style.transform = 'rotate(-2deg)';
 
   LEQUE.forEach(([, x, y, rz], i) => em(lequeEls[i], x - 15, y, 0.8, `rotateX(16deg) rotateY(-22deg) rotateZ(${rz}deg)`));
   $('c06-cam').style.transform = 'scale(1)';
