@@ -37,6 +37,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Antes do convite final, uma cena de marca ("Seu dinheiro, do seu jeito").
 - **Efeitos sonoros: poucos.** Ele reclamou de 15. Ficaram 8, só nos momentos principais. Nada de som quando a logo some no final.
 - Narração: mandar o texto **só com as frases que aparecem na tela**. Ele grava e manda o áudio. Depois as cenas são encaixadas no tempo de cada frase.
+- **Primeiro as imagens, sempre** (pedido de 06/12, no vídeo do Nubank): criar e mostrar as imagens de cada cena antes de animar ou renderizar o vídeo. Só seguir para o vídeo depois que ele aprovar.
 - **Não mudar nada sem ele pedir.** Quando ele só mandar um texto ou arquivo, perguntar o que fazer.
 
 **Bugs encontrados (checar sempre):**

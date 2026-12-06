@@ -7,11 +7,13 @@ description: Cria vídeos motion (anúncios, criativos, reels, vinhetas, aulas) 
 
 Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, com cara de anúncio de marca grande, movimento fluido e ritmo calmo.
 
+> **PRIMEIRO AS IMAGENS, SEMPRE.** Antes de montar a animação ou renderizar qualquer vídeo, crie as imagens estáticas de cada cena (keyframes + prancha) e mostre ao Kayke. Só depois que ele aprovar as imagens você anima e renderiza. Vale para todo vídeo novo, toda versão e toda mudança de cena. Pedido do próprio Kayke.
+
 **Prioridade:** o pedido da pessoa > o tipo de vídeo (`references/tipos/`) > o estilo padrão (`references/estilo.md`).
 
 ## Regras que valem sempre
 
-1. **Imagens antes do vídeo.** Primeiro as telas estáticas (keyframes) de cada cena e a prancha numerada. **Nunca renderizar antes da aprovação**, nem quando o estilo de um vídeo pronto mudar.
+1. **Imagens antes do vídeo.** Primeiro as telas estáticas (keyframes) de cada cena e a prancha numerada, mostradas ao Kayke. **Nunca animar nem renderizar antes da aprovação das imagens**, nem quando o estilo de um vídeo pronto mudar. Nas imagens, as cenas podem ser desenhadas só na pose principal; a animação vem depois do "aprovado".
 2. **Cores do cliente.** Usar as cores da marca de quem o vídeo é. Sem marca definida, perguntar ou propor uma paleta pelo ramo (`references/estilo.md`). Nunca uma paleta fixa da skill.
 3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa. **Exceção:** `references/tipos/serie-marcas.md` (série de marca famosa, sempre "projeto não oficial").
 4. **Nada inventado.** Só recursos, fotos e dados reais do cliente. O que não estiver confirmado, avisar.
