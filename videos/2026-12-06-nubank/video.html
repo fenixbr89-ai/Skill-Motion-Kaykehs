@@ -4,7 +4,7 @@
   Motion 9:16, sem narração, câmera com muitos efeitos. Cores: roxo Nubank #820AD1, branco e preto.
   Logo oficial (nu-roxo.svg / nu-branco.svg). App e cartões redesenhados em código a partir dos prints
   enviados pelo Kayke, com o nome "Kayke" e os valores do print (R$ 1.356,98; fatura R$ 1.876,72; R$ 8.000).
-  ETAPA ATUAL: só imagens (keyframes) para aprovação. Cada cena está na pose principal; a animação vem depois.
+  Imagens aprovadas em 06/12; animação com câmera intensa (assets/camera.js).
   Viewport 540x960 → 1080x1920. Tudo é função de t (setTime).
 -->
 <html lang="pt-BR">
@@ -185,6 +185,7 @@
 </div>
 
 <script src="assets/celular-3d.js"></script>
+<script src="assets/camera.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const CX = 255;
@@ -259,10 +260,10 @@ const statusBranco = (cel) => { cel.el.querySelector('.status').style.color = '#
 const cel2 = criarCelular($('c02-palco'), { escala: 0.66 });
 cel2.tela.innerHTML = TELA_INICIO; statusBranco(cel2);
 const pop2 = popCamada($('c02-palco'), `
-  <div class="ui-card" style="left:-6px;top:236px;width:300px;height:112px;padding:20px 22px;transform:translateZ(90px)">
+  <div id="p2-conta" class="ui-card" style="left:-6px;top:236px;width:300px;height:112px;padding:20px 22px;transform:translateZ(90px)">
     <div style="font:600 16px Inter;color:#555">Conta</div>
-    <div style="font:800 38px Inter;letter-spacing:-.03em;margin-top:4px">R$ 1.356,98</div></div>
-  <div class="ui-card" style="left:120px;top:448px;padding:10px 16px;border-radius:30px;font:800 16px Inter;white-space:nowrap;color:#fff;background:var(--roxo);transform:translateZ(130px)">Pegar emprestado · R$ 8.000</div>`);
+    <div style="font:800 38px Inter;letter-spacing:-.03em;margin-top:4px">R$ <span id="p2-val">1.356,98</span></div></div>
+  <div id="p2-chip" class="ui-card" style="left:120px;top:448px;padding:10px 16px;border-radius:30px;font:800 16px Inter;white-space:nowrap;color:#fff;background:var(--roxo);transform:translateZ(130px)">Pegar emprestado · R$ 8.000</div>`);
 
 // cena 03 / 04: cartão roxinho
 $('c03-giro').appendChild(cartao('roxinho'));
@@ -288,47 +289,197 @@ for (let i = 0; i < 12; i++) {
 const LEQUE = [['global', 335, 590, 14], ['business', 295, 515, 8], ['ultra', 255, 440, 2], ['roxinho', 215, 365, -4]];
 const lequeEls = LEQUE.map(([tipo]) => { const c = cartao(tipo); $('c06-leque').appendChild(c); return c; });
 
+// ---------- curvas ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const inCubic = (x) => x * x * x;
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outBack = (x) => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+// zoom em volta de (px,py) para um elemento 540x960 com origem no centro
+const zoomEm = (px, py, s) => `translate(${px - 270}px,${py - 480}px) scale(${s}) translate(${270 - px}px,${480 - py}px)`;
+
 // ---------- cenas e tempo ----------
 window.SCENES = [
-  { id: 'c01', start: 0.0,  end: 2.4,  key: 1.2 },
-  { id: 'c02', start: 2.4,  end: 4.8,  key: 3.6 },
-  { id: 'c03', start: 4.8,  end: 7.2,  key: 6.0 },
-  { id: 'c04', start: 7.2,  end: 9.6,  key: 8.4 },
-  { id: 'c05', start: 9.6,  end: 12.0, key: 10.8 },
-  { id: 'c06', start: 12.0, end: 14.4, key: 13.2 },
-  { id: 'c07', start: 14.4, end: 16.8, key: 15.6 },
-  { id: 'c08', start: 16.8, end: 21.0, key: 19.5 },
+  { id: 'c01', start: 0.0,  end: 2.45, key: 1.2 },
+  { id: 'c02', start: 1.8,  end: 4.95, key: 3.9 },
+  { id: 'c03', start: 4.3,  end: 7.0,  key: 6.0 },
+  { id: 'c04', start: 7.0,  end: 9.75, key: 8.6 },
+  { id: 'c05', start: 9.35, end: 12.1, key: 11.2 },
+  { id: 'c06', start: 11.6, end: 14.45, key: 13.6 },
+  { id: 'c07', start: 13.9, end: 16.55, key: 15.4 },
+  { id: 'c08', start: 16.5, end: 21.5, key: 19.8 },
 ];
-window.VIDEO = { duration: 21.0, width: 540, height: 960 };
+window.VIDEO = { duration: 21.5, width: 540, height: 960 };
+const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
+
+// títulos ficam fora da câmera: letras sempre retas
+['c02', 'c03', 'c05', 'c06'].forEach((id) => {
+  const txt = document.createElement('div');
+  txt.className = 'abs'; txt.id = id + '-txt';
+  txt.style.cssText = 'width:540px;height:960px;transform-origin:255px 420px';
+  $(id).querySelectorAll('.camera .titulo').forEach((el) => txt.appendChild(el));
+  $(id).appendChild(txt);
+});
+// palavras (ou letras, em data-letras) separadas para entrar uma a uma
+$('c05-t0').dataset.letras = '1';
+document.querySelectorAll('.titulo').forEach((el) => {
+  const porLetra = !!el.dataset.letras;
+  el.querySelectorAll('span').forEach((sp) => {
+    const partes = porLetra ? [...sp.textContent] : sp.textContent.split(/(\s+)/);
+    sp.innerHTML = partes.map((w) => (/^\s+$/.test(w) ? ' ' : w ? `<span class="p" style="display:inline-block;white-space:pre">${w}</span>` : '')).join('');
+  });
+});
+function palavras(el, lt, t0, passo = 0.06, sai = null) {
+  const out = sai == null ? 0 : inOut(prog(lt, sai, sai + 0.3));
+  el.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.5));
+    p.style.opacity = x * (1 - out);
+    p.style.filter = `blur(${(1 - x) * 10 + out * 8}px)`;
+    p.style.transform = `translateY(${(1 - x) * 20 - out * 10}px)`;
+  });
+}
+const vis = (id, t) => {
+  const s = S[id], ultimo = s === SCENES[SCENES.length - 1];
+  const on = t >= s.start && (t < s.end || (ultimo && t <= s.end));
+  $(id).style.display = on ? 'block' : 'none';
+  return on;
+};
+// cena nova abre em círculo por cima da anterior
+function abreCirculo(id, lt, x, y, dur = 0.6) {
+  const e = inOut(prog(lt, 0, dur));
+  $(id).style.clipPath = e >= 1 ? 'none' : `circle(${e * 1150}px at ${x}px ${y}px)`;
+}
+// pose do roxinho (cenas 03 e 04, mesma pose na emenda)
+function poseCartao(t) {
+  const lt = t - S.c03.start;
+  const vira = outCubic(prog(lt, 0.25, 1.3));
+  const gira = inCubic(prog(lt, 2.1, 2.7));       // acelera até ficar de lado na emenda
+  const sobe = outCubic(prog(lt, 0.25, 1.3));
+  const ry = lerp(-110, -24, vira) + Math.sin(lt * 1.1) * 7 * (1 - gira) + gira * 114;
+  return { x: CX, y: lerp(430, 360, sobe) + Math.sin(lt * 1.3) * 6, rx: lerp(30, 12, vira), ry, rz: lerp(-14, -6, vira) };
+}
 
 window.setTime = function (t) {
-  for (const s of SCENES) $(s.id).style.display = (t >= s.start && (t < s.end || s === SCENES[SCENES.length - 1])) ? 'block' : 'none';
+  // 01 — logo branco no roxo; espiral; abre em branco para a cena 02
+  if (vis('c01', t)) {
+    const lt = t - S.c01.start;
+    em($('c01-halo'), CX, 440, 0.8 + 0.3 * inOut(prog(lt, 0, 2.2)));
+    em($('c01-logo'), CX, 440, lerp(0.82, 1, spring(lt, 0.8, 7)));
+    camera($('c01-cam'), 'espiral', lt / 2.45, { px: CX, py: 440, forca: 0.8 });
+  }
 
-  // poses principais (keyframes). A animação entra depois da aprovação.
-  em($('c01-halo'), CX, 440); em($('c01-logo'), CX, 440);
-  $('c01-cam').style.transform = 'rotate(-3deg) scale(1.04)';
+  // 02 — celular sobe com a tela inicial; card da conta e selo saltam; órbita
+  if (vis('c02', t)) {
+    const lt = t - S.c02.start;
+    abreCirculo('c02', lt, CX, 440, 0.65);
+    const sobe = outCubic(prog(lt, 0.15, 1.05));
+    const p = { x: 0, y: lerp(760, 150, sobe) + Math.sin(lt * 1.3) * 5, rx: lerp(34, 10, sobe), ry: lerp(-44, -20, sobe) + Math.sin(lt * 0.8) * 3, rz: lerp(-12, -5, sobe) };
+    posar(cel2, pop2, p);
+    const c1 = outBack(prog(lt, 1.0, 1.55)), c2 = outBack(prog(lt, 1.45, 2.0));
+    $('p2-conta').style.transform = `translateZ(${90 * c1}px) scale(${lerp(0.6, 1, c1)})`;
+    $('p2-conta').style.opacity = clamp(c1 * 2);
+    $('p2-chip').style.transform = `translateZ(${130 * c2}px) scale(${lerp(0.5, 1, c2)})`;
+    $('p2-chip').style.opacity = clamp(c2 * 2);
+    const v = 1356.98 * outCubic(prog(lt, 1.0, 1.9));
+    $('p2-val').textContent = v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    camera($('c02-cam'), 'orbita', lt / 3.15, { forca: 0.6 });
+    palavras($('c02-t1'), lt, 0.4, 0.06, 2.45); palavras($('c02-t2'), lt, 0.55, 0.06, 2.45);
+    $('c02-txt').style.transform = `scale(${lerp(1, 1.04, lt / 3.15)})`;
+  }
 
-  posar(cel2, pop2, { x: 0, y: 150, rx: 10, ry: -20, rz: -5 });
-  $('c02-cam').style.transform = 'perspective(1500px) rotateY(4deg)';
+  // 03 — roxinho vira e gira; grua; sai de lado para a cena 04
+  if (vis('c03', t)) {
+    const lt = t - S.c03.start;
+    abreCirculo('c03', lt, CX, 560, 0.6);
+    const c = poseCartao(t);
+    em($('c03-giro'), c.x, c.y, 1, `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`);
+    em($('c03-brilho'), CX, 360, 0.9 + 0.15 * Math.sin(lt * 1.5));
+    em($('c03-sombra'), CX, 565, 1 - 0.15 * Math.sin(lt * 1.3));
+    camera($('c03-cam'), 'grua', lt / 2.7, { forca: 0.9 });
+    palavras($('c03-t1'), lt, 0.9, 0.07, 2.2); palavras($('c03-t2'), lt, 1.05, 0.07, 2.2);
+  }
 
-  em($('c03-brilho'), CX, 360); em($('c03-sombra'), CX, 565);
-  em($('c03-giro'), CX, 360, 1, 'rotateX(12deg) rotateY(-24deg) rotateZ(-6deg)');
-  $('c03-cam').style.transform = 'rotateX(6deg)';
+  // 04 — o cartão de lado vira o "nu" 3D; aproximar; mergulho no nu
+  if (vis('c04', t)) {
+    const lt = t - S.c04.start;
+    const c = poseCartao(t);
+    const some = prog(lt, 0, 0.3);
+    em($('c04-giro'), c.x, c.y, 1 - 0.4 * some, `rotateX(${c.rx}deg) rotateY(${c.ry + some * 60}deg) rotateZ(${c.rz}deg)`);
+    $('c04-giro').style.opacity = 1 - some;
+    const nasce = outCubic(prog(lt, 0.12, 1.1));
+    const ry = lerp(110, -30, nasce) + Math.sin(lt * 1.2) * 5 * nasce;
+    em($('c04-nu'), CX, lerp(360, 450, nasce), lerp(0.35, 1, nasce), `rotateX(${lerp(8, 16, nasce)}deg) rotateY(${ry}deg) rotateZ(-4deg)`);
+    $('c04-nu').style.opacity = clamp(lt / 0.15);
+    em($('c04-brilho'), CX, lerp(360, 430, nasce), 0.8 + 0.25 * nasce);
+    camera($('c04-cam'), 'aproximar', prog(lt, 0, 2.2), { px: CX, py: 450, forca: 0.6 });
+    const mg = inCubic(prog(lt, 2.15, 2.75));
+    if (mg > 0) $('c04-cam').style.transform += ` ${zoomEm(CX - 98, 470, 1 + 9 * mg)}`;
+  }
 
-  em($('c04-brilho'), CX, 430);
-  em($('c04-giro'), CX - 120, 250, 0.42, 'rotateX(30deg) rotateY(-60deg) rotateZ(-18deg)');
-  $('c04-giro').style.opacity = 0; // o cartão só aparece na animação, virando o nu
-  em($('c04-nu'), CX, 450, 1, 'rotateX(16deg) rotateY(-30deg) rotateZ(-4deg)');
-  $('c04-cam').style.transform = 'rotate(-3deg)';
+  // 05 — Pix em tipografia; símbolo gira em 3D; afastar (letras retas)
+  if (vis('c05', t)) {
+    const lt = t - S.c05.start;
+    abreCirculo('c05', lt, CX, 450, 0.5);
+    $('c05').style.filter = 'none';
+    const gira = outCubic(prog(lt, 0.1, 1.3));
+    const flut = Math.sin(lt * 1.6) * 6;
+    em($('c05-pix'), CX, 300 + flut, lerp(0.6, 1, outBack(prog(lt, 0.1, 0.8))), `rotateX(10deg) rotateY(${lerp(200, -32, gira) + Math.sin(lt) * 6}deg) rotateZ(4deg)`);
+    em($('c05-sombra'), CX, 405, 1 - flut / 40);
+    $('c05-cam').style.transform = zoomEm(CX, 460, lerp(1.25, 1, inOut(prog(lt, 0, 2.75))));
+    $('c05-cam').parentElement.style.perspective = '1100px';
+    palavras($('c05-t0'), lt, 0.45, 0.1, 2.1);
+    palavras($('c05-t1'), lt, 0.9, 0.07, 2.1); palavras($('c05-t2'), lt, 1.1, 0.07, 2.1);
+    $('c05-txt').style.transform = `scale(${lerp(1.08, 1, inOut(prog(lt, 0, 2.75)))})`;
+    // chicote para a esquerda (a cena 06 vem junto)
+    const ch = inOut(prog(t, 11.6, 12.1));
+    $('c05').style.transform = `translateX(${-540 * ch}px)`;
+    if (ch > 0 && ch < 1) $('c05').style.filter = `blur(${Math.sin(ch * Math.PI) * 10}px)`;
+  }
 
-  em($('c05-pix'), CX, 300, 1, 'rotateX(10deg) rotateY(-32deg) rotateZ(4deg)');
-  em($('c05-sombra'), CX, 405);
-  $('c05-cam').style.transform = 'none'; // letras retas
+  // 06 — leque dos 4 cartões caindo; pan
+  if (vis('c06', t)) {
+    const lt = t - S.c06.start;
+    const ch = inOut(prog(t, 11.6, 12.1));
+    $('c06').style.transform = ch < 1 ? `translateX(${540 * (1 - ch)}px)` : 'none';
+    $('c06').style.filter = ch > 0 && ch < 1 ? `blur(${Math.sin(ch * Math.PI) * 10}px)` : 'none';
+    LEQUE.forEach(([, x, y, rz], i) => {
+      const k = 3 - i; // o roxinho (da frente) cai primeiro
+      const c = outBack(prog(lt, 0.35 + k * 0.14, 1.05 + k * 0.14));
+      const e = clamp(c);
+      const bal = Math.sin(lt * 1.4 + i) * 4;
+      em(lequeEls[i], x - 15 + (1 - c) * 60, y - (1 - c) * 520 + bal, 0.8, `rotateX(${16 + (1 - e) * 30}deg) rotateY(-22deg) rotateZ(${rz + (1 - c) * -40}deg)`);
+      lequeEls[i].style.opacity = clamp(prog(lt, 0.35 + k * 0.14, 0.55 + k * 0.14));
+    });
+    camera($('c06-cam'), 'pan', lt / 2.85, { forca: 0.7 });
+    palavras($('c06-t1'), lt, 0.45, 0.06, 2.0); palavras($('c06-t2'), lt, 0.6, 0.06, 2.0);
+  }
 
-  LEQUE.forEach(([, x, y, rz], i) => em(lequeEls[i], x - 15, y, 0.8, `rotateX(16deg) rotateY(-22deg) rotateZ(${rz}deg)`));
-  $('c06-cam').style.transform = 'scale(1)';
+  // 07 — logo roxo no branco; a câmera entra na perna do "n" e o roxo vira a tela final
+  if (vis('c07', t)) {
+    const lt = t - S.c07.start;
+    abreCirculo('c07', lt, 215, 365, 0.55);
+    const pop = outBack(prog(lt, 0.3, 0.95));
+    em($('c07-logo'), CX, 440, lerp(0.4, 1, pop), `rotate(${lerp(-6, 0, pop)}deg)`);
+    $('c07-logo').style.opacity = clamp(prog(lt, 0.3, 0.5));
+    const z = inCubic(prog(lt, 1.95, 2.6));
+    $('c07-cam').style.transform = `${zoomEm(CX, 440, (0.9 + 0.14 * prog(lt, 0, 2.6) + 0.16 * (1 - Math.cos(prog(lt, 0, 2.6) * Math.PI / 2))))} ${zoomEm(190, 462, 1 + 70 * z)}`;
+  }
 
-  em($('c07-logo'), CX, 440);
+  // 08 — convite final no roxo
+  if (vis('c08', t)) {
+    const lt = t - S.c08.start;
+    const ts = [...$('c08').querySelectorAll('.titulo')];
+    [0.15, 0.32, 0.49, 1.25, 1.42].forEach((t0, i) => palavras(ts[i], lt, t0, 0.06));
+    $('c08-cam').style.transform = `${zoomEm(CX, 440, lerp(1.1, 1, inOut(prog(lt, 0, 5))))} translateY(${Math.sin(lt * 1.2) * 6}px)`;
+  }
 };
 document.fonts.ready.then(() => window.setTime(0));
 window.setTime(0);

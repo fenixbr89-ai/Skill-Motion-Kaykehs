@@ -51,3 +51,11 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+## Nubank (série marcas, projeto não oficial, 06/12)
+
+- Pasta: `videos/2026-12-06-nubank/`. Arquivo final: `nubank.mp4` (21,5 s, sem narração, câmera com muitos efeitos).
+- Logo oficial (`nu-roxo.svg` e `nu-branco.svg`). O app e os 4 cartões foram redesenhados em código a partir dos prints dele, com o nome "Kayke" e os valores do print (R$ 1.356,98, fatura R$ 1.876,72, R$ 8.000).
+- Cenas: logo branco no roxo (espiral) → celular com a tela inicial e os cards saltando (órbita) → roxinho girando, "Cartão sem anuidade" (grua) → o cartão fica de lado e vira o "nu" 3D gigante, com mergulho nele → "Pix na hora, a qualquer hora" em tipografia, com o Pix roxo girando em 3D (afastar) → chicote para o leque dos 4 cartões caindo (pan) → logo roxo no branco e a câmera entra na perna do "n" → convite final no roxo.
+- **Ele rejeitou** as cenas parecidas com o Mercado Pago (maquininha com "Aprovado" e celular com "Pix enviado"). **Não repetir cenas de um vídeo de marca no outro.**
+- Pediu o Pix **na cor da marca** (roxo, não o verde do Pix) e **letras retas**: os títulos ficam fora da câmera, sem girar com ela.
