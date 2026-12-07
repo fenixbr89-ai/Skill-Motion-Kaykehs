@@ -107,6 +107,7 @@
     <div class="camera" id="c01-cam">
       <div id="c01-halo" class="abs" style="width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)"></div>
       <img id="c01-logo" class="abs" src="assets/nu-branco.svg" style="width:230px;filter:drop-shadow(0 18px 30px rgba(40,0,80,.35))">
+      <div class="titulo" id="c01-t1" style="top:610px"><span class="w">Esse é o</span> <span class="rc">Nubank.</span></div>
     </div>
   </section>
 
@@ -115,7 +116,7 @@
     <div class="fundo f-claro"></div>
     <div class="camera" id="c02-cam">
       <div class="titulo" id="c02-t1" style="top:118px"><span class="k">Seu dinheiro</span></div>
-      <div class="titulo" id="c02-t2" style="top:164px"><span class="r">sempre à mão.</span></div>
+      <div class="titulo" id="c02-t2" style="top:164px"><span class="r">sempre à mão,</span></div>
       <div id="c02-palco" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
     </div>
   </section>
@@ -127,8 +128,8 @@
       <div id="c03-brilho" class="abs" style="width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(130,10,209,.55),rgba(130,10,209,0) 70%)"></div>
       <div id="c03-giro" class="abs" style="width:212px;height:336px;transform-style:preserve-3d"></div>
       <div id="c03-sombra" class="abs" style="width:300px;height:30px;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(14px)"></div>
-      <div class="titulo" id="c03-t1" style="top:612px"><span class="w">Cartão sem</span></div>
-      <div class="titulo" id="c03-t2" style="top:658px"><span class="rc">anuidade.</span></div>
+      <div class="titulo" id="c03-t1" style="top:612px"><span class="w">com cartão sem</span></div>
+      <div class="titulo" id="c03-t2" style="top:658px"><span class="rc">anuidade,</span></div>
     </div>
   </section>
 
@@ -158,8 +159,8 @@
         </svg></div>
       <div id="c04-selo" class="abs" style="width:380px;height:124px;border-radius:32px;background:#fff;display:flex;align-items:center;justify-content:center;
         box-shadow:0 30px 60px rgba(40,0,80,.45);font:800 76px Inter;letter-spacing:-.04em;color:var(--roxo);white-space:nowrap"><span id="c04-valor">R$ 8.000</span></div>
-      <div class="titulo" id="c04-t1" style="top:118px"><span class="w">Pegar</span></div>
-      <div class="titulo" id="c04-t2" style="top:164px"><span class="rc">emprestado.</span></div>
+      <div class="titulo" id="c04-t1" style="top:118px"><span class="w">empréstimo direto</span></div>
+      <div class="titulo" id="c04-t2" style="top:164px"><span class="rc">pelo app,</span></div>
     </div>
   </section>
 
@@ -171,7 +172,7 @@
       <div id="c05-pix" class="abs" style="width:170px;height:170px;transform-style:preserve-3d"></div>
       <div class="titulo" id="c05-t0" style="top:430px;font-size:132px;letter-spacing:-.05em;line-height:1"><span class="r">Pix</span></div>
       <div class="titulo" id="c05-t1" style="top:582px"><span class="k">na hora,</span></div>
-      <div class="titulo" id="c05-t2" style="top:628px"><span class="r">a qualquer hora.</span></div>
+      <div class="titulo" id="c05-t2" style="top:628px"><span class="r">a qualquer hora,</span></div>
     </div>
   </section>
 
@@ -179,7 +180,7 @@
   <section class="cena" id="c06">
     <div class="fundo f-claro"></div>
     <div class="camera" id="c06-cam" style="perspective:1200px">
-      <div class="titulo" id="c06-t1" style="top:118px"><span class="k">Um cartão para</span></div>
+      <div class="titulo" id="c06-t1" style="top:118px"><span class="k">e um cartão pra</span></div>
       <div class="titulo" id="c06-t2" style="top:164px"><span class="r">cada momento.</span></div>
       <div id="c06-leque" class="abs" style="width:540px;height:960px;transform-style:preserve-3d"></div>
     </div>
@@ -190,6 +191,8 @@
     <div class="fundo f-branco"></div>
     <div class="camera" id="c07-cam">
       <img id="c07-logo" class="abs" src="assets/nu-roxo.svg" style="width:150px">
+      <div class="titulo" id="c07-t1" style="top:560px"><span class="k">Tudo isso</span></div>
+      <div class="titulo" id="c07-t2" style="top:606px"><span class="r">num app só.</span></div>
     </div>
   </section>
 
@@ -320,21 +323,28 @@ const zoomEm = (px, py, s) => `translate(${px - 270}px,${py - 480}px) scale(${s}
 // Toda transição dura TR = 0,7 s (a cena nova entra por cima da anterior, que segue visível até o fim).
 // As cenas são curtas (~2 s); o que ficou rápido foi o tempo parado, não as transições.
 const TR = 0.7;
-window.SCENES = [
-  { id: 'c01', start: 0.0,   end: 1.1,   key: 0.3 },
-  { id: 'c02', start: 0.4,   end: 3.45,  key: 2.4 },
-  { id: 'c03', start: 2.75,  end: 5.5,   key: 4.4 },
-  { id: 'c04', start: 4.8,   end: 7.55,  key: 6.4 },
-  { id: 'c05', start: 6.85,  end: 9.6,   key: 8.5 },
-  { id: 'c06', start: 8.9,   end: 11.65, key: 10.6 },
-  { id: 'c07', start: 10.95, end: 13.45, key: 12.2 },
-  { id: 'c08', start: 12.75, end: 16.0,  key: 15.2 },
-];
-window.VIDEO = { duration: 16.0, width: 540, height: 960 };
+// Tempo da narração (narracao.wav, detectar_pausas.py): cada cena começa 0,05 s depois da fala anterior.
+//  01 "Esse é o Nubank." 0,22–1,37 | 02 "Seu dinheiro sempre à mão," 1,65–2,91 | 03 "com cartão sem anuidade," 3,19–4,53
+//  04 "empréstimo direto pelo app," 4,67–6,17 | 05 "Pix na hora," 6,43–7,05 "a qualquer hora," 7,20–8,08
+//  06 "e um cartão pra cada momento." 8,41–9,70 | 07 "Tudo isso num app só." 9,90–11,08
+//  08 "Quer aprender ... no Claude?" 11,59–13,84 "Me segue que eu vou te ensinar." 14,30–15,29
+const INI = { c01: 0, c02: 1.42, c03: 2.96, c04: 4.58, c05: 6.22, c06: 8.13, c07: 9.75, c08: 11.13 };
+const FIM = 16.1;
+const ORDEM = Object.keys(INI);
+window.SCENES = ORDEM.map((id, k) => {
+  const prox = ORDEM[k + 1];
+  const end = prox ? INI[prox] + TR : FIM;
+  return { id, start: INI[id], end, key: prox ? INI[prox] - 0.1 : FIM - 0.8 };
+});
+window.VIDEO = { duration: FIM, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
+// tempo da cena até a próxima começar (DUR) e o momento das palavras saírem (SAI)
+const DUR = (id) => { const k = ORDEM.indexOf(id); return (ORDEM[k + 1] ? INI[ORDEM[k + 1]] : FIM) - INI[id]; };
+const SAI = (id) => DUR(id) - 0.1;
+const X = (id, lt) => clamp(lt / (DUR(id) + TR));
 
 // títulos ficam fora da câmera: letras sempre retas
-['c02', 'c03', 'c04', 'c05', 'c06'].forEach((id) => {
+['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07'].forEach((id) => {
   const txt = document.createElement('div');
   txt.className = 'abs'; txt.id = id + '-txt';
   txt.style.cssText = 'width:540px;height:960px;transform-origin:270px 480px';
@@ -375,37 +385,38 @@ const setTimeInterno = function (t) {
   // 01 — logo branco no roxo, reto; entra com mola e a câmera aproxima
   if (vis('c01', t)) {
     const lt = t - S.c01.start;
-    em($('c01-halo'), CX, 480, 0.8 + 0.3 * inOut(prog(lt, 0, 1.4)));
-    em($('c01-logo'), CX, 480, lerp(0.84, 1, spring(lt, 0.8, 9)));
-    camera($('c01-cam'), 'aproximar', lt / 1.4, { px: CX, py: 480, forca: 0.6 });
+    em($('c01-halo'), CX, 450, 0.8 + 0.3 * inOut(X('c01', lt)));
+    em($('c01-logo'), CX, 450, lerp(0.84, 1, spring(lt, 0.8, 9)));
+    camera($('c01-cam'), 'aproximar', X('c01', lt), { px: CX, py: 480, forca: 0.6 });
+    palavras($('c01-t1'), lt, 0.2, 0.08, SAI('c01'));
   }
 
   // 02 — abre em círculo do centro; celular sobe; card da conta e selo saltam; órbita
   if (vis('c02', t)) {
     const lt = t - S.c02.start;
     abreCirculo('c02', lt, CX, 480);
-    const sobe = outCubic(prog(lt, 0, 0.95));
+    const sobe = outCubic(prog(lt, 0, 0.8));
     posar(cel2, pop2, { x: 0, y: lerp(640, 150, sobe) + Math.sin(lt * 1.3) * 4, rx: lerp(28, 10, sobe), ry: lerp(-38, -18, sobe) + Math.sin(lt * 0.9) * 3, rz: lerp(-10, -4, sobe) });
-    const c1 = outBack(prog(lt, 0.7, 1.2)), c2 = outBack(prog(lt, 0.95, 1.45));
+    const c1 = outBack(prog(lt, 0.55, 1.0)), c2 = outBack(prog(lt, 0.95, 1.45));
     $('p2-conta').style.transform = `translateZ(${90 * c1}px) scale(${lerp(0.7, 1, c1)})`;
-    $('p2-conta').style.opacity = clamp(prog(lt, 0.7, 0.85));
+    $('p2-conta').style.opacity = clamp(prog(lt, 0.55, 0.7));
     $('p2-chip').style.transform = `translateZ(${130 * c2}px) scale(${lerp(0.6, 1, c2)})`;
-    $('p2-chip').style.opacity = clamp(prog(lt, 0.95, 1.1));
-    camera($('c02-cam'), 'orbita', lt / 3.05, { forca: 0.45 });
-    palavras($('c02-t1'), lt, 0.3, 0.06, 2.25); palavras($('c02-t2'), lt, 0.42, 0.06, 2.25);
+    $('p2-chip').style.opacity = 0; // sem o R$ 8.000: o valor é oferta individual, não limite
+    camera($('c02-cam'), 'orbita', X('c02', lt), { forca: 0.45 });
+    palavras($('c02-t1'), lt, 0.22, 0.07, SAI('c02')); palavras($('c02-t2'), lt, 0.45, 0.07, SAI('c02'));
   }
 
   // 03 — abre escuro do centro do celular; o roxinho vira e balança; grua
   if (vis('c03', t)) {
     const lt = t - S.c03.start;
     abreCirculo('c03', lt, CX, 560);
-    const vira = outCubic(prog(lt, 0.05, 0.95));
+    const vira = outCubic(prog(lt, 0.0, 0.85));
     em($('c03-giro'), CX, lerp(420, 360, vira) + Math.sin(lt * 1.4) * 5, 1,
       `rotateX(${lerp(28, 12, vira)}deg) rotateY(${lerp(-110, -20, vira) + Math.sin(lt * 1.2) * 6 * vira}deg) rotateZ(${lerp(-12, -5, vira)}deg)`);
     em($('c03-brilho'), CX, 360, 0.9 + 0.12 * Math.sin(lt * 1.5));
     em($('c03-sombra'), CX, 565, 1 - 0.12 * Math.sin(lt * 1.4));
-    camera($('c03-cam'), 'grua', lt / 2.75, { forca: 0.7 });
-    palavras($('c03-t1'), lt, 0.45, 0.07, 1.95); palavras($('c03-t2'), lt, 0.57, 0.07, 1.95);
+    camera($('c03-cam'), 'grua', X('c03', lt), { forca: 0.7 });
+    palavras($('c03-t1'), lt, 0.22, 0.08, SAI('c03')); palavras($('c03-t2'), lt, 0.6, 0.08, SAI('c03'));
   }
 
   // 04 — abre roxo do cartão; o botão salta; o selo R$ 8.000 cresce do canto do botão; inclinar
@@ -416,25 +427,25 @@ const setTimeInterno = function (t) {
     const b = outBack(prog(lt, 0.15, 0.7));
     em($('c04-halo'), CX, 420, 0.9 + 0.3 * b);
     const cr = outCubic(prog(lt, 0.55, 1.15));
-    em($('c04-botao'), CX, lerp(450, 390, cr) + flut, lerp(0.5, 1.1, b));
+    em($('c04-botao'), CX, lerp(560, 500, cr) + flut, lerp(0.5, 1.45, b));
     $('c04-botao').style.opacity = clamp(prog(lt, 0.15, 0.3));
     em($('c04-selo'), lerp(CX + 70, CX, cr), lerp(400, 575, cr) + flut, lerp(0.28, 1, outBack(prog(lt, 0.55, 1.15))));
-    $('c04-selo').style.opacity = clamp(prog(lt, 0.55, 0.7));
-    camera($('c04-cam'), 'inclinar', lt / 2.75, { forca: 0.5 });
-    palavras($('c04-t1'), lt, 0.35, 0.07, 1.95); palavras($('c04-t2'), lt, 0.47, 0.07, 1.95);
+    $('c04-selo').style.opacity = 0; // selo R$ 8.000 saiu (oferta individual)
+    camera($('c04-cam'), 'inclinar', X('c04', lt), { forca: 0.5 });
+    palavras($('c04-t1'), lt, 0.1, 0.08, SAI('c04')); palavras($('c04-t2'), lt, 0.55, 0.08, SAI('c04'));
   }
 
   // 05 — abre claro do selo; Pix em tipografia, símbolo gira; afastar; sai em chicote com a 06
   if (vis('c05', t)) {
     const lt = t - S.c05.start;
-    abreCirculo('c05', lt, CX, 575);
+    abreCirculo('c05', lt, CX, 500);
     const gira = outCubic(prog(lt, 0.05, 1.05));
     const flut = Math.sin(lt * 1.6) * 5;
     em($('c05-pix'), CX, 300 + flut, lerp(0.65, 1, outBack(prog(lt, 0.05, 0.7))), `rotateX(10deg) rotateY(${lerp(200, -30, gira) + Math.sin(lt) * 5}deg) rotateZ(4deg)`);
     em($('c05-sombra'), CX, 405, 1 - flut / 40);
-    $('c05-cam').style.transform = zoomEm(CX, 460, lerp(1.18, 1, inOut(prog(lt, 0, 2.75))));
-    palavras($('c05-t0'), lt, 0.3, 0.09, 1.85);
-    palavras($('c05-t1'), lt, 0.65, 0.07, 1.85); palavras($('c05-t2'), lt, 0.8, 0.07, 1.85);
+    $('c05-cam').style.transform = zoomEm(CX, 460, lerp(1.18, 1, inOut(X('c05', lt))));
+    palavras($('c05-t0'), lt, 0.15, 0.08, SAI('c05'));
+    palavras($('c05-t1'), lt, 0.45, 0.08, SAI('c05')); palavras($('c05-t2'), lt, 0.95, 0.08, SAI('c05'));
     // chicote: as duas cenas andam juntas, mesmo fundo; o desfoque fica só no conteúdo
     const ch = inOut(prog(t, S.c06.start, S.c06.start + TR));
     $('c05').style.transform = ch > 0 ? `translateX(${-540 * ch}px)` : 'none';
@@ -454,7 +465,7 @@ const setTimeInterno = function (t) {
     const PX = CX, PY = 640;                      // base dos cartões; o pivô fica abaixo dela
     LEQUE.forEach((_, i) => {
       const k = 3 - i;                            // o roxinho abre primeiro
-      const abre = outBack(prog(lt, 0.55 + k * 0.06, 1.35 + k * 0.06));
+      const abre = outBack(prog(lt, 0.4 + k * 0.06, 1.15 + k * 0.06));
       const resp = Math.sin(lt * 1.6 + i * 0.9) * 1.2 * clamp(abre);
       const el = lequeEls[i];
       el.style.transformOrigin = '50% 175%';
@@ -464,20 +475,21 @@ const setTimeInterno = function (t) {
     // o leque inteiro sobe um pouco e gira em 3D enquanto abre
     const sobe = outCubic(prog(lt, 0, 0.9));
     $('c06-leque').style.transformOrigin = `${PX}px ${PY - 170}px`;
-    $('c06-leque').style.transform = `translateY(${lerp(120, 0, sobe)}px) rotateX(${lerp(22, 10, sobe)}deg) rotateY(${lerp(-8, 6, inOut(prog(lt, 0, 2.75)))}deg)`;
-    $('c06-cam').style.transform = zoomEm(CX, 480, lerp(0.95, 1.06, inOut(prog(lt, 0, 2.75))));
+    $('c06-leque').style.transform = `translateY(${lerp(120, 0, sobe)}px) rotateX(${lerp(22, 10, sobe)}deg) rotateY(${lerp(-8, 6, inOut(X('c06', lt)))}deg)`;
+    $('c06-cam').style.transform = zoomEm(CX, 480, lerp(0.95, 1.06, inOut(X('c06', lt))));
     $('c06-cam').parentElement.style.perspective = '1200px';
-    palavras($('c06-t1'), lt, 0.4, 0.06, 1.95); palavras($('c06-t2'), lt, 0.52, 0.06, 1.95);
+    palavras($('c06-t1'), lt, 0.3, 0.07, SAI('c06')); palavras($('c06-t2'), lt, 0.75, 0.07, SAI('c06'));
   }
 
   // 07 — abre branco do centro; logo roxo reto; aproxima sem parar
   if (vis('c07', t)) {
     const lt = t - S.c07.start;
     abreCirculo('c07', lt, CX, 480);
-    const pop = outBack(prog(lt, 0.2, 0.75));
-    em($('c07-logo'), CX, 480, lerp(0.5, 1, pop));
-    $('c07-logo').style.opacity = clamp(prog(lt, 0.2, 0.35));
-    $('c07-cam').style.transform = zoomEm(CX, 480, lerp(1, 1.18, inOut(prog(lt, 0, 2.5))));
+    const pop = outBack(prog(lt, 0.1, 0.6));
+    em($('c07-logo'), CX, 450, lerp(0.5, 1, pop));
+    palavras($('c07-t1'), lt, 0.2, 0.08, SAI('c07')); palavras($('c07-t2'), lt, 0.5, 0.08, SAI('c07'));
+    $('c07-logo').style.opacity = clamp(prog(lt, 0.1, 0.25));
+    $('c07-cam').style.transform = zoomEm(CX, 450, lerp(1, 1.15, inOut(X('c07', lt))));
   }
 
   // 08 — o roxo cresce do logo e vira a tela do convite
@@ -485,8 +497,8 @@ const setTimeInterno = function (t) {
     const lt = t - S.c08.start;
     abreCirculo('c08', lt, CX, 480);
     const ts = [...$('c08').querySelectorAll('.titulo')];
-    [0.3, 0.45, 0.6, 1.15, 1.3].forEach((t0, i) => palavras(ts[i], lt, t0, 0.06));
-    $('c08-cam').style.transform = `${zoomEm(CX, 440, lerp(1.08, 1, inOut(prog(lt, 0, 3.25))))} translateY(${Math.sin(lt * 1.2) * 4}px)`;
+    [0.42, 0.95, 1.6, 3.12, 3.35].forEach((t0, i) => palavras(ts[i], lt, t0, 0.06));
+    $('c08-cam').style.transform = `${zoomEm(CX, 440, lerp(1.08, 1, inOut(prog(lt, 0, FIM - INI.c08))))} translateY(${Math.sin(lt * 1.2) * 4}px)`;
   }
 };
 window.setTime = (t) => setTimeInterno(t);
