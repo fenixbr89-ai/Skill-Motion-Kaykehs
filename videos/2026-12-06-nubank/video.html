@@ -138,9 +138,9 @@
     <div class="fundo f-roxo"></div>
     <div class="camera" id="c04-cam" style="perspective:1100px">
       <div id="c04-halo" class="abs" style="width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 68%)"></div>
-      <div id="c04-botao" class="abs" style="width:170px;height:170px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
-        box-shadow:0 30px 60px rgba(40,0,80,.45),inset 0 -8px 0 rgba(130,10,209,.14),inset 0 6px 10px rgba(255,255,255,.9)">
-        <svg viewBox="0 0 120 120" style="width:118px;height:118px;filter:drop-shadow(0 8px 8px rgba(70,0,120,.28))">
+      <div id="c04-botao" class="abs" style="width:246px;height:246px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 44px 87px rgba(40,0,80,.45),inset 0 -12px 0 rgba(130,10,209,.14),inset 0 9px 15px rgba(255,255,255,.9)">
+        <svg viewBox="0 0 120 120" style="width:171px;height:171px;filter:drop-shadow(0 12px 12px rgba(70,0,120,.28))">
           <defs>
             <linearGradient id="c04-g-moeda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B26BF0"/><stop offset=".55" stop-color="#820AD1"/><stop offset="1" stop-color="#5A0699"/></linearGradient>
             <linearGradient id="c04-g-mao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B30E3"/><stop offset="1" stop-color="#6A05AD"/></linearGradient>
@@ -427,11 +427,11 @@ const setTimeInterno = function (t) {
     const b = outBack(prog(lt, 0.15, 0.7));
     em($('c04-halo'), CX, 420, 0.9 + 0.3 * b);
     const cr = outCubic(prog(lt, 0.55, 1.15));
-    em($('c04-botao'), CX, lerp(560, 500, cr) + flut, lerp(0.5, 1.45, b));
+    em($('c04-botao'), CX, lerp(560, 500, cr) + flut, lerp(0.345, 1, b));
     $('c04-botao').style.opacity = clamp(prog(lt, 0.15, 0.3));
     em($('c04-selo'), lerp(CX + 70, CX, cr), lerp(400, 575, cr) + flut, lerp(0.28, 1, outBack(prog(lt, 0.55, 1.15))));
     $('c04-selo').style.opacity = 0; // selo R$ 8.000 saiu (oferta individual)
-    camera($('c04-cam'), 'inclinar', X('c04', lt), { forca: 0.5 });
+    camera($('c04-cam'), 'calma', X('c04', lt), { px: CX, py: 500, forca: 1 });
     palavras($('c04-t1'), lt, 0.1, 0.08, SAI('c04')); palavras($('c04-t2'), lt, 0.55, 0.08, SAI('c04'));
   }
 
