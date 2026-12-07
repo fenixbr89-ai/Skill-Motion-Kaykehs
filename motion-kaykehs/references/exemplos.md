@@ -54,6 +54,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - **Ele pediu (vale para os próximos):**
   - Nada de selo "Claude Opus 5.5" (nem outro selo de modelo) no vídeo, mesmo que o roteiro peça.
   - **Texto na tela com no máximo 2 linhas.** Frase de 3 linhas foi refeita em 2; CTA longo virou duas frases que se trocam.
+  - **Texto com continuidade:** as funções eram títulos soltos ("Lê seus e-mails", "Descobre os vídeos"); ele pediu que seguissem a narração: "Ele lê seus e-mails e resume tudo, / pesquisa referências pro seu próximo cliente / e descobre os vídeos que estão em alta. / Organiza sua agenda, lembra dos prazos / e até compra o que precisa."
   - CTA final dos reels dele: **"Quer aprender a fazer vídeos como esse? Me segue que eu vou te ensinar."** Sem "comenta QUERO".
   - Cartão de perfil do @kayke.hs no CTA: usar a foto dele (`videos/2026-12-07-muse/assets/kayke-avatar.jpg`), que ele mandou para isso.
 
