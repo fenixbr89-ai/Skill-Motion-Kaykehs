@@ -61,3 +61,9 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Ícones: ele não gostou dos prompts de 3D para o Flow e preferiu o ícone **desenhado em código**.
 - **Ele rejeitou** as cenas parecidas com o Mercado Pago (maquininha com "Aprovado" e celular com "Pix enviado"). **Não repetir cenas de um vídeo de marca no outro.**
 - Pediu o Pix **na cor da marca** (roxo, não o verde do Pix) e **letras retas**: os títulos ficam fora da câmera, sem girar com ela.
+- **Segunda rodada de correções (07/12):** ele reclamou de "coisas não centralizadas", "fluxo não suave", "transição não suave", "bugs" e "início demorando". O que foi feito:
+  - **Centralizar na tela (x = 540 em 1080)**, não no centro da área segura (era 510 e ficava visivelmente torto).
+  - **Acelerar cortando o tempo parado**, nunca as transições. Multiplicar o tempo todo (1,4×) deixou as transições com ~0,4 s e ficou brusco. As transições ficam em 0,7 s, e as cenas em ~2 s.
+  - Início: o logo fica ~0,4 s e já começa a transição.
+  - Bugs que apareceram: o texto do selo ficou duplicado porque ele cresceu com escala diferente em X e Y (usar só escala uniforme); a fresta de 1 px na emenda do chicote (sobrepor a cena nova uns 3 px); faixas no chicote entre fundos diferentes (as duas cenas com o mesmo fundo, e o desfoque só no conteúdo, nunca na cena inteira); e o mergulho rápido em texto ou numa forma fina da logo, que vira um borrão.
+  - Revisar o vídeo pronto **quadro a quadro** (`select=not(mod(n\,3))` + `tile`), não só nos keyframes.

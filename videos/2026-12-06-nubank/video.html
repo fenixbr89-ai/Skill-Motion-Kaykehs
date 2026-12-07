@@ -25,7 +25,7 @@
   .f-branco{background:radial-gradient(60% 40% at 50% 45%, #fbf6ff 0%, #ffffff 70%)}
   .camera{position:absolute;inset:0;transform-style:preserve-3d}
   .abs{position:absolute;left:0;top:0}
-  .titulo{position:absolute;left:30px;width:450px;text-align:center;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.035em}
+  .titulo{position:absolute;left:45px;width:450px;text-align:center;font-weight:800;font-size:44px;line-height:1.04;letter-spacing:-.035em}
   .w{color:#fff} .r{color:var(--roxo)} .rc{color:#e2c4ff} .k{color:#1b0f24}
   /* camada que salta da tela do celular */
   .pop{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform-style:preserve-3d;pointer-events:none}
@@ -176,7 +176,7 @@
 
   <!-- 06: leque dos 4 cartões -->
   <section class="cena" id="c06">
-    <div class="fundo f-cinza"></div>
+    <div class="fundo f-claro"></div>
     <div class="camera" id="c06-cam" style="perspective:1200px">
       <div class="titulo" id="c06-t1" style="top:118px"><span class="k">Um cartão para</span></div>
       <div class="titulo" id="c06-t2" style="top:164px"><span class="r">cada momento.</span></div>
@@ -209,7 +209,7 @@
 <script src="assets/camera.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const CX = 255;
+const CX = 270; // centro da tela
 function em(el, cx, cy, s = 1, extra = '') {
   const w = el.offsetWidth, h = el.offsetHeight;
   el.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) ${extra} scale(${s})`;
@@ -296,7 +296,7 @@ for (let i = 0; i < 12; i++) {
 }
 
 // cena 06: leque
-const LEQUE = [['global', 335, 590, 14], ['business', 295, 515, 8], ['ultra', 255, 440, 2], ['roxinho', 215, 365, -4]];
+const LEQUE = [['global', 360, 590, 14], ['business', 320, 515, 8], ['ultra', 280, 440, 2], ['roxinho', 240, 365, -4]];
 const lequeEls = LEQUE.map(([tipo]) => { const c = cartao(tipo); $('c06-leque').appendChild(c); return c; });
 
 // ---------- curvas ----------
@@ -304,44 +304,42 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, a, b) => clamp((t - a) / (b - a));
 const lerp = (a, b, x) => a + (b - a) * x;
 const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-const inCubic = (x) => x * x * x;
 const outCubic = (x) => 1 - Math.pow(1 - x, 3);
 const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
-const outBack = (x) => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const outBack = (x) => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 function spring(t, z = 0.8, w = 9) {
   if (t <= 0) return 0;
   const wd = w * Math.sqrt(1 - z * z);
   return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
 }
-// zoom em volta de (px,py) para um elemento 540x960 com origem no centro
+// zoom em volta de (px,py) num elemento 540x960 com origem no centro
 const zoomEm = (px, py, s) => `translate(${px - 270}px,${py - 480}px) scale(${s}) translate(${270 - px}px,${480 - py}px)`;
 
 // ---------- cenas e tempo ----------
+// Toda transição dura TR = 0,7 s (a cena nova entra por cima da anterior, que segue visível até o fim).
+// As cenas são curtas (~2 s); o que ficou rápido foi o tempo parado, não as transições.
+const TR = 0.7;
 window.SCENES = [
-  { id: 'c01', start: 0.0,  end: 2.45, key: 1.2 },
-  { id: 'c02', start: 1.8,  end: 4.95, key: 3.9 },
-  { id: 'c03', start: 4.3,  end: 7.0,  key: 6.0 },
-  { id: 'c04', start: 6.4,  end: 9.75, key: 8.4 },
-  { id: 'c05', start: 9.35, end: 12.1, key: 11.2 },
-  { id: 'c06', start: 11.6, end: 14.45, key: 13.6 },
-  { id: 'c07', start: 13.9, end: 16.55, key: 15.4 },
-  { id: 'c08', start: 16.5, end: 21.5, key: 19.8 },
+  { id: 'c01', start: 0.0,   end: 1.1,   key: 0.3 },
+  { id: 'c02', start: 0.4,   end: 3.45,  key: 2.4 },
+  { id: 'c03', start: 2.75,  end: 5.5,   key: 4.4 },
+  { id: 'c04', start: 4.8,   end: 7.55,  key: 6.4 },
+  { id: 'c05', start: 6.85,  end: 9.6,   key: 8.5 },
+  { id: 'c06', start: 8.9,   end: 11.65, key: 10.6 },
+  { id: 'c07', start: 10.95, end: 13.45, key: 12.2 },
+  { id: 'c08', start: 12.75, end: 16.0,  key: 15.2 },
 ];
-// pedido: "tá devagar demais" → tudo 1,4× mais rápido (tempo interno = tempo do vídeo × RITMO)
-const RITMO = 1.4;
+window.VIDEO = { duration: 16.0, width: 540, height: 960 };
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
-window.SCENES = SCENES.map((s) => ({ ...s, start: s.start / RITMO, end: s.end / RITMO, key: s.key / RITMO }));
-window.VIDEO = { duration: 21.5 / RITMO, width: 540, height: 960 };
 
 // títulos ficam fora da câmera: letras sempre retas
 ['c02', 'c03', 'c04', 'c05', 'c06'].forEach((id) => {
   const txt = document.createElement('div');
   txt.className = 'abs'; txt.id = id + '-txt';
-  txt.style.cssText = 'width:540px;height:960px;transform-origin:255px 420px';
+  txt.style.cssText = 'width:540px;height:960px;transform-origin:270px 480px';
   $(id).querySelectorAll('.camera .titulo').forEach((el) => txt.appendChild(el));
   $(id).appendChild(txt);
 });
-$('c02-txt').style.transformOrigin = '255px 160px';
 // palavras (ou letras, em data-letras) separadas para entrar uma a uma
 $('c05-t0').dataset.letras = '1';
 document.querySelectorAll('.titulo').forEach((el) => {
@@ -352,154 +350,135 @@ document.querySelectorAll('.titulo').forEach((el) => {
   });
 });
 function palavras(el, lt, t0, passo = 0.06, sai = null) {
-  const out = sai == null ? 0 : inOut(prog(lt, sai, sai + 0.3));
+  const out = sai == null ? 0 : inOut(prog(lt, sai, sai + 0.35));
   el.querySelectorAll('.p').forEach((p, i) => {
-    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.5));
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
     p.style.opacity = x * (1 - out);
-    p.style.filter = `blur(${(1 - x) * 10 + out * 8}px)`;
-    p.style.transform = `translateY(${(1 - x) * 20 - out * 10}px)`;
+    p.style.filter = `blur(${(1 - x) * 8 + out * 6}px)`;
+    p.style.transform = `translateY(${(1 - x) * 16 - out * 8}px)`;
   });
 }
 const vis = (id, t) => {
-  const s = S[id], ultimo = id === 'c08';
-  const on = t >= s.start && (t < s.end || (ultimo && t <= s.end));
+  const s = S[id];
+  const on = t >= s.start && (t < s.end || (id === 'c08' && t <= s.end));
   $(id).style.display = on ? 'block' : 'none';
   return on;
 };
-// cena nova abre em círculo por cima da anterior
-function abreCirculo(id, lt, x, y, dur = 0.6) {
-  const e = inOut(prog(lt, 0, dur));
+// cena nova abre em círculo por cima da anterior (0,7 s, ease-in-out)
+function abreCirculo(id, lt, x, y) {
+  const e = inOut(prog(lt, 0, TR));
   $(id).style.clipPath = e >= 1 ? 'none' : `circle(${e * 1150}px at ${x}px ${y}px)`;
-}
-// pose do roxinho (cenas 03 e 04, mesma pose na emenda)
-function poseCartao(t) {
-  const lt = t - S.c03.start;
-  const vira = outCubic(prog(lt, 0.25, 1.3));
-  const gira = inCubic(prog(lt, 2.1, 2.7));       // acelera até ficar de lado na emenda
-  const sobe = outCubic(prog(lt, 0.25, 1.3));
-  const ry = lerp(-110, -24, vira) + Math.sin(lt * 1.1) * 7 * (1 - gira) + gira * 114;
-  return { x: CX, y: lerp(430, 360, sobe) + Math.sin(lt * 1.3) * 6, rx: lerp(30, 12, vira), ry, rz: lerp(-14, -6, vira) };
 }
 
 const setTimeInterno = function (t) {
-  // 01 — logo branco no roxo, reto; aproximar; abre em branco para a cena 02
+  // 01 — logo branco no roxo, reto; entra com mola e a câmera aproxima
   if (vis('c01', t)) {
     const lt = t - S.c01.start;
-    em($('c01-halo'), CX, 440, 0.8 + 0.3 * inOut(prog(lt, 0, 2.2)));
-    em($('c01-logo'), CX, 440, lerp(0.82, 1, spring(lt, 0.8, 7)));
-    camera($('c01-cam'), 'aproximar', lt / 2.45, { px: CX, py: 440, forca: 0.8 }); // só zoom: logo reto
+    em($('c01-halo'), CX, 480, 0.8 + 0.3 * inOut(prog(lt, 0, 1.4)));
+    em($('c01-logo'), CX, 480, lerp(0.84, 1, spring(lt, 0.8, 9)));
+    camera($('c01-cam'), 'aproximar', lt / 1.4, { px: CX, py: 480, forca: 0.6 });
   }
 
-  // 02 — celular sobe com a tela inicial; card da conta e selo saltam; órbita
+  // 02 — abre em círculo do centro; celular sobe; card da conta e selo saltam; órbita
   if (vis('c02', t)) {
     const lt = t - S.c02.start;
-    abreCirculo('c02', lt, CX, 440, 0.65);
-    const sobe = outCubic(prog(lt, 0.15, 1.05));
-    const p = { x: 0, y: lerp(760, 150, sobe) + Math.sin(lt * 1.3) * 5, rx: lerp(34, 10, sobe), ry: lerp(-44, -20, sobe) + Math.sin(lt * 0.8) * 3, rz: lerp(-12, -5, sobe) };
-    posar(cel2, pop2, p);
-    const c1 = outBack(prog(lt, 1.0, 1.55)), c2 = outBack(prog(lt, 1.45, 2.0));
-    $('p2-conta').style.transform = `translateZ(${90 * c1}px) scale(${lerp(0.6, 1, c1)})`;
-    $('p2-conta').style.opacity = clamp(c1 * 2);
-    $('p2-chip').style.transform = `translateZ(${130 * c2}px) scale(${lerp(0.5, 1, c2)})`;
-    $('p2-chip').style.opacity = clamp(c2 * 2);
-    const v = 1356.98 * outCubic(prog(lt, 1.0, 1.9));
-    $('p2-val').textContent = v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    camera($('c02-cam'), 'orbita', lt / 3.15, { forca: 0.6 });
-    palavras($('c02-t1'), lt, 0.4, 0.06, 2.45); palavras($('c02-t2'), lt, 0.55, 0.06, 2.45);
-    $('c02-txt').style.transform = `scale(${lerp(1, 1.04, lt / 3.15)})`;
+    abreCirculo('c02', lt, CX, 480);
+    const sobe = outCubic(prog(lt, 0, 0.95));
+    posar(cel2, pop2, { x: 0, y: lerp(640, 150, sobe) + Math.sin(lt * 1.3) * 4, rx: lerp(28, 10, sobe), ry: lerp(-38, -18, sobe) + Math.sin(lt * 0.9) * 3, rz: lerp(-10, -4, sobe) });
+    const c1 = outBack(prog(lt, 0.7, 1.2)), c2 = outBack(prog(lt, 0.95, 1.45));
+    $('p2-conta').style.transform = `translateZ(${90 * c1}px) scale(${lerp(0.7, 1, c1)})`;
+    $('p2-conta').style.opacity = clamp(prog(lt, 0.7, 0.85));
+    $('p2-chip').style.transform = `translateZ(${130 * c2}px) scale(${lerp(0.6, 1, c2)})`;
+    $('p2-chip').style.opacity = clamp(prog(lt, 0.95, 1.1));
+    camera($('c02-cam'), 'orbita', lt / 3.05, { forca: 0.45 });
+    palavras($('c02-t1'), lt, 0.3, 0.06, 2.25); palavras($('c02-t2'), lt, 0.42, 0.06, 2.25);
   }
 
-  // 03 — roxinho vira e gira; grua; sai de lado para a cena 04
+  // 03 — abre escuro do centro do celular; o roxinho vira e balança; grua
   if (vis('c03', t)) {
     const lt = t - S.c03.start;
-    abreCirculo('c03', lt, CX, 560, 0.6);
-    const c = poseCartao(t);
-    em($('c03-giro'), c.x, c.y, 1, `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`);
-    em($('c03-brilho'), CX, 360, 0.9 + 0.15 * Math.sin(lt * 1.5));
-    em($('c03-sombra'), CX, 565, 1 - 0.15 * Math.sin(lt * 1.3));
-    camera($('c03-cam'), 'grua', lt / 2.7, { forca: 0.9 });
-    palavras($('c03-t1'), lt, 0.9, 0.07, 2.2); palavras($('c03-t2'), lt, 1.05, 0.07, 2.2);
+    abreCirculo('c03', lt, CX, 560);
+    const vira = outCubic(prog(lt, 0.05, 0.95));
+    em($('c03-giro'), CX, lerp(420, 360, vira) + Math.sin(lt * 1.4) * 5, 1,
+      `rotateX(${lerp(28, 12, vira)}deg) rotateY(${lerp(-110, -20, vira) + Math.sin(lt * 1.2) * 6 * vira}deg) rotateZ(${lerp(-12, -5, vira)}deg)`);
+    em($('c03-brilho'), CX, 360, 0.9 + 0.12 * Math.sin(lt * 1.5));
+    em($('c03-sombra'), CX, 565, 1 - 0.12 * Math.sin(lt * 1.4));
+    camera($('c03-cam'), 'grua', lt / 2.75, { forca: 0.7 });
+    palavras($('c03-t1'), lt, 0.45, 0.07, 1.95); palavras($('c03-t2'), lt, 0.57, 0.07, 1.95);
   }
 
-  // 04 — fundo roxo abre do cartão; botão salta; o selo cresce; inclinar; mergulho no selo
+  // 04 — abre roxo do cartão; o botão salta; o selo R$ 8.000 cresce do canto do botão; inclinar
   if (vis('c04', t)) {
     const lt = t - S.c04.start;
-    abreCirculo('c04', lt, CX, 400, 0.6);
-    const b = outBack(prog(lt, 0.3, 0.9));
-    const flut = Math.sin(lt * 1.5) * 5;
+    abreCirculo('c04', lt, CX, 360);
+    const flut = Math.sin(lt * 1.5) * 4;
+    const b = outBack(prog(lt, 0.15, 0.7));
     em($('c04-halo'), CX, 420, 0.9 + 0.3 * b);
-    // o selo nasce pequeno no canto do botão (como no app) e cresce até o centro
-    const cresce = outBack(prog(lt, 0.95, 1.6));
-    const sx = lerp(0.22, 1, cresce), sy = lerp(0.26, 1, cresce);
-    em($('c04-botao'), CX, lerp(430, 380, cresce) + flut, lerp(0.4, 1.15, b) * lerp(1, 0.9, cresce));
-    em($('c04-selo'), lerp(CX + 66, CX, cresce), lerp(366, 560, cresce) + flut, 1);
-    $('c04-selo').style.transform += ` scale(${sx * clamp(b * 1.3)}, ${sy * clamp(b * 1.3)})`;
-    $('c04-selo').style.opacity = clamp(prog(lt, 0.6, 0.75));
-    $('c04-valor').style.transform = `scale(${1 / Math.max(sx, 0.01)}, ${1 / Math.max(sy, 0.01)}) scale(${lerp(0.3, 1, cresce)})`;
-    camera($('c04-cam'), 'inclinar', prog(lt, 0, 2.8), { forca: 0.6 });
-    const mg = inCubic(prog(lt, 2.75, 3.35));
-    if (mg > 0) $('c04-cam').style.transform += ` ${zoomEm(CX, 608, 1 + 9 * mg)}`;
-    palavras($('c04-t1'), lt, 0.6, 0.07, 2.6); palavras($('c04-t2'), lt, 0.72, 0.07, 2.6);
+    const cr = outCubic(prog(lt, 0.55, 1.15));
+    em($('c04-botao'), CX, lerp(450, 390, cr) + flut, lerp(0.5, 1.1, b));
+    $('c04-botao').style.opacity = clamp(prog(lt, 0.15, 0.3));
+    em($('c04-selo'), lerp(CX + 70, CX, cr), lerp(400, 575, cr) + flut, lerp(0.28, 1, outBack(prog(lt, 0.55, 1.15))));
+    $('c04-selo').style.opacity = clamp(prog(lt, 0.55, 0.7));
+    camera($('c04-cam'), 'inclinar', lt / 2.75, { forca: 0.5 });
+    palavras($('c04-t1'), lt, 0.35, 0.07, 1.95); palavras($('c04-t2'), lt, 0.47, 0.07, 1.95);
   }
 
-  // 05 — Pix em tipografia; símbolo gira em 3D; afastar (letras retas)
+  // 05 — abre claro do selo; Pix em tipografia, símbolo gira; afastar; sai em chicote com a 06
   if (vis('c05', t)) {
     const lt = t - S.c05.start;
-    abreCirculo('c05', lt, CX, 600, 0.5);
-    $('c05').style.filter = 'none';
-    const gira = outCubic(prog(lt, 0.1, 1.3));
-    const flut = Math.sin(lt * 1.6) * 6;
-    em($('c05-pix'), CX, 300 + flut, lerp(0.6, 1, outBack(prog(lt, 0.1, 0.8))), `rotateX(10deg) rotateY(${lerp(200, -32, gira) + Math.sin(lt) * 6}deg) rotateZ(4deg)`);
+    abreCirculo('c05', lt, CX, 575);
+    const gira = outCubic(prog(lt, 0.05, 1.05));
+    const flut = Math.sin(lt * 1.6) * 5;
+    em($('c05-pix'), CX, 300 + flut, lerp(0.65, 1, outBack(prog(lt, 0.05, 0.7))), `rotateX(10deg) rotateY(${lerp(200, -30, gira) + Math.sin(lt) * 5}deg) rotateZ(4deg)`);
     em($('c05-sombra'), CX, 405, 1 - flut / 40);
-    $('c05-cam').style.transform = zoomEm(CX, 460, lerp(1.25, 1, inOut(prog(lt, 0, 2.75))));
-    $('c05-cam').parentElement.style.perspective = '1100px';
-    palavras($('c05-t0'), lt, 0.45, 0.1, 2.1);
-    palavras($('c05-t1'), lt, 0.9, 0.07, 2.1); palavras($('c05-t2'), lt, 1.1, 0.07, 2.1);
-    $('c05-txt').style.transform = `scale(${lerp(1.08, 1, inOut(prog(lt, 0, 2.75)))})`;
-    // chicote para a esquerda (a cena 06 vem junto)
-    const ch = inOut(prog(t, 11.6, 12.1));
-    $('c05').style.transform = `translateX(${-540 * ch}px)`;
-    if (ch > 0 && ch < 1) $('c05').style.filter = `blur(${Math.sin(ch * Math.PI) * 10}px)`;
+    $('c05-cam').style.transform = zoomEm(CX, 460, lerp(1.18, 1, inOut(prog(lt, 0, 2.75))));
+    palavras($('c05-t0'), lt, 0.3, 0.09, 1.85);
+    palavras($('c05-t1'), lt, 0.65, 0.07, 1.85); palavras($('c05-t2'), lt, 0.8, 0.07, 1.85);
+    // chicote: as duas cenas andam juntas, mesmo fundo; o desfoque fica só no conteúdo
+    const ch = inOut(prog(t, S.c06.start, S.c06.start + TR));
+    $('c05').style.transform = ch > 0 ? `translateX(${-540 * ch}px)` : 'none';
+    const bl = ch > 0 && ch < 1 ? `blur(${Math.sin(ch * Math.PI) * 9}px)` : 'none';
+    $('c05-cam').style.filter = bl; $('c05-txt').style.filter = bl;
   }
 
-  // 06 — leque dos 4 cartões caindo; pan
+  // 06 — chega no chicote; leque dos 4 cartões caindo; pan
   if (vis('c06', t)) {
     const lt = t - S.c06.start;
-    const ch = inOut(prog(t, 11.6, 12.1));
-    $('c06').style.transform = ch < 1 ? `translateX(${540 * (1 - ch)}px)` : 'none';
-    $('c06').style.filter = ch > 0 && ch < 1 ? `blur(${Math.sin(ch * Math.PI) * 10}px)` : 'none';
+    const ch = inOut(prog(lt, 0, TR));
+    $('c06').style.transform = ch < 1 ? `translateX(${Math.max(0, 540 * (1 - ch) - 3)}px)` : 'none'; // 3 px por cima: sem fresta na emenda
+    const bl = ch > 0 && ch < 1 ? `blur(${Math.sin(ch * Math.PI) * 9}px)` : 'none';
+    $('c06-cam').style.filter = bl; $('c06-txt').style.filter = bl;
     LEQUE.forEach(([, x, y, rz], i) => {
       const k = 3 - i; // o roxinho (da frente) cai primeiro
-      const c = outBack(prog(lt, 0.35 + k * 0.14, 1.05 + k * 0.14));
-      const e = clamp(c);
-      const bal = Math.sin(lt * 1.4 + i) * 4;
-      em(lequeEls[i], x - 15 + (1 - c) * 60, y - (1 - c) * 520 + bal, 0.8, `rotateX(${16 + (1 - e) * 30}deg) rotateY(-22deg) rotateZ(${rz + (1 - c) * -40}deg)`);
-      lequeEls[i].style.opacity = clamp(prog(lt, 0.35 + k * 0.14, 0.55 + k * 0.14));
+      const c = outBack(prog(lt, 0.25 + k * 0.11, 0.85 + k * 0.11));
+      const bal = Math.sin(lt * 1.4 + i) * 3;
+      em(lequeEls[i], x + (1 - c) * 50, y - (1 - c) * 420 + bal, 0.8, `rotateX(${16 + (1 - clamp(c)) * 26}deg) rotateY(-22deg) rotateZ(${rz - (1 - c) * 30}deg)`);
+      lequeEls[i].style.opacity = clamp(prog(lt, 0.25 + k * 0.11, 0.4 + k * 0.11));
     });
-    camera($('c06-cam'), 'pan', lt / 2.85, { forca: 0.7 });
-    palavras($('c06-t1'), lt, 0.45, 0.06, 2.0); palavras($('c06-t2'), lt, 0.6, 0.06, 2.0);
+    camera($('c06-cam'), 'pan', lt / 2.75, { forca: 0.5 });
+    palavras($('c06-t1'), lt, 0.4, 0.06, 1.95); palavras($('c06-t2'), lt, 0.52, 0.06, 1.95);
   }
 
-  // 07 — logo roxo no branco; a câmera entra na perna do "n" e o roxo vira a tela final
+  // 07 — abre branco do centro; logo roxo reto; aproxima sem parar
   if (vis('c07', t)) {
     const lt = t - S.c07.start;
-    abreCirculo('c07', lt, 215, 365, 0.55);
-    const pop = outBack(prog(lt, 0.3, 0.95));
-    em($('c07-logo'), CX, 440, lerp(0.4, 1, pop));
-    $('c07-logo').style.opacity = clamp(prog(lt, 0.3, 0.5));
-    const z = inCubic(prog(lt, 1.95, 2.6));
-    $('c07-cam').style.transform = `${zoomEm(CX, 440, (0.9 + 0.14 * prog(lt, 0, 2.6) + 0.16 * (1 - Math.cos(prog(lt, 0, 2.6) * Math.PI / 2))))} ${zoomEm(190, 462, 1 + 70 * z)}`;
+    abreCirculo('c07', lt, CX, 480);
+    const pop = outBack(prog(lt, 0.2, 0.75));
+    em($('c07-logo'), CX, 480, lerp(0.5, 1, pop));
+    $('c07-logo').style.opacity = clamp(prog(lt, 0.2, 0.35));
+    $('c07-cam').style.transform = zoomEm(CX, 480, lerp(1, 1.18, inOut(prog(lt, 0, 2.5))));
   }
 
-  // 08 — convite final no roxo
+  // 08 — o roxo cresce do logo e vira a tela do convite
   if (vis('c08', t)) {
     const lt = t - S.c08.start;
+    abreCirculo('c08', lt, CX, 480);
     const ts = [...$('c08').querySelectorAll('.titulo')];
-    [0.15, 0.32, 0.49, 1.25, 1.42].forEach((t0, i) => palavras(ts[i], lt, t0, 0.06));
-    $('c08-cam').style.transform = `${zoomEm(CX, 440, lerp(1.1, 1, inOut(prog(lt, 0, 5))))} translateY(${Math.sin(lt * 1.2) * 6}px)`;
+    [0.3, 0.45, 0.6, 1.15, 1.3].forEach((t0, i) => palavras(ts[i], lt, t0, 0.06));
+    $('c08-cam').style.transform = `${zoomEm(CX, 440, lerp(1.08, 1, inOut(prog(lt, 0, 3.25))))} translateY(${Math.sin(lt * 1.2) * 4}px)`;
   }
 };
-window.setTime = (t) => setTimeInterno(t * RITMO);
+window.setTime = (t) => setTimeInterno(t);
 document.fonts.ready.then(() => window.setTime(0));
 window.setTime(0);
 </script>
