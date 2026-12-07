@@ -54,6 +54,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - **Ele pediu (vale para os próximos):**
   - Nada de selo "Claude Opus 5.5" (nem outro selo de modelo) no vídeo, mesmo que o roteiro peça.
   - **Texto na tela com no máximo 2 linhas.** Frase de 3 linhas foi refeita em 2; CTA longo virou duas frases que se trocam.
+  - CTA final dos reels dele: **"Quer aprender a fazer vídeos como esse? Me segue que eu vou te ensinar."** Sem "comenta QUERO".
+  - Cartão de perfil do @kayke.hs no CTA: usar a foto dele (`videos/2026-12-07-muse/assets/kayke-avatar.jpg`), que ele mandou para isso.
 
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
