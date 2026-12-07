@@ -50,6 +50,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - Pasta: `videos/2026-12-07-muse/`. Motion em tela cheia 9:16, fundo branco e azul (azul da logo oficial, #0151DE → #0079F3), personagem Jolly (vídeos e imagens que ele mandou).
 - Arquivo final: `muse.mp4` (43,5 s, narração feminina calma que ele mandou: `assets/narracao.wav`). Os tempos das cenas estão em `B` e `PASSOS` no `video.html`, tirados das pausas da narração.
+- Som: música **bem baixinha** de fundo (trilha ambiente feita do zero em `musica.py`, -25 dB e abaixando quando a voz fala, ~21 dB abaixo da narração) e **9 efeitos** só nos momentos principais (`audio.py`). Os efeitos vêm da pasta de UI sounds do Drive que ele mandou (`assets/sfx/`). Nada de som no fade final.
 - Primeiro roteiro pedia uma mesa de trabalho com monitor, teclado e pôsteres: ele **tirou**. O motion ocupa a tela inteira.
 - Ele mandou a logo oficial (o "M" azul); usar sempre a logo real quando ele mandar, em vez de logo desenhada.
 - **Ele pediu (vale para os próximos):**
