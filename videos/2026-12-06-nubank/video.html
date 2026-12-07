@@ -131,13 +131,17 @@
     </div>
   </section>
 
-  <!-- 04: o roxinho gira e vira o "nu" gigante em 3D, que atravessa a tela -->
+  <!-- 04: Pegar emprestado: o botão do app aparece e o selo R$ 8.000 cresce e vira o destaque -->
   <section class="cena" id="c04">
-    <div class="fundo f-escuro"></div>
+    <div class="fundo f-roxo"></div>
     <div class="camera" id="c04-cam" style="perspective:1100px">
-      <div id="c04-brilho" class="abs" style="width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(130,10,209,.6),rgba(130,10,209,0) 70%)"></div>
-      <div id="c04-giro" class="abs" style="width:212px;height:336px;transform-style:preserve-3d"></div>
-      <div id="c04-nu" class="abs" style="width:400px;height:221px;transform-style:preserve-3d"></div>
+      <div id="c04-halo" class="abs" style="width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 68%)"></div>
+      <div id="c04-botao" class="abs" style="width:170px;height:170px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 30px 60px rgba(40,0,80,.45),inset 0 -6px 0 rgba(130,10,209,.12)"><svg style="width:76px;height:76px;color:var(--roxo)"><use href="#i-emprest"/></svg></div>
+      <div id="c04-selo" class="abs" style="width:380px;height:124px;border-radius:32px;background:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 30px 60px rgba(40,0,80,.45);font:800 76px Inter;letter-spacing:-.04em;color:var(--roxo);white-space:nowrap"><span id="c04-valor">R$ 8.000</span></div>
+      <div class="titulo" id="c04-t1" style="top:118px"><span class="w">Pegar</span></div>
+      <div class="titulo" id="c04-t2" style="top:164px"><span class="rc">emprestado.</span></div>
     </div>
   </section>
 
@@ -265,19 +269,8 @@ const pop2 = popCamada($('c02-palco'), `
     <div style="font:800 38px Inter;letter-spacing:-.03em;margin-top:4px">R$ <span id="p2-val">1.356,98</span></div></div>
   <div id="p2-chip" class="ui-card" style="left:120px;top:448px;padding:10px 16px;border-radius:30px;font:800 16px Inter;white-space:nowrap;color:#fff;background:var(--roxo);transform:translateZ(130px)">Pegar emprestado · R$ 8.000</div>`);
 
-// cena 03 / 04: cartão roxinho
+// cena 03: cartão roxinho
 $('c03-giro').appendChild(cartao('roxinho'));
-$('c04-giro').appendChild(cartao('roxinho'));
-// "nu" extrudado: camadas roxas atrás, frente branca
-for (let i = 0; i < 16; i++) {
-  const im = document.createElement('img'); im.src = 'assets/nu-roxo.svg';
-  im.style.cssText = `position:absolute;inset:0;width:100%;transform:translateZ(${-2 - i * 2.2}px);filter:brightness(${0.95 - i * 0.035})`;
-  $('c04-nu').appendChild(im);
-}
-const nuFrente = document.createElement('img'); nuFrente.src = 'assets/nu-branco.svg';
-nuFrente.style.cssText = 'position:absolute;inset:0;width:100%;transform:translateZ(4px)';
-$('c04-nu').appendChild(nuFrente);
-
 // cena 05: símbolo do Pix extrudado
 for (let i = 0; i < 12; i++) {
   const im = document.createElement('img'); im.src = 'assets/pix-roxo.svg';
@@ -311,7 +304,7 @@ window.SCENES = [
   { id: 'c01', start: 0.0,  end: 2.45, key: 1.2 },
   { id: 'c02', start: 1.8,  end: 4.95, key: 3.9 },
   { id: 'c03', start: 4.3,  end: 7.0,  key: 6.0 },
-  { id: 'c04', start: 7.0,  end: 9.75, key: 8.6 },
+  { id: 'c04', start: 6.4,  end: 9.75, key: 8.4 },
   { id: 'c05', start: 9.35, end: 12.1, key: 11.2 },
   { id: 'c06', start: 11.6, end: 14.45, key: 13.6 },
   { id: 'c07', start: 13.9, end: 16.55, key: 15.4 },
@@ -324,7 +317,7 @@ window.SCENES = SCENES.map((s) => ({ ...s, start: s.start / RITMO, end: s.end / 
 window.VIDEO = { duration: 21.5 / RITMO, width: 540, height: 960 };
 
 // títulos ficam fora da câmera: letras sempre retas
-['c02', 'c03', 'c05', 'c06'].forEach((id) => {
+['c02', 'c03', 'c04', 'c05', 'c06'].forEach((id) => {
   const txt = document.createElement('div');
   txt.className = 'abs'; txt.id = id + '-txt';
   txt.style.cssText = 'width:540px;height:960px;transform-origin:255px 420px';
@@ -411,27 +404,31 @@ const setTimeInterno = function (t) {
     palavras($('c03-t1'), lt, 0.9, 0.07, 2.2); palavras($('c03-t2'), lt, 1.05, 0.07, 2.2);
   }
 
-  // 04 — o cartão de lado vira o "nu" 3D; aproximar; mergulho no nu
+  // 04 — fundo roxo abre do cartão; botão salta; o selo cresce; inclinar; mergulho no selo
   if (vis('c04', t)) {
     const lt = t - S.c04.start;
-    const c = poseCartao(t);
-    const some = prog(lt, 0, 0.3);
-    em($('c04-giro'), c.x, c.y, 1 - 0.4 * some, `rotateX(${c.rx}deg) rotateY(${c.ry + some * 60}deg) rotateZ(${c.rz}deg)`);
-    $('c04-giro').style.opacity = 1 - some;
-    const nasce = outCubic(prog(lt, 0.12, 1.1));
-    // gira em 3D e termina reto, de frente
-    em($('c04-nu'), CX, lerp(360, 450, nasce), lerp(0.3, 0.78, nasce), `rotateX(${lerp(10, 0, nasce)}deg) rotateY(${lerp(110, 0, nasce)}deg)`);
-    $('c04-nu').style.opacity = clamp(lt / 0.15);
-    em($('c04-brilho'), CX, lerp(360, 430, nasce), 0.8 + 0.25 * nasce);
-    camera($('c04-cam'), 'aproximar', prog(lt, 0, 2.2), { px: CX, py: 450, forca: 0.6 });
-    const mg = inCubic(prog(lt, 2.15, 2.75));
-    if (mg > 0) $('c04-cam').style.transform += ` ${zoomEm(120, 500, 1 + 9 * mg)}`;
+    abreCirculo('c04', lt, CX, 400, 0.6);
+    const b = outBack(prog(lt, 0.3, 0.9));
+    const flut = Math.sin(lt * 1.5) * 5;
+    em($('c04-halo'), CX, 420, 0.9 + 0.3 * b);
+    // o selo nasce pequeno no canto do botão (como no app) e cresce até o centro
+    const cresce = outBack(prog(lt, 0.95, 1.6));
+    const sx = lerp(0.22, 1, cresce), sy = lerp(0.26, 1, cresce);
+    em($('c04-botao'), CX, lerp(430, 380, cresce) + flut, lerp(0.4, 1.15, b) * lerp(1, 0.9, cresce));
+    em($('c04-selo'), lerp(CX + 66, CX, cresce), lerp(366, 560, cresce) + flut, 1);
+    $('c04-selo').style.transform += ` scale(${sx * clamp(b * 1.3)}, ${sy * clamp(b * 1.3)})`;
+    $('c04-selo').style.opacity = clamp(prog(lt, 0.6, 0.75));
+    $('c04-valor').style.transform = `scale(${1 / Math.max(sx, 0.01)}, ${1 / Math.max(sy, 0.01)}) scale(${lerp(0.3, 1, cresce)})`;
+    camera($('c04-cam'), 'inclinar', prog(lt, 0, 2.8), { forca: 0.6 });
+    const mg = inCubic(prog(lt, 2.75, 3.35));
+    if (mg > 0) $('c04-cam').style.transform += ` ${zoomEm(CX, 608, 1 + 9 * mg)}`;
+    palavras($('c04-t1'), lt, 0.6, 0.07, 2.6); palavras($('c04-t2'), lt, 0.72, 0.07, 2.6);
   }
 
   // 05 — Pix em tipografia; símbolo gira em 3D; afastar (letras retas)
   if (vis('c05', t)) {
     const lt = t - S.c05.start;
-    abreCirculo('c05', lt, 92, 510, 0.5);
+    abreCirculo('c05', lt, CX, 600, 0.5);
     $('c05').style.filter = 'none';
     const gira = outCubic(prog(lt, 0.1, 1.3));
     const flut = Math.sin(lt * 1.6) * 6;
