@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  Havaianas (comercial não oficial) - motion 9:16, mesmo formato do Muse.
+  Fotos: Wikimedia Commons (licenças livres). Chinelo vetorial desenhado em código.
+  Contrato: window.VIDEO, window.SCENES, window.setTime(t). Viewport 540x960, render 2x.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --amarelo:#FFD100; --mar:#0A5DAB; --marinho:#0B1B33; --tinta:#111418; --claro:#FBF7EE; --verde:#009C3B; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--claro)}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .f-claro{background:radial-gradient(60% 40% at 50% 55%,#fff,transparent 70%),var(--claro)}
+  .f-amarelo{background:radial-gradient(60% 40% at 50% 50%,#FFE36B,transparent 70%),var(--amarelo)}
+  .f-marinho{background:radial-gradient(60% 40% at 50% 55%,rgba(10,93,171,.55),transparent 70%),var(--marinho)}
+  .f-verde{background:radial-gradient(60% 40% at 50% 55%,#19B653,transparent 70%),var(--verde)}
+  .f-preto{background:#000}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%}
+  .camera{position:absolute;inset:0;transform-origin:0 0}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.035em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .mar{color:var(--mar)} .am{color:var(--amarelo)} .br{color:#fff}
+  .sombra{filter:drop-shadow(0 26px 30px rgba(0,0,0,.22))}
+  .foto{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .chip{position:absolute;padding:10px 18px;border-radius:999px;background:#fff;font:800 20px Inter;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 01 gancho: chinelo real cai no centro -->
+  <section class="cena" id="c01"><div class="fundo f-claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:110px"><div data-palavras>Tem um chinelo que</div><div data-palavras>todo <span class="mar">brasileiro</span> já teve.</div></div>
+      <div id="c01-sombra" style="position:absolute;left:110px;top:640px;width:320px;height:40px;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(14px)"></div>
+      <img id="c01-h" src="assets/heroi.png" style="position:absolute;left:50px;top:330px;width:440px">
+    </div></div>
+  </section>
+
+  <!-- 02 1962 -->
+  <section class="cena" id="c02"><div class="fundo f-amarelo"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:250px;font-size:40px"><div data-palavras>Ele nasceu em</div></div>
+      <div id="c02-ano" style="position:absolute;left:0;right:0;top:310px;text-align:center;font:800 190px 'Inter Display';letter-spacing:-.06em;color:var(--tinta)">1962</div>
+      <div id="c02-v" style="position:absolute;left:0;right:0;top:530px;text-align:center;font:800 40px 'Inter Display';letter-spacing:-.03em">,</div>
+    </div></div>
+  </section>
+
+  <!-- 03 inspirada no zori -->
+  <section class="cena" id="c03"><div class="fundo f-claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:96px"><div data-palavras>inspirado na sandália</div><div data-palavras><span class="mar">japonesa</span> de dedo.</div></div>
+      <svg id="c03-svg" class="sombra" viewBox="0 0 200 480" style="position:absolute;left:170px;top:240px;width:200px;height:480px"></svg>
+    </div></div>
+  </section>
+
+  <!-- 04-05 sola grão de arroz -->
+  <section class="cena" id="c04"><div class="fundo f-marinho"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo br" style="top:96px" id="c04-t1"><div data-palavras>A sola tem textura</div><div data-palavras>de <span class="am">grão de arroz</span></div></div>
+      <div class="titulo br" style="top:96px" id="c04-t2"><div data-palavras>pra <span class="am">não escorregar.</span></div></div>
+      <div id="c04-close" style="position:absolute;left:70px;top:250px;width:400px;height:400px;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)">
+        <svg id="c04-tex" width="520" height="400" viewBox="0 0 520 400"></svg>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 06 tiras -->
+  <section class="cena" id="c06"><div class="fundo f-amarelo"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:96px"><div data-palavras>Não deforma</div><div data-palavras>e <span class="mar">não solta as tiras.</span></div></div>
+      <svg id="c06-svg" class="sombra" viewBox="0 0 200 480" style="position:absolute;left:170px;top:250px;width:200px;height:480px"></svg>
+    </div></div>
+  </section>
+
+  <!-- 07 praia -> mundo -->
+  <section class="cena" id="c07"><div class="fundo f-marinho"></div>
+    <div id="c07-praia" style="position:absolute;inset:0"><img src="assets/praia.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+    <div id="c07-veu" style="position:absolute;inset:0;background:linear-gradient(rgba(11,27,51,.65),rgba(11,27,51,0) 45%)"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo br" style="top:96px" id="c07-t1"><div data-palavras>Saiu da <span class="am">praia</span></div></div>
+      <div class="titulo br" style="top:96px" id="c07-t2"><div data-palavras>e ganhou</div><div data-palavras>o <span class="am">mundo.</span></div></div>
+      <canvas id="c07-globo" width="900" height="900" style="position:absolute;left:45px;top:250px;width:450px;height:450px"></canvas>
+    </div></div>
+  </section>
+
+  <!-- 08 cores -->
+  <section class="cena" id="c08"><div class="fundo f-claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:96px"><div data-palavras>De todas</div><div data-palavras>as <span class="mar">cores,</span></div></div>
+      <div id="c08-fila" style="position:absolute;left:-40px;right:-40px;top:300px;height:420px"></div>
+    </div></div>
+  </section>
+
+  <!-- 09 bandeira -->
+  <section class="cena" id="c09"><div class="fundo f-verde"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo br" style="top:96px"><div data-palavras>até com a <span class="am">bandeira</span></div><div data-palavras>do Brasil.</div></div>
+      <svg id="c09-svg" class="sombra" viewBox="0 0 200 480" style="position:absolute;left:150px;top:240px;width:240px;height:576px"></svg>
+    </div></div>
+  </section>
+
+  <!-- 10 mar -> cidade -->
+  <section class="cena" id="c10">
+    <div class="fundo" style="background:linear-gradient(#7FD0F5,#3FA9E0 55%,#0A5DAB)"></div>
+    <div id="c10-cidade" style="position:absolute;inset:0;background:linear-gradient(#FFB46B,#FF7E5F 60%,#5B3A7A)"></div>
+    <svg id="c10-ondas" viewBox="0 0 540 300" preserveAspectRatio="none" style="position:absolute;left:-60px;bottom:0;width:660px;height:300px"></svg>
+    <div id="c10-predios" style="position:absolute;left:0;right:0;bottom:0;height:420px"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo br" style="top:96px"><div data-palavras>Do mar pra cidade,</div><div data-palavras>do Brasil pro <span style="color:#0B1B33">mundo.</span></div></div>
+      <img id="c10-h" src="assets/heroi.png" class="sombra" style="position:absolute;left:70px;top:360px;width:400px">
+    </div></div>
+  </section>
+
+  <!-- 11 marca -->
+  <section class="cena" id="c11"><div class="fundo f-amarelo"></div>
+    <div class="safe"><div class="camera">
+      <div id="c11-marca" style="position:absolute;left:0;right:0;top:150px;text-align:center;font:800 96px 'Inter Display';letter-spacing:-.05em">Havaianas.</div>
+      <div class="titulo" style="top:270px;font-size:44px"><div data-palavras>Todo mundo <span class="mar">usa.</span></div></div>
+      <img id="c11-h" src="assets/heroi.png" class="sombra" style="position:absolute;left:50px;top:400px;width:440px">
+    </div></div>
+  </section>
+
+  <!-- 12-13 CTA -->
+  <section class="cena" id="c12"><div class="fundo f-preto"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo br" style="top:150px;font-size:40px"><div data-palavras>Quer aprender a fazer</div><div data-palavras>vídeos como esse?</div></div>
+      <div class="titulo br" style="top:150px;font-size:40px"><div data-palavras>Me segue que eu</div><div data-palavras>vou te <span class="am">ensinar.</span></div></div>
+      <div id="c12-perfil" style="position:absolute;left:70px;top:316px;width:400px;padding:18px 20px;border-radius:24px;background:#14171F;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+        <img src="assets/kayke-avatar.jpg" style="width:62px;height:62px;border-radius:50%;object-fit:cover">
+        <div style="flex:1"><div style="font:800 22px Inter;color:#fff">@kayke.hs</div><div style="font:500 15px Inter;color:#9CA3AF">vídeos com IA</div></div>
+        <div id="c12-seguir" style="position:relative;width:118px;height:42px;border-radius:12px;background:#0A5DAB;color:#fff;font:800 18px Inter">
+          <span id="c12-s1" style="position:absolute;inset:0;display:grid;place-items:center">Seguir</span>
+          <span id="c12-s2" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0">Seguindo</span></div>
+      </div>
+      <img id="c12-h" src="assets/heroi.png" style="position:absolute;left:70px;top:460px;width:400px;filter:drop-shadow(0 20px 40px rgba(255,209,0,.25))">
+    </div></div>
+  </section>
+</div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const inOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, outExpo=x=>x>=1?1:1-Math.pow(2,-10*x), outCubic=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,x)=>a+(b-a)*x, $=s=>document.querySelector(s);
+function spring(t,z=.8,w=9){if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t));}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+
+// ---------- tempos provisórios (serão trocados pelos da narração) ----------
+const T=0.6;
+const B={c02:3.2,c03:5.6,c04:8.4,c04b:11.0,c06:12.8,c07:15.4,c07b:17.0,c08:18.6,c09:20.6,c10:22.8,c11:25.6,c12:28.4,c12b:30.8};
+const DUR=33.6;
+const CENAS=[{id:'c01',s:0,e:B.c02},{id:'c02',s:B.c02-T,e:B.c03},{id:'c03',s:B.c03-T,e:B.c04},{id:'c04',s:B.c04-T,e:B.c06},
+  {id:'c06',s:B.c06-T,e:B.c07},{id:'c07',s:B.c07-T,e:B.c08},{id:'c08',s:B.c08-T,e:B.c09},{id:'c09',s:B.c09-T,e:B.c10},
+  {id:'c10',s:B.c10-T,e:B.c11},{id:'c11',s:B.c11-T,e:B.c12},{id:'c12',s:B.c12-T,e:DUR}];
+window.SCENES=CENAS.map(c=>({id:c.id,start:c.s,end:c.e}));
+window.VIDEO={duration:DUR,width:540,height:960};
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach(el=>{const partes=[];el.childNodes.forEach(n=>{
+  if(n.nodeType===3)n.textContent.split(/\s+/).filter(Boolean).forEach(w=>partes.push(`<span class="p">${w}</span>`));
+  else n.textContent.split(/\s+/).filter(Boolean).forEach(w=>partes.push(`<span class="p ${n.className}">${w}</span>`));});
+  el.innerHTML=partes.join(' ').replace(/<\/span> (<span class="p[^"]*">[,.!?;:])/g,'</span>$1');});
+function palavras(raiz,lt,t0,passo=.07){raiz.querySelectorAll('.p').forEach((p,i)=>{const x=outExpo(prog(lt,t0+i*passo,t0+i*passo+.55));
+  p.style.opacity=x;p.style.filter=`blur(${(1-x)*8}px)`;p.style.transform=`translateY(${(1-x)*22}px)`;});}
+function camera(el,x,py=400,z0=1,z1=1.05){const s=lerp(z0,z1,x);el.style.transform=`translate(270px,${py}px) scale(${s}) translate(-270px,${-py}px)`;}
+function troca(a,b,lt,t0){const x=inOut(prog(lt,t0,t0+.3));a.style.opacity=1-x;a.style.filter=`blur(${x*8}px)`;b.style.opacity=x>0?1:0;return x;}
+
+// ---------- chinelo vetorial (vista de cima) ----------
+const SOLA='M100 12 C150 12 176 62 173 132 C171 192 150 232 150 292 C150 362 176 402 166 442 C156 476 44 476 34 442 C24 402 50 362 50 292 C50 232 29 192 27 132 C24 62 50 12 100 12 Z';
+function chinelo(svg,{sola='#2F6FD6',borda='#1B4A9A',tira='#FFFFFF',tira2=null,id='x'}={}){
+  svg.innerHTML=`
+   <defs><clipPath id="${id}-c"><path d="${SOLA}"/></clipPath></defs>
+   <path d="${SOLA}" transform="translate(0,9)" fill="${borda}"/>
+   <path class="sola" d="${SOLA}" fill="${sola}"/>
+   <path class="contorno" d="${SOLA}" fill="none" stroke="#111418" stroke-width="3" opacity="0"/>
+   <g class="tiras">
+     <path class="tE" d="M100 108 C70 150 48 200 40 262" fill="none" stroke="${tira}" stroke-width="22" stroke-linecap="round"/>
+     <path class="tD" d="M100 108 C130 150 152 200 160 262" fill="none" stroke="${tira2||tira}" stroke-width="22" stroke-linecap="round"/>
+     <circle cx="100" cy="106" r="15" fill="${tira}"/>
+   </g>`;
+  return svg;
+}
+
+// cena 3: contorno do zori desenhando e virando o chinelo
+const s3=chinelo($('#c03-svg'),{id:'c3',sola:'#FFD100',borda:'#D9A800',tira:'#0A5DAB'});
+const c3c=s3.querySelector('.contorno'), c3len=c3c.getTotalLength(); c3c.style.strokeDasharray=c3len;
+// cena 6: chinelo com tira que estica
+const s6=chinelo($('#c06-svg'),{id:'c6',sola:'#0A5DAB',borda:'#073F78',tira:'#FFFFFF'});
+// cena 9: bandeira
+const s9=chinelo($('#c09-svg'),{id:'c9',sola:'#FFFFFF',borda:'#D8DCE2',tira:'#009C3B',tira2:'#FFD100'});
+s9.insertAdjacentHTML('beforeend',`<g transform="translate(100,360)"><path d="M-46 0 L0 -30 L46 0 L0 30 Z" fill="#FFD100" stroke="#009C3B" stroke-width="6"/><circle r="17" fill="#002776"/><path d="M-17 -3 Q0 -9 17 1" stroke="#fff" stroke-width="3" fill="none"/></g>`);
+
+// cena 4: textura de grão de arroz (desenhada em código)
+(function(){const r=mulberry32(4);let h='<rect width="520" height="400" fill="#2F6FD6"/>';
+  for(let y=-10;y<420;y+=16)for(let x=-10;x<540;x+=13){const ox=(Math.floor(y/16)%2)*6.5;
+    h+=`<ellipse cx="${x+ox}" cy="${y}" rx="4.2" ry="2.3" fill="#4C86E6"/><ellipse cx="${x+ox}" cy="${y-1}" rx="3.4" ry="1.4" fill="#79A6F0"/>`;}
+  $('#c04-tex').innerHTML=h;})();
+
+// cena 8: fila de chinelos coloridos
+const CORES=[['#FF5A5F','#C9363B','#fff'],['#FFD100','#D9A800','#0A5DAB'],['#22B573','#15824F','#fff'],['#0A5DAB','#073F78','#FFD100'],
+  ['#FF8FB1','#D9668A','#fff'],['#111418','#000','#FF5A5F'],['#7B61FF','#5640CC','#fff']];
+const fila=$('#c08-fila');
+CORES.forEach((c,i)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 200 480');
+  s.classList.add('sombra');s.style.cssText=`position:absolute;top:${i%2?40:0}px;left:${i*88}px;width:150px;height:360px`;fila.appendChild(s);
+  chinelo(s,{id:'c8'+i,sola:c[0],borda:c[1],tira:c[2]});});
+
+// cena 10: ondas e prédios
+$('#c10-ondas').innerHTML=[0,1,2].map(k=>`<path class="onda" data-k="${k}" fill="${['#2E9AD8','#1C7FC4','#0A5DAB'][k]}" opacity=".9"/>`).join('');
+(function(){const r=mulberry32(10);let h='';let x=-10;while(x<560){const w=40+r()*50,hh=140+r()*240;
+  h+=`<div style="position:absolute;left:${x}px;bottom:0;width:${w}px;height:${hh}px;background:#3D2452;border-radius:6px 6px 0 0">`;
+  for(let yy=20;yy<hh-20;yy+=26)for(let xx=8;xx<w-12;xx+=16)if(r()>.35)h+=`<i style="position:absolute;left:${xx}px;top:${yy}px;width:8px;height:12px;border-radius:2px;background:#FFD27A"></i>`;
+  h+='</div>';x+=w+6;}$('#c10-predios').innerHTML=h;})();
+function ondas(t){document.querySelectorAll('.onda').forEach(p=>{const k=+p.dataset.k;let d=`M0 300 L0 ${120+k*50}`;
+  for(let x=0;x<=540;x+=20)d+=` L${x} ${120+k*50+Math.sin(x/60+t*(1.2+k*.3)+k)*12}`;p.setAttribute('d',d+' L540 300 Z');});}
+
+// cena 7: globo de pontinhos (sem mapa: esfera girando com pontos e chinelinhos acendendo)
+const gl=$('#c07-globo').getContext('2d');
+const PTS=[];(function(){for(let la=-80;la<=80;la+=8)for(let lo=0;lo<360;lo+=8)PTS.push([la*Math.PI/180,lo*Math.PI/180]);})();
+const MARC=[[-23,-46],[40,-74],[51,0],[35,139],[-33,151],[48,2],[19,-99],[-34,18],[1,103],[55,37]].map(([a,b])=>[a*Math.PI/180,b*Math.PI/180]);
+function globo(lt){gl.clearRect(0,0,900,900);const R=400,cx=450,cy=450,rot=lt*.5-0.8;
+  const g=gl.createRadialGradient(cx-120,cy-140,40,cx,cy,R);g.addColorStop(0,'rgba(63,169,224,.35)');g.addColorStop(1,'rgba(10,93,171,.08)');
+  gl.fillStyle=g;gl.beginPath();gl.arc(cx,cy,R,0,7);gl.fill();
+  for(const[la,lo]of PTS){const x=Math.cos(la)*Math.sin(lo+rot),z=Math.cos(la)*Math.cos(lo+rot),y=Math.sin(la);if(z<0)continue;
+    gl.fillStyle=`rgba(255,255,255,${.3+z*.6})`;gl.beginPath();gl.arc(cx+x*R,cy-y*R,3.5+z*3,0,7);gl.fill();}
+  MARC.forEach(([la,lo],i)=>{const x=Math.cos(la)*Math.sin(lo+rot),z=Math.cos(la)*Math.cos(lo+rot),y=Math.sin(la);if(z<.05)return;
+    const s=spring(lt-(.5+i*.12),.6,12);if(s<=0)return;const px=cx+x*R,py=cy-y*R;
+    gl.save();gl.translate(px,py);gl.scale(s*(1.3+z*.9),s*(1.3+z*.9));
+    gl.fillStyle='rgba(0,0,0,.25)';gl.beginPath();gl.ellipse(0,26,16,5,0,0,7);gl.fill();
+    gl.fillStyle='#FFD100';gl.beginPath();gl.ellipse(0,0,14,26,0,0,7);gl.fill();
+    gl.strokeStyle='#0A5DAB';gl.lineWidth=5;gl.lineCap='round';gl.beginPath();gl.moveTo(0,-14);gl.quadraticCurveTo(-8,-2,-11,8);gl.moveTo(0,-14);gl.quadraticCurveTo(8,-2,11,8);gl.stroke();
+    gl.restore();});}
+
+const R={
+  c01(el,lt,dur){camera(el.querySelector('.camera'),lt/(dur+.6),450,1,1.06);palavras(el.querySelector('.titulo'),lt,.05);
+    const s=spring(lt-.35,.62,7.5),h=$('#c01-h');
+    h.style.transform=`translateY(${(1-s)*-520}px) scale(${lerp(.9,1,clamp(s))})`;h.style.opacity=clamp(s*4);
+    $('#c01-sombra').style.opacity=clamp(s);$('#c01-sombra').style.transform=`scaleX(${lerp(.4,1,clamp(s))})`;
+    const sai=inOut(prog(lt,dur-T,dur));el.querySelector('.safe').style.transform=`translateY(${-sai*120}px) scale(.74)`;},
+  c02(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.clipPath=e<1?`circle(${lerp(0,120,e)}% at 50% 58%)`:'none';
+    camera(el.querySelector('.camera'),lt/dur,420,1,1.06);palavras(el.querySelector('.titulo'),lt,.3);
+    const c=outCubic(prog(lt,.5,1.6)),ano=Math.round(lerp(1900,1962,c));$('#c02-ano').textContent=ano;
+    $('#c02-ano').style.opacity=clamp(c*5);$('#c02-ano').style.transform=`scale(${lerp(.85,1,spring(lt-.5,.75,9))})`;$('#c02-v').style.opacity=0;},
+  c03(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;el.style.transform=`translateX(${(1-e)*60}px)`;
+    camera(el.querySelector('.camera'),lt/dur,470,1,1.05);palavras(el.querySelector('.titulo'),lt,.25);
+    const d=inOut(prog(lt,.4,1.4));c3c.style.opacity=1-inOut(prog(lt,1.6,2.0));c3c.style.strokeDashoffset=c3len*(1-d);
+    const f=inOut(prog(lt,1.3,1.9));s3.querySelectorAll('.sola,path[transform]').forEach(p=>p.style.opacity=f);
+    s3.querySelector('.tiras').style.opacity=clamp(spring(lt-1.1,.75,10)*2);
+    s3.querySelector('.tiras').style.transform=`translateY(${(1-spring(lt-1.1,.75,10))*-30}px)`;},
+  c04(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;
+    camera(el.querySelector('.camera'),lt/dur,450,lerp(1.25,1,e),1.08);
+    const tb=B.c04b-(B.c04-T);palavras($('#c04-t1'),lt,.3);palavras($('#c04-t2'),lt,tb+.15);troca($('#c04-t1'),$('#c04-t2'),lt,tb-.2);
+    const cs=spring(lt-.2,.75,8);$('#c04-close').style.transform=`scale(${lerp(.6,1,cs)})`;$('#c04-close').style.opacity=clamp(cs*3);
+    // "pra não escorregar": a textura desliza e para firme
+    const fr=prog(lt,tb,tb+1.1),pos=1-Math.pow(1-fr,4);$('#c04-tex').style.transform=`translateX(${lerp(0,-60,pos)}px) scale(${1+lt*.01})`;},
+  c06(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.clipPath=e<1?`inset(${(1-e)*100}% 0 0 0)`:'none';
+    camera(el.querySelector('.camera'),lt/dur,470,1,1.05);palavras(el.querySelector('.titulo'),lt,.25);
+    const puxa=Math.sin(Math.PI*prog(lt,1.0,1.7)),volta=lt>1.7?Math.exp(-(lt-1.7)*5)*Math.sin((lt-1.7)*18)*.25:0;
+    s6.querySelector('.tiras').style.transform=`translateY(${-(puxa+volta)*70}px)`;
+    const sm=spring(lt-.1,.75,9);$('#c06-svg').style.transform=`translateY(${(1-sm)*80}px)`;},
+  c07(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;
+    const tb=B.c07b-(B.c07-T);camera(el.querySelector('.camera'),lt/dur,450,1,1.04);
+    palavras($('#c07-t1'),lt,.3);palavras($('#c07-t2'),lt,tb+.15);troca($('#c07-t1'),$('#c07-t2'),lt,tb-.2);
+    const pr=inOut(prog(lt,tb-.3,tb+.4));$('#c07-praia').style.opacity=1-pr;$('#c07-praia').style.transform=`scale(${1.05+lt*.03})`;$('#c07-veu').style.opacity=1-pr;
+    const gs=spring(lt-(tb-.1),.75,8);$('#c07-globo').style.opacity=clamp(gs*2);$('#c07-globo').style.transform=`scale(${lerp(.6,1,gs)})`;globo(lt-tb);},
+  c08(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;camera(el.querySelector('.camera'),lt/dur,480,1,1.04);
+    palavras(el.querySelector('.titulo'),lt,.2);
+    fila.querySelectorAll('svg').forEach((s,i)=>{const k=spring(lt-(.35+i*.12),.72,10);s.style.opacity=clamp(k*3);
+      s.style.transform=`translateY(${(1-k)*160+Math.sin(lt*1.6+i)*5}px)`;});
+    fila.style.transform=`translateX(${-lt*10}px)`;},
+  c09(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.clipPath=e<1?`circle(${lerp(0,120,e)}% at 50% 60%)`:'none';
+    camera(el.querySelector('.camera'),lt/dur,480,1,1.06);palavras(el.querySelector('.titulo'),lt,.3);
+    const s=spring(lt-.25,.72,8);$('#c09-svg').style.transform=`translateY(${(1-s)*90}px) scale(${lerp(.85,1,s)})`;$('#c09-svg').style.opacity=clamp(s*3);},
+  c10(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;camera(el.querySelector('.camera'),lt/dur,470,1,1.04);
+    palavras(el.querySelector('.titulo'),lt,.25,.08);ondas(lt);
+    const c=inOut(prog(lt,1.2,2.2));$('#c10-cidade').style.clipPath=`inset(0 0 0 ${(1-c)*100}%)`;
+    $('#c10-ondas').style.transform=`translateY(${c*320}px)`;$('#c10-predios').style.transform=`translateY(${(1-c)*440}px)`;
+    const h=$('#c10-h');h.style.transform=`translateY(${Math.sin(lt*2)*8}px)`;},
+  c11(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.clipPath=e<1?`inset(0 0 ${(1-e)*100}% 0)`:'none';
+    camera(el.querySelector('.camera'),lt/dur,430,1,1.05);
+    const m=spring(lt-.25,.75,9);$('#c11-marca').style.opacity=clamp(m*3);$('#c11-marca').style.transform=`scale(${lerp(.8,1,m)})`;$('#c11-marca').style.filter=`blur(${(1-clamp(m))*8}px)`;
+    palavras(el.querySelector('.titulo'),lt,.9);const h=spring(lt-.5,.7,8);$('#c11-h').style.transform=`translateY(${(1-h)*200}px)`;$('#c11-h').style.opacity=clamp(h*3);},
+  c12(el,lt,dur){const e=inOut(prog(lt,0,T));el.style.opacity=e;camera(el.querySelector('.camera'),lt/dur,420,1.08,1.02);
+    const ts=el.querySelectorAll('.titulo'),tb=B.c12b-(B.c12-T);palavras(ts[0],lt,.3);palavras(ts[1],lt,tb+.15);troca(ts[0],ts[1],lt,tb-.2);
+    const pf=$('#c12-perfil'),ps=spring(lt-.9,.75,10);pf.style.opacity=clamp(ps*3);pf.style.transform=`translateY(${(1-ps)*40}px)`;
+    const tq=tb+.55,ap=Math.sin(Math.PI*prog(lt,tq-.12,tq+.12)),v=inOut(prog(lt,tq,tq+.25));
+    $('#c12-seguir').style.transform=`scale(${1-ap*.07})`;$('#c12-seguir').style.background=`rgb(${lerp(10,42,v)|0},${lerp(93,47,v)|0},${lerp(171,58,v)|0})`;
+    $('#c12-s1').style.opacity=1-v;$('#c12-s2').style.opacity=v;
+    const hs=spring(lt-.6,.75,8);$('#c12-h').style.opacity=clamp(hs*3);$('#c12-h').style.transform=`translateY(${(1-hs)*80+Math.sin(lt*1.8)*6}px)`;},
+};
+window.setTime=function(t){CENAS.forEach((c,i)=>{const el=document.getElementById(c.id),vis=t>=c.s&&t<c.e;el.style.display=vis?'block':'none';
+  el.style.zIndex=i+1;if(vis)R[c.id](el,t-c.s,c.e-c.s);});};
+setTime(0);
+</script>
+</body>
+</html>
