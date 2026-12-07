@@ -10,7 +10,7 @@ mudo, saida = sys.argv[1:3]
 DURACAO = 43.45
 NARRACAO = AQUI / 'assets/narracao.wav'
 MUSICA = AQUI / 'assets/musica.wav'
-MUSICA_DB = -25        # bem baixinha
+MUSICA_DB = -12        # baixa, mas dá pra ouvir (a -25 ele não ouviu)
 
 # (segundo do vídeo, arquivo em assets/sfx, quanto usar em s, volume)  -- poucos, só nos momentos principais
 EFEITOS = [
@@ -32,7 +32,7 @@ f = [
     '[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=%s,asplit=2[n][chave]' % DURACAO,
     # música: volume baixo e abaixa mais (sidechain) enquanto a voz fala
     f'[2:a]aresample=48000,volume={MUSICA_DB}dB[m0]',
-    '[m0][chave]sidechaincompress=threshold=0.03:ratio=4:attack=40:release=400[m]',
+    '[m0][chave]sidechaincompress=threshold=0.05:ratio=2:attack=60:release=500[m]',
 ]
 for i, (t, _, dur, vol) in enumerate(EFEITOS):
     d = int(t * 1000)
