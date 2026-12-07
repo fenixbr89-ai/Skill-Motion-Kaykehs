@@ -1,0 +1,611 @@
+<!doctype html>
+<!--
+  Muse (comercial não oficial) - motion 9:16 em tela cheia, fundo branco e azul, personagem Jolly.
+  Contrato: window.VIDEO, window.SCENES, window.setTime(t). Viewport 540x960, render 2x = 1080x1920.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --azul:#1F5BFF; --azul2:#5B8CFF; --tinta:#0E1220; --cinza:#6B7280; --claro:#F5F5F5; --verde:#16A34A; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#F5F5F5}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .fundo.claro{background:radial-gradient(55% 32% at 85% 12%, rgba(31,91,255,.10), transparent 70%),
+                          radial-gradient(50% 30% at 10% 92%, rgba(31,91,255,.08), transparent 70%),#F5F5F5}
+  .fundo.escuro{background:#000}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;perspective:1500px}
+  .camera{position:absolute;inset:0;transform-origin:0 0}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.035em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .az{color:var(--azul)}
+  .branco{color:#fff}
+  .card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 18px 44px rgba(16,24,60,.14),0 2px 6px rgba(16,24,60,.06);
+    font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
+  .jolly{position:absolute;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 86%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .preco{position:absolute;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 14px 30px rgba(16,24,60,.14);font-family:Inter}
+  .preco .r{font:600 15px Inter;color:var(--cinza)}
+  .preco .v{font:800 26px Inter;letter-spacing:-.02em}
+  .ico{width:64px;height:64px;border-radius:20px;background:linear-gradient(160deg,#5B8CFF,#1F5BFF 60%,#1546D6);
+    box-shadow:0 14px 26px rgba(31,91,255,.35),inset 0 2px 0 rgba(255,255,255,.35);display:grid;place-items:center}
+  .tag{position:absolute;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:#fff;font:700 20px Inter;letter-spacing:-.01em;backdrop-filter:blur(6px)}
+  .lin{height:12px;border-radius:6px;background:#E8EBF2}
+  .bolha{position:absolute;padding:14px 18px;border-radius:22px;font:600 19px/1.3 Inter;letter-spacing:-.01em}
+  .bolha.eu{background:var(--azul);color:#fff;border-bottom-right-radius:6px}
+  .bolha.muse{background:#F1F3F8;color:var(--tinta);border-bottom-left-radius:6px}
+  .btn-v{background:var(--verde);color:#fff;font:700 16px Inter;padding:9px 14px;border-radius:12px}
+  .wordmark{font:800 104px "Inter Display";letter-spacing:-.06em;background:linear-gradient(100deg,#0E1220 0%,#1F5BFF 55%,#7C5CFF 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .orb{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#C9D6FF 12%,#7C9BFF 35%,#7C5CFF 60%,#2C1FA8 100%);
+    box-shadow:0 0 30px rgba(124,92,255,.55)}
+  #selo{position:absolute;left:50%;top:116px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;
+    padding:8px 16px 8px 12px;border-radius:999px;background:rgba(14,18,32,.86);color:#fff;font:700 17px Inter;letter-spacing:-.01em;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);white-space:nowrap}
+  #selo .est{width:18px;height:18px}
+  #fimpreto{position:absolute;inset:0;background:#000;z-index:60;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .vv{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font:800 17px Inter}
+  .vid::after{content:'';position:absolute;left:50%;top:42%;width:0;height:0;border-left:22px solid rgba(255,255,255,.9);border-top:14px solid transparent;border-bottom:14px solid transparent;transform:translate(-40%,-50%)}
+  #preload{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 01 gancho: cartões de preço + Jolly parado -->
+  <section class="cena" id="c01">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:96px">
+        <div data-palavras>Sabe aquelas coisas</div>
+        <div data-palavras>que você <span class="az">pagava</span></div>
+        <div data-palavras>alguém pra fazer?</div>
+      </div>
+      <canvas class="jolly" id="c01-j" width="480" height="480" style="left:95px;top:400px;width:350px;height:350px"></canvas>
+      <div class="preco" id="c01-p0" style="left:20px;top:330px"><div class="r">Assistente</div><div class="v">R$ 1.500</div></div>
+      <div class="preco" id="c01-p1" style="left:372px;top:318px"><div class="r">Social media</div><div class="v">R$ 600</div></div>
+      <div class="preco" id="c01-p2" style="left:6px;top:500px"><div class="r">Pesquisa</div><div class="v">R$ 900</div></div>
+      <div class="preco" id="c01-p3" style="left:398px;top:488px"><div class="r">Agenda</div><div class="v">R$ 400</div></div>
+      <div class="preco" id="c01-p4" style="left:40px;top:668px"><div class="r">E-mails</div><div class="v">R$ 300</div></div>
+      <div class="preco" id="c01-p5" style="left:356px;top:660px"><div class="r">Compras</div><div class="v">R$ 1.200</div></div>
+    </div></div>
+  </section>
+
+  <!-- 02 apresentação do Muse -->
+  <section class="cena" id="c02">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div id="c02-logo" style="position:absolute;left:0;right:0;top:110px;display:flex;justify-content:center;align-items:center;gap:14px;transform-origin:270px 50px">
+        <div class="orb" style="width:58px;height:58px"></div><div class="wordmark">Muse</div>
+      </div>
+      <canvas class="jolly" id="c02-j" width="480" height="480" style="left:105px;top:290px;width:330px;height:330px"></canvas>
+      <div class="titulo" id="c02-t1" style="top:640px;font-size:38px">
+        <div data-palavras>Agora o <span class="az">Muse</span>, o novo</div>
+        <div data-palavras>agente de IA da Meta,</div>
+        <div data-palavras>faz por você!</div>
+      </div>
+      <div class="card" id="c02-card" style="left:60px;top:620px;width:300px;padding:18px 22px">
+        <div style="font:600 17px Inter;color:var(--cinza)">Assinatura pessoal</div>
+        <div style="font:800 34px Inter;letter-spacing:-.03em;position:relative;display:inline-block">R$ 1.500/mês
+          <div id="c02-risco" style="position:absolute;left:-4px;right:-4px;top:52%;height:4px;border-radius:2px;background:#E11D48;transform-origin:0 50%"></div></div>
+      </div>
+      <div id="c02-zero" style="position:absolute;left:330px;top:598px;padding:14px 22px;border-radius:22px;background:var(--azul);color:#fff;
+        font:800 44px Inter;letter-spacing:-.03em;box-shadow:0 16px 34px rgba(31,91,255,.4)">R$ 0</div>
+      <div class="titulo" id="c02-t2" style="top:772px;font-size:40px">
+        <div data-palavras>E dá pra começar <span class="az">de graça</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 03 funções (5 passos) -->
+  <section class="cena" id="c03">
+    <div class="fundo claro"></div>
+    <img id="c03-j" src="assets/jolly-trabalhando.png" style="position:absolute;left:-30px;bottom:-14px;width:380px">
+    <div class="safe"><div class="camera">
+      <div class="passo" id="f1">
+        <div class="ico" style="position:absolute;left:238px;top:92px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></div>
+        <div class="titulo" style="top:172px;font-size:42px"><div data-palavras>Lê seus <span class="az">e-mails</span></div><div data-palavras>e resume tudo</div></div>
+        <div class="card" style="left:40px;top:316px;width:460px;padding:22px 24px">
+          <div style="display:flex;align-items:center;gap:10px;font:800 22px Inter;letter-spacing:-.02em"><div class="orb" style="width:24px;height:24px"></div>Resumo do dia do Muse</div>
+          <div class="it" style="margin-top:16px;font:600 19px/1.35 Inter"><span class="az">●</span> 12 e-mails novos, 3 importantes</div>
+          <div class="it" style="margin-top:8px;font:600 19px/1.35 Inter"><span class="az">●</span> Studio Bia pediu um orçamento</div>
+          <div class="it" style="margin-top:8px;font:600 19px/1.35 Inter"><span class="az">●</span> Boleto do domínio vence sexta</div>
+        </div>
+      </div>
+      <div class="passo" id="f2">
+        <div class="ico" style="position:absolute;left:238px;top:92px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+        <div class="titulo" style="top:172px;font-size:42px"><div data-palavras>Pesquisa <span class="az">referências</span></div><div data-palavras>pro seu próximo cliente</div></div>
+        <div class="card" style="left:40px;top:316px;width:460px;padding:18px">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#F1F3F8;font:600 18px Inter;color:var(--cinza)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.4"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <span id="f2-busca" style="color:var(--tinta)">identidade visual padaria artesanal</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#F6D9B8,#D9A066)"></div>
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#2B2B2B,#6B4E33)"></div>
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#FBEFE3,#E9C9A2)"></div>
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#C8E0D1,#7FAF92)"></div>
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#F3E2C0,#B8873C)"></div>
+            <div class="ref" style="height:96px;border-radius:14px;background:linear-gradient(140deg,#E7ECFF,#8EA6FF)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="passo" id="f3">
+        <div class="ico" style="position:absolute;left:238px;top:92px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div class="titulo" style="top:172px;font-size:42px"><div data-palavras>Descobre os vídeos</div><div data-palavras>que estão <span class="az">em alta</span></div></div>
+        <div style="position:absolute;left:52px;top:318px;width:436px;display:flex;gap:16px">
+          <div class="card vid" style="position:relative;flex:1;height:250px;overflow:hidden;background:linear-gradient(170deg,#FFB86B,#FF5E7E)"><div class="vv">1,2 mi</div></div>
+          <div class="card vid" style="position:relative;flex:1;height:250px;overflow:hidden;background:linear-gradient(170deg,#7CC6FF,#1F5BFF)"><div class="vv">860 mil</div></div>
+          <div class="card vid" style="position:relative;flex:1;height:250px;overflow:hidden;background:linear-gradient(170deg,#9EE6B8,#139A5B)"><div class="vv">540 mil</div></div>
+        </div>
+      </div>
+      <div class="passo" id="f4">
+        <div class="ico" style="position:absolute;left:238px;top:92px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+        <div class="titulo" style="top:172px;font-size:42px"><div data-palavras>Organiza sua <span class="az">agenda</span>,</div><div data-palavras>lembra dos prazos</div></div>
+        <div class="card" style="left:40px;top:316px;width:460px;padding:18px 20px">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;font:700 15px Inter;color:var(--cinza)">
+            <div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px;height:120px">
+            <div><div class="ev" style="height:40px;border-radius:10px;background:#DCE6FF;margin-top:6px"></div></div>
+            <div><div class="ev" style="height:56px;border-radius:10px;background:var(--azul);margin-top:30px"></div></div>
+            <div><div class="ev" style="height:36px;border-radius:10px;background:#DCE6FF;margin-top:60px"></div></div>
+            <div><div class="ev" style="height:50px;border-radius:10px;background:#DCE6FF;margin-top:14px"></div></div>
+            <div><div class="ev" style="height:44px;border-radius:10px;background:#FFE1E6;margin-top:40px"></div></div>
+          </div>
+        </div>
+        <div class="card" id="f4-aviso" style="left:70px;top:486px;width:420px;padding:14px 18px;display:flex;gap:12px;align-items:center">
+          <div style="width:40px;height:40px;border-radius:12px;background:#FFE1E6;display:grid;place-items:center;font:800 22px Inter;color:#E11D48">!</div>
+          <div><div style="font:800 19px Inter">Prazo amanhã</div><div style="font:600 16px Inter;color:var(--cinza)">Entrega do vídeo da Loja Vitta</div></div>
+        </div>
+      </div>
+      <div class="passo" id="f5">
+        <div class="ico" style="position:absolute;left:238px;top:92px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 01-2 1.8H8.2a2 2 0 01-2-1.8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+        <div class="titulo" style="top:172px;font-size:42px"><div data-palavras>E até <span class="az">compra</span></div><div data-palavras>o que precisa</div></div>
+        <div class="card" style="left:40px;top:316px;width:460px;padding:22px 24px">
+          <div style="display:flex;align-items:center;gap:12px;font:800 26px Inter;letter-spacing:-.02em;color:var(--verde)">
+            <div id="f5-ok" style="width:36px;height:36px;border-radius:50%;background:var(--verde);display:grid;place-items:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Pedido feito!</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:18px">
+            <div style="width:84px;height:84px;border-radius:18px;background:#F1F3F8;display:grid;place-items:center">
+              <svg width="50" height="50" viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6" fill="#1F2430"/><rect x="20" y="9" width="8" height="2" rx="1" fill="#4B5563"/><rect x="20" y="13" width="8" height="2" rx="1" fill="#4B5563"/><path d="M24 28v10" stroke="#1F2430" stroke-width="2.4"/><path d="M15 30c3 6 15 6 18 0" stroke="#9CA3AF" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="20" y="38" width="8" height="4" rx="2" fill="#6B7280"/></svg></div>
+            <div><div style="font:700 21px Inter">Microfone de lapela</div><div style="font:800 28px Inter;letter-spacing:-.02em;margin-top:2px">R$ 89,90</div>
+              <div style="font:600 17px Inter;color:var(--cinza);margin-top:2px">Chega quinta-feira</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 04 chat -->
+  <section class="cena" id="c04">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="card" id="c04-painel" style="left:24px;top:84px;width:492px;height:580px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid #EEF0F5">
+          <div class="orb" style="width:26px;height:26px"></div><div style="font:800 24px 'Inter Display';letter-spacing:-.04em">Muse</div></div>
+        <div class="bolha eu" id="c04-q" style="right:20px;top:84px;max-width:360px"><span id="c04-qt"></span></div>
+        <div id="c04-dig" style="position:absolute;left:66px;top:200px;display:flex;gap:6px;padding:14px 16px;border-radius:18px;background:#F1F3F8">
+          <i class="d" style="width:9px;height:9px;border-radius:50%;background:#9CA3AF"></i><i class="d" style="width:9px;height:9px;border-radius:50%;background:#9CA3AF"></i><i class="d" style="width:9px;height:9px;border-radius:50%;background:#9CA3AF"></i></div>
+        <img id="c04-av" src="assets/jolly-frente.jpg" style="position:absolute;left:18px;top:196px;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 28%;transform:scale(1)">
+        <div class="bolha muse" id="c04-r" style="left:66px;top:196px;max-width:400px">Achei <b>3 clientes</b> esperando. As respostas já estão prontas.</div>
+        <div id="c04-lista" style="position:absolute;left:66px;right:20px;top:300px">
+          <div class="cli" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF0F5">
+            <div style="width:42px;height:42px;border-radius:12px;background:#FDE7CF;display:grid;place-items:center;font:800 18px Inter;color:#B45309">PJ</div>
+            <div style="flex:1"><div style="font:700 19px Inter">Padaria do João</div><div style="font:500 15px Inter;color:var(--cinza)">pediu orçamento ontem</div></div>
+            <div class="btn-v">Responder</div></div>
+          <div class="cli" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF0F5">
+            <div style="width:42px;height:42px;border-radius:12px;background:#FCE7F3;display:grid;place-items:center;font:800 18px Inter;color:#BE185D">SB</div>
+            <div style="flex:1"><div style="font:700 19px Inter">Studio Bia</div><div style="font:500 15px Inter;color:var(--cinza)">quer marcar uma call</div></div>
+            <div class="btn-v">Responder</div></div>
+          <div class="cli" style="display:flex;align-items:center;gap:12px;padding:12px 0">
+            <div style="width:42px;height:42px;border-radius:12px;background:#DCFCE7;display:grid;place-items:center;font:800 18px Inter;color:#15803D">LV</div>
+            <div style="flex:1"><div style="font:700 19px Inter">Loja Vitta</div><div style="font:500 15px Inter;color:var(--cinza)">mandou o briefing</div></div>
+            <div class="btn-v">Responder</div></div>
+        </div>
+      </div>
+      <canvas class="jolly" id="c04-j" width="480" height="480" style="left:130px;top:640px;width:280px;height:280px"></canvas>
+    </div></div>
+  </section>
+
+  <!-- 05 agenda -->
+  <section class="cena" id="c05">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="card" style="left:24px;top:84px;width:492px;height:580px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid #EEF0F5">
+          <div class="orb" style="width:26px;height:26px"></div><div style="font:800 24px 'Inter Display';letter-spacing:-.04em">Muse</div>
+          <div style="margin-left:auto;font:700 17px Inter;color:var(--cinza)">Agenda · amanhã</div></div>
+        <div class="bolha eu" id="c05-q" style="right:20px;top:82px;max-width:380px"><span id="c05-qt"></span></div>
+        <div style="position:absolute;left:22px;right:22px;top:200px">
+          <div class="hora" style="display:flex;gap:14px;height:84px;border-top:1px solid #EEF0F5;padding-top:8px;font:700 16px Inter;color:var(--cinza)"><div style="width:52px">09:00</div></div>
+          <div class="hora" style="display:flex;gap:14px;height:84px;border-top:1px solid #EEF0F5;padding-top:8px;font:700 16px Inter;color:var(--cinza)"><div style="width:52px">10:00</div></div>
+          <div class="hora" style="display:flex;gap:14px;height:84px;border-top:1px solid #EEF0F5;padding-top:8px;font:700 16px Inter;color:var(--cinza)"><div style="width:52px">11:00</div></div>
+          <div class="hora" style="display:flex;gap:14px;height:60px;border-top:1px solid #EEF0F5;padding-top:8px;font:700 16px Inter;color:var(--cinza)"><div style="width:52px">12:00</div></div>
+          <div style="position:absolute;left:66px;right:0;top:14px;height:50px;border-radius:12px;background:#EEF2FF;padding:12px 14px;font:700 17px Inter;color:#4B5563">Gravar conteúdo</div>
+          <div id="c05-ev" style="position:absolute;left:66px;right:0;top:94px;height:70px;border-radius:14px;background:var(--azul);padding:12px 16px;color:#fff;box-shadow:0 12px 26px rgba(31,91,255,.35)">
+            <div style="font:800 19px Inter">Call com o João</div><div style="font:600 15px Inter;opacity:.85">10:00 – 10:30 · Padaria do João</div></div>
+        </div>
+        <div class="bolha muse" id="c05-ok" style="left:22px;top:506px;display:flex;align-items:center;gap:10px;font-weight:800">
+          <div style="width:26px;height:26px;border-radius:50%;background:var(--verde);display:grid;place-items:center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Feito.</div>
+      </div>
+      <canvas class="jolly" id="c05-j" width="480" height="480" style="left:120px;top:630px;width:300px;height:300px"></canvas>
+    </div></div>
+  </section>
+
+  <!-- 06 síntese (escuro) -->
+  <section class="cena" id="c06">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo branco" style="top:104px;font-size:48px">
+        <div data-palavras>Menos tarefa,</div>
+        <div data-palavras>mais tempo pra <span style="color:#6E93FF">criar.</span></div>
+      </div>
+      <canvas class="jolly" id="c06-j" width="480" height="480" style="left:85px;top:300px;width:370px;height:370px"></canvas>
+      <div class="tag" style="left:24px;top:300px">E-mails</div>
+      <div class="tag" style="left:378px;top:286px">Agenda</div>
+      <div class="tag" style="left:0px;top:470px">Orçamentos</div>
+      <div class="tag" style="left:392px;top:456px">Pesquisa</div>
+      <div class="tag" style="left:40px;top:650px">Compras</div>
+      <div class="tag" style="left:376px;top:640px">Clientes</div>
+    </div></div>
+  </section>
+
+  <!-- 07 CTA (escuro) -->
+  <section class="cena" id="c07">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo branco" style="top:100px;font-size:40px">
+        <div data-palavras>Quer aprender a fazer</div>
+        <div data-palavras>vídeos como esse?</div>
+      </div>
+      <div class="titulo branco" style="top:216px;font-size:34px">
+        <div data-palavras>Me segue e comenta <span style="color:#6E93FF">QUERO!</span></div>
+      </div>
+      <div id="c07-perfil" style="position:absolute;left:70px;top:316px;width:400px;padding:18px 20px;border-radius:24px;background:#14171F;border:1px solid rgba(255,255,255,.1);
+        display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+        <div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(150deg,#6E93FF,#1F5BFF);display:grid;place-items:center;font:800 28px Inter;color:#fff">K</div>
+        <div style="flex:1"><div style="font:800 22px Inter;color:#fff">@kayke.hs</div><div style="font:500 15px Inter;color:#9CA3AF">vídeos com IA</div></div>
+        <div id="c07-seguir" style="padding:11px 20px;border-radius:12px;background:var(--azul);color:#fff;font:800 18px Inter">Seguir</div>
+      </div>
+      <canvas class="jolly" id="c07-j" width="480" height="480" style="left:90px;top:440px;width:360px;height:360px"></canvas>
+    </div></div>
+  </section>
+
+  <div id="fimpreto">
+    <div id="fim-a" style="font:800 40px 'Inter Display';color:#fff;letter-spacing:-.03em">by @kayke.hs</div>
+    <div id="fim-b" style="font:700 15px Inter;color:#9CA3AF;letter-spacing:.18em">COMERCIAL NÃO OFICIAL</div>
+  </div>
+
+  <div id="selo"><svg class="est" viewBox="0 0 24 24"><g stroke="#E8875F" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g></svg>Claude Opus 5.5</div>
+</div>
+<div id="preload"></div>
+
+<script>
+// ---------- curvas ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const $ = (s) => document.querySelector(s);
+
+// ---------- linha do tempo ----------
+const T = 0.6;
+const B = { c2: 4.2, c3: 9.4, c4: 24.4, c5: 34.4, c6: 38.4, c7: 42.4, fim: 45.6 };
+const DUR = 48.6;
+window.SCENES = [
+  { id: 'c01', start: 0, end: B.c2, key: 3.4 },
+  { id: 'c02', start: B.c2 - T, end: B.c3, key: 6.2 },
+  { id: 'c02', start: B.c2 - T, end: B.c3, key: 8.9, nome: 'c02b' },
+  { id: 'f1', start: B.c3 - T, end: B.c4, key: B.c3 + 2.4 },
+  { id: 'f2', start: B.c3 - T, end: B.c4, key: B.c3 + 5.4 },
+  { id: 'f3', start: B.c3 - T, end: B.c4, key: B.c3 + 8.4 },
+  { id: 'f4', start: B.c3 - T, end: B.c4, key: B.c3 + 11.4 },
+  { id: 'f5', start: B.c3 - T, end: B.c4, key: B.c3 + 14.6 },
+  { id: 'c04', start: B.c4 - T, end: B.c5, key: B.c4 + 7.5 },
+  { id: 'c05', start: B.c5 - T, end: B.c6, key: B.c5 + 3.5 },
+  { id: 'c06', start: B.c6 - T, end: B.c7, key: B.c6 + 3.4 },
+  { id: 'c07', start: B.c7 - T, end: DUR, key: B.c7 + 2.6 },
+  { id: 'fimpreto', start: B.fim, end: DUR, key: DUR - 1.2 },
+];
+const CENAS = [
+  { id: 'c01', s: 0, e: B.c2 }, { id: 'c02', s: B.c2 - T, e: B.c3 }, { id: 'c03', s: B.c3 - T, e: B.c4 },
+  { id: 'c04', s: B.c4 - T, e: B.c5 }, { id: 'c05', s: B.c5 - T, e: B.c6 }, { id: 'c06', s: B.c6 - T, e: B.c7 },
+  { id: 'c07', s: B.c7 - T, e: DUR },
+];
+window.VIDEO = { duration: DUR, width: 540, height: 960 };
+
+// ---------- quadros dos vídeos do Jolly ----------
+const QTD = { parado: 121, criando: 121, comemorando: 121, musica: 121, virando: 97 };
+const FR = {};
+const pre = $('#preload');
+for (const [n, q] of Object.entries(QTD)) {
+  FR[n] = [];
+  for (let i = 1; i <= q; i++) {
+    const im = new Image();
+    im.src = `assets/frames/${n}/${String(i).padStart(3, '0')}.jpg`;
+    pre.appendChild(im);
+    FR[n].push(im);
+  }
+}
+// modo: 'uma' (toca e segura), 'vaivem' (idas e voltas, para parado longo)
+function jolly(canvas, nome, lt, modo = 'uma') {
+  const arr = FR[nome], n = arr.length;
+  let i = Math.floor(Math.max(0, lt) * 24);
+  if (modo === 'vaivem') { const p = 2 * (n - 1); i = i % p; if (i >= n) i = p - i; }
+  i = clamp(i, 0, n - 1);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(arr[i], 0, 0, 480, 480);
+}
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p">${w}</span>`));
+    else n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p ${n.className}" style="${n.getAttribute('style') || ''}">${w}</span>`));
+  });
+  el.innerHTML = partes.join(' ').replace(/<\/span> (<span class="p">[,.!?;:])/g, '</span>$1');
+});
+function palavras(raiz, lt, t0, passo = 0.07) {
+  raiz.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
+    p.style.opacity = x;
+    p.style.filter = `blur(${(1 - x) * 8}px)`;
+    p.style.transform = `translateY(${(1 - x) * 22}px)`;
+  });
+}
+function digitar(el, texto, lt, t0, cps = 26) {
+  const n = Math.floor(clamp((lt - t0) * cps, 0, texto.length));
+  el.textContent = texto.slice(0, n);
+}
+// câmera calma: zoom contínuo em torno de (px,py)
+function camera(el, x, py = 400, z0 = 1, z1 = 1.05) {
+  const s = lerp(z0, z1, x);
+  el.style.transform = `translate(${270}px,${py}px) scale(${s}) translate(${-270}px,${-py}px)`;
+}
+const pop = (el, lt, t0, z = 0.72, w = 11) => {
+  const s = spring(lt - t0, z, w);
+  el.style.opacity = clamp(s * 3);
+  el.style.transform = `translateY(${(1 - s) * 30}px) scale(${lerp(.85, 1, s)})`;
+  return s;
+};
+
+// ---------- cenas ----------
+const R = {
+  c01(el, lt, dur) {
+    camera(el.querySelector('.camera'), lt / (dur + .6), 430, 1, 1.06);
+    palavras(el.querySelector('.titulo'), lt, 0.05, 0.075);
+    jolly($('#c01-j'), 'parado', lt);
+    const js = outCubic(prog(lt, 0, 0.7));
+    $('#c01-j').style.opacity = js;
+    $('#c01-j').style.transform = `scale(${lerp(.92, 1, js)})`;
+    // saída conectada: os cartões vão para o centro e somem
+    const sai = inOut(prog(lt, dur - 0.75, dur));
+    for (let i = 0; i < 6; i++) {
+      const c = $('#c01-p' + i);
+      const s = spring(lt - (0.75 + i * 0.22), 0.72, 11);
+      const bob = Math.sin(lt * 1.6 + i * 1.3) * 5;
+      const r = c.getBoundingClientRect ? null : null;
+      const cx = parseFloat(c.style.left) + 70, cy = parseFloat(c.style.top) + 35;
+      const dx = (270 - cx) * sai, dy = (470 - cy) * sai;
+      c.style.opacity = clamp(s * 3) * (1 - sai);
+      c.style.transform = `translate(${dx}px,${(1 - s) * 34 + bob + dy}px) scale(${lerp(.8, 1, s) * lerp(1, .4, sai)})`;
+    }
+    el.querySelector('.titulo').style.opacity = 1 - sai;
+    $('#c01-j').style.opacity = js * (1 - sai * .9);
+  },
+  c02(el, lt, dur) {
+    // entra por cima: zoom atravessando (escala de 1.25 para 1 com desfoque)
+    const e = inOut(prog(lt, 0, T));
+    el.style.opacity = e;
+    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
+    camera(el.querySelector('.camera'), lt / dur, 400, lerp(1.18, 1, e), 1.04);
+    const tB = 2.6 + T;          // segunda frase
+    // logo: surge grande no centro e depois sobe/diminui
+    const lg = spring(lt - 0.3, 0.75, 8);
+    const sobe = inOut(prog(lt, 1.3, 2.3));
+    const logo = $('#c02-logo');
+    logo.style.opacity = clamp(lg * 2);
+    logo.style.transform = `translateY(${lerp(170, 0, sobe)}px) scale(${lerp(.7, 1, lg) * lerp(1.35, 1, sobe)})`;
+    logo.style.filter = `blur(${(1 - clamp(lg)) * 8}px)`;
+    const j = $('#c02-j');
+    jolly(j, 'criando', lt - 1.3);
+    const jx = outCubic(prog(lt, 1.3, 2.1));
+    j.style.opacity = jx;
+    j.style.transform = `translateY(${(1 - jx) * 30 - inOut(prog(lt, tB - .2, tB + .6)) * 40}px) scale(${lerp(.9, 1, jx) * lerp(1, .9, inOut(prog(lt, tB - .2, tB + .6)))})`;
+    const t1 = $('#c02-t1');
+    palavras(t1, lt, 1.5, 0.07);
+    const saiT1 = inOut(prog(lt, tB - .3, tB + .2));
+    t1.style.opacity = 1 - saiT1;
+    t1.style.filter = `blur(${saiT1 * 8}px)`;
+    // cartão riscado + R$ 0
+    const card = $('#c02-card');
+    const cs = spring(lt - tB, 0.75, 10);
+    card.style.opacity = clamp(cs * 3);
+    card.style.transform = `translateY(${(1 - cs) * 40}px) scale(${lerp(.9, 1, cs)})`;
+    $('#c02-risco').style.transform = `scaleX(${inOut(prog(lt, tB + .45, tB + .85))})`;
+    const z = $('#c02-zero');
+    const zs = spring(lt - (tB + .9), 0.6, 12);
+    z.style.opacity = clamp(zs * 3);
+    z.style.transform = `scale(${lerp(.5, 1, zs)})`;
+    palavras($('#c02-t2'), lt, tB + 0.5, 0.08);
+    // saída: chicote para a esquerda junto com a entrada da c03
+    const s = inOut(prog(lt, dur - T, dur));
+    el.querySelector('.safe').style.transform = `translateX(${-s * 540}px) scale(.74)`;
+    el.querySelector('.fundo').style.transform = `translateX(${-s * 540}px)`;
+  },
+  c03(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));
+    el.querySelector('.safe').style.transform = `translateX(${(1 - e) * 540}px) scale(.74)`;
+    el.querySelector('.fundo').style.transform = `translateX(${(1 - e) * 540}px)`;
+    camera(el.querySelector('.camera'), lt / dur, 380, 1, 1.03);
+    // Jolly trabalhando: sobe com mola e respira
+    const j = $('#c03-j');
+    const js = spring(lt - 0.3, 0.8, 7);
+    const resp = Math.sin(lt * 2.2) * 0.008;
+    j.style.transform = `translate(${(1 - e) * 540}px,${(1 - js) * 300}px) scale(${1 + resp})`;
+    j.style.transformOrigin = '50% 100%';
+    // saída: o card vira o painel da c04 -> aqui o conteúdo some com zoom
+    const sai = inOut(prog(lt, dur - T, dur));
+    j.style.opacity = 1 - sai;
+    const P = 3.0;
+    for (let k = 0; k < 5; k++) {
+      const p = $('#f' + (k + 1));
+      const a = T + k * P;                       // início do passo
+      const l = lt - a;
+      const ent = k === 0 ? 1 : inOut(prog(l, -0.3, 0.35));
+      const saiP = k === 4 ? 0 : inOut(prog(l, P - 0.3, P + 0.35));
+      const vis = l > -0.35 && (k === 4 || l < P + 0.35);
+      p.style.display = vis ? 'block' : 'none';
+      if (!vis) continue;
+      const x = (1 - ent) * 560 - saiP * 560;
+      p.style.position = 'absolute'; p.style.inset = '0';
+      p.style.transform = `translateX(${x}px)`;
+      p.style.opacity = 1 - (k === 4 ? sai : 0);
+      p.style.filter = (1 - ent + saiP) > 0.01 ? `blur(${(1 - ent + saiP) * 6}px)` : 'none';
+      palavras(p.querySelector('.titulo'), l, k === 0 ? 0.2 : 0.15, 0.07);
+      const ico = p.querySelector('.ico');
+      const is = spring(l - (k === 0 ? 0.05 : 0), 0.65, 12);
+      ico.style.transform = `scale(${lerp(.4, 1, is)}) translateY(${Math.sin(lt * 2 + k) * 3}px)`;
+      ico.style.opacity = clamp(is * 3);
+      const cards = p.querySelectorAll('.card');
+      cards.forEach((c, ci) => {
+        const cs = spring(l - 0.55 - ci * 0.35, 0.75, 10);
+        c.style.opacity = clamp(cs * 3);
+        c.style.transform = `translateY(${(1 - cs) * 50 + Math.sin(lt * 1.5 + ci) * 3}px) scale(${lerp(.9, 1, cs)})`;
+      });
+      if (k === 0) p.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 1.0 + ii * .3, 1.5 + ii * .3)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 18}px)`; });
+      if (k === 1) {
+        digitar($('#f2-busca'), 'identidade visual padaria artesanal', l, 0.8, 30);
+        p.querySelectorAll('.ref').forEach((r, ri) => { const s = spring(l - 1.7 - ri * .1, .75, 11); r.style.opacity = clamp(s * 3); r.style.transform = `scale(${lerp(.7, 1, s)})`; });
+      }
+      if (k === 2) p.querySelectorAll('.vid').forEach((v, vi) => {
+        const cnt = v.querySelector('.vv');
+        const base = [1.2, 860, 540][vi];
+        cnt.textContent = '▲ ' + (vi === 0 ? (lerp(0.1, 1.2, outCubic(prog(l, 1, 2.2)))).toFixed(1).replace('.', ',') + ' mi' : Math.round(lerp(40, base, outCubic(prog(l, 1, 2.2)))) + ' mil');
+      });
+      if (k === 3) p.querySelectorAll('.ev').forEach((v, vi) => { const s = spring(l - .9 - vi * .1, .75, 11); v.style.transform = `scaleY(${s})`; v.style.transformOrigin = '50% 0'; });
+      if (k === 4) { const s = spring(l - 0.9, 0.55, 13); $('#f5-ok').style.transform = `scale(${lerp(.2, 1, s)})`; }
+    }
+  },
+  c04(el, lt, dur) {
+    // entrada conectada: o painel cresce a partir do tamanho do card anterior
+    const e = inOut(prog(lt, 0, T));
+    el.style.opacity = clamp(e * 2.5);
+    const painel = $('#c04-painel');
+    painel.style.transform = `translateY(${(1 - e) * 240}px) scale(${lerp(.82, 1, e)})`;
+    camera(el.querySelector('.camera'), lt / dur, 330, 1, 1.05);
+    const q = 'Muse, quais clientes estão esperando resposta?';
+    const qs = spring(lt - 0.6, .8, 11);
+    $('#c04-q').style.opacity = clamp(qs * 3);
+    $('#c04-q').style.transform = `translateY(${(1 - qs) * 16}px)`;
+    digitar($('#c04-qt'), q, lt, 0.7, 24);
+    const tR = 0.7 + q.length / 24 + 0.5;         // resposta
+    const dig = $('#c04-dig');
+    const dv = lt > tR - 0.9 && lt < tR;
+    dig.style.opacity = dv ? 1 : 0;
+    dig.querySelectorAll('.d').forEach((d, i) => (d.style.transform = `translateY(${Math.sin(lt * 9 - i * .9) * 3}px)`));
+    const av = $('#c04-av');
+    const as = spring(lt - (tR - 0.95), .75, 11);
+    av.style.opacity = clamp(as * 3); av.style.transform = `scale(${lerp(.6, 1, as)})`;
+    const r = $('#c04-r'); const rs = spring(lt - tR, .78, 11);
+    r.style.opacity = clamp(rs * 3); r.style.transform = `translateY(${(1 - rs) * 16}px)`;
+    $('#c04-lista').querySelectorAll('.cli').forEach((c, i) => {
+      const s = spring(lt - (tR + 0.7 + i * 0.35), .75, 11);
+      c.style.opacity = clamp(s * 3); c.style.transform = `translateX(${(1 - s) * 30}px)`;
+      const b = c.querySelector('.btn-v'); const bs = spring(lt - (tR + 1.1 + i * 0.35), .6, 13);
+      b.style.transform = `scale(${lerp(.5, 1, bs)})`; b.style.opacity = clamp(bs * 3);
+    });
+    const j = $('#c04-j');
+    jolly(j, 'parado', lt, 'vaivem');
+    const js = outCubic(prog(lt, 0.2, 1.0));
+    j.style.opacity = js; j.style.transform = `translateY(${(1 - js) * 40}px)`;
+    // saída: só o conteúdo do painel troca (c05 entra por cima com o mesmo painel)
+  },
+  c05(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));
+    el.style.opacity = e;
+    camera(el.querySelector('.camera'), lt / dur, 330, 1.05, 1.09);
+    const q = 'Muse, marca uma call com ele amanhã às dez.';
+    const qs = spring(lt - 0.35, .8, 11);
+    $('#c05-q').style.opacity = clamp(qs * 3);
+    $('#c05-q').style.transform = `translateY(${(1 - qs) * 16}px)`;
+    digitar($('#c05-qt'), q, lt, 0.4, 34);
+    const tE = 0.4 + q.length / 34 + 0.25;
+    const ev = $('#c05-ev'); const es = spring(lt - tE, .65, 11);
+    ev.style.opacity = clamp(es * 3); ev.style.transform = `translateY(${(1 - es) * -40}px) scale(${lerp(.9, 1, es)})`;
+    const ok = $('#c05-ok'); const os = spring(lt - (tE + .45), .6, 13);
+    ok.style.opacity = clamp(os * 3); ok.style.transform = `scale(${lerp(.6, 1, os)})`;
+    const j = $('#c05-j');
+    jolly(j, lt < tE ? 'parado' : 'comemorando', lt < tE ? lt + 3 : lt - tE);
+    // saída: círculo escuro cresce (a c06 entra por cima)
+  },
+  c06(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T + 0.1));
+    el.style.clipPath = e < 1 ? `circle(${lerp(0, 120, e)}% at 50% 62%)` : 'none';
+    camera(el.querySelector('.camera'), lt / dur, 440, 1, 1.06);
+    palavras(el.querySelector('.titulo'), lt, 0.35, 0.08);
+    const j = $('#c06-j');
+    jolly(j, 'musica', lt - 0.2);
+    el.querySelectorAll('.tag').forEach((tg, i) => {
+      const s = spring(lt - (0.9 + i * 0.2), .75, 10);
+      tg.style.opacity = clamp(s * 3);
+      tg.style.transform = `translateY(${(1 - s) * 26 + Math.sin(lt * 1.4 + i * 1.7) * 6}px) scale(${lerp(.85, 1, s)})`;
+    });
+  },
+  c07(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));
+    el.style.opacity = e;
+    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
+    camera(el.querySelector('.camera'), lt / dur, 420, lerp(1.1, 1, e), 1.04);
+    const ts = el.querySelectorAll('.titulo');
+    palavras(ts[0], lt, 0.35, 0.07);
+    palavras(ts[1], lt, 1.3, 0.08);
+    const pf = $('#c07-perfil'); const ps = spring(lt - 0.9, .75, 10);
+    pf.style.opacity = clamp(ps * 3); pf.style.transform = `translateY(${(1 - ps) * 40}px) scale(${lerp(.9, 1, ps)})`;
+    const sg = $('#c07-seguir'); const pulse = 1 + Math.max(0, Math.sin((lt - 2) * 4)) * 0.05 * (lt > 2 ? 1 : 0);
+    sg.style.transform = `scale(${pulse})`;
+    const j = $('#c07-j');
+    jolly(j, 'virando', lt - 0.3);
+    const js = outCubic(prog(lt, 0.3, 1.0)); j.style.opacity = js;
+  },
+};
+
+// ---------- setTime ----------
+window.setTime = function (t) {
+  for (const c of CENAS) {
+    const el = document.getElementById(c.id);
+    const vis = t >= c.s && t < c.e;
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = CENAS.indexOf(c) + 1;
+    if (vis) R[c.id](el, t - c.s, c.e - c.s);
+  }
+  // fim: fade para preto e cartão final
+  const f = inOut(prog(t, B.fim, B.fim + 0.8));
+  const fp = $('#fimpreto');
+  fp.style.opacity = f;
+  palavrasFim(t);
+  // selo some no preto final
+  $('#selo').style.opacity = 1 - f;
+};
+function palavrasFim(t) {
+  const a = outExpo(prog(t, B.fim + 0.7, B.fim + 1.3)), b = outExpo(prog(t, B.fim + 1.0, B.fim + 1.6));
+  $('#fim-a').style.opacity = a; $('#fim-a').style.filter = `blur(${(1 - a) * 8}px)`;
+  $('#fim-b').style.opacity = b; $('#fim-b').style.filter = `blur(${(1 - b) * 8}px)`;
+}
+setTime(0);
+</script>
+</body>
+</html>
