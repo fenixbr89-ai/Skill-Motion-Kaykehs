@@ -27,6 +27,7 @@ Vale para todos os tipos de vídeo. O arquivo do tipo (`tipos/`) acrescenta o qu
 - **Destaque da palavra-chave:** cor da marca (fundo escuro) ou peso mais forte (fundo claro).
 - **Marca-texto, caixa ou faixa atrás do texto: só se pedirem.**
 - Estilo "premium local": linha fina pequena em minúsculas + palavra grande em negrito ("quando a demanda" / "aperta...").
+- **No máximo 2 linhas de texto na tela ao mesmo tempo** (pedido do Kayke). Frase longa: 2 linhas com fonte um pouco menor, ou dividir em duas frases que se substituem.
 - Nada para ler abaixo de 28 px (em 1080). No máximo ~5 palavras por linha de chamada: cortar palavras, nunca encolher.
 
 ## Composição

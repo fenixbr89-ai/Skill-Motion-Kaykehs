@@ -21,7 +21,9 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 8. **Câmera:** por padrão, calma e contínua até o fim da cena. **Efeitos de câmera fortes só quando pedirem** (`references/camera.md`).
 9. **Fundo limpo:** sem linhas, padrões, rabiscos, raios ou anéis em volta de elementos. Só sombra suave.
 10. **Uma versão, sem marca d'água**, sem assinatura do criador nas cenas. Sem áudio, a menos que mandem a narração ou peçam trilha.
-11. **Formato padrão:** 1080×1920, 30 fps (amostrado a 60 fps e mesclado, para motion blur). Aula em tela cheia: 1920×1080.
+11. **Texto na tela: no máximo 2 linhas por vez.** Frase longa vira 2 linhas mais curtas, ou duas frases em sequência (uma sai, a outra entra no mesmo lugar). Nunca 3 linhas ou mais, somando todos os textos visíveis da cena.
+12. **Sem selo de modelo de IA** (ex.: "Claude Opus 5.5") no vídeo, mesmo que venha no roteiro. Só se o Kayke pedir de novo, com todas as letras.
+13. **Formato padrão:** 1080×1920, 30 fps (amostrado a 60 fps e mesclado, para motion blur). Aula em tela cheia: 1920×1080.
 
 ## Fluxo (detalhe em `references/fluxo.md`)
 

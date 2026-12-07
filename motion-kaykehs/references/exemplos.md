@@ -46,6 +46,15 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Brilho do cartão aparecendo de repente na troca de cena: deixar o brilho fora do cartão na cena seguinte.
 - Tela parada enquanto a voz fala: manter um movimento leve de câmera no tempo real.
 
+## Muse (comercial não oficial, 2026-12-07)
+
+- Pasta: `videos/2026-12-07-muse/`. Motion em tela cheia 9:16, fundo branco e azul (azul da logo oficial, #0151DE → #0079F3), personagem Jolly (vídeos e imagens que ele mandou).
+- Primeiro roteiro pedia uma mesa de trabalho com monitor, teclado e pôsteres: ele **tirou**. O motion ocupa a tela inteira.
+- Ele mandou a logo oficial (o "M" azul); usar sempre a logo real quando ele mandar, em vez de logo desenhada.
+- **Ele pediu (vale para os próximos):**
+  - Nada de selo "Claude Opus 5.5" (nem outro selo de modelo) no vídeo, mesmo que o roteiro peça.
+  - **Texto na tela com no máximo 2 linhas.** Frase de 3 linhas foi refeita em 2; CTA longo virou duas frases que se trocam.
+
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
