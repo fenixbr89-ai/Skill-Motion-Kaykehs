@@ -7,7 +7,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 mudo, saida = sys.argv[1:3]
-DURACAO = 43.45
+DURACAO = 40.6
 NARRACAO = AQUI / 'assets/narracao.wav'
 MUSICA = AQUI / 'assets/musica.wav'
 MUSICA_DB = -12        # baixa, mas dá pra ouvir (a -25 ele não ouviu)

@@ -49,7 +49,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 ## Muse (comercial não oficial, 2026-12-07)
 
 - Pasta: `videos/2026-12-07-muse/`. Motion em tela cheia 9:16, fundo branco e azul (azul da logo oficial, #0151DE → #0079F3), personagem Jolly (vídeos e imagens que ele mandou).
-- Arquivo final: `muse.mp4` (43,5 s, narração feminina calma que ele mandou: `assets/narracao.wav`). Os tempos das cenas estão em `B` e `PASSOS` no `video.html`, tirados das pausas da narração.
+- Arquivo final: `muse.mp4` (40,6 s, narração feminina calma que ele mandou: `assets/narracao.wav`). Os tempos das cenas estão em `B` e `PASSOS` no `video.html`, tirados das pausas da narração.
 - Som: música **bem baixinha** de fundo (trilha ambiente feita do zero em `musica.py`, -12 dB com ducking leve, ~8 dB abaixo da narração; a -25 dB (~21 dB abaixo) ele disse que nem dava pra ouvir) e **9 efeitos** só nos momentos principais (`audio.py`). Os efeitos vêm da pasta de UI sounds do Drive que ele mandou (`assets/sfx/`). Nada de som no fade final.
 - Primeiro roteiro pedia uma mesa de trabalho com monitor, teclado e pôsteres: ele **tirou**. O motion ocupa a tela inteira.
 - Ele mandou a logo oficial (o "M" azul); usar sempre a logo real quando ele mandar, em vez de logo desenhada.
@@ -57,6 +57,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
   - Nada de selo "Claude Opus 5.5" (nem outro selo de modelo) no vídeo, mesmo que o roteiro peça.
   - **Texto na tela com no máximo 2 linhas.** Frase de 3 linhas foi refeita em 2; CTA longo virou duas frases que se trocam.
   - **Texto com continuidade:** as funções eram títulos soltos ("Lê seus e-mails", "Descobre os vídeos"); ele pediu que seguissem a narração: "Ele lê seus e-mails e resume tudo, / pesquisa referências pro seu próximo cliente / e descobre os vídeos que estão em alta. / Organiza sua agenda, lembra dos prazos / e até compra o que precisa."
+  - **Sem cartão final** ("by @kayke.hs / COMERCIAL NÃO OFICIAL" e fade para o preto): ele mandou tirar. O vídeo termina no CTA, ~0,8 s depois da última fala.
   - CTA final dos reels dele: **"Quer aprender a fazer vídeos como esse? Me segue que eu vou te ensinar."** Sem "comenta QUERO".
   - Cartão de perfil do @kayke.hs no CTA: usar a foto dele (`videos/2026-12-07-muse/assets/kayke-avatar.jpg`), que ele mandou para isso.
 

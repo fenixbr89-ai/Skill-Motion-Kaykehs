@@ -46,7 +46,6 @@
   .appico img{width:80px}
   .orb{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#C9D6FF 12%,#7C9BFF 35%,#7C5CFF 60%,#2C1FA8 100%);
     box-shadow:0 0 30px rgba(124,92,255,.55)}
-  #fimpreto{position:absolute;inset:0;background:#000;z-index:60;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
   .vv{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font:800 17px Inter}
   .vid::after{content:'';position:absolute;left:50%;top:42%;width:0;height:0;border-left:22px solid rgba(255,255,255,.9);border-top:14px solid transparent;border-bottom:14px solid transparent;transform:translate(-40%,-50%)}
   #preload{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
@@ -275,10 +274,6 @@
     </div></div>
   </section>
 
-  <div id="fimpreto">
-    <div id="fim-a" style="font:800 40px 'Inter Display';color:#fff;letter-spacing:-.03em">by @kayke.hs</div>
-    <div id="fim-b" style="font:700 15px Inter;color:#9CA3AF;letter-spacing:.18em">COMERCIAL NÃO OFICIAL</div>
-  </div>
 
 </div>
 <div id="preload"></div>
@@ -301,8 +296,8 @@ const $ = (s) => document.querySelector(s);
 // ---------- linha do tempo ----------
 const T = 0.6;
 // tempos da narração (narracao-muse-feminina-calma.wav): cada cena começa logo depois da frase anterior
-const B = { c2: 2.90, c3: 9.70, c4: 22.08, c5: 29.23, c6: 33.65, c7: 36.01, fim: 40.45 };
-const DUR = 43.45;
+const B = { c2: 2.90, c3: 9.70, c4: 22.08, c5: 29.23, c6: 33.65, c7: 36.01 };
+const DUR = 40.6;   // termina 0,8 s depois da última fala (sem cartão final)
 const PASSOS = [9.70, 12.21, 15.20, 17.37, 20.63];   // ele lê / pesquisa / e descobre / organiza / e até compra
 window.SCENES = [
   { id: 'c01', start: 0, end: B.c2, key: 3.4 },
@@ -317,7 +312,6 @@ window.SCENES = [
   { id: 'c05', start: B.c5 - T, end: B.c6, key: B.c5 + 3.5 },
   { id: 'c06', start: B.c6 - T, end: B.c7, key: B.c6 + 3.4 },
   { id: 'c07', start: B.c7 - T, end: DUR, key: B.c7 + 2.6 },
-  { id: 'fimpreto', start: B.fim, end: DUR, key: DUR - 1.2 },
 ];
 const CENAS = [
   { id: 'c01', s: 0, e: B.c2 }, { id: 'c02', s: B.c2 - T, e: B.c3 }, { id: 'c03', s: B.c3 - T, e: B.c4 },
@@ -603,19 +597,7 @@ window.setTime = function (t) {
     el.style.zIndex = CENAS.indexOf(c) + 1;
     if (vis) R[c.id](el, t - c.s, c.e - c.s);
   }
-  // fim: fade para preto e cartão final
-  const f = inOut(prog(t, B.fim, B.fim + 0.8));
-  const fp = $('#fimpreto');
-  fp.style.opacity = f;
-  palavrasFim(t);
 };
-function palavrasFim(t) {
-  const a = outExpo(prog(t, B.fim + 0.7, B.fim + 1.3)), b = outExpo(prog(t, B.fim + 1.0, B.fim + 1.6));
-  const zf = 1 + 0.05 * inOut(prog(t, B.fim, DUR));     // zoom lento até o fim, sem quadro parado
-  $('#fimpreto').style.transform = `scale(${zf})`;
-  $('#fim-a').style.opacity = a; $('#fim-a').style.filter = `blur(${(1 - a) * 8}px)`;
-  $('#fim-b').style.opacity = b; $('#fim-b').style.filter = `blur(${(1 - b) * 8}px)`;
-}
 setTime(0);
 </script>
 </body>
