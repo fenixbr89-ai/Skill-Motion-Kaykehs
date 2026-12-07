@@ -46,7 +46,10 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Brilho do cartão aparecendo de repente na troca de cena: deixar o brilho fora do cartão na cena seguinte.
 - Tela parada enquanto a voz fala: manter um movimento leve de câmera no tempo real.
 
-## Muse (comercial não oficial, 2026-12-07)
+## Referência aprovada: Muse (comercial não oficial, 2026-12-07)
+
+- **Vídeo de referência** (o Kayke mandou salvar como referência): `videos/referencias/muse-meta-9x16.mp4` (40,6 s, 1080×1920). Use como padrão de qualidade para reels de marca/produto com narração: motion em tela cheia, fundo claro com a cor da marca, personagem/mascote real do cliente, texto seguindo a narração (máx. 2 linhas), cenas encaixadas nas pausas da fala, música baixinha audível e poucos efeitos, CTA com cartão de perfil e "Seguir" → "Seguindo".
+- Também está no portfólio (site `fenixbr89-ai/Kayke.hs`, aba Marcas Famosas, arquivo `marcas-meta-muse`).
 
 - Pasta: `videos/2026-12-07-muse/`. Motion em tela cheia 9:16, fundo branco e azul (azul da logo oficial, #0151DE → #0079F3), personagem Jolly (vídeos e imagens que ele mandou).
 - Arquivo final: `muse.mp4` (40,6 s, narração feminina calma que ele mandou: `assets/narracao.wav`). Os tempos das cenas estão em `B` e `PASSOS` no `video.html`, tirados das pausas da narração.

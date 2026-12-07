@@ -54,7 +54,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `references/fluxo.md`: briefing, aprovação, narração e áudio, ajustes.
 - `references/tecnica.md`: como montar a página, render, variações em lote, legendas, bugs conhecidos.
 - `references/checklist.md`: conferência antes de entregar.
-- `references/exemplos.md`: **memória** dos vídeos aprovados (Mercado Pago e a referência de ritmo do Spotify Wrapped) e do que o Kayke já pediu ou rejeitou. Ler antes de começar um vídeo novo.
+- `references/exemplos.md`: **memória** dos vídeos aprovados (Muse, a referência principal em `videos/referencias/muse-meta-9x16.mp4`; Mercado Pago; e a referência de ritmo do Spotify Wrapped) e do que o Kayke já pediu ou rejeitou. Ler antes de começar um vídeo novo.
 
 ## Assets e scripts
 
