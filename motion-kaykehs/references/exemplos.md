@@ -71,5 +71,5 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 ### Nubank narrado (versão final)
 - Narração dele (voz feminina, 15,6 s) com o vídeo sincronizado fala a fala (`INI` calculado pelos tempos de cada frase).
-- Efeitos da pasta "Ui sounds" do Drive dele. 9 sons foi DEMAIS e em lugar errado (rejeitado). Ficaram só 3: confirm no Pix, swipe no chicote para o leque, twinkle no logo roxo. Nada em troca de cena comum, botão, convite ou saída final.
+- Efeitos da pasta "Ui sounds" do Drive dele. 9 sons foi DEMAIS e em lugar errado (rejeitado). Só 3 ficou pouco demais. O certo foram 6, vol 0,55–0,65: open no logo inicial, swipe na entrada do cartão, pop no botão do empréstimo, confirm no Pix, swipe no chicote para o leque, twinkle no logo roxo. Nada nas outras trocas de cena, no leque abrindo, no convite nem na saída final.
 - Texto na tela NUNCA termina com vírgula (mesmo que a narração tenha a vírgula). Tirar a pontuação do fim das linhas. Script: `videos/2026-12-06-nubank/audio.py`.
