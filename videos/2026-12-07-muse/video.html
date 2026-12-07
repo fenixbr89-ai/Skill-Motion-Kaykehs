@@ -267,7 +267,9 @@
         display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
         <img src="assets/kayke-avatar.jpg" style="width:62px;height:62px;border-radius:50%;object-fit:cover">
         <div style="flex:1"><div style="font:800 22px Inter;color:#fff">@kayke.hs</div><div style="font:500 15px Inter;color:#9CA3AF">vídeos com IA</div></div>
-        <div id="c07-seguir" style="padding:11px 20px;border-radius:12px;background:var(--azul);color:#fff;font:800 18px Inter">Seguir</div>
+        <div id="c07-seguir" style="position:relative;width:118px;height:42px;border-radius:12px;background:var(--azul);color:#fff;font:800 18px Inter">
+          <span id="c07-s1" style="position:absolute;inset:0;display:grid;place-items:center">Seguir</span>
+          <span id="c07-s2" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0">Seguindo</span></div>
       </div>
       <canvas class="jolly" id="c07-j" width="480" height="480" style="left:90px;top:440px;width:360px;height:360px"></canvas>
     </div></div>
@@ -573,8 +575,14 @@ const R = {
     palavras(ts[1], lt, 1.65, 0.08);
     const pf = $('#c07-perfil'); const ps = spring(lt - 0.9, .75, 10);
     pf.style.opacity = clamp(ps * 3); pf.style.transform = `translateY(${(1 - ps) * 40}px) scale(${lerp(.9, 1, ps)})`;
-    const sg = $('#c07-seguir'); const pulse = 1 + Math.max(0, Math.sin((lt - 2) * 4)) * 0.05 * (lt > 2 ? 1 : 0);
-    sg.style.transform = `scale(${pulse})`;
+    // toque no botão: "Seguir" (azul) vira "Seguindo" (cinza)
+    const sg = $('#c07-seguir');
+    const tq = 2.2;                                   // logo depois de "me segue"
+    const aperta = Math.sin(Math.PI * prog(lt, tq - 0.12, tq + 0.12));
+    const vira = inOut(prog(lt, tq, tq + 0.25));
+    sg.style.transform = `scale(${1 - aperta * 0.07})`;
+    sg.style.background = `rgb(${Math.round(lerp(10, 42, vira))},${Math.round(lerp(102, 47, vira))},${Math.round(lerp(228, 58, vira))})`;
+    $('#c07-s1').style.opacity = 1 - vira; $('#c07-s2').style.opacity = vira;
     const j = $('#c07-j');
     jolly(j, 'virando', lt - 0.3);
     const js = outCubic(prog(lt, 0.3, 1.0)); j.style.opacity = js;
