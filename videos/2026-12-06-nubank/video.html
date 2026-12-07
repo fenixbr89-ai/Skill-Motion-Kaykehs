@@ -39,7 +39,8 @@
   .roxinho{background:linear-gradient(160deg,#8f4fe0 0%,#6c36cf 45%,#5a29b8 100%)}
   .ultra{background:linear-gradient(200deg,#7b3ee6 0%,#3d138a 38%,#200a4d 100%)}
   .business{background:linear-gradient(160deg,#f7f7f9 0%,#d9d9de 60%,#c7c7cd 100%)}
-  .global{background:linear-gradient(160deg,#e9e9ee 0%,#cfd2da 35%,#e6d4f7 55%,#c9e8f2 70%,#d8d0ee 85%,#bfc1ca 100%)}
+  .global{background:linear-gradient(160deg,#dcdce4 0%,#bfc3ce 35%,#d9c3f0 55%,#b5dbe8 70%,#c9bfe6 85%,#aeb1bd 100%)}
+  .business,.global{box-shadow:0 34px 60px rgba(40,0,70,.38),inset 0 0 0 1px rgba(90,40,140,.18),inset 0 1px 0 rgba(255,255,255,.6)}
   .cartao .chip{position:absolute;width:40px;height:50px;border-radius:7px;background:linear-gradient(135deg,#f1f1f1,#a9a9ad 50%,#e2e2e4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
   .cartao .chip::before{content:"";position:absolute;left:8px;right:8px;top:14px;bottom:14px;border:1.5px solid rgba(0,0,0,.25);border-radius:4px}
   .cartao .mc{position:absolute;width:64px;height:40px}
@@ -448,14 +449,24 @@ const setTimeInterno = function (t) {
     $('c06').style.transform = ch < 1 ? `translateX(${Math.max(0, 540 * (1 - ch) - 3)}px)` : 'none'; // 3 px por cima: sem fresta na emenda
     const bl = ch > 0 && ch < 1 ? `blur(${Math.sin(ch * Math.PI) * 9}px)` : 'none';
     $('c06-cam').style.filter = bl; $('c06-txt').style.filter = bl;
-    LEQUE.forEach(([, x, y, rz], i) => {
-      const k = 3 - i; // o roxinho (da frente) cai primeiro
-      const c = outBack(prog(lt, 0.25 + k * 0.11, 0.85 + k * 0.11));
-      const bal = Math.sin(lt * 1.4 + i) * 3;
-      em(lequeEls[i], x + (1 - c) * 50, y - (1 - c) * 420 + bal, 0.8, `rotateX(${16 + (1 - clamp(c)) * 26}deg) rotateY(-22deg) rotateZ(${rz - (1 - c) * 30}deg)`);
-      lequeEls[i].style.opacity = clamp(prog(lt, 0.25 + k * 0.11, 0.4 + k * 0.11));
+    // leque abrindo como baralho: os 4 chegam empilhados e abrem a partir da base
+    const ANG = [-17, -5.7, 5.7, 17];                 // global (atrás, à esquerda) ... roxinho (na frente, à direita)
+    const PX = CX, PY = 640;                      // base dos cartões; o pivô fica abaixo dela
+    LEQUE.forEach((_, i) => {
+      const k = 3 - i;                            // o roxinho abre primeiro
+      const abre = outBack(prog(lt, 0.55 + k * 0.06, 1.35 + k * 0.06));
+      const resp = Math.sin(lt * 1.6 + i * 0.9) * 1.2 * clamp(abre);
+      const el = lequeEls[i];
+      el.style.transformOrigin = '50% 175%';
+      el.style.transform = `translate(${PX - 106}px, ${PY - 336}px) translateZ(${(i - 3) * 6}px) rotate(${ANG[i] * abre + resp}deg) scale(0.84)`;
+      el.style.opacity = 1;
     });
-    camera($('c06-cam'), 'pan', lt / 2.75, { forca: 0.5 });
+    // o leque inteiro sobe um pouco e gira em 3D enquanto abre
+    const sobe = outCubic(prog(lt, 0, 0.9));
+    $('c06-leque').style.transformOrigin = `${PX}px ${PY - 170}px`;
+    $('c06-leque').style.transform = `translateY(${lerp(120, 0, sobe)}px) rotateX(${lerp(22, 10, sobe)}deg) rotateY(${lerp(-8, 6, inOut(prog(lt, 0, 2.75)))}deg)`;
+    $('c06-cam').style.transform = zoomEm(CX, 480, lerp(0.95, 1.06, inOut(prog(lt, 0, 2.75))));
+    $('c06-cam').parentElement.style.perspective = '1200px';
     palavras($('c06-t1'), lt, 0.4, 0.06, 1.95); palavras($('c06-t2'), lt, 0.52, 0.06, 1.95);
   }
 
