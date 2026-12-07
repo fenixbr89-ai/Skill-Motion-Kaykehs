@@ -367,8 +367,9 @@ function palavras(raiz, lt, t0, passo = 0.07) {
   });
 }
 function digitar(el, texto, lt, t0, cps = 26) {
+  // o resto do texto fica invisível: o balão já tem o tamanho final e a quebra de linha não pula
   const n = Math.floor(clamp((lt - t0) * cps, 0, texto.length));
-  el.textContent = texto.slice(0, n);
+  el.innerHTML = texto.slice(0, n) + '<span style="opacity:0">' + texto.slice(n) + '</span>';
 }
 // câmera calma: zoom contínuo em torno de (px,py)
 function camera(el, x, py = 400, z0 = 1, z1 = 1.05) {
@@ -573,7 +574,7 @@ const R = {
     camera(el.querySelector('.camera'), lt / dur, 420, lerp(1.1, 1, e), 1.04);
     const ts = el.querySelectorAll('.titulo');
     const c7 = B.c7 - T;
-    palavras(ts[0], lt, 36.4 - c7, 0.07);
+    palavras(ts[0], lt, 36.0 - c7, 0.07);
     const troca = inOut(prog(lt, 38.2 - c7, 38.5 - c7));          // no máximo 2 linhas na tela: a frase 1 sai, a 2 entra
     ts[0].style.opacity = 1 - troca; ts[0].style.filter = `blur(${troca * 8}px)`;
     palavras(ts[1], lt, 38.5 - c7, 0.08);
@@ -588,8 +589,8 @@ const R = {
     sg.style.background = `rgb(${Math.round(lerp(10, 42, vira))},${Math.round(lerp(102, 47, vira))},${Math.round(lerp(228, 58, vira))})`;
     $('#c07-s1').style.opacity = 1 - vira; $('#c07-s2').style.opacity = vira;
     const j = $('#c07-j');
-    jolly(j, 'virando', lt - 1.0);
-    const js = outCubic(prog(lt, 1.0, 1.7)); j.style.opacity = js;
+    jolly(j, 'virando', lt - 0.6);
+    const js = outCubic(prog(lt, 0.6, 1.3)); j.style.opacity = js;
   },
 };
 
@@ -610,6 +611,8 @@ window.setTime = function (t) {
 };
 function palavrasFim(t) {
   const a = outExpo(prog(t, B.fim + 0.7, B.fim + 1.3)), b = outExpo(prog(t, B.fim + 1.0, B.fim + 1.6));
+  const zf = 1 + 0.05 * inOut(prog(t, B.fim, DUR));     // zoom lento até o fim, sem quadro parado
+  $('#fimpreto').style.transform = `scale(${zf})`;
   $('#fim-a').style.opacity = a; $('#fim-a').style.filter = `blur(${(1 - a) * 8}px)`;
   $('#fim-b').style.opacity = b; $('#fim-b').style.filter = `blur(${(1 - b) * 8}px)`;
 }
