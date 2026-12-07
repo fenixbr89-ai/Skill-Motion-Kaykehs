@@ -68,3 +68,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
   - Bugs que apareceram: o texto do selo ficou duplicado porque ele cresceu com escala diferente em X e Y (usar só escala uniforme); a fresta de 1 px na emenda do chicote (sobrepor a cena nova uns 3 px); faixas no chicote entre fundos diferentes (as duas cenas com o mesmo fundo, e o desfoque só no conteúdo, nunca na cena inteira); e o mergulho rápido em texto ou numa forma fina da logo, que vira um borrão.
   - Revisar o vídeo pronto **quadro a quadro** (`select=not(mod(n\,3))` + `tile`), não só nos keyframes.
 - Cena dos cartões: ele não gostou dos cartões caindo nem das ideias para gerar vídeo no Flow ("só queria um vídeo bom"). A versão final é o **leque abrindo como um baralho**: os 4 cartões chegam empilhados e abrem a partir de um pivô abaixo da base, com o roxinho na frente, à direita, e o "nu" de cada cartão aparecendo. Quando ele não souber o que quer, **propor uma solução e fazer** em vez de pedir material.
+
+### Nubank narrado (versão final)
+- Narração dele (voz feminina, 15,6 s) com o vídeo sincronizado fala a fala (`INI` calculado pelos tempos de cada frase).
+- Efeitos da pasta "Ui sounds" do Drive dele, só 9 e baixinhos (vol 0,4–0,6): open no logo, swipe nos círculos e no chicote, pop no botão e no leque, confirm no Pix, twinkle no logo roxo, open no convite. Nada na saída final. Script: `videos/2026-12-06-nubank/audio.py`.
