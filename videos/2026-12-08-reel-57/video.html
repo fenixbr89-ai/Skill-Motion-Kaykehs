@@ -80,18 +80,18 @@
       <canvas id="museCv" width="1080" height="1920" class="abs" style="left:0;top:0;width:540px;height:960px;opacity:0"></canvas>
       <!-- interface do Reels (aparece quando a câmera recua) -->
       <div id="reels" class="reels">
-        <div class="abs" style="left:0;right:0;bottom:0;height:380px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
-        <div id="rTopo" class="abs" style="left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0))"></div>
+        <div class="abs" style="display:none;left:0;right:0;bottom:0;height:380px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
+        <div id="rTopo" class="abs" style="display:none;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0))"></div>
         <div id="ilha" class="abs" style="left:200px;top:14px;width:140px;height:40px;border-radius:20px;background:#000"></div>
         <div class="abs" style="left:92px;top:22px;font:700 22px Inter">9:41</div>
         <div class="abs" style="right:92px;top:22px;font:700 20px Inter">●●● ▮</div>
-        <div class="abs" style="left:92px;top:84px;font:800 36px 'Inter Display';letter-spacing:-.02em">Reels</div>
-        <div id="rIcons" class="abs" style="right:80px;top:625px;display:flex;flex-direction:column;align-items:center;gap:30px">
+        <div class="abs" style="display:none;left:92px;top:84px;font:800 36px 'Inter Display';letter-spacing:-.02em">Reels</div>
+        <div id="rIcons" class="abs" style="display:none;right:80px;top:625px;flex-direction:column;align-items:center;gap:30px">
           <svg id="cor" width="52" height="52" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.6 8.4 3.5 5 6.9 5c2 0 3.6 1.1 5.1 2.9C13.5 6.1 15.1 5 17.1 5c3.4 0 5.3 3.4 4.2 6.3-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="#fff" stroke-width="2"/></svg>
           <svg width="50" height="50" viewBox="0 0 24 24"><path d="M12 3.5c5 0 8.5 3.4 8.5 7.8 0 1.6-.5 3-1.3 4.2l1.1 4-4.2-1.2c-1.2.6-2.6.9-4.1.9-5 0-8.5-3.4-8.5-7.9S7 3.5 12 3.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 3.5L3 10.4l7 2.6m11-9.5l-6.4 17-4.6-7.5m11-9.5L10 13" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
         </div>
-        <div class="abs" style="left:92px;bottom:96px;right:150px">
+        <div class="abs" style="display:none;left:92px;bottom:96px;right:150px">
           <div style="display:flex;align-items:center;gap:12px">
             <div style="width:44px;height:44px;border-radius:14px;background:var(--azul);display:flex;align-items:center;justify-content:center">
               <svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
@@ -100,7 +100,7 @@
           </div>
           <div style="margin-top:12px;font:500 20px/1.3 Inter;opacity:.92">Seu vídeo em motion, pronto pra postar ✨</div>
         </div>
-        <div class="abs" style="left:56px;right:56px;bottom:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden">
+        <div class="abs" style="display:none;left:56px;right:56px;bottom:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden">
           <div id="rProg" style="height:100%;width:0;background:#fff"></div></div>
       </div>
     </div>
@@ -142,7 +142,7 @@
       <i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i></div>
     <div id="cResp" class="bolha" style="left:16px;top:186px;width:200px;background:#f1f3f6;padding:8px 8px 12px;border-bottom-left-radius:6px">
       <div style="position:relative;width:184px;height:150px;border-radius:14px;overflow:hidden">
-        <img src="assets/meta/thumb.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%">
+        <img src="assets/meta/thumb.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%">
         <div class="abs" style="left:8px;bottom:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
         <div class="abs" style="right:8px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);font:700 11px Inter;color:#fff">0:21</div>
       </div>
@@ -242,7 +242,7 @@ const TW = 368 * CS, TH = 822 * CS, TR = 51 * CS;
 const KS = TH / 960;                               // escala da tela 1 dentro do celular
 const INX = (540 - TW / KS) / 2;                   // corte lateral (coordenadas da tela 1)
 const FRASE = 'Quer o seu?';
-// vídeo "Meta 10 mil" (1,6–8,1 s do original) tocando no celular
+// vídeo "Meta 10 mil" (3,4–9,9 s do original: o perfil do Instagram) tocando no celular
 const NQ = 195, QUADROS = [];
 for (let i = 1; i <= NQ; i++) { const im = new Image(); im.src = `assets/meta/f${String(i).padStart(3, '0')}.jpg`; QUADROS.push(im); document.getElementById('pre').appendChild(im); }
 const mctx = document.getElementById('museCv').getContext('2d');
