@@ -25,8 +25,11 @@
   .abs{position:absolute}
   .card{position:absolute;left:21px;top:324px;width:331px;zoom:1.45;padding:14px 16px;background:#fff;border-radius:18px;
     box-shadow:0 16px 40px rgba(16,24,60,.12),0 2px 6px rgba(16,24,60,.05);font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
-  .jolly{position:absolute;left:290px;top:660px;width:250px;height:250px;filter:drop-shadow(0 14px 18px rgba(16,24,60,.16));
-    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+  /* Jolly numa janela arredondada (estilo card do Muse): quando o clipe aproxima, o corte coincide com a borda da janela */
+  .jwin{position:absolute;left:310px;top:712px;width:200px;height:200px;border-radius:30px;overflow:hidden;
+    background:radial-gradient(80% 80% at 50% 30%,#FFFFFF 0,#EAF2FF 70%,#DCE8FD 100%);
+    border:5px solid #fff;box-shadow:0 18px 40px rgba(16,24,60,.16),0 2px 6px rgba(16,24,60,.06)}
+  .jolly{position:absolute;inset:0;width:100%;height:100%}
   .p{display:inline-block;white-space:pre}
 
   #lista{position:absolute;left:30px;right:30px;top:70px;font-family:Inter}
@@ -114,7 +117,7 @@
       <div class="it row"><i class="av" style="background:#FDE7CF"></i><span class="bal eu">oi! ainda tem horário amanhã?</span></div>
       <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">tem sim! 10h ou 15h? 😊</span></div>
     </div>
-    <canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 02 Direct -->
@@ -127,7 +130,7 @@
       <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">te mandei os valores aqui 👇</span></div>
       <div class="it" style="text-align:right;margin-top:6px"><span class="chipz">link da página</span></div>
     </div>
-    <canvas class="jolly" data-clip="direct" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="direct" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 03 voz -->
@@ -139,7 +142,7 @@
       <div class="onda" style="display:flex;align-items:center;gap:3px;height:56px;margin-top:8px"></div>
       <div class="it" style="margin-top:6px"><span class="chipz cheio">▶ narração pronta · 0:32</span></div>
     </div>
-    <canvas class="jolly" data-clip="criando" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="criando" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 04 e-mail -->
@@ -152,7 +155,7 @@
       <div class="it row" style="justify-content:space-between"><span>Banco · fatura</span><span class="chipz" style="background:#FFE1E6;color:var(--verm)">importante</span></div>
       <div class="it row" style="justify-content:space-between"><span>Newsletter · semana</span><span class="chipz" style="background:#F1F3F8;color:var(--cinza)">arquivado</span></div>
     </div>
-    <canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 05 Instagram -->
@@ -167,7 +170,7 @@
         <div class="it" style="margin-top:10px"><span class="chipz cheio" id="p5-pub">✓ publicado</span></div>
       </div>
     </div>
-    <canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 06 perfil -->
@@ -181,7 +184,7 @@
       <div class="it row" style="justify-content:space-between"><span>retenção nos 3 s</span><b style="color:var(--verm)">32%</b></div>
       <div class="it" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--azulc);font:700 13px Inter;color:var(--azul)">travando: ganchos fracos no começo</div>
     </div>
-    <canvas class="jolly" data-clip="perfil" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="perfil" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 07 viral -->
@@ -198,7 +201,7 @@
       </div>
       <div class="it" style="margin-top:10px"><span class="chipz cheio">✎ roteiro sugerido pra você</span></div>
     </div>
-    <canvas class="jolly" data-clip="viral" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="viral" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 08 conteúdo pronto -->
@@ -214,7 +217,7 @@
         <div class="doc" style="flex:1;padding:10px 8px;border-radius:12px;background:#F1F3F8;text-align:center;font:700 12px Inter"><div style="font-size:22px">💬</div>legenda<div class="ok">✓</div></div>
       </div>
     </div>
-    <canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 09 orçamentos -->
@@ -227,7 +230,7 @@
       <div class="it row" style="justify-content:space-between"><span>Loja B</span><b>R$ 312</b></div>
       <div class="it row melhor" style="justify-content:space-between;padding:6px 8px;margin-left:-8px;margin-right:-8px;border-radius:10px;background:var(--azulc)"><span style="color:var(--azul);font-weight:800">Loja C · mais barata</span><b style="color:var(--azul)">R$ 239</b></div>
     </div>
-    <canvas class="jolly" data-clip="orcamento" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="orcamento" width="480" height="480"></canvas></div>
   </div>
 
   <!-- 10 Drive -->
@@ -240,7 +243,7 @@
       <div class="it row"><i style="width:18px;height:22px;border-radius:4px;background:var(--verde);flex:none"></i>financeiro-dezembro.xlsx</div>
       <div class="it" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--azulc);font:700 13px Inter;color:var(--azul)">resumo: 3 pontos de atenção</div>
     </div>
-    <canvas class="jolly" data-clip="comemorando" width="480" height="480"></canvas>
+    <div class="jwin"><canvas class="jolly" data-clip="comemorando" width="480" height="480"></canvas></div>
   </div>
 
   </div>
@@ -404,8 +407,8 @@ window.setTime = function (t) {
     if (SUP[i] != null) { some(tit, inOut(prog(t, SUP[i] - 0.3, SUP[i]))); palavras(leve, t, SUP[i]); }
     const card = p.querySelector('.card'); pop(card, l, 0.3, 40);
     card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.65 + ii * 0.25, 1.0 + ii * 0.25)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
-    const jl = p.querySelector('.jolly'); pop(jl, l, 0.45, 50, .75, 9);
-    jl.style.transform += ` translateY(${Math.sin(t * 2) * 3}px)`;
+    const jl = p.querySelector('.jolly'); const jw = p.querySelector('.jwin'); pop(jw, l, 0.45, 50, .75, 9);
+    jw.style.transform += ` translateY(${Math.sin(t * 2) * 3}px)`;
     if (jl.dataset.clip) { const c = jl.dataset.clip; if (NOVOS.includes(c)) jolly(jl, c, l - 0.3, 'uma'); else jolly(jl, c, l + 1); }
     if (i === 2) onda.querySelectorAll('i').forEach((bar, bi) => {
       const ativo = clamp(prog(l, 0.5, 1.6) * 40 - bi);
