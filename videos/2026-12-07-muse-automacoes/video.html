@@ -25,9 +25,8 @@
   .abs{position:absolute}
   .card{position:absolute;left:21px;top:324px;width:331px;zoom:1.45;padding:14px 16px;background:#fff;border-radius:18px;
     box-shadow:0 16px 40px rgba(16,24,60,.12),0 2px 6px rgba(16,24,60,.05);font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
-  .jolly{position:absolute;left:300px;top:690px;width:230px;height:230px;mix-blend-mode:multiply;
-    -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
-  img.jolly{object-fit:contain}
+  .jolly{position:absolute;left:290px;top:660px;width:250px;height:250px;filter:drop-shadow(0 14px 18px rgba(16,24,60,.16));
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
   .p{display:inline-block;white-space:pre}
 
   #lista{position:absolute;left:30px;right:30px;top:70px;font-family:Inter}
@@ -75,7 +74,7 @@
 
   <!-- abertura -->
   <div id="abre" class="abs" style="inset:0">
-    <img id="ab-j" src="../2026-12-07-muse/assets/jolly-trabalhando.png" class="abs" style="left:30px;top:340px;width:480px;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)">
+    <canvas id="ab-j" class="abs" width="480" height="480" style="left:50px;top:330px;width:440px;height:440px;filter:drop-shadow(0 18px 24px rgba(16,24,60,.16));-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)"></canvas>
     <div id="notif">
       <div style="display:flex;align-items:center;gap:8px;font:600 14px Inter;color:var(--cinza)">
         <img src="../2026-12-07-muse/assets/muse-m.png" style="width:24px"><b style="color:var(--tinta)">muse</b> · conectado
@@ -153,7 +152,7 @@
       <div class="it row" style="justify-content:space-between"><span>Banco · fatura</span><span class="chipz" style="background:#FFE1E6;color:var(--verm)">importante</span></div>
       <div class="it row" style="justify-content:space-between"><span>Newsletter · semana</span><span class="chipz" style="background:#F1F3F8;color:var(--cinza)">arquivado</span></div>
     </div>
-    <img class="jolly" src="../2026-12-07-muse/assets/jolly-trabalhando.png" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent 100%)">
+    <canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas>
   </div>
 
   <!-- 05 Instagram -->
@@ -215,7 +214,7 @@
         <div class="doc" style="flex:1;padding:10px 8px;border-radius:12px;background:#F1F3F8;text-align:center;font:700 12px Inter"><div style="font-size:22px">💬</div>legenda<div class="ok">✓</div></div>
       </div>
     </div>
-    <img class="jolly" src="../2026-12-07-muse/assets/jolly-trabalhando.png" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent 100%)">
+    <canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas>
   </div>
 
   <!-- 09 orçamentos -->
@@ -228,7 +227,7 @@
       <div class="it row" style="justify-content:space-between"><span>Loja B</span><b>R$ 312</b></div>
       <div class="it row melhor" style="justify-content:space-between;padding:6px 8px;margin-left:-8px;margin-right:-8px;border-radius:10px;background:var(--azulc)"><span style="color:var(--azul);font-weight:800">Loja C · mais barata</span><b style="color:var(--azul)">R$ 239</b></div>
     </div>
-    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
+    <canvas class="jolly" data-clip="orcamento" width="480" height="480"></canvas>
   </div>
 
   <!-- 10 Drive -->
@@ -296,12 +295,14 @@ window.SCENES = [{ id: 'abertura', start: 0, end: PASSOS[0], key: 2.6 }]
 // ---------- quadros do Jolly ----------
 const FR = {};
 const pre = $('#preload');
-const NOVOS = ['whatsapp', 'direct', 'instagram', 'perfil', 'viral'];   // clipes gerados para este vídeo (assets/frames)
-for (const [n, q] of [['parado', 121], ['criando', 121], ['comemorando', 121], ['virando', 97], ...NOVOS.map((x) => [x, 120])]) {
+const NOVOS = ['whatsapp', 'direct', 'instagram', 'perfil', 'viral', 'orcamento'];   // clipes gerados para este vídeo
+const RECORTE = [...NOVOS, 'criando', 'comemorando'];   // Jolly recortado do fundo (assets/recorte, WebP com transparência)
+for (const [n, q] of [['virando', 97], ['criando', 121], ['comemorando', 121], ...NOVOS.map((x) => [x, 120])]) {
   FR[n] = [];
   for (let i = 1; i <= q; i++) {
     const im = new Image();
-    im.src = `${NOVOS.includes(n) ? 'assets' : '../2026-12-07-muse/assets'}/frames/${n}/${String(i).padStart(3, '0')}.jpg`;
+    const nn = String(i).padStart(3, '0');
+    im.src = RECORTE.includes(n) ? `assets/recorte/${n}/${nn}.webp` : `../2026-12-07-muse/assets/frames/${n}/${nn}.jpg`;
     pre.appendChild(im); FR[n].push(im);
   }
 }
@@ -310,7 +311,9 @@ function jolly(canvas, nome, lt, modo = 'vaivem') {
   let i = Math.floor(Math.max(0, lt) * 24);
   if (modo === 'vaivem') { const p = 2 * (n - 1); i = i % p; if (i >= n) i = p - i; }
   i = clamp(i, 0, n - 1);
-  canvas.getContext('2d').drawImage(arr[i], 0, 0, 480, 480);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 480, 480);
+  ctx.drawImage(arr[i], 0, 0, 480, 480);
 }
 
 // ---------- texto palavra por palavra ----------
@@ -358,6 +361,7 @@ window.setTime = function (t) {
     some($('#ab-l2'), inOut(prog(t, 1.75, 2.0)));
     palavras($('#ab-l3'), t, 2.0);
     const j = $('#ab-j'); const js = spring(t - 0.05, .8, 7);
+    jolly(j, 'direct', t + 0.4, 'uma');
     j.style.opacity = clamp(js * 2) * (1 - saiAb);
     j.style.transform = `translateY(${(1 - js) * 120 + saiAb * 80}px) scale(${lerp(1, 1.04, t / 3) * lerp(1, .9, saiAb)})`;
   }
