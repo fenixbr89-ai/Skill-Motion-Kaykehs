@@ -8,16 +8,9 @@ DURACAO = 12.5
 
 # (segundo do vídeo, arquivo, início no arquivo, quanto usar, volume)
 EFEITOS = [
-    (1.70, 'roll.mp3', 0.00, 0.38, 0.35),           # dígitos do preço rolando
-    (3.16, 'swipe.mp3', 0.10, 0.26, 0.30),          # câmera recua para o celular
-    (4.25, 'open04.mp3', 0.00, 0.22, 0.45),         # etiqueta 1080x1920
-    (4.93, 'confirm_dry.mp3', 0.00, 0.73, 0.55),    # pronto pra postar
-    (5.48, 'open08.mp3', 0.10, 0.20, 0.60),         # card de mensagens
-    (6.53, 'msg_clicky.mp3', 0.00, 0.69, 0.40),     # mensagem enviada
-    (8.08, 'msg_soft.mp3', 0.00, 1.04, 0.40),       # vídeo pronto chegou
-    (9.12, 'swipe.mp3', 1.34, 0.20, 0.30),          # cortina preta
-    (11.40, 'confirm_short.mp3', 0.00, 0.63, 0.50), # clique no botão
-    (11.50, 'twinkle.mp3', 0.00, 0.87, 0.22),       # botão fica azul
+    (3.16, 'swipe.mp3', 0.10, 0.26, 0.22),          # câmera recua para o celular
+    (4.93, 'confirm_dry.mp3', 0.00, 0.73, 0.40),    # pronto pra postar
+    (11.40, 'confirm_short.mp3', 0.00, 0.63, 0.38), # clique no botão
 ]
 
 args = ['ffmpeg', '-y', '-v', 'error', '-i', mudo, '-i', narracao]
