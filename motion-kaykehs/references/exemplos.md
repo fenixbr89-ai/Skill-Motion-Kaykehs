@@ -61,3 +61,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - **Sempre usar as referências da skill junto com as que ele mandar.** Assistir aos vídeos de verdade, não só ler a memória.
 - **Fotos do produto: puxar da internet** (site oficial do fabricante) sem esperar ele mandar. Nunca desenhar o produto em código no lugar da foto. Se a rede bloquear, liberar o site no ambiente em vez de improvisar.
 - Fotos da moto: site oficial da Shineray (`shineray.com.br/produto/jef-150/`), recorte da JEF 150 vermelha e closes da galeria.
+- Rodada 2: foto da moto **só numa cena (4) e pequena**. Resto em ícones 3D. "A moto é sua" = mão aberta recebendo a chave (ícone, estilo do "Grana sem burocracia" da logo).
+- Cor do produto: pode ajustar a foto para combinar com a marca (moto vermelha virou amarela).
+- Contato da Driver Shopping: **62 99878-7596** (está no fim dos vídeos de referência dele; sem @). CTA no formato da referência: logo, "me chama no WhatsApp e ...", pílula com telefone.
+- Valores do aluguel: **por dia**.

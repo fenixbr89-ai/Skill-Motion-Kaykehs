@@ -4,7 +4,7 @@
   Estilo: referências da Driver Shopping (fundo preto com brilho amarelo, ícones 3D amarelos,
   cards de vidro, telas amarelas nos momentos de marca, DS pequeno no topo).
   Fotos da moto: site oficial da Shineray (JEF 150 vermelha). PENDENTE: cor real da moto do
-  cliente, período dos valores (por dia?), WhatsApp/@ do CTA.
+  cliente: moto recolorida para amarelo (pedido do Kayke). Valores por dia. WhatsApp 62 99878-7596.
 -->
 <html lang="pt-BR">
 <head>
@@ -51,7 +51,7 @@
   .vidro{position:absolute;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
     border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.45);text-align:center}
   .rotulo{font:600 17px Inter;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-  .valor{font:800 64px "Inter Display";letter-spacing:-.04em;color:var(--marca)}
+  .valor{white-space:nowrap;font:800 64px "Inter Display";letter-spacing:-.04em;color:var(--marca)}
   .valor small{font-size:30px;letter-spacing:-.02em}
 
   .appicon{position:absolute;width:150px;height:150px;border-radius:40px;background:linear-gradient(160deg,#1d1d1d,#020202);
@@ -82,9 +82,8 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="left:-40px;top:120px"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
     <div class="desf ico" style="right:-46px;top:640px"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><circle cx="16.5" cy="15.5" r="3.5"/></svg></div>
-    <div class="sombra" style="left:40px;width:460px;top:600px" id="c01-sombra"></div>
-    <img class="moto" id="c01-moto" src="assets/moto-34.png" style="left:-10px;width:560px;top:110px">
-    <div class="titulo" style="top:690px">
+    <div class="ico" id="c01-ico" style="left:160px;top:240px;width:220px;height:220px;border-radius:62px"><svg viewBox="0 0 64 40" class="moto-ico" style="width:150px;height:96px;fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" ><circle cx="12" cy="30" r="8"/><circle cx="52" cy="30" r="8"/><path d="M12 30 L27 26"/><path d="M45 13 L52 30"/><path d="M41 7 H48 M45 7 V13"/><path d="M17 19 Q18 15 22 15 H32 L35 11 H43 Q46 11 45.5 14 L44.5 18 L37 20 L20 21 Z" fill="#111"/><rect x="25" y="20" width="13" height="9" rx="2.5" fill="#111"/><path d="M17 18 L9 17"/></svg></div>
+    <div class="titulo" style="top:540px">
       <div class="fino" data-palavras>já pensou em realizar o sonho da</div>
       <div class="forte" data-palavras><span class="chave">moto própria</span></div>
     </div>
@@ -129,11 +128,11 @@
   <div class="fundo escuro"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
-    <div class="sombra" style="left:-10px;width:580px;top:595px" id="c04-sombra"></div>
-    <img class="moto" id="c04-moto" src="assets/moto-lado.png" style="left:-40px;width:640px;top:215px">
-    <div class="chip" id="c04-chip1" style="left:20px;top:150px"><b>150</b> cilindradas</div>
-    <div class="chip" id="c04-chip2" style="left:360px;top:120px">Shineray</div>
-    <div class="titulo" style="top:650px">
+    <div class="sombra" style="left:140px;width:260px;top:500px" id="c04-sombra"></div>
+    <img class="moto" id="c04-moto" src="assets/moto-34-amarela.png" style="left:125px;width:290px;top:240px">
+    <div class="chip" id="c04-chip1" style="left:40px;top:230px"><b>150</b> cilindradas</div>
+    <div class="chip" id="c04-chip2" style="left:350px;top:480px">Shineray</div>
+    <div class="titulo" style="top:580px">
       <div class="fino" data-palavras>a moto que trabalha com você</div>
       <div class="forte" data-palavras><span class="chave">Shineray JEF 150</span></div>
     </div>
@@ -147,13 +146,12 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="left:-44px;top:160px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
     <div class="desf ico" style="right:-44px;top:660px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></div>
-    <div class="foto" id="c05-foto" style="left:50px;width:400px;top:170px;height:250px"><img src="assets/close-tanque.jpg"></div>
-    <div class="vidro" id="c05-card" style="left:230px;width:270px;top:300px;padding:24px 20px 20px">
+    <div class="vidro" id="c05-card" style="left:135px;width:270px;top:240px;padding:24px 20px 20px">
       <div class="ico" style="position:relative;margin:0 auto 14px;width:72px;height:72px;border-radius:22px"><svg viewBox="0 0 24 24" style="width:38px;height:38px"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
       <div class="rotulo">caução</div>
       <div class="valor">R$ <span id="c05-num">0</span></div>
     </div>
-    <div class="titulo" style="top:580px">
+    <div class="titulo" style="top:520px">
       <div class="fino" data-palavras>sem dar nenhum real</div>
       <div class="forte" data-palavras>de <span class="chave">caução</span></div>
     </div>
@@ -167,14 +165,14 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="right:-46px;top:150px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
     <div class="desf ico" style="left:-46px;top:650px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-    <div class="vidro" id="c06-card" style="left:100px;width:340px;top:220px;padding:26px 20px 24px">
+    <div class="vidro" id="c06-card" style="left:90px;width:360px;top:220px;padding:26px 20px 24px">
       <div class="ico" style="position:relative;margin:0 auto 14px;width:72px;height:72px;border-radius:22px"><svg viewBox="0 0 24 24" style="width:38px;height:38px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
       <div class="rotulo">dias 1 a <span id="c06-dias">20</span></div>
-      <div class="valor">R$ <span id="c06-num">82,50</span></div>
+      <div class="valor">R$ <span id="c06-num">82,50</span><small style="font-size:24px;opacity:.85">/dia</small></div>
     </div>
     <div class="titulo" style="top:540px">
       <div class="fino" data-palavras>nos 20 primeiros dias, só</div>
-      <div class="forte" data-palavras><span class="chave">R$ 82,50</span></div>
+      <div class="forte" data-palavras><span class="chave">R$ 82,50</span> por dia</div>
     </div>
   </div></div>
 </section>
@@ -186,18 +184,18 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="left:-46px;top:170px"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
     <div class="desf ico" style="right:-46px;top:640px"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
-    <div class="vidro" id="c07-antes" style="left:70px;width:190px;top:250px;padding:18px 10px;opacity:.75">
+    <div class="vidro" id="c07-antes" style="left:30px;width:200px;top:250px;padding:18px 10px;opacity:.75">
       <div class="rotulo" style="font-size:14px">até o dia 20</div>
-      <div class="valor" style="font-size:34px;color:#fff;opacity:.55">R$ 82,50</div>
+      <div class="valor" style="font-size:30px;color:#fff;opacity:.55">R$ 82,50<small style="font-size:16px">/dia</small></div>
     </div>
-    <div class="ico" id="c07-seta" style="left:240px;top:330px;width:60px;height:60px;border-radius:18px"><svg viewBox="0 0 24 24" style="width:32px;height:32px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-    <div class="vidro" id="c07-depois" style="left:280px;width:210px;top:225px;padding:24px 10px">
+    <div class="ico" id="c07-seta" style="left:222px;top:330px;width:60px;height:60px;border-radius:18px"><svg viewBox="0 0 24 24" style="width:32px;height:32px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="vidro" id="c07-depois" style="left:270px;width:250px;top:225px;padding:24px 10px">
       <div class="rotulo" style="font-size:14px">a partir do dia 21</div>
-      <div class="valor" style="font-size:46px">R$ 55,00</div>
+      <div class="valor" style="font-size:42px">R$ 55,00<small style="font-size:20px">/dia</small></div>
     </div>
     <div class="titulo" style="top:520px">
       <div class="fino" data-palavras>depois dos 20 dias, apenas</div>
-      <div class="forte" data-palavras><span class="chave">R$ 55,00</span></div>
+      <div class="forte" data-palavras><span class="chave">R$ 55,00</span> por dia</div>
     </div>
   </div></div>
 </section>
@@ -211,7 +209,7 @@
       <div style="display:flex;justify-content:space-between" class="rotulo"><span>plano</span><span id="c08-mes">36 meses</span></div>
       <div style="position:relative;margin-top:62px;height:12px;border-radius:6px;background:rgba(255,255,255,.12)">
         <div id="c08-barra" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;background:linear-gradient(90deg,#F3A900,#FFE15A);box-shadow:0 0 18px rgba(255,200,0,.6)"></div>
-        <img id="c08-moto" src="assets/moto-lado.png" style="position:absolute;top:-70px;left:0;width:110px;margin-left:-55px">
+        <div class="ico" id="c08-moto" style="top:-62px;left:0;width:50px;height:50px;border-radius:15px;margin-left:-25px"><svg viewBox="0 0 64 40" class="moto-ico" style="width:38px;height:24px" style="fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="30" r="8"/><circle cx="52" cy="30" r="8"/><path d="M12 30 L27 26"/><path d="M45 13 L52 30"/><path d="M41 7 H48 M45 7 V13"/><path d="M17 19 Q18 15 22 15 H32 L35 11 H43 Q46 11 45.5 14 L44.5 18 L37 20 L20 21 Z" fill="#111"/><rect x="25" y="20" width="13" height="9" rx="2.5" fill="#111"/><path d="M17 18 L9 17"/></svg></div>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:16px;font:600 15px Inter;opacity:.6"><span>mês 1</span><span>mês 36</span></div>
     </div>
@@ -228,9 +226,23 @@
   <div class="fundo amarelo"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
-    <div class="foto" id="c09-foto" style="left:50px;width:440px;top:150px;height:360px"><img src="assets/close-painel.jpg" style="object-position:40% 50%"></div>
-    <div class="ico preto" id="c09-chave" style="left:400px;top:110px"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
-    <div class="titulo escuro-txt" style="top:560px">
+    <div class="ico preto" id="c09-mao" style="left:140px;top:210px;width:260px;height:260px;border-radius:72px">
+      <svg viewBox="0 0 24 24" style="width:170px;height:170px;stroke-width:1.5;margin-top:60px"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/></svg>
+    </div>
+    <div id="c09-chave" style="position:absolute;left:250px;top:235px;width:76px;transform-origin:50% 20%">
+      <svg viewBox="0 0 110 300" style="width:76px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">
+        <defs><linearGradient id="c09-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c9c9c"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+        <linearGradient id="c09-cabeca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#333"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
+        <circle cx="55" cy="22" r="20" fill="none" stroke="url(#c09-metal)" stroke-width="6"/>
+        <rect x="15" y="38" width="80" height="96" rx="30" fill="url(#c09-cabeca)"/>
+        <rect x="15" y="38" width="80" height="96" rx="30" fill="none" stroke="#FFCB05" stroke-width="4"/>
+        <circle cx="55" cy="62" r="9" fill="#FFCB05"/>
+        <path d="M40 132 H70 V250 L62 262 H48 L40 250 Z" fill="url(#c09-metal)"/>
+        <path d="M40 160 h10 v12 h-10 M40 186 h12 v14 h-12 M40 216 h9 v12 h-9" fill="#6d6d6d"/>
+        <path d="M55 140 V244" stroke="#bdbdbd" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="titulo escuro-txt" style="top:540px">
       <div class="fino" data-palavras>e no fim</div>
       <div class="forte" data-palavras style="font-size:66px">a moto é sua</div>
     </div>
@@ -244,17 +256,12 @@
     <div class="appicon" id="c10-icone" style="left:207px;top:110px;width:126px;height:126px;border-radius:34px"><img src="assets/ds-marca.png"></div>
     <img src="assets/ds-nome-transp.png" id="c10-nome" style="position:absolute;left:60px;width:420px;top:262px;mix-blend-mode:lighten">
     <div class="titulo" style="top:340px">
-      <div class="fino" data-palavras>garanta a sua agora</div>
-      <div class="forte" data-palavras>chama no <span class="chave">whatsapp</span></div>
+      <div class="fino" data-palavras>me chama no WhatsApp e</div>
+      <div class="forte" data-palavras><span class="chave">garanta a sua moto</span></div>
     </div>
-    <div class="botao" id="c10-botao" style="left:60px;right:60px;top:500px">
-      <svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#111"/></svg>
-      Chamar no WhatsApp
-    </div>
-    <div class="contato" id="c10-contato" style="left:60px;right:60px;top:606px">
-      <div class="ico" style="position:relative;width:60px;height:60px;border-radius:18px;flex:none"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></div>
-      <div><div style="font:700 15px Inter;opacity:.65;letter-spacing:.08em">DRIVER SHOPPING</div>
-        <div style="font:800 32px Inter;letter-spacing:-.02em">(00) 00000-0000</div></div>
+    <div class="contato" id="c10-contato" style="left:70px;right:70px;top:520px;justify-content:center;padding:16px 22px">
+      <div class="ico" style="position:relative;width:54px;height:54px;border-radius:16px;flex:none"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></div>
+      <div style="font:800 36px Inter;letter-spacing:-.02em;white-space:nowrap">62 99878-7596</div>
     </div>
   </div></div>
 </section>
@@ -330,11 +337,7 @@ const RENDER = {
   c01(el, lt, dur) {
     el.style.opacity = 1;
     cam(el, lt, dur, 360);
-    const s = outCubic(prog(lt, 0, 1.4));
-    const m = el.querySelector('#c01-moto');
-    m.style.transform = `translateX(${lerp(90, 0, s)}px) scale(${lerp(1.08, 1, s) + lt * 0.01})`;
-    m.style.opacity = clamp(lt / 0.25);
-    el.querySelector('#c01-sombra').style.transform = `translateX(${lerp(90, 0, s)}px)`;
+    pop(el.querySelector('#c01-ico'), lt + 0.25, 0, `rotateY(${lerp(-18, 10, lt / dur)}deg) rotateX(8deg) translateY(${Math.sin(lt * 1.8) * 6}px)`);
     palavras(el, lt, 0.25);
   },
   c02(el, lt, dur) {
@@ -358,8 +361,8 @@ const RENDER = {
     entrada(el, lt);
     camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 400, forca: 0.35 });
     const s = outCubic(prog(lt, 0, 1.2));
-    el.querySelector('#c04-moto').style.transform = `translateX(${lerp(-160, 0, s) + lt * 8}px)`;
-    el.querySelector('#c04-sombra').style.transform = `translateX(${lerp(-160, 0, s) + lt * 8}px)`;
+    el.querySelector('#c04-moto').style.transform = `translateY(${lerp(40, 0, s)}px) scale(${lerp(0.9, 1, s) + lt * 0.01})`;
+    el.querySelector('#c04-moto').style.opacity = clamp(lt / 0.3);
     pop(el.querySelector('#c04-chip1'), lt, 0.9, 'translateZ(110px)');
     pop(el.querySelector('#c04-chip2'), lt, 1.1, 'translateZ(110px)');
     palavras(el, lt, 0.35);
@@ -367,8 +370,7 @@ const RENDER = {
   c05(el, lt, dur) {
     entrada(el, lt);
     cam(el, lt, dur);
-    pop(el.querySelector('#c05-foto'), lt, 0.1, `rotateY(${lerp(16, 8, lt / dur)}deg) rotateZ(-4deg)`);
-    pop(el.querySelector('#c05-card'), lt, 0.45, `translateZ(110px) rotateY(${lerp(-10, -4, lt / dur)}deg)`);
+    pop(el.querySelector('#c05-card'), lt, 0.2, `rotateY(${lerp(10, -6, lt / dur)}deg)`);
     palavras(el, lt, 0.35);
   },
   c06(el, lt, dur) {
@@ -403,10 +405,12 @@ const RENDER = {
   c09(el, lt, dur) {
     entradaCirculo(el, lt, '30%');
     camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 380, forca: 0.3 });
-    pop(el.querySelector('#c09-foto'), lt, 0.15, `rotateY(${lerp(-14, -6, lt / dur)}deg) rotateX(6deg)`);
-    const c = spring(lt - 0.9, 0.65, 9);
-    el.querySelector('#c09-chave').style.opacity = clamp(c * 2);
-    el.querySelector('#c09-chave').style.transform = `translateZ(110px) scale(${c}) rotate(${(1 - c) * -30 + Math.sin(lt * 2) * 4}deg)`;
+    // a mão sobe para receber; a chave desce girando e assenta na palma
+    pop(el.querySelector('#c09-mao'), lt, 0.1, `rotateY(${lerp(-12, 8, lt / dur)}deg) rotateX(6deg)`);
+    const c = spring(lt - 0.55, 0.6, 8);
+    const ch = el.querySelector('#c09-chave');
+    ch.style.opacity = clamp((lt - 0.5) * 5);
+    ch.style.transform = `translateZ(110px) translateY(${lerp(-300, 0, c)}px) rotate(${lerp(-40, -52, c) + (1 - c) * 120}deg)`;
     palavras(el, lt, 0.4, 0.1);
   },
   c10(el, lt, dur) {
@@ -417,8 +421,7 @@ const RENDER = {
     el.querySelector('#c10-nome').style.opacity = n;
     el.querySelector('#c10-nome').style.clipPath = `inset(0 ${(1 - n) * 100}% 0 0)`;
     palavras(el, lt, 0.6);
-    pop(el.querySelector('#c10-botao'), lt, 1.2);
-    pop(el.querySelector('#c10-contato'), lt, 1.45);
+    pop(el.querySelector('#c10-contato'), lt, 1.3);
   },
 };
 
