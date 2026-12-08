@@ -4,6 +4,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 ## Pedidos fixos do Kayke (valem para todo vídeo)
 
+- **Narração sempre termina com chamada para seguir** (ex.: "então já me segue aí pra eu liberar a skill"). Ele reclamou quando o vídeo "Meta 10 mil" terminou sem pedir para seguir (08/12/2026).
+- **Vídeo no estilo de referência de Reels = dinâmico:** efeitos sonoros nos momentos principais e efeitos de câmera (zoom, chicote, desfoque de movimento) desde a primeira versão. A câmera só calma deixou o "Meta 10 mil" parado demais para ele.
 - **Imagens de cada cena antes de construir o vídeo.** Primeiro montar as telas estáticas de todas as cenas, enviar as imagens (uma por cena + prancha) e esperar ele aprovar. Só depois animar e renderizar. Vale mesmo quando ele manda um vídeo de referência e pede "um desse" (pedido de 08/12/2026).
 
 ## Referência de ritmo: Spotify Wrapped
