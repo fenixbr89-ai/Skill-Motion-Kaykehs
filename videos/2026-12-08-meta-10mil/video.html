@@ -21,16 +21,17 @@
   .titulo{position:absolute;left:0;right:0;text-align:center;font-family:"Inter Display",Inter;font-weight:800;letter-spacing:-.035em}
   .chave{color:var(--marca)}
 
-  /* pasta */
-  #pasta{left:170px;top:400px;width:200px;height:150px}
-  #pasta .tras{position:absolute;left:0;top:0;width:200px;height:150px;border-radius:12px;background:#0a62d0}
-  #pasta .aba{position:absolute;left:0;top:-14px;width:78px;height:30px;border-radius:10px 10px 0 0;background:#0a62d0}
-  #pasta .frente{position:absolute;left:-4px;top:30px;width:208px;height:122px;border-radius:12px;
-    background:linear-gradient(180deg,#3d97ff,#1a7af5);box-shadow:0 18px 40px rgba(10,98,208,.35), inset 0 1px 0 rgba(255,255,255,.35);transform-origin:50% 100%}
-  #doc{left:55px;top:-40px;width:90px;height:112px;border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:12px 10px}
-  #doc i{display:block;height:6px;border-radius:3px;background:#e2e4ea;margin-bottom:7px}
-  #doc b{position:absolute;left:10px;bottom:10px;font:700 13px Inter;color:#0a62d0;letter-spacing:-.01em}
-
+  /* janela do editor */
+  #janela{left:120px;top:365px;width:300px;height:210px;border-radius:18px;background:#fff;overflow:hidden;
+    box-shadow:0 24px 50px rgba(20,40,80,.16),0 2px 6px rgba(20,40,80,.06)}
+  #janela .barra{position:absolute;left:0;right:0;top:0;height:36px;border-bottom:1px solid #eceef2;display:flex;align-items:center;padding-left:14px;gap:7px}
+  #janela .barra i{width:11px;height:11px;border-radius:50%}
+  #janela .barra b{position:absolute;left:0;right:0;text-align:center;font:600 13px Inter;color:#8a8f99}
+  #codigo{position:absolute;left:20px;top:52px;font:500 16px/1.75 Inter;color:#3a3f4a;white-space:pre}
+  #codigo .h{font-weight:800;font-size:18px;color:#111}
+  #cur{display:inline-block;width:2px;height:18px;background:var(--marca);vertical-align:-3px;margin-left:1px}
+  #selo{left:0;right:0;top:596px;margin:auto;width:170px;height:40px;border-radius:20px;background:var(--marca);color:#fff;
+    font:700 16px Inter;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 10px 24px rgba(10,132,255,.3)}
   /* círculo com os trabalhos */
   #roda{left:164.5px;top:364.5px;width:211px;height:211px;border-radius:50%;overflow:hidden;background:var(--marca);
     box-shadow:0 30px 60px rgba(0,0,0,.25)}
@@ -101,12 +102,11 @@
     <div class="fundo" style="background:radial-gradient(70% 50% at 50% 45%,#fff,transparent 70%),var(--claro)"></div>
     <div class="safe"><div class="camera">
       <div class="titulo" style="top:250px;color:#111;font-size:46px" data-palavras>Depois de criar</div>
-      <div class="abs" id="pasta">
-        <div class="aba"></div><div class="tras"></div>
-        <div class="abs" id="doc"><i style="width:60%"></i><i></i><i style="width:80%"></i><i style="width:50%"></i><b>SKILL.md</b></div>
-        <div class="frente"></div>
+      <div class="abs" id="janela">
+        <div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>SKILL.md</b></div>
+        <div id="codigo"></div>
       </div>
-      <div class="abs" id="rotulo" style="left:0;right:0;top:582px;text-align:center;font:500 20px Inter;color:#6b6b72">minha skill de motion</div>
+      <div class="abs" id="selo">✓ skill criada</div>
       <div class="abs" id="roda">
         <div class="tela" style="background:linear-gradient(140deg,#3d9bff,#0A84FF 45%,#4b3fe0)">
           <div class="abs" style="left:73px;top:73px;width:65px;height:65px;border-radius:50%;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)">
@@ -220,7 +220,7 @@ const CENAS = [
 window.VIDEO = { duration: 27.6, width: 540, height: 960 };
 // uma imagem por momento (para aprovação)
 window.SCENES = [
-  { id: 'c01', start: 0, end: 4.2, key: 1.75 },
+  { id: 'c01', start: 0, end: 4.2, key: 1.95 },
   { id: 'c01', start: 0, end: 4.2, key: 2.95 },
   { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 3.0 },
   { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 5.6 },
@@ -301,32 +301,44 @@ const RENDER = {
   c01(el, lt) {
     const camEl = el.querySelector('.camera');
     cam(camEl, G * (1 + 0.05 * inOut(prog(lt, 0, 4.2))), 270, 470);
-    const tit = el.querySelector('.titulo'), rot = $('#rotulo'), pasta = $('#pasta'), roda = $('#roda');
+    const tit = el.querySelector('.titulo'), jan = $('#janela'), selo = $('#selo'), roda = $('#roda');
     palavras(tit, lt, 0.1);
-    // pasta entra com mola
-    const p = spring(lt - 0.35, 0.78, 9);
-    // documento cai dentro da pasta
-    const dcai = inOut(prog(lt, 0.95, 1.55));
-    $('#doc').style.transform = `translateY(${lerp(-330, 40, dcai)}px) rotate(${lerp(-14, 0, dcai)}deg)`;
-    $('#doc').style.opacity = clamp((lt - 0.9) / 0.15);
-    const pulo = Math.sin(clamp((lt - 1.5) / 0.35) * Math.PI) * 0.06;
-    el.querySelector('#pasta .frente').style.transform = `scaleY(${1 - pulo}) rotateX(${pulo * 120}deg)`;
-    rot.style.opacity = outCubic(prog(lt, 0.8, 1.3)) * (1 - prog(lt, 2.0, 2.3));
-    // saída da pasta: encolhe e some enquanto o círculo nasce
-    const sai = inOut(prog(lt, 2.0, 2.45));
-    pasta.style.opacity = clamp(p * 2) * (1 - sai);
-    pasta.style.transform = `translateY(${(1 - p) * 90}px) scale(${lerp(0.6, 1, p) * lerp(1, 0.55, sai)})`;
-    pasta.style.filter = `blur(${sai * 8}px)`;
+    // janela do editor entra com mola
+    const p = spring(lt - 0.3, 0.8, 9);
+    // a SKILL.md sendo escrita
+    const L = ['# Motion Kayke.hs', '✦ movimento fluido', '✦ 3D em HTML e CSS', '✦ câmera calma'];
+    const total = L.join('').length;
+    let n = Math.floor(clamp((lt - 0.55) / 1.15) * total), html = [];
+    L.forEach((ln, i) => {
+      const k = Math.min(ln.length, Math.max(0, n)); n -= ln.length;
+      const txt = ln.slice(0, k);
+      if (k > 0 || i === 0) html.push(i === 0 ? `<span class="h">${txt}</span>` : txt);
+    });
+    const piscar = lt < 1.75 || Math.floor(lt * 2.4) % 2 === 0;
+    $('#codigo').innerHTML = html.join('\n') + (piscar ? '<span id="cur"></span>' : '');
+    // selo "skill criada"
+    const sl = spring(lt - 1.75, 0.75, 11);
+    // a janela vira o círculo azul
+    const m = inOut(prog(lt, 2.0, 2.5));
+    const W = lerp(300, 211, m), H = lerp(210, 211, m);
+    jan.style.left = `${270 - W / 2}px`; jan.style.top = `${470 - H / 2}px`; jan.style.width = `${W}px`; jan.style.height = `${H}px`;
+    jan.style.borderRadius = `${lerp(18, 105.5, m)}px`;
+    jan.style.background = `rgb(${lerp(255, 10, m)},${lerp(255, 132, m)},255)`;
+    jan.style.opacity = clamp(p * 2) * (lt < 2.5 ? 1 : 0);
+    jan.style.transform = `translateY(${(1 - p) * 70}px) scale(${lerp(0.85, 1, p)})`;
+    const ct = 1 - prog(lt, 2.0, 2.2);
+    jan.querySelector('.barra').style.opacity = ct; $('#codigo').style.opacity = ct;
+    selo.style.opacity = clamp(sl * 1.5) * (1 - prog(lt, 2.0, 2.25));
+    selo.style.transform = `translateY(${(1 - sl) * 16 - 20 * inOut(prog(lt, 2.0, 2.4))}px) scale(${lerp(0.7, 1, sl)})`;
     tit.style.opacity = 1 - inOut(prog(lt, 2.0, 2.4));
     tit.style.filter = `blur(${prog(lt, 2.0, 2.4) * 10}px)`;
     // círculo com os trabalhos e depois a foto
-    const rd = spring(lt - 2.1, 0.8, 10);
-    roda.style.opacity = clamp((lt - 2.1) / 0.15);
-    roda.style.transform = `scale(${lerp(0.35, 1, rd)})`;
+    roda.style.opacity = clamp((lt - 2.42) / 0.08);
+    roda.style.transform = `scale(${1 + 0.04 * Math.sin(prog(lt, 2.45, 2.9) * Math.PI)})`;
     const imgs = roda.querySelectorAll(':scope > .tela, :scope > img');
-    const trocas = [2.1, 2.55, 3.0, 3.45];
+    const trocas = [2.45, 2.8, 3.1, 3.35];
     imgs.forEach((im, i) => {
-      const e = inOut(prog(lt, trocas[i], trocas[i] + 0.3));
+      const e = i === 0 ? 1 : inOut(prog(lt, trocas[i], trocas[i] + 0.3));
       const s = i < 3 ? inOut(prog(lt, trocas[i + 1], trocas[i + 1] + 0.3)) : 0;
       im.style.opacity = i === 0 ? 1 - 0 : 1;
       im.style.transform = `translateX(${(1 - e) * 211 - s * 211}px)`;
