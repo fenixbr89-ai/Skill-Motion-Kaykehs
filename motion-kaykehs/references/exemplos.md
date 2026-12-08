@@ -64,6 +64,11 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
   - CTA final dos reels dele: **"Quer aprender a fazer vídeos como esse? Me segue que eu vou te ensinar."** Sem "comenta QUERO".
   - Cartão de perfil do @kayke.hs no CTA: usar a foto dele (`videos/2026-12-07-muse/assets/kayke-avatar.jpg`), que ele mandou para isso.
 
+## Muse · 10 automações (2026-12-08)
+
+- Estrutura tirada de um reel que o Kayke mandou (lista "no automático" no topo com contador, um card por automação + personagem, CTA no fim). **Primeira versão copiou demais o visual do reel** (número em serifa itálica, texto fino, fundo pontilhado, faixa atrás de "ME SEGUE", cursor): reprovado. O Kayke pediu o visual do Muse como padrão fixo.
+- Versão aprovada no estilo: `videos/2026-12-07-muse-automacoes/` com lista rolando (3 linhas visíveis), número no squircle azul, título centralizado, card branco (zoom 1.45 para o texto passar de 28 px em 1080), Jolly embaixo à direita, círculo escuro abrindo o CTA igual ao do Muse.
+
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.

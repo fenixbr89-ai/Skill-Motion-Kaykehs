@@ -4,7 +4,9 @@ Vale para todos os tipos de vídeo. O arquivo do tipo (`tipos/`) acrescenta o qu
 
 ## Cores
 
-- **Sempre as cores da marca do cliente** (logo, site, fachada, uniforme). Pegar os valores exatos (hex) do material do cliente.
+> **Padrão desde 2026-12-08: o vídeo do Muse.** Bege do Jolly, branco/off-white `#F5F5F5`, azul `#0A66E4` (destaque claro `#3D9BFF` no escuro) e preto. Fundo claro = off-white com brilho azul suave nos cantos, **sem pontilhado nem padrão**. Final escuro = preto puro. As regras abaixo sobre cor de marca valem só quando o Kayke pedir as cores do cliente.
+
+- **Cores da marca do cliente (quando pedirem)** (logo, site, fachada, uniforme). Pegar os valores exatos (hex) do material do cliente.
 - **Cliente sem marca definida:** perguntar. Se o cliente não souber, propor 2–3 paletas pelo ramo e deixar escolher:
 
 | Ramo | Sugestão de destaque |
@@ -22,7 +24,7 @@ Vale para todos os tipos de vídeo. O arquivo do tipo (`tipos/`) acrescenta o qu
 
 ## Tipografia
 
-- Sem serifa pesada: **Inter Display Bold/ExtraBold** (ou Poppins), ou a fonte da marca se ela tiver. Nunca serifada como protagonista (a não ser que seja a fonte da marca).
+- **Só Inter Display / Inter em Bold/ExtraBold**, como no vídeo do Muse. **Nunca serifada, itálico ou peso fino (Light/Thin)**, nem em números, nem em palavras soltas, nem em CTA em maiúsculas. Números de lista vão dentro do ícone squircle azul, em branco.
 - Títulos curtos em **2 linhas**, ~106 px em 1080 de largura, letter-spacing -0,035em.
 - **Destaque da palavra-chave:** cor da marca (fundo escuro) ou peso mais forte (fundo claro).
 - **Marca-texto, caixa ou faixa atrás do texto: só se pedirem.**

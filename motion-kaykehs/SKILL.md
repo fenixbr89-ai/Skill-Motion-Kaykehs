@@ -12,7 +12,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 ## Regras que valem sempre
 
 1. **Imagens antes do vídeo.** Primeiro as telas estáticas (keyframes) de cada cena e a prancha numerada. **Nunca renderizar antes da aprovação**, nem quando o estilo de um vídeo pronto mudar.
-2. **Cores do cliente.** Usar as cores da marca de quem o vídeo é. Sem marca definida, perguntar ou propor uma paleta pelo ramo (`references/estilo.md`). Nunca uma paleta fixa da skill.
+2. **Padrão visual = vídeo do Muse** (`videos/referencias/muse-meta-9x16.mp4`, pedido do Kayke em 2026-12-08). Paleta: bege do Jolly, branco/off-white `#F5F5F5`, azul `#0A66E4` e preto. Fonte só Inter Display/Inter em negrito (sem serifa, sem itálico, sem peso fino). Fundo claro com brilho azul suave, sem pontilhado nem padrão; títulos centralizados; ícones squircle azuis; cards brancos com sombra; final escuro com o card de perfil "Seguir" → "Seguindo". Vídeo de referência de outra pessoa serve só para a estrutura: o visual é sempre o do Muse. Cor de marca do cliente só como detalhe (logo, foto) ou quando o Kayke pedir.
 3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa. **Exceção:** `references/tipos/serie-marcas.md` (série de marca famosa, sempre "projeto não oficial").
 4. **Nada inventado.** Só recursos, fotos e dados reais do cliente. O que não estiver confirmado, avisar.
 5. **Sem tremer:** sem screen shake, sem palavras batendo na tela (slam), sem cortes de 1 s, sem cena parada.

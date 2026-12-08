@@ -19,30 +19,32 @@
   .fundo{position:absolute;inset:0;
     background:radial-gradient(55% 32% at 85% 12%, rgba(10,102,228,.10), transparent 70%),
                radial-gradient(50% 30% at 10% 92%, rgba(10,102,228,.08), transparent 70%),
-               radial-gradient(rgba(14,18,32,.07) 1px, transparent 1.3px) 0 0/16px 16px,#F5F5F5}
+               #F5F5F5}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%}
+  .escuro{position:absolute;inset:0;background:#000}
   .abs{position:absolute}
-  .card{position:absolute;left:40px;top:560px;width:300px;padding:14px 16px;background:#fff;border-radius:18px;
+  .card{position:absolute;left:21px;top:324px;width:331px;zoom:1.45;padding:14px 16px;background:#fff;border-radius:18px;
     box-shadow:0 16px 40px rgba(16,24,60,.12),0 2px 6px rgba(16,24,60,.05);font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
-  .jolly{position:absolute;left:318px;top:532px;width:210px;height:210px;mix-blend-mode:multiply;
+  .jolly{position:absolute;left:300px;top:690px;width:230px;height:230px;mix-blend-mode:multiply;
     -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
   img.jolly{object-fit:contain}
   .p{display:inline-block;white-space:pre}
 
-  #lista{position:absolute;left:40px;right:40px;top:92px;font-family:Inter}
-  #lista .cab{display:flex;justify-content:space-between;font:500 15px Inter;color:var(--cinza);margin-bottom:8px}
-  #lista .cont{font:800 15px Inter;color:var(--azul)}
-  #janela{position:relative;height:160px;overflow:hidden;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 150px,transparent 160px)}
+  #lista{position:absolute;left:30px;right:30px;top:70px;font-family:Inter}
+  #lista .cab{display:flex;justify-content:space-between;font:600 19px Inter;color:var(--cinza);margin-bottom:8px}
+  #lista .cont{font:800 19px Inter;color:var(--azul)}
+  #janela{position:relative;height:120px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 112px,transparent 120px)}
   #rolo{position:absolute;left:0;right:0;top:0}
-  #lista .linha{position:relative;display:flex;align-items:center;height:32px;padding:0 12px;font:600 14px Inter;color:#B8BDC8}
-  #lista .linha b{width:28px;font-weight:800}
-  #lista .tg{margin-left:auto;width:32px;height:18px;border-radius:9px;background:#E3E6EC;position:relative}
-  #lista .tg i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-  #luz{position:absolute;left:0;right:0;top:0;height:32px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(16,24,60,.10)}
+  #lista .linha{position:relative;display:flex;align-items:center;height:40px;padding:0 14px;font:700 19px Inter;color:#B8BDC8}
+  #lista .linha b{width:38px;font-weight:800}
+  #lista .tg{margin-left:auto;width:42px;height:24px;border-radius:12px;background:#E3E6EC;position:relative}
+  #lista .tg i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  #luz{position:absolute;left:0;right:0;top:0;height:40px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(16,24,60,.10)}
 
-  .num{position:absolute;left:40px;top:330px;font:italic 400 70px "Liberation Serif",serif;color:var(--azul);letter-spacing:-.02em;line-height:1}
-  .tit{position:absolute;left:40px;right:30px;top:408px;font:800 40px/1.06 "Inter Display";letter-spacing:-.04em}
-  .tit.leve{font-weight:400;color:#2A2F3A}
+  .num{position:absolute;left:232px;top:248px;width:76px;height:76px;border-radius:22px;background:linear-gradient(160deg,#2E9BFF,#0A6CE8 60%,#0151DE);
+    box-shadow:0 14px 26px rgba(10,102,228,.35),inset 0 2px 0 rgba(255,255,255,.35);color:#fff;font:800 32px "Inter Display";letter-spacing:-.03em;display:grid;place-items:center}
+  .tit{position:absolute;left:24px;right:24px;top:342px;text-align:center;font:800 42px/1.08 "Inter Display";letter-spacing:-.035em}
   .az{color:var(--azul)}
 
   .ccab{display:flex;justify-content:space-between;align-items:center;font:800 14px Inter}
@@ -60,9 +62,8 @@
 
   #notif{position:absolute;left:34px;right:34px;top:110px;padding:16px 18px;border-radius:24px;background:rgba(255,255,255,.92);
     box-shadow:0 18px 44px rgba(16,24,60,.14);font-family:Inter}
-  .cta1{position:absolute;left:40px;right:30px;top:170px;font:300 38px/1.08 "Inter Display";letter-spacing:-.03em;text-transform:uppercase}
-  .cta1 b{font-weight:800}
-  .faixa{display:inline-block;background:var(--azul);color:#fff;font-weight:800;padding:0 10px}
+  .cta1{position:absolute;left:0;right:0;top:150px;text-align:center;color:#fff;font:800 40px/1.06 "Inter Display";letter-spacing:-.035em}
+  .azc{color:#3D9BFF}
   #seguir{position:relative;width:118px;height:42px;border-radius:12px;background:var(--azul);color:#fff;font:800 18px Inter}
   #preload{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 </style>
@@ -70,6 +71,7 @@
 <body>
 <div id="palco">
   <div class="fundo"></div>
+  <div class="safe">
 
   <!-- abertura -->
   <div id="abre" class="abs" style="inset:0">
@@ -242,21 +244,25 @@
     <canvas class="jolly" data-clip="comemorando" width="480" height="480"></canvas>
   </div>
 
-  <!-- CTA -->
+  </div>
+  <div id="escuro" class="escuro" style="display:none"></div>
+  <div class="safe">
+  <!-- CTA (escuro, igual ao do Muse) -->
   <div id="cta" class="abs" style="inset:0">
-    <div class="cta1" id="cta-a"><div data-palavras>Quer aprender a usar</div><div data-palavras><b>o Muse assim?</b></div></div>
-    <div class="cta1" id="cta-b"><div data-palavras><span class="faixa">Me segue</span> que eu</div><div data-palavras><b>vou te ensinar.</b></div></div>
-    <div class="card" id="cta-perfil" style="left:40px;top:330px;width:460px;padding:16px 18px;display:flex;align-items:center;gap:14px">
-      <img src="../2026-12-07-muse/assets/kayke-avatar.jpg" style="width:58px;height:58px;border-radius:50%;object-fit:cover">
-      <div style="flex:1"><div style="font:800 21px Inter">@kayke.hs</div><div style="font:500 15px Inter;color:var(--cinza)">vídeos com IA</div></div>
+    <div class="cta1" id="cta-a"><div data-palavras>Quer aprender a usar</div><div data-palavras>o Muse assim?</div></div>
+    <div class="cta1" id="cta-b"><div data-palavras>Me segue que eu</div><div data-palavras>vou te <span class="azc">ensinar.</span></div></div>
+    <div id="cta-perfil" class="abs" style="left:70px;top:316px;width:400px;padding:18px 20px;border-radius:24px;background:#14171F;border:1px solid rgba(255,255,255,.1);
+      display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+      <img src="../2026-12-07-muse/assets/kayke-avatar.jpg" style="width:62px;height:62px;border-radius:50%;object-fit:cover">
+      <div style="flex:1"><div style="font:800 22px Inter;color:#fff">@kayke.hs</div><div style="font:500 15px Inter;color:#9CA3AF">vídeos com IA</div></div>
       <div id="seguir">
         <span id="sg1" class="abs" style="inset:0;display:grid;place-items:center">Seguir</span>
-        <span id="sg2" class="abs" style="inset:0;display:grid;place-items:center;opacity:0;color:var(--tinta)">Seguindo</span></div>
+        <span id="sg2" class="abs" style="inset:0;display:grid;place-items:center;opacity:0">Seguindo</span></div>
     </div>
-    <svg id="cursor" class="abs" width="34" height="34" viewBox="0 0 24 24" style="left:0;top:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))">
-      <path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#0E1220" stroke-width="1.6" stroke-linejoin="round"/></svg>
-    <canvas class="jolly" id="cta-j" width="480" height="480" style="left:120px;top:450px;width:300px;height:300px"></canvas>
-    <div class="abs" style="left:40px;right:40px;top:790px;height:5px;border-radius:3px;background:#E3E6EC;overflow:hidden"><i id="cta-bar" style="display:block;height:100%;background:var(--azul);width:0"></i></div>
+    <canvas id="cta-j" class="abs" width="480" height="480" style="left:90px;top:440px;width:360px;height:360px;
+      -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 86%,transparent 100%);
+      -webkit-mask-composite:source-in"></canvas>
+  </div>
   </div>
 </div>
 <div id="preload"></div>
@@ -290,9 +296,9 @@ window.SCENES = [{ id: 'abertura', start: 0, end: PASSOS[0], key: 2.6 }]
 // ---------- quadros do Jolly ----------
 const FR = {};
 const pre = $('#preload');
-for (const n of ['parado', 'criando', 'comemorando']) {
+for (const [n, q] of [['parado', 121], ['criando', 121], ['comemorando', 121], ['virando', 97]]) {
   FR[n] = [];
-  for (let i = 1; i <= 121; i++) {
+  for (let i = 1; i <= q; i++) {
     const im = new Image();
     im.src = `../2026-12-07-muse/assets/frames/${n}/${String(i).padStart(3, '0')}.jpg`;
     pre.appendChild(im); FR[n].push(im);
@@ -364,13 +370,13 @@ window.setTime = function (t) {
   let k = 0; PASSOS.forEach((p, i) => { if (t >= p - 0.2) k = i; });
   $('#cont').textContent = `${String(k + 1).padStart(2, '0')}/10`;
   let f = 0; PASSOS.forEach((p, i) => { if (i > 0) f += inOut(prog(t, p - 0.25, p + 0.2)); });
-  $('#luz').style.transform = `translateY(${f * 32}px)`;
-  $('#rolo').style.transform = `translateY(${-clamp(f - 2, 0, N - 5) * 32}px)`;
+  $('#luz').style.transform = `translateY(${f * 40}px)`;
+  $('#rolo').style.transform = `translateY(${-clamp(f - 1, 0, N - 3) * 40}px)`;
   linhas.forEach((l, i) => {
     const on = inOut(prog(t, PASSOS[i] + 0.15, PASSOS[i] + 0.45));
     const tg = l.querySelector('.tg');
     tg.style.background = `rgb(${Math.round(lerp(227, 10, on))},${Math.round(lerp(230, 102, on))},${Math.round(lerp(236, 228, on))})`;
-    tg.querySelector('i').style.transform = `translateX(${on * 14}px)`;
+    tg.querySelector('i').style.transform = `translateX(${on * 18}px)`;
     l.style.color = i === k ? 'var(--azul)' : (t >= PASSOS[i] ? '#0E1220' : '#B8BDC8');
   });
 
@@ -384,8 +390,8 @@ window.setTime = function (t) {
     const sai = inOut(prog(t, b - 0.3, b));
     p.style.opacity = 1 - sai; p.style.filter = sai > 0.01 ? `blur(${sai * 8}px)` : 'none';
     p.style.transform = `translateY(${-sai * 20}px)`;
-    const num = p.querySelector('.num'); const nx = outExpo(prog(l, 0, 0.45));
-    num.style.opacity = nx; num.style.transform = `translateX(${(1 - nx) * -24}px)`;
+    const num = p.querySelector('.num');
+    const ns = spring(l, .65, 12); num.style.opacity = clamp(ns * 3); num.style.transform = `scale(${lerp(.4, 1, ns)}) translateY(${Math.sin(t * 2 + i) * 3}px)`;
     const [tit, leve] = p.querySelectorAll('.tit');
     palavras(tit, l, 0.1);
     if (SUP[i] != null) { some(tit, inOut(prog(t, SUP[i] - 0.3, SUP[i]))); palavras(leve, t, SUP[i]); }
@@ -404,12 +410,15 @@ window.setTime = function (t) {
     if (i === 8) { const m = p.querySelector('.melhor'); const s = spring(l - 1.6, .55, 13); m.style.transform = `scale(${lerp(1, 1.04, Math.sin(Math.PI * clamp(s)))})`; }
   });
 
-  // CTA
-  const cta = $('#cta');
+  // CTA (igual ao do Muse): círculo escuro cresce, texto troca, "Seguir" vira "Seguindo"
+  const esc = $('#escuro'), cta = $('#cta');
+  const ec = inOut(prog(t, CTA - 0.6, CTA + 0.1));
+  esc.style.display = ec > 0 ? 'block' : 'none';
+  esc.style.clipPath = ec < 1 ? `circle(${lerp(0, 120, ec)}% at 50% 62%)` : 'none';
   cta.style.display = t >= CTA - 0.1 ? 'block' : 'none';
   if (t >= CTA - 0.1) {
     const l = t - CTA;
-    palavras($('#cta-a'), l, 0.05, 0.07);
+    palavras($('#cta-a'), l, 0.1, 0.07);
     some($('#cta-a'), inOut(prog(t, CTA2 - 0.3, CTA2)));
     palavras($('#cta-b'), t, CTA2, 0.08);
     pop($('#cta-perfil'), l, 0.8, 40);
@@ -417,15 +426,11 @@ window.setTime = function (t) {
     const aperta = Math.sin(Math.PI * prog(t, CLIQUE - 0.12, CLIQUE + 0.12));
     const vira = inOut(prog(t, CLIQUE, CLIQUE + 0.25));
     sg.style.transform = `scale(${1 - aperta * 0.07})`;
-    sg.style.background = `rgb(${Math.round(lerp(10, 238, vira))},${Math.round(lerp(102, 240, vira))},${Math.round(lerp(228, 245, vira))})`;
+    sg.style.background = `rgb(${Math.round(lerp(10, 42, vira))},${Math.round(lerp(102, 47, vira))},${Math.round(lerp(228, 58, vira))})`;
     $('#sg1').style.opacity = 1 - vira; $('#sg2').style.opacity = vira;
-    const cm = inOut(prog(t, CLIQUE - 1.0, CLIQUE - 0.15));
-    const cur = $('#cursor');
-    cur.style.opacity = clamp(prog(t, CLIQUE - 1.1, CLIQUE - 0.8)) * (1 - prog(t, CLIQUE + 0.9, CLIQUE + 1.2));
-    cur.style.transform = `translate(${lerp(470, 430, cm)}px,${lerp(640, 372, cm)}px) scale(${1 - aperta * 0.15})`;
-    const j = $('#cta-j'); pop(j, l, 1.1, 60, .75, 9);
-    jolly(j, t < CLIQUE ? 'parado' : 'comemorando', t < CLIQUE ? l + 2 : t - CLIQUE, t < CLIQUE ? 'vaivem' : 'uma');
-    $('#cta-bar').style.width = (prog(l, 0, DUR - CTA) * 100) + '%';
+    const j = $('#cta-j');
+    jolly(j, 'virando', l - 0.6, 'uma');
+    j.style.opacity = outCubic(prog(l, 0.6, 1.3));
   }
 };
 setTime(0);
