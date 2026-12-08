@@ -56,3 +56,4 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Pasta: `videos/2026-12-08-motion-no-claude/`. Tutorial passo a passo (12 cenas, ~37 s).
 - Referências: um tutorial "como criar um motion no Claude" (estrutura de passos) e um vídeo do Muse.
 - **Do vídeo do Muse, só as cores**: azul #0A62E4, branco, cinza claro #F4F4F4 com brilhos azuis desfocados, final preto. **Nunca usar o bonequinho/personagem do Muse.**
+- Depois o Kayke pediu **o vídeo exatamente igual à referência do tutorial** (mesmo roteiro, cenas e animações), com as cores do Muse: `videos/2026-12-08-motion-no-claude-igual/` (67,5 s, tempos tirados da transcrição da narração original). Quando ele pedir "igual", o pedido dele vale mais que a regra "nada copiado" e que o estilo calmo (contornos ovais, caixas de seleção, cursor e chicotes rápidos ficam como na referência).

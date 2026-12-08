@@ -1,0 +1,721 @@
+<!doctype html>
+<!--
+  "Motion no Claude — passo a passo" (recriação do vídeo de referência enviado pelo Kayke, a pedido dele:
+  mesmo roteiro, mesmas cenas e animações). Cores: as do vídeo do Muse (azul, branco, cinza claro, preto),
+  sem o personagem do Muse. Interface desenhada do zero em HTML.
+  Contrato: window.VIDEO, window.SCENES, window.setTime(t). 540x960 → 1080x1920.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:P;src:url(assets/poppins-latin-400-normal.woff2);font-weight:400}
+  @font-face{font-family:P;src:url(assets/poppins-latin-500-normal.woff2);font-weight:500}
+  @font-face{font-family:P;src:url(assets/poppins-latin-600-normal.woff2);font-weight:600}
+  @font-face{font-family:P;src:url(assets/poppins-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:P;src:url(assets/poppins-latin-800-normal.woff2);font-weight:800}
+  @font-face{font-family:P;src:url(assets/poppins-latin-900-normal.woff2);font-weight:900}
+  :root{
+    --a:#0A62E4;          /* azul (cor do Muse) */
+    --a2:#5B9BF2;         /* azul claro */
+    --a-bg:#DCE8FB;       /* fundo de destaque */
+    --bg:#F4F4F4;
+    --tinta:#14171B;
+    --cinza:#8C9198;
+    --linha:#E4E7EC;
+    --bolha:#E9ECF1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--bg)}
+  body{font-family:P,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+  #ui{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+  .tela{position:absolute;left:0;top:0;width:540px;height:960px}
+  .ico{flex:none}
+
+  /* ---------- home ---------- */
+  .pill-proj{position:absolute;padding:5px 11px;border-radius:9px;font:600 12px P;color:#2a2d31}
+  .chipq{position:absolute;display:flex;align-items:center;gap:6px;padding:9px 15px 9px 13px;border-radius:22px;background:#fff;
+    font:500 15px P;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 18px rgba(20,30,50,.10),0 1px 3px rgba(20,30,50,.08)}
+  .chipq b{color:var(--a);font:700 13px P}
+  .entrada{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--linha);border-radius:14px;
+    padding:0 10px 0 14px;font:400 13px P;color:#9EA3AA;box-shadow:0 4px 14px rgba(20,30,50,.05)}
+  .enviar{width:24px;height:24px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;flex:none}
+
+  /* ---------- projeto ---------- */
+  .rot{font:500 11px P;color:var(--cinza)}
+  .campo{background:#fff;border:1.5px solid var(--linha);border-radius:9px;font:500 13px P;color:var(--tinta);padding:6px 11px}
+  .arq{position:absolute;width:175px;height:60px;background:#fff;border:1px solid var(--linha);border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 12px;
+    box-shadow:0 2px 6px rgba(20,30,50,.04)}
+  .arq .n{font:600 12px P;color:var(--tinta)} .arq .k{font:500 10px P;color:var(--cinza)}
+
+  /* ---------- chat ---------- */
+  .cab{position:absolute;left:23px;right:23px;top:0;height:38px;border-bottom:1px solid var(--linha);font:600 15px P;padding:4px 0 0 0;background:var(--bg);z-index:3}
+  #col{position:absolute;left:0;right:0;top:0}
+  .msg{position:relative;margin:0 40px 14px 40px}
+  .ass{display:flex;gap:10px;align-items:flex-start}
+  .ass .corpo{flex:1;font:400 15px/1.6 P;color:var(--tinta)}
+  .usu{display:flex;justify-content:flex-end}
+  .bolha{background:var(--bolha);border-radius:13px;padding:10px 14px;font:400 14.5px/1.55 P;max-width:316px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+  .card .tt{font:500 12.5px P;color:var(--cinza);padding:9px 14px;border-bottom:1px solid var(--linha)}
+  .lin{font:400 13.5px P;padding:7px 14px;white-space:nowrap}
+  .hl{background:var(--a-bg);border-radius:4px;padding:0 2px}
+  .resto,.resto *{color:transparent !important}
+  .resto .hl{background:transparent}
+  .chiptempo{display:inline-flex;gap:6px;align-items:center;background:var(--a-bg);border-radius:9px;padding:3px 8px;font:500 12.5px P;margin:0 4px 6px 0}
+  .chiptempo i{font-style:normal;color:var(--a);font-size:10.5px}
+  .codigo{background:#1B1E23;border-radius:12px;padding:10px 14px 14px;font:500 12.5px/1.75 P;color:#F1F3F6;height:146px}
+  #inp{position:absolute;left:38px;right:40px;bottom:auto;background:#fff;border:1.5px solid var(--linha);border-radius:14px;
+    display:flex;align-items:flex-end;gap:10px;padding:13px 12px 13px 14px;font:400 14px/1.5 P;color:var(--tinta);z-index:4;min-height:50px}
+  #inp .txt{flex:1;min-height:21px}
+  #inp .ph{color:#A3A8AF}
+  .sel{position:absolute;border:1.4px solid var(--a);pointer-events:none}
+  .sel i{position:absolute;width:6px;height:6px;background:#fff;border:1.3px solid var(--a)}
+
+  /* ---------- legendas ---------- */
+  #leg{position:absolute;inset:0;pointer-events:none;z-index:20}
+  .ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transform:translateY(-50%)}
+  .ln .w{display:inline-block;position:relative;white-space:pre}
+  .fino{font:500 21.5px P;color:#2B2E33;letter-spacing:-.01em}
+  .big{font:800 35px P;color:var(--tinta);letter-spacing:-.02em}
+  .small{font:500 18.5px P;color:#2B2E33;letter-spacing:-.005em}
+  .huge{font:900 64px P;letter-spacing:-.03em}
+  .big2{font:800 41px P;color:var(--tinta);letter-spacing:-.02em}
+  .acc{color:var(--a)}
+  .deco{position:absolute;pointer-events:none;overflow:visible}
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="ui">
+    <!-- ============ HOME ============ -->
+    <div class="tela" id="home">
+      <div class="pill-proj" id="h-proj" style="left:60px;top:136px">Projetos</div>
+      <div id="h-menu" style="position:absolute;left:60px;top:166px;width:120px;padding:5px 10px;border-radius:9px;background:#fff;box-shadow:0 6px 16px rgba(20,30,50,.1);font:600 11.5px P">+ Novo projeto</div>
+      <div id="h-ola" style="position:absolute;left:0;right:0;top:310px;display:flex;justify-content:center;align-items:center;gap:10px;font:600 20px P;letter-spacing:-.01em">
+        <span class="burst" data-s="22"></span>Como posso ajudar?</div>
+      <div class="entrada" id="h-inp" style="left:62px;width:418px;top:360px;height:46px">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 17c3-1 4-6 7-6s3 4 6 4 4-4 5-6" stroke="#9EA3AA" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span style="flex:1">Escreva ou grave sua ideia...</span>
+        <span class="mic" data-c="#8C9198"></span>
+        <span class="enviar"><span class="seta"></span></span>
+      </div>
+      <div class="chipq" id="q1" style="left:30px;top:148px;transform-origin:50% 50%"><b>?</b>como animar no Claude?</div>
+      <div class="chipq" id="q2" style="left:262px;top:236px"><b>?</b>precisa saber programar?</div>
+      <div class="chipq" id="q3" style="left:30px;top:362px"><b>?</b>qual IA de voz usar?</div>
+      <div class="chipq" id="q4" style="left:300px;top:470px"><b>?</b>por onde eu começo?</div>
+    </div>
+
+    <!-- ============ NOVO PROJETO ============ -->
+    <div class="tela" id="proj">
+      <div style="position:absolute;left:70px;top:178px;font:700 19px P;letter-spacing:-.01em">Novo projeto</div>
+      <div class="rot" style="position:absolute;left:70px;top:214px">Nome</div>
+      <div class="campo" id="p-nome" style="position:absolute;left:70px;top:234px;width:400px;height:33px"></div>
+      <div style="position:absolute;left:70px;top:282px;font:600 13px P">Conhecimento do projeto</div>
+      <div id="p-drop" style="position:absolute;left:70px;top:307px;width:400px;height:166px;border:1.5px dashed #D3D8DF;border-radius:12px;background:#F7F8FA"></div>
+      <div id="p-dica" style="position:absolute;left:70px;width:400px;top:382px;text-align:center;font:500 11px P;color:#A3A8AF">Arraste fontes e referências aqui</div>
+      <div class="arq" id="f1" style="left:85px;top:322px"><span style="font:600 23px P">Aa</span><div><div class="n">LufgaBlack.ttf</div><div class="k">TTF</div></div></div>
+      <div class="arq" id="f2" style="left:275px;top:322px"><span style="font:400 23px P">Aa</span><div><div class="n">LufgaMedium.ttf</div><div class="k">TTF</div></div></div>
+      <div class="arq" id="f3" style="left:85px;top:397px"><span style="width:40px;height:34px;border-radius:3px;background:var(--a);position:relative;overflow:hidden"><i style="position:absolute;left:10px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff"></i><i style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#eee"></i></span><div><div class="n">ref_paleta.png</div><div class="k">PNG</div></div></div>
+      <div class="arq" id="f4" style="left:275px;top:397px"><span style="width:40px;height:34px;border-radius:3px;background:#16191D;position:relative;overflow:hidden"><i style="position:absolute;left:10px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff"></i><i style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#eee"></i></span><div><div class="n">ref_layout.png</div><div class="k">PNG</div></div></div>
+      <div id="p-instr" style="position:absolute;left:70px;top:486px;width:400px;height:44px;border-radius:9px;background:var(--a-bg);font:500 12.5px P;padding:13px 12px;color:#1d2a40"></div>
+    </div>
+
+    <!-- ============ CHAT ============ -->
+    <div class="tela" id="chat">
+      <div id="janela" style="position:absolute;left:0;right:0;top:0;height:445px;overflow:hidden">
+        <div id="col"></div>
+      </div>
+      <div class="cab">Motion — passo a passo</div>
+      <div id="inp"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" style="margin-bottom:3px"><path d="M3 17c3-1 4-6 7-6s3 4 6 4 4-4 5-6" stroke="#9EA3AA" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <div class="txt"></div><span class="mic" data-c="#8C9198" style="margin-bottom:1px"></span><span class="enviar" style="margin-bottom:-1px"><span class="seta"></span></span></div>
+      <!-- tags da gravação -->
+      <div id="tags" style="position:absolute;left:38px;top:418px;display:flex;gap:30px;font:500 10.5px P;color:var(--a)">
+        <span style="background:var(--a-bg);padding:2px 9px;border-radius:6px">formato</span><span style="background:var(--a-bg);padding:2px 9px;border-radius:6px">cores</span>
+        <span style="background:var(--a-bg);padding:2px 9px;border-radius:6px">estilo</span><span style="background:var(--a-bg);padding:2px 9px;border-radius:6px">ritmo</span></div>
+    </div>
+
+    <!-- ============ IA DE ÁUDIO (por cima do chat desfocado) ============ -->
+    <div class="tela" id="ia">
+      <div style="position:absolute;left:0;right:0;top:105px;text-align:center;font:600 20px P;letter-spacing:-.01em">IA de áudio</div>
+      <div style="position:absolute;left:0;right:0;top:133px;text-align:center;font:400 13px P;color:var(--cinza)">ElevenLabs ou a sua preferida</div>
+      <div id="ia-aneis" style="position:absolute;left:270px;top:235px">
+        <div class="anel" style="position:absolute;left:-132px;top:-132px;width:264px;height:264px;border-radius:50%;border:1.3px solid rgba(10,98,228,.25)"></div>
+        <div class="anel" style="position:absolute;left:-104px;top:-104px;width:208px;height:208px;border-radius:50%;border:1.3px solid rgba(10,98,228,.4)"></div>
+        <div class="anel" style="position:absolute;left:-76px;top:-76px;width:152px;height:152px;border-radius:50%;border:1.3px solid rgba(10,98,228,.6)"></div>
+      </div>
+      <div id="ia-mic" style="position:absolute;left:207px;top:172px;width:126px;height:126px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(10,98,228,.3)">
+        <svg width="62" height="62" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="11.5" rx="3.4" fill="#fff"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4v3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></div>
+      <div id="ia-vozes" style="position:absolute;left:105px;top:331px;display:flex;gap:16px">
+        <span class="voz">Paulo</span><span class="voz">Ana</span><span class="voz">Rafa</span></div>
+      <div id="ia-onda" style="position:absolute;left:98px;top:379px;width:344px;height:58px;display:flex;align-items:center;gap:2.2px"></div>
+      <div style="position:absolute;left:100px;top:462px;width:340px;height:7px;border-radius:7px;background:#E1E5EB;overflow:hidden"><i id="ia-bar" style="display:block;height:100%;background:var(--a);transform-origin:0 50%"></i></div>
+      <div id="ia-txt" style="position:absolute;left:100px;top:476px;font:600 13px P">gerando narração... 0%</div>
+    </div>
+
+    <div id="cursor" style="position:absolute;left:0;top:0;width:22px;height:22px;z-index:30">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l13.5 12.2-6.2.4 3.6 7-2.6 1.3-3.6-7.1L5 21.4z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <div id="clique" style="position:absolute;left:-9px;top:-9px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--a)"></div>
+    </div>
+    <div id="arrasto" class="arq" style="left:0;top:0;z-index:29;display:none"></div>
+  </div>
+
+  <!-- ============ FINAL ============ -->
+  <div id="fim" style="position:absolute;inset:0;z-index:15">
+    <div id="fim-card" style="position:absolute;left:150px;top:172px;width:240px;height:404px;border-radius:10px;background:var(--a);box-shadow:0 26px 60px rgba(10,60,160,.28)">
+      <div style="position:absolute;left:0;right:0;top:180px;text-align:center;color:#fff;font:800 31px P;letter-spacing:-.02em">motion</div>
+      <div style="position:absolute;left:101px;top:240px;width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0A62E4" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <svg id="fim-salvar" width="80" height="108" viewBox="0 0 80 108" style="position:absolute;left:110px;top:330px;overflow:visible">
+      <defs><clipPath id="fim-clip"><path d="M4 4h72v100L40 76 4 104z"/></clipPath></defs>
+      <rect id="fim-enche" x="0" y="0" width="80" height="108" fill="var(--a)" clip-path="url(#fim-clip)"/>
+      <path d="M4 4h72v100L40 76 4 104z" fill="none" stroke="#14171B" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+    <svg id="fim-coment" width="156" height="118" viewBox="0 0 156 118" style="position:absolute;left:272px;top:330px;overflow:visible">
+      <path d="M22 3h112a19 19 0 0119 19v52a19 19 0 01-19 19H62l-26 22 4-22H22A19 19 0 013 74V22A19 19 0 0122 3z" fill="#fff" stroke="#14171B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="52" cy="48" r="7" fill="#14171B"/><circle cx="78" cy="44" r="7" fill="var(--a)"/><circle cx="104" cy="48" r="7" fill="#14171B"/>
+    </svg>
+  </div>
+
+  <div id="leg"></div>
+</div>
+
+<script>
+// =================================================================== utilidades
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const inCubic = (x) => x * x * x;
+function spring(t, z = 0.7, w = 14) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const A = '#0A62E4';
+
+// ícones repetidos
+const burstSVG = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><g stroke="${A}" stroke-width="3" stroke-linecap="round">${[0, 45, 90, 135].map((r) => `<path d="M12 3.2v17.6" transform="rotate(${r} 12 12)"/>`).join('')}</g></svg>`;
+$$('.burst').forEach((b) => (b.outerHTML = burstSVG(+b.dataset.s)));
+const micSVG = (c, s = 17) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="11.5" rx="3.4" fill="${c}"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4v3.6" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+$$('.mic').forEach((m) => (m.outerHTML = micSVG(m.dataset.c)));
+$$('.seta').forEach((s) => (s.outerHTML = '<svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
+$$('.voz').forEach((v) => (v.style.cssText = 'width:100px;height:32px;border-radius:16px;background:#fff;border:1px solid #DDE1E7;display:flex;align-items:center;justify-content:center;font:500 13.5px P'));
+
+// digitação: parte digitada visível, resto transparente (o layout não muda)
+function digitar(el, html, x) {          // html pode ter <span class="hl">...</span>
+  if (el._html !== html) { el._html = html; el._toks = html.split(/(<[^>]+>)/).filter(Boolean); el._len = el._toks.filter((k) => k[0] !== '<').join('').length; }
+  const n = Math.round(el._len * clamp(x));
+  if (el._n === n) return; el._n = n;
+  let cont = 0, a = '', b = '', abertos = [];
+  for (const k of el._toks) {
+    if (k[0] === '<') { (cont < n ? (a += k) : (b += k)); if (k[1] !== '/') abertos.push(k); else abertos.pop(); continue; }
+    if (cont + k.length <= n) a += k;
+    else if (cont >= n) b += k;
+    else { const c = n - cont; a += k.slice(0, c) + abertos.map(() => '</span>').join(''); b += abertos.join('') + k.slice(c); }
+    cont += k.length;
+  }
+  el.innerHTML = a + `<span class="resto">${b}</span>`;
+}
+
+// =================================================================== chat: mensagens
+const col = $('#col');
+const R = mulberry32(11);
+const ondaMini = (n, cor, h = 16) => Array.from({ length: n }, () => `<i style="display:inline-block;width:2px;margin-right:1.6px;border-radius:2px;background:${cor};height:${Math.round(3 + R() * h)}px"></i>`).join('');
+const MSG = [];
+function msg(id, t, html, cls = 'ass') {
+  const d = document.createElement('div');
+  d.className = `msg ${cls}`; d.id = id;
+  d.innerHTML = cls === 'ass' ? `<span style="margin-top:3px">${burstSVG(15)}</span><div class="corpo">${html}</div>` : html;
+  col.appendChild(d); MSG.push({ id, t, el: d });
+  return d;
+}
+const topo = document.createElement('div'); topo.style.height = '52px'; col.appendChild(topo);
+msg('m1', 21.0, `<div class="bolha" style="display:flex;align-items:center;gap:10px;padding:8px 12px"><span style="width:22px;height:22px;border-radius:50%;background:#16191D;display:flex;align-items:center;justify-content:center"><svg width="9" height="9" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="#fff"/></svg></span><span style="display:flex;align-items:center;height:20px">${ondaMini(30, '#16191D', 14)}</span><span style="font:500 11px P;color:var(--cinza)">0:05</span></div>`, 'usu');
+msg('m2', 21.9, '<span id="m2t"></span>');
+msg('m3', 26.6, '<div class="bolha">Escreva o roteiro da narração com as palavras de destaque e o que aparece em cada cena.</div>', 'usu');
+msg('m4', 27.3, `<div class="card" id="rot-card" style="position:relative"><div class="tt">Roteiro · narração</div>
+  <div id="rot-sel" style="position:absolute;left:6px;right:6px;top:40px;bottom:6px;border-radius:6px;background:#CFE0FA;transform-origin:50% 0"></div>
+  <div style="position:relative;padding:4px 0 6px"><div class="lin" id="r1"></div><div class="lin" id="r2"></div><div class="lin" id="r3"></div><div class="lin" id="r4"></div></div>
+  <div id="copiado" style="position:absolute;right:10px;top:6px;background:#14171B;color:#fff;font:600 10.5px P;padding:3px 9px;border-radius:6px">Copiado</div></div>`);
+msg('m5', 42.3, `<div class="bolha" style="display:flex;align-items:center;gap:10px;padding:9px 14px"><span style="width:20px;height:24px;border-radius:4px;background:var(--a);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px"><i style="font:700 6px P;color:#fff;font-style:normal">MP3</i></span><span style="font:600 13.5px P">narracao.mp3</span></div>`, 'usu');
+msg('m6', 43.95, `<div class="card"><div class="tt">Tempo de cada palavra</div><div style="padding:10px 12px 6px" id="tempos">${[['00:00', 'Muita'], ['00:02', 'Claude'], ['00:07', 'Primeiro'], ['00:15', 'Segundo'], ['00:24', 'Terceiro'], ['00:32', 'Quarto'], ['00:40', 'Quinto'], ['00:50', 'Sexto']].map(([a, b]) => `<span class="chiptempo"><i>${a}</i>${b}</span>`).join('')}</div></div>`);
+msg('m7', 45.9, `<div class="card"><div class="tt">Assets gerados</div><div style="display:flex;gap:7px;padding:14px 12px" id="assets">${[A, '#16191D', '#5B9BF2', '#D9DCE1', A, '#5B9BF2', '#16191D', '#9DC1F7'].map((c) => `<span style="flex:1;height:50px;border-radius:22px 22px 6px 6px;background:${c};box-shadow:inset 0 6px 8px rgba(255,255,255,.18)"></span>`).join('')}</div></div>`);
+msg('m8', 46.9, `<div class="codigo"><div style="font:500 11.5px P;color:#9EA3AA;margin-bottom:6px">animacao.py</div><div id="cod"></div></div>`);
+msg('m9', 49.6, `<div class="card"><div class="tt">Sincronia · voz × cenas</div><div style="padding:10px 12px 12px"><div style="display:flex;align-items:center;height:26px" id="sinc-onda">${ondaMini(62, '#AEB3BA', 20)}</div><div style="display:flex;gap:6px;margin-top:6px" id="sinc-blocos">${[A, '#16191D', A, '#16191D', A, '#16191D'].map((c) => `<span style="flex:1;height:14px;border-radius:3px;background:${c}"></span>`).join('')}</div></div></div>`);
+msg('m10', 50.5, `<div class="card"><div class="tt">motion.mp4 · prévia</div><div style="display:flex;gap:18px;padding:10px 12px">
+  <div id="prev" style="position:relative;width:82px;height:136px;border-radius:4px;background:var(--a);overflow:hidden;flex:none">
+    <i style="position:absolute;left:24px;top:34px;width:26px;height:20px;background:#fff;border-radius:2px"></i>
+    <b style="position:absolute;left:0;right:0;top:62px;text-align:center;color:#fff;font:800 14px P">motion</b>
+    <i style="position:absolute;left:52px;top:100px;width:16px;height:16px;border-radius:50%;background:#16191D"></i>
+    <i id="prev-bar" style="position:absolute;left:0;bottom:0;height:4px;width:100%;background:#9DC1F7;transform-origin:0 50%"></i>
+    <span id="prev-play" style="position:absolute;left:25px;top:52px;width:32px;height:32px;border-radius:50%;background:rgba(20,23,27,.85);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="#fff"/></svg></span>
+  </div>
+  <div id="prev-lista" style="font:400 12.5px/2.55 P;padding-top:6px;white-space:nowrap">Cena 1 · gancho: “Muita gente tem ...<br>Cena 2 · projeto com fontes e refe...<br>Cena 3 · áudio com a ideia<br>Cena 4 · roteiro no seu tom</div></div></div>`);
+msg('m11', 59.85, '<div class="bolha">No 0:40, whoosh −10 dB e corte em 15 kHz.</div>', 'usu');
+msg('m12', 60.1, `<div class="card"><div class="tt">Renderizando motion.mp4</div><div style="padding:12px 12px 10px"><div style="height:8px;border-radius:8px;background:#E6E9EE;overflow:hidden"><i id="ren-bar" style="display:block;height:100%;background:var(--a);border-radius:8px;transform-origin:0 50%"></i></div><div id="ren-pct" style="font:500 11px P;color:#555;margin-top:7px">9%</div></div></div>`);
+const pe = document.createElement('div'); pe.style.height = '30px'; col.appendChild(pe);
+
+// textos que são digitados
+const M2 = 'Entendi: motion 9:16 em colagem, paleta azul e branca, ritmo acelerado e uma narração explicando o processo.';
+const RL = ['Cena 1 · gancho: “Muita gente tem <span class="hl">dúvidas</span>...”', 'Cena 2 · projeto com <span class="hl">fontes</span> e referências', 'Cena 3 · áudio com a ideia', 'Cena 4 · roteiro e destaques'];
+const COD = [
+  '<span style="color:#7FB0F5">def</span> <span style="color:#F2D06B">cena</span>(t):',
+  '&nbsp;&nbsp;x = <span style="color:#7FB0F5">ease</span>(t - entrada)',
+  '&nbsp;&nbsp;<span style="color:#7FB0F5">for</span> palavra <span style="color:#7FB0F5">in</span> narracao:',
+  '&nbsp;&nbsp;&nbsp;&nbsp;moldura(palavra, tempo)',
+  '<span style="color:#7FB0F5">render</span>(1080, 1920, fps=<span style="color:#F2D06B">30</span>)'];
+$('#cod').innerHTML = COD.map((_, i) => `<div id="cod${i}"></div>`).join('');
+
+// ondas
+const Rw = mulberry32(5);
+const ondaIA = $('#ia-onda');
+for (let i = 0; i < 70; i++) { const b = document.createElement('i'); b.style.cssText = `flex:1;border-radius:2px;background:var(--a);height:${Math.round(10 + Rw() * 48)}px`; ondaIA.appendChild(b); }
+
+// gravação: barra do input vira gravador
+const gravaHTML = `<span style="display:flex;align-items:center;gap:7px;height:21px"><i style="width:7px;height:7px;border-radius:50%;background:#E5484D"></i><b id="g-tempo" style="font:600 11px P">0:00</b><span id="g-onda" style="display:flex;align-items:center;height:20px">${ondaMini(64, A, 15)}</span></span>`;
+
+// =================================================================== legendas
+// sintaxe: palavra@tempo  (*destaque  !destaque+oval  #destaque+caixa)  >saída antecipada
+const Y = { fino: 640, big: 686, small: 734 };
+const G = [
+  [0, 3.62, [['fino', 'Muita@0 gente@.36 tem@.58'], ['big', '!dúvidas@.82'], ['small', 'sobre@1.40 como@1.62 criar@1.98 um@2.28 motion@2.44 no@2.76 Claude@2.98']]],
+  [3.9, 6.75, [['fino', 'aqui@3.94>6.35 vai@4.48>6.35 o@4.68>6.35'], ['big', '*passo@4.84 *a@5.12 *passo@5.26'], ['small', 'bem@5.60>6.35 detalhado@6.02>6.35']]],
+  [7.0, 9.95, [['fino', 'primeiro:@7.0'], ['big', 'crie@8.84 um@9.04 #projeto@9.18']]],
+  [10.06, 12.5, [['fino', 'anexe@10.06 as@10.22'], ['big', 'fontes@10.52'], ['small', 'e@11.02 as@11.12 referências@11.20 !visuais@11.70']]],
+  [12.66, 14.85, [['fino', 'é@12.66 daqui@12.80 que@13.12 ele@13.34 tira@13.44 o@13.66'], ['big', '*padrão@13.72 *de@14.04 *tudo@14.18']]],
+  [15.0, 20.65, [['fino', 'segundo:@15.0'], ['big', 'grave@15.94 um@16.12 !áudio@16.34'], ['small', 'formato,@17.86 cores,@18.76 estilo@19.32 e@19.72 ritmo@20.04']]],
+  [20.72, 24.35, [['fino', 'envie@20.72>23.75 no@21.02>23.75 chat@21.12>23.75 e@21.74>23.75 o@21.82>23.75'], ['big', 'Claude@21.92>23.75 *entende@23.18']]],
+  [24.48, 30.35, [['fino', 'terceiro:@24.48'], ['big', 'peça@25.32 o@25.60 #roteiro@25.74'], ['small', 'com@26.96 as@27.10 palavras@27.22 de@27.50 destaque@27.74']]],
+  [30.5, 32.75, [['fino', 'ajuste@30.50 até@31.06 soar@31.32'], ['big', 'do@31.72 seu@31.84 !jeito@32.04']]],
+  [32.86, 38.2, [['fino', 'quarto:@32.86'], ['big', 'copie@33.46 e@34.46 cole@34.66'], ['small', 'na@36.20 *IA@36.36 *de@36.64 *áudio@36.82 que@37.12 você@37.26 preferir@37.52']]],
+  [38.3, 40.55, [['fino', 'escolha@38.30 a@38.64 voz@38.78 e@38.96'], ['big', 'gere@39.34 a@39.62 !narração@39.74']]],
+  [40.68, 43.1, [['fino', 'quinto:@40.68>42.9'], ['big', 'mande@42.24>42.9 *de@42.54 *volta@42.64']]],
+  [43.86, 47.7, [['fino', 'ele@43.86 marca@44.0 o@44.24'], ['big', '!tempo@44.40 de@44.64 cada@44.84 palavra@45.10'], ['small', 'cria@45.90 os@46.08 *assets@46.32 e@46.64 monta@46.96 a@47.30 animação@47.36']]],
+  [47.76, 50.2, [['fino', 'em@47.76'], ['big', '#Python@47.90'], ['small', 'sincronizada@48.46 com@49.12 a@49.38 sua@49.48 voz@49.68']]],
+  [50.44, 52.85, [['fino', 'sexto:@50.44>51.85'], ['big', 'refine@51.26>51.85 *precisão@51.90']]],
+  [52.96, 56.35, [['fino', 'assista,@52.96 compare@53.78'], ['big', 'peça@55.12 cada@55.42 ajuste@55.86']]],
+  [56.38, 59.95, [['fino', 'com@56.38 detalhe:@56.54'], ['big', 'o@57.12 que,@57.44 quando@58.3 !e@58.88 !quanto@59.26']]],
+  [60.04, 61.95, [['fino', 'e@60.04 assim@60.20 o@60.48 Claude@60.66'], ['big', 'gera@61.04 o@61.30 seu@61.42 *motion@61.54']]],
+  [62.22, 62.8, [['huge', '!Pronto.@62.22', 660]]],
+  [62.84, 67.6, [['big2', '!salva@62.84', 630], ['fino', 'esse@63.26 passo@63.38 a@63.60 passo@63.72 e@64.06', 680], ['big2', '#comenta@64.18', 728], ['fino', 'qual@64.54 etapa@64.84 quer@65.54 ver@65.70 mais@65.90 de@66.22 perto@66.36', 776]]],
+];
+const leg = $('#leg');
+const GRUPOS = G.map(([a, b, linhas], gi) => {
+  const g = { a, b, el: document.createElement('div'), words: [], decos: [] };
+  g.el.style.cssText = 'position:absolute;inset:0;display:none';
+  leg.appendChild(g.el);
+  linhas.forEach(([cls, txt, y]) => {
+    const ln = document.createElement('div');
+    ln.className = `ln ${cls}`; ln.style.top = `${y ?? Y[cls]}px`;
+    g.el.appendChild(ln);
+    let run = null;
+    txt.split(' ').forEach((tok, i, arr) => {
+      let m = tok[0], deco = null, acc = false;
+      if ('*!#'.includes(m)) { acc = true; deco = m === '!' ? 'oval' : m === '#' ? 'caixa' : null; tok = tok.slice(1); }
+      const [w, resto] = tok.split('@'); const [ti, sai] = resto.split('>');
+      const s = document.createElement('span');
+      s.className = 'w' + (acc ? ' acc' : '');
+      s.textContent = w;
+      ln.appendChild(s);
+      if (i < arr.length - 1) ln.appendChild(document.createTextNode(' '));
+      const W = { el: s, t: +ti, sai: sai ? +sai : null, cls, ln };
+      g.words.push(W);
+      if (deco) { if (run && run.tipo === deco && run.ultimo === i - 1 && run.ln === ln) { run.ws.push(W); run.ultimo = i; } else { run = { tipo: deco, ws: [W], ultimo: i, ln }; g.decos.push(run); } }
+      else run = null;
+    });
+  });
+  return g;
+});
+// desenhos (oval à mão / caixa de seleção) medidos depois que as fontes carregarem
+function montarDecos() {
+  GRUPOS.forEach((g) => {
+    g.el.style.display = 'block';
+    g.decos.forEach((d) => {
+      const r0 = d.ws[0].el.getBoundingClientRect(), r1 = d.ws.at(-1).el.getBoundingClientRect();
+      const x0 = r0.left, x1 = r1.right, yc = (r0.top + r0.bottom) / 2, h = r0.height;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'deco'); svg.setAttribute('width', 540); svg.setAttribute('height', 960);
+      svg.style.cssText = 'position:absolute;left:0;top:0';
+      g.el.appendChild(svg);
+      if (d.tipo === 'oval') {
+        const rx = (x1 - x0) / 2 + 13, ry = h * .48 + 4, cx = (x0 + x1) / 2, cy = yc + 1;
+        // traço à mão: começa em cima à esquerda, dá a volta e passa um pouco do ponto inicial
+        const pts = [];
+        for (let k = 0; k <= 64; k++) {
+          const a = -2.2 + (k / 64) * (Math.PI * 2 + .55);
+          const j = 1 + .03 * Math.sin(k * .7);
+          pts.push(`${(cx + Math.cos(a) * rx * j).toFixed(1)},${(cy + Math.sin(a) * ry * j - (k / 64) * 3).toFixed(1)}`);
+        }
+        const p = document.createElementNS(svg.namespaceURI, 'polyline');
+        p.setAttribute('points', pts.join(' ')); p.setAttribute('fill', 'none'); p.setAttribute('stroke', A);
+        p.setAttribute('stroke-width', d.ws[0].cls === 'huge' ? 3.2 : 2.4); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(p);
+        d.forma = p; d.len = p.getTotalLength(); p.style.strokeDasharray = d.len;
+      } else {
+        const pad = 4, x = x0 - pad, y = yc - h * .42, w = x1 - x0 + pad * 2, hh = h * .84;
+        const g2 = document.createElementNS(svg.namespaceURI, 'g');
+        g2.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="${A}" stroke-width="1.5"/>` +
+          [[x, y], [x + w, y], [x, y + hh], [x + w, y + hh]].map(([a, b]) => `<rect x="${a - 3.5}" y="${b - 3.5}" width="7" height="7" fill="#fff" stroke="${A}" stroke-width="1.3"/>`).join('');
+        g2.style.transformOrigin = `${x + w / 2}px ${yc}px`;
+        svg.appendChild(g2); d.forma = g2;
+      }
+      d.t = d.ws[0].t + .1;
+    });
+    g.el.style.display = 'none';
+  });
+}
+function legendas(t) {
+  GRUPOS.forEach((g) => {
+    const vis = t >= g.a - .05 && t < g.b + .25;
+    g.el.style.display = vis ? 'block' : 'none';
+    if (!vis) return;
+    const saiG = prog(t, g.b, g.b + .22);
+    const desl = new Map();
+    g.words.forEach((w) => {
+      if (w.sai !== null || desl.has(w.ln)) return;
+      const fic = g.words.filter((x) => x.ln === w.ln && x.sai === null), sairam = g.words.filter((x) => x.ln === w.ln && x.sai !== null);
+      if (!sairam.length) { desl.set(w.ln, 0); return; }
+      const t0 = Math.min(...sairam.map((x) => x.sai));
+      const l = fic[0].el.offsetLeft, r = fic.at(-1).el.offsetLeft + fic.at(-1).el.offsetWidth;
+      desl.set(w.ln, (w.ln.offsetWidth / 2 - (l + r) / 2) * inOut(prog(t, t0 + .05, t0 + .4)));
+    });
+    g.words.forEach((w) => {
+      const e = outCubic(prog(t, w.t, w.t + .2));
+      const dx = desl.get(w.ln) || 0;
+      const s = Math.max(saiG, w.sai ? prog(t, w.sai, w.sai + .22) : 0);
+      const xs = (1 - e) * -26;
+      w.el.style.opacity = e * (1 - s);
+      const bl = (1 - e) * 8 + s * 10;
+      w.el.style.filter = bl > .2 ? `blur(${bl}px)` : 'none';
+      w.el.style.transform = `translateX(${xs + dx}px) scaleX(${1 + (1 - e) * .25}) scaleY(${1 + s * .5})`;
+    });
+    g.decos.forEach((d) => {
+      const s = saiG;
+      if (d.tipo === 'oval') {
+        const e = inOut(prog(t, d.t, d.t + .32));
+        d.forma.style.strokeDashoffset = d.len * (1 - e);
+        d.forma.style.opacity = e > 0 ? 1 - s : 0;
+      } else {
+        const e = outCubic(prog(t, d.t, d.t + .2));
+        d.forma.style.opacity = e * (1 - s);
+        d.forma.style.transform = `scale(${lerp(1.15, 1, e)})`;
+      }
+    });
+  });
+}
+
+// =================================================================== câmera (transform da camada da interface)
+// [t, escala, x, y]; entre chaves: ease-in-out. A interface está em coordenadas 540x960.
+const CAM = [
+  [0, 1, 0, 0], [7.45, 1, 0, 0], [8.25, 1.1, -30, 141], [8.85, 1.1, -30, 141],
+  [8.86, 1.14, -38, 4], [9.9, 1.12, -32, 14], [11.3, 1, 0, 0], [14.95, 1, 0, 0],
+  [14.96, .93, 19, 138], [15.55, .93, 19, 138], [16.05, 1, 0, -104], [20.5, 1, 0, -104],
+  [20.95, .95, 13, 130], [24.3, .95, 13, 130], [24.8, 1, 0, -100], [26.45, 1, 0, -100],
+  [27.0, .98, 5, 48], [28.6, .98, 5, 40], [29.6, 1, 0, 0], [32.9, 1, 0, 0], [33.4, .98, 5, 80], [40.3, .98, 5, 80],
+  [40.6, .955, 12, 78], [50.6, .955, 12, 78],
+  [54.8, .955, 12, 78], [55.3, 1, 0, -98], [59.6, 1, 0, -98], [60.1, .955, 12, 78], [60.85, .955, 12, 78], [61.5, 2.2, -330, -560], [67.6, 2.35, -360, -600],
+];
+function camera(t) {
+  let i = CAM.findIndex((k) => k[0] > t);
+  if (i === -1) i = CAM.length; if (i === 0) i = 1;
+  const a = CAM[i - 1], b = CAM[Math.min(i, CAM.length - 1)];
+  const x = b[0] === a[0] ? 1 : inOut(prog(t, a[0], b[0]));
+  const s = lerp(a[1], b[1], x), tx = lerp(a[2], b[2], x), ty = lerp(a[3], b[3], x);
+  $('#ui').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+}
+
+// =================================================================== cursor  [t, x, y, clique?]
+const CUR = [
+  [7.2, 520, 520], [7.6, 330, 440], [8.0, 112, 150, 1], [8.45, 112, 150], [8.8, 122, 178, 1], [9.4, 300, 140], [9.9, 420, 112],
+  [10.0, 520, 470], [10.45, 175, 352], [10.9, 520, 560], [11.0, 20, 440], [11.35, 300, 426], [11.7, 430, 560], [14.9, 430, 560],
+  [15.2, 380, 520], [15.6, 446, 471, 1], [17, 470, 480], [20.35, 470, 471, 1], [21, 370, 290], [24.3, 400, 300], [24.6, 160, 471, 1],
+  [26.2, 470, 471], [26.4, 470, 471, 1], [27.5, 420, 400], [29.5, 420, 400], [30.7, 300, 336], [32.6, 330, 330],
+  [33.15, 112, 250], [33.25, 112, 250, 1], [33.75, 420, 410], [34.6, 420, 410], [40.7, 420, 410], [41.2, 540, 300], [41.25, 540, 300],
+  [42.15, 380, 470], [43.2, 300, 420], [44.6, 150, 160], [46.3, 120, 220], [47.6, 150, 300], [49.3, 120, 420], [50.6, 120, 420], [51.3, 150, 245, 1],
+  [53.0, 300, 300], [54.9, 300, 471, 1], [59.4, 470, 471], [59.6, 470, 471, 1], [60.5, 300, 420], [67.6, 300, 420],
+];
+function cursor(t) {
+  const c = $('#cursor');
+  let i = CUR.findIndex((k) => k[0] > t);
+  if (i === 0) { c.style.opacity = 0; return; }
+  if (i === -1) i = CUR.length;
+  const a = CUR[i - 1], b = CUR[Math.min(i, CUR.length - 1)];
+  const x = b[0] === a[0] ? 1 : inOut(prog(t, a[0], b[0]));
+  const px = lerp(a[1], b[1], x), py = lerp(a[2], b[2], x);
+  const ocultar = (t > 34.6 && t < 40.7) || t > 61.4;
+  c.style.opacity = ocultar ? 0 : clamp((t - 7.2) / .2);
+  let k = 1, anel = 0;
+  CUR.forEach((p) => { if (p[3]) { const d = t - p[0]; if (d > -.08 && d < .35) { k = Math.min(k, 1 - .18 * Math.sin(clamp((d + .08) / .2) * Math.PI)); anel = Math.max(anel, d > 0 ? 1 - d / .35 : 0); } } });
+  c.style.transform = `translate(${px - 4}px,${py - 2}px) scale(${k})`;
+  const cl = $('#clique');
+  cl.style.opacity = anel; cl.style.transform = `scale(${lerp(1.6, .4, anel)})`;
+}
+
+// =================================================================== telas
+function home(t) {
+  const el = $('#home');
+  const vis = t < 9.1;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return;
+  // chips: entram em chicote dos lados, com desfoque de movimento; saem em chicote
+  const Q = [['#q1', .2, -1, -6], ['#q2', .62, 1, 5], ['#q3', 1.0, -1, -4], ['#q4', 1.42, 1, 5]];
+  Q.forEach(([id, t0, lado, rot]) => {
+    const q = $(id);
+    const e = outExpo(prog(t, t0, t0 + .3));
+    const s = inCubic(prog(t, 6.45 + (lado > 0 ? .06 : 0), 6.75 + (lado > 0 ? .06 : 0)));
+    const dx = lado * ((1 - e) * 320 + s * 380);
+    q.style.opacity = e > .01 && s < .98 ? 1 : 0;
+    q.style.transform = `translateX(${dx}px) rotate(${rot}deg) scaleX(${1 + (1 - e) * .6 + s * .6})`;
+    const bl = (1 - e) * 14 + s * 14;
+    q.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+    // balanço leve depois de entrar
+    if (s === 0 && e === 1) q.style.transform = `translateY(${Math.sin(t * 1.4 + t0 * 5) * 2}px) rotate(${rot + Math.sin(t * 1.1 + t0) * .6}deg)`;
+  });
+  const m = spring(t - 8.05, .8, 16);
+  $('#h-menu').style.opacity = clamp(m * 2) * (t < 8.95 ? 1 : 0);
+  $('#h-menu').style.transform = `translateY(${(1 - m) * -6}px) scale(${lerp(.9, 1, m)})`;
+  $('#h-proj').style.background = t > 7.95 ? '#E9ECF1' : 'transparent';
+  // chicote para a direita → tela do projeto entra
+  const sai = inCubic(prog(t, 8.88, 9.08));
+  el.style.transform = `translateX(${-sai * 540}px)`;
+  el.style.filter = sai > 0 ? `blur(${sai * 12}px)` : 'none';
+}
+
+function projeto(t) {
+  const el = $('#proj');
+  const vis = t >= 8.88 && t < 15.15;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return;
+  const e = outCubic(prog(t, 8.88, 9.12));
+  const s = inCubic(prog(t, 14.9, 15.1));
+  el.style.transform = `translateX(${(1 - e) * 540 - s * 540}px)`;
+  const bl = (1 - e) * 12 + s * 12;
+  el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  const nome = $('#p-nome');
+  digitar(nome, 'Motion — passo a passo', prog(t, 9.15, 9.95));
+  nome.style.borderColor = t < 10 ? A : '#E4E7EC';
+  // arquivos: 1º e 4º arrastados pelo cursor, 2º e 3º caem em seguida
+  const arr = $('#arrasto');
+  const F = [['#f1', 10.45], ['#f2', 10.95], ['#f3', 11.12], ['#f4', 11.35]];
+  F.forEach(([id, t0]) => {
+    const f = $(id);
+    const k = spring(t - t0, .75, 15);
+    f.style.opacity = clamp(k * 3);
+    f.style.transform = `scale(${lerp(.85, 1, k)})`;
+  });
+  $('#p-dica').style.opacity = t < 10.45 ? 1 : 0;
+  // cartão sendo arrastado
+  let drag = null;
+  if (t > 10.0 && t < 10.45) drag = ['<span style="font:600 23px P">Aa</span><div><div class="n">LufgaBlack.ttf</div><div class="k">TTF</div></div>'];
+  if (t > 11.0 && t < 11.35) drag = [$('#f4').innerHTML];
+  arr.style.display = drag ? 'flex' : 'none';
+  if (drag) {
+    if (arr._h !== drag[0]) { arr.innerHTML = drag[0]; arr._h = drag[0]; }
+    // segue o cursor (o cursor está na mesma camada)
+    const m = $('#cursor').style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);
+    arr.style.transform = `translate(${+m[1] - 20}px,${+m[2] - 18}px) rotate(-4deg)`;
+    arr.style.boxShadow = '0 14px 30px rgba(20,30,50,.18)';
+  }
+  const ins = spring(t - 12.55, .8, 14);
+  $('#p-instr').style.opacity = clamp(ins * 2);
+  $('#p-instr').style.transform = `translateY(${(1 - ins) * 12}px)`;
+  digitar($('#p-instr'), 'Instruções: use sempre estas fontes e referências.', prog(t, 12.7, 14.0));
+}
+
+let ROLAGEM = null;   // [tempo, alvo] calculados uma vez
+function alvos() {
+  const janelaBase = 432;   // o que fica acima do input
+  const ev = [];
+  MSG.forEach((m) => ev.push([m.t, m.el.offsetTop + m.el.offsetHeight]));
+  ROLAGEM = ev.map(([t, fundo]) => [t, Math.max(0, fundo - janelaBase)]);
+  // mantém sempre o maior já atingido (não volta para cima)
+  for (let i = 1; i < ROLAGEM.length; i++) ROLAGEM[i][1] = Math.max(ROLAGEM[i][1], ROLAGEM[i - 1][1]);
+}
+function rolagem(t) {
+  let y = 0;
+  if (!ROLAGEM) return 0;
+  ROLAGEM.forEach(([t0, alvo], i) => { const ant = i ? ROLAGEM[i - 1][1] : 0; if (t >= t0) y = lerp(ant, alvo, inOut(prog(t, t0, t0 + .45))); });
+  return y;
+}
+
+function chat(t) {
+  const el = $('#chat');
+  const vis = t >= 14.9;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return;
+  const e = outCubic(prog(t, 14.9, 15.12));
+  el.style.transform = `translateX(${(1 - e) * 540}px)`;
+  // desfoque por trás da IA de áudio e do final
+  const ia = inOut(prog(t, 34.55, 34.9)) * (1 - inOut(prog(t, 40.45, 40.8)));
+  const fim = inOut(prog(t, 61.85, 62.2));
+  const bl = (1 - e) * 12 + ia * 12 + fim * 7;
+  el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  el.style.opacity = 1 - ia * .55 - fim * .35;
+
+  $('#col').style.transform = `translateY(${-rolagem(t)}px)`;
+  MSG.forEach((m) => {
+    const k = spring(t - m.t, .8, 15);
+    m.el.style.opacity = clamp(k * 2.5);
+    m.el.style.transform = `translateY(${(1 - k) * 14}px)`;
+  });
+  digitar($('#m2t'), M2, prog(t, 22.0, 24.1));
+  // roteiro
+  const LT = [[27.55, 28.35], [28.5, 29.1], [29.25, 29.75], [29.9, 30.4]];
+  RL.forEach((l, i) => digitar($('#r' + (i + 1)), l, prog(t, LT[i][0], LT[i][1])));
+  if (t >= 30.95) {       // ajuste da cena 4: apaga "e destaques" e digita "no seu tom"
+    const base = 'Cena 4 · roteiro ';
+    const ap = prog(t, 30.95, 31.3), dg = prog(t, 31.35, 31.9);
+    const txt = dg > 0 ? base + 'no seu tom'.slice(0, Math.round(10 * dg)) : base + 'e destaques'.slice(0, Math.round(11 * (1 - ap)));
+    $('#r4').innerHTML = txt; $('#r4')._html = null; $('#r4')._n = null;
+  }
+  const sel = inOut(prog(t, 33.25, 33.75)) * (1 - prog(t, 34.35, 34.5));
+  $('#rot-sel').style.transform = `scaleY(${sel})`; $('#rot-sel').style.opacity = sel > 0 ? 1 : 0;
+  const cp = spring(t - 33.8, .75, 16);
+  $('#copiado').style.opacity = clamp(cp * 2) * (t < 34.5 ? 1 : 0); $('#copiado').style.transform = `translateY(${(1 - cp) * 6}px)`;
+  // tempos, assets, código, sincronia
+  $$('#tempos .chiptempo').forEach((c, i) => { const k = spring(t - 44.05 - i * .12, .75, 16); c.style.opacity = clamp(k * 2); c.style.transform = `scale(${lerp(.7, 1, k)})`; });
+  $$('#assets span').forEach((c, i) => { const k = spring(t - 46.0 - i * .08, .65, 16); c.style.transform = `scale(${k})`; });
+  const CT = [[47.1, 47.6], [47.7, 48.25], [48.35, 48.8], [48.85, 49.25], [49.3, 49.6]];
+  COD.forEach((l, i) => digitar($('#cod' + i), l, prog(t, CT[i][0], CT[i][1])));
+  $$('#sinc-onda i').forEach((b, i) => { b.style.opacity = t > 49.7 + i * .008 ? 1 : 0; });
+  $$('#sinc-blocos span').forEach((b, i) => { const k = spring(t - 50.0 - i * .08, .75, 15); b.style.transform = `scaleX(${clamp(k)})`; b.style.transformOrigin = '0 50%'; });
+  // prévia tocando
+  const toca = prog(t, 51.3, 56);
+  $('#prev-play').style.opacity = t < 51.3 ? 1 : 0;
+  $('#prev-bar').style.transform = `scaleX(${toca})`;
+  $('#prev-lista').style.opacity = outCubic(prog(t, 53.3, 53.7));
+  // render
+  const r = inOut(prog(t, 60.25, 61.6));
+  $('#ren-bar').style.transform = `scaleX(${lerp(.09, .79, r)})`;
+  $('#ren-pct').textContent = `${Math.round(lerp(9, 79, r))}%`;
+
+  // ---------- input
+  const inp = $('#inp'), tx = $('#inp .txt');
+  let modo = 'ph', conteudo = '', x = 0;
+  if (t >= 15.75 && t < 20.5) modo = 'grava';
+  else if (t >= 24.65 && t < 26.45) { modo = 'dig'; conteudo = 'Escreva o roteiro da narração com as palavras de destaque e o que aparece em cada cena.'; x = prog(t, 24.7, 26.25); }
+  else if (t >= 54.95 && t < 59.65) { modo = 'dig'; conteudo = 'No 0:40, whoosh −10 dB e corte em 15 kHz.'; x = prog(t, 55.0, 57.2); }
+  if (modo === 'ph') { if (tx._m !== 'ph') { tx.innerHTML = '<span class="ph">Responder...</span>'; tx._m = 'ph'; tx._html = null; tx._n = null; } }
+  else if (modo === 'grava') { if (tx._m !== 'grava') { tx.innerHTML = gravaHTML; tx._m = 'grava'; } }
+  else { tx._m = 'dig'; digitar(tx, conteudo, x); }
+  inp.style.borderColor = modo === 'grava' ? A : '#E4E7EC';
+  // o input cresce para cima (a base fica fixa em 495)
+  inp.style.top = `${495 - inp.offsetHeight}px`;
+  if (modo === 'grava') {
+    $('#g-tempo').textContent = `0:0${Math.min(5, Math.floor((t - 15.75) / .95))}`;
+    const gr = prog(t, 15.8, 20.3);
+    $$('#g-onda i').forEach((b, i, arr) => (b.style.opacity = i / arr.length < gr ? 1 : .12));
+  }
+  // tags da gravação
+  const TG = [17.9, 18.8, 19.35, 20.05];
+  $$('#tags span').forEach((s, i) => { const k = spring(t - TG[i], .7, 16); s.style.opacity = clamp(k * 2) * (t < 20.5 ? 1 : 0); s.style.transform = `translateY(${(1 - k) * 8}px) scale(${lerp(.7, 1, k)})`; });
+  // caixas de seleção no texto do ajuste (0:40, whoosh, −10 dB)
+  $$('.sel', inp).forEach((s) => s.remove());
+  if (modo === 'dig' && t > 57.35 && t < 59.65) {
+    const alvoTxt = [['0:40', 57.4], ['whoosh', 57.85], ['−10 dB', 58.35]];
+    const range = document.createRange();
+    const ir = inp.getBoundingClientRect(), esc = ir.width / inp.offsetWidth;
+    alvoTxt.forEach(([w, t0]) => {
+      if (t < t0) return;
+      const node = [...tx.childNodes].find((n) => n.nodeType === 3 && n.textContent.includes(w));
+      if (!node) return;
+      const i0 = node.textContent.indexOf(w);
+      range.setStart(node, i0); range.setEnd(node, i0 + w.length);
+      const r = range.getBoundingClientRect();
+      const b = document.createElement('div'); b.className = 'sel';
+      const k = outCubic(prog(t, t0, t0 + .15));
+      b.style.cssText = `left:${(r.left - ir.left) / esc - 3}px;top:${(r.top - ir.top) / esc - 1}px;width:${r.width / esc + 6}px;height:${r.height / esc + 2}px;opacity:${k}`;
+      b.innerHTML = '<i style="left:-4px;top:-4px"></i><i style="right:-4px;top:-4px"></i><i style="left:-4px;bottom:-4px"></i><i style="right:-4px;bottom:-4px"></i>';
+      inp.appendChild(b);
+    });
+  }
+}
+
+function ia(t) {
+  const el = $('#ia');
+  const vis = t >= 34.55 && t < 40.85;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return;
+  const e = outCubic(prog(t, 34.55, 34.95)), s = inCubic(prog(t, 40.45, 40.8));
+  el.style.opacity = e * (1 - s);
+  el.style.transform = `scale(${lerp(.6, 1, e) * lerp(1, 1.15, s)})`;
+  el.style.transformOrigin = '270px 235px';
+  const bl = (1 - e) * 10 + s * 10;
+  el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  $$('#ia-aneis .anel').forEach((a, i) => { a.style.transform = `scale(${1 + .04 * Math.sin(t * 4 - i * .9)})`; });
+  $('#ia-mic').style.transform = `scale(${1 + .025 * Math.sin(t * 6)})`;
+  const g = prog(t, 35.9, 40.0);
+  $$('#ia-onda i').forEach((b, i, arr) => { const viva = i / arr.length < g * 1.02; b.style.opacity = viva ? 1 : 0; b.style.transform = `scaleY(${viva ? .55 + .45 * Math.abs(Math.sin(t * 8 + i)) : .1})`; });
+  $('#ia-bar').style.transform = `scaleX(${g})`;
+  $('#ia-txt').textContent = g < 1 ? `gerando narração... ${Math.round(g * 100)}%` : 'narração pronta';
+  $$('#ia-vozes .voz').forEach((v, i) => {
+    const k = spring(t - 38.25 - i * .1, .75, 15);
+    v.style.opacity = clamp(k * 2); v.style.transform = `translateY(${(1 - k) * 10}px)`;
+    const esc = i === 1 && t > 38.9;
+    v.style.background = esc ? A : '#fff'; v.style.color = esc ? '#fff' : 'var(--tinta)'; v.style.borderColor = esc ? A : '#DDE1E7';
+  });
+}
+
+function fim(t) {
+  const el = $('#fim');
+  el.style.display = t >= 61.8 ? 'block' : 'none';
+  if (t < 61.8) return;
+  // o "motion" da legenda sobe e vira o card azul
+  const card = $('#fim-card');
+  const c = outCubic(prog(t, 61.88, 62.2));
+  const sobe = inCubic(prog(t, 62.75, 63.0));
+  card.style.opacity = c > 0 && sobe < 1 ? 1 : 0;
+  card.style.transform = `translateY(${(1 - c) * 300 - sobe * 640}px) scale(${lerp(.25, 1, c)})`;
+  const bl = (1 - c) * 8 + sobe * 10;
+  card.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  const sv = $('#fim-salvar'), cm = $('#fim-coment');
+  const k = spring(t - 62.92, .72, 13);
+  sv.style.opacity = clamp(k * 2.5);
+  sv.style.transform = `translate(${(1 - k) * 70}px,${(1 - k) * 40}px) scale(${lerp(.6, 1, k)})`;
+  const enche = inOut(prog(t, 63.05, 63.3));
+  $('#fim-enche').setAttribute('y', 108 - 108 * enche);
+  const k2 = spring(t - 63.85, .72, 13);
+  cm.style.opacity = clamp(k2 * 2.5);
+  cm.style.transform = `translateY(${(1 - k2) * 30}px) scale(${lerp(.6, 1, k2)}) translateY(${Math.sin(Math.max(0, t - 64.5) * 2) * 2}px)`;
+}
+// "motion" da legenda (grupo 20) voando até o card
+function motionVoa(t) {
+  const g = GRUPOS.find((x) => x.a === 60.04); const w = g.words.at(-1);
+  const v = inCubic(prog(t, 61.8, 62.05));
+  if (t >= 61.8 && t < 62.25) {
+    w.el.style.transform = `translateY(${-v * 300}px) scale(${1 + v * .6})`;
+    w.el.style.filter = `blur(${v * 8}px)`; w.el.style.opacity = 1 - v;
+  }
+}
+
+// =================================================================== linha do tempo
+window.VIDEO = { duration: 67.5, width: 540, height: 960 };
+window.SCENES = [
+  { id: 'duvidas', start: 0, end: 3.6, key: 2.9 }, { id: 'passo-a-passo', start: 3.6, end: 6.8, key: 5.9 },
+  { id: 'crie-projeto', start: 6.8, end: 10, key: 9.6 }, { id: 'anexe', start: 10, end: 12.6, key: 12.2 }, { id: 'padrao', start: 12.6, end: 15, key: 14.6 },
+  { id: 'grave-audio', start: 15, end: 20.7, key: 19.9 }, { id: 'claude-entende', start: 20.7, end: 24.4, key: 23.5 },
+  { id: 'roteiro', start: 24.4, end: 30.4, key: 29.6 }, { id: 'seu-jeito', start: 30.4, end: 32.8, key: 32.4 },
+  { id: 'copie-cole', start: 32.8, end: 38.25, key: 37.6 }, { id: 'gere-narracao', start: 38.25, end: 40.6, key: 40.2 },
+  { id: "mande-de-volta", start: 40.6, end: 43.8, key: 42.95 }, { id: 'tempo-palavra', start: 43.8, end: 47.7, key: 47.2 },
+  { id: 'python', start: 47.7, end: 50.3, key: 49.8 }, { id: 'refine', start: 50.3, end: 52.9, key: 52.3 },
+  { id: 'assista', start: 52.9, end: 56.4, key: 56.1 }, { id: 'o-que-quando', start: 56.4, end: 60, key: 59.6 },
+  { id: 'gera-motion', start: 60, end: 62, key: 61.7 }, { id: 'pronto', start: 62, end: 62.8, key: 62.5 }, { id: 'salva-comenta', start: 62.8, end: 67.5, key: 67.2 },
+];
+SCENES.forEach((c) => { const d = document.createElement('div'); d.id = c.id; d.style.display = 'none'; document.body.appendChild(d); });
+let pronto = false;
+function iniciar() { montarDecos(); chat(66); alvos(); pronto = true; }
+window.setTime = function (t) {
+  if (!pronto) iniciar();
+  camera(t); home(t); projeto(t); chat(t); ia(t); cursor(t); fim(t); legendas(t); motionVoa(t);
+};
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+</body>
+</html>
