@@ -34,7 +34,7 @@
   /* círculo com os trabalhos */
   #roda{left:164.5px;top:364.5px;width:211px;height:211px;border-radius:50%;overflow:hidden;background:var(--marca);
     box-shadow:0 30px 60px rgba(0,0,0,.25)}
-  #roda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #roda img,#roda .tela{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;overflow:hidden}
 
   /* perfil */
   #perfil{position:absolute;left:0;right:0;top:50px;bottom:-50px;background:#000;color:#f5f5f5;overflow:hidden}
@@ -108,7 +108,19 @@
       </div>
       <div class="abs" id="rotulo" style="left:0;right:0;top:582px;text-align:center;font:500 20px Inter;color:#6b6b72">minha skill de motion</div>
       <div class="abs" id="roda">
-        <img src="assets/post1.jpg"><img src="assets/post2.jpg"><img src="assets/post3.jpg"><img src="assets/foto.jpg">
+        <div class="tela" style="background:linear-gradient(140deg,#3d9bff,#0A84FF 45%,#4b3fe0)">
+          <div class="abs" style="left:73px;top:73px;width:65px;height:65px;border-radius:50%;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)">
+            <div class="abs" style="left:25px;top:20px;border-left:20px solid var(--marca);border-top:12.5px solid transparent;border-bottom:12.5px solid transparent"></div></div>
+        </div>
+        <div class="tela" style="background:radial-gradient(40% 30% at 38% 50%,rgba(140,90,255,.95),transparent 70%),radial-gradient(45% 32% at 64% 50%,rgba(10,132,255,.95),transparent 72%),#08080b">
+          <div class="abs" style="left:52px;top:150px;width:107px;height:28px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font:600 13px Inter;display:flex;align-items:center;justify-content:center;gap:5px">▶ 14 mil views</div>
+        </div>
+        <div class="tela" style="background:radial-gradient(60% 50% at 50% 50%,#fff,#e9eef7)">
+          <div class="abs" style="left:46px;top:58px;width:119px;height:30px;border-radius:10px;background:#fff;box-shadow:0 8px 18px rgba(10,60,140,.15)"><i class="abs" style="left:10px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--marca)"></i><i class="abs" style="left:30px;top:12px;width:70px;height:6px;border-radius:3px;background:#d8e0ee"></i></div>
+          <div class="abs" style="left:46px;top:96px;width:119px;height:56px;border-radius:12px;background:var(--marca);box-shadow:0 10px 22px rgba(10,132,255,.35)"><i class="abs" style="left:12px;top:14px;width:60px;height:7px;border-radius:4px;background:rgba(255,255,255,.9)"></i><i class="abs" style="left:12px;top:30px;width:85px;height:7px;border-radius:4px;background:rgba(255,255,255,.5)"></i></div>
+          <div class="abs" style="left:46px;top:160px;width:80px;height:24px;border-radius:12px;background:#fff;box-shadow:0 8px 18px rgba(10,60,140,.15)"><i class="abs" style="left:12px;top:9px;width:50px;height:6px;border-radius:3px;background:#d8e0ee"></i></div>
+        </div>
+        <img src="assets/foto.jpg">
       </div>
     </div></div>
   </section>
@@ -311,7 +323,7 @@ const RENDER = {
     const rd = spring(lt - 2.1, 0.8, 10);
     roda.style.opacity = clamp((lt - 2.1) / 0.15);
     roda.style.transform = `scale(${lerp(0.35, 1, rd)})`;
-    const imgs = roda.querySelectorAll('img');
+    const imgs = roda.querySelectorAll(':scope > .tela, :scope > img');
     const trocas = [2.1, 2.55, 3.0, 3.45];
     imgs.forEach((im, i) => {
       const e = inOut(prog(lt, trocas[i], trocas[i] + 0.3));
