@@ -1,0 +1,505 @@
+<!doctype html>
+<!--
+  "Meta 10 mil" do kayke.hs (9:16). Ritmo inspirado no vídeo de referência que ele mandou,
+  com o perfil, a foto e os posts reais dele. Contrato: VIDEO, SCENES, setTime(t).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{ --marca:#0A84FF; --escuro:#000; --claro:#f2f2f4; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000}
+  body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%}
+  .camera{position:absolute;inset:0;transform-origin:0 0}
+  .abs{position:absolute}
+  .p{display:inline-block;white-space:pre}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-family:"Inter Display",Inter;font-weight:800;letter-spacing:-.035em}
+  .chave{color:var(--marca)}
+
+  /* pasta */
+  #pasta{left:170px;top:400px;width:200px;height:150px}
+  #pasta .tras{position:absolute;left:0;top:0;width:200px;height:150px;border-radius:12px;background:#0a62d0}
+  #pasta .aba{position:absolute;left:0;top:-14px;width:78px;height:30px;border-radius:10px 10px 0 0;background:#0a62d0}
+  #pasta .frente{position:absolute;left:-4px;top:30px;width:208px;height:122px;border-radius:12px;
+    background:linear-gradient(180deg,#3d97ff,#1a7af5);box-shadow:0 18px 40px rgba(10,98,208,.35), inset 0 1px 0 rgba(255,255,255,.35);transform-origin:50% 100%}
+  #doc{left:55px;top:-40px;width:90px;height:112px;border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:12px 10px}
+  #doc i{display:block;height:6px;border-radius:3px;background:#e2e4ea;margin-bottom:7px}
+  #doc b{position:absolute;left:10px;bottom:10px;font:700 13px Inter;color:#0a62d0;letter-spacing:-.01em}
+
+  /* círculo com os trabalhos */
+  #roda{left:164.5px;top:364.5px;width:211px;height:211px;border-radius:50%;overflow:hidden;background:var(--marca);
+    box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  #roda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* perfil */
+  #perfil{position:absolute;left:0;right:0;top:50px;bottom:-50px;background:#000;color:#f5f5f5;overflow:hidden}
+  #perfil .user{left:28px;top:44px;font:700 31px Inter;letter-spacing:-.02em}
+  #perfil .user span{font-weight:400;font-size:22px;opacity:.9;margin-left:4px}
+  #avatar{left:28px;top:118px;width:132px;height:132px;border-radius:50%;overflow:hidden}
+  #avatar img{width:100%;height:100%;object-fit:cover}
+  #perfil .nome{left:186px;top:122px;font:600 19px Inter;letter-spacing:-.01em;white-space:nowrap}
+  .stat{top:160px}
+  .stat b{display:block;font:700 28px Inter;letter-spacing:-.01em}
+  .stat span{display:block;font:400 18px Inter;opacity:.95}
+  #seg b{transform-origin:0 60%}
+  #perfil .bio{left:28px;top:278px;font:400 18px/1.5 Inter;white-space:nowrap}
+  .botoes{left:28px;top:408px;display:flex;gap:8px}
+  .botoes div{width:238px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 18px Inter}
+  #destaque{left:28px;top:484px;text-align:center;width:90px}
+  #destaque .c{width:84px;height:84px;border-radius:50%;margin:0 auto;border:3px solid #333;padding:4px}
+  #destaque .c div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 75% 30%,#3c4a1c,#0d0d0d 55%)}
+  #destaque span{display:block;font:500 15px Inter;margin-top:8px}
+  .abas{left:0;right:0;top:614px;height:48px;border-bottom:1px solid #262626}
+  .abas i{position:absolute;left:0;width:180px;bottom:-1px;height:2px;background:#f5f5f5}
+  .grade{left:0;top:664px;display:flex;gap:3px}
+  .grade img{width:178px;height:207px;object-fit:cover}
+
+  /* DMs */
+  #dm{left:90px;top:250px;width:360px;height:360px;border-radius:26px;background:#fff;color:#111;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  #dm .topo{position:absolute;left:20px;top:18px;display:flex;align-items:center;gap:10px;font:700 18px Inter}
+  #dm .topo img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .msg{position:absolute;left:20px;display:flex;align-items:center;gap:10px}
+  .msg .av{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .msg .av::after{content:"";width:16px;height:20px;border-radius:9px 9px 0 0;background:rgba(255,255,255,.75);margin-bottom:-6px;
+    box-shadow:0 -14px 0 -4px rgba(255,255,255,.75)}
+  .msg .bal{position:relative;height:38px;border-radius:19px;background:#efeff2;padding:0 15px;display:flex;align-items:center;font:500 17px Inter;white-space:nowrap}
+  .pontos{display:flex;gap:5px}
+  .pontos i{width:7px;height:7px;border-radius:50%;background:#9a9aa2}
+
+  /* toggle → barra */
+  #tog{left:210px;top:397px;width:120px;height:66px;border-radius:33px;background:#39393d}
+  #tog .fill{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:var(--marca)}
+  #tog .knob{position:absolute;top:5px;left:5px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+  #meta-l{left:70px;top:318px;font:600 26px Inter;color:#fff;letter-spacing:-.01em}
+  #pill{top:346px;height:56px;padding:0 22px;border-radius:28px;background:#1c1c1f;color:#fff;font:700 34px Inter;
+    display:flex;align-items:center;letter-spacing:-.01em;white-space:nowrap}
+
+  /* CTA */
+  #digita{left:0;right:0;top:400px;text-align:center;color:#fff;font:600 44px Inter;letter-spacing:-.02em;white-space:nowrap}
+  #caret{display:inline-block;width:3px;height:46px;background:#fff;vertical-align:-8px;margin-left:3px}
+  #bot{top:402px;height:56px;border-radius:28px;background:#2c2c30;display:flex;align-items:center;justify-content:center;
+    font:600 22px Inter;overflow:hidden}
+  #bot span{position:absolute;white-space:nowrap}
+  #mini{left:170px;top:486px;width:200px;text-align:center;color:#8e8e93;font:500 20px Inter}
+  #mini .t{height:4px;border-radius:2px;background:#2c2c30;margin-bottom:10px;overflow:hidden}
+  #mini .t i{display:block;height:100%;width:3.67%;background:var(--marca)}
+
+  .particula{position:absolute;border-radius:50%}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 01: Depois de criar (claro) -->
+  <section class="cena" id="c01">
+    <div class="fundo" style="background:radial-gradient(70% 50% at 50% 45%,#fff,transparent 70%),var(--claro)"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:250px;color:#111;font-size:46px" data-palavras>Depois de criar</div>
+      <div class="abs" id="pasta">
+        <div class="aba"></div><div class="tras"></div>
+        <div class="abs" id="doc"><i style="width:60%"></i><i></i><i style="width:80%"></i><i style="width:50%"></i><b>SKILL.md</b></div>
+        <div class="frente"></div>
+      </div>
+      <div class="abs" id="rotulo" style="left:0;right:0;top:582px;text-align:center;font:500 20px Inter;color:#6b6b72">minha skill de motion</div>
+      <div class="abs" id="roda">
+        <img src="assets/post1.jpg"><img src="assets/post2.jpg"><img src="assets/post3.jpg"><img src="assets/foto.jpg">
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 02: perfil sonhando com 10 mil, volta para 366, DMs -->
+  <section class="cena" id="c02">
+    <div class="fundo" id="c02-fundo" style="background:#000"></div>
+    <div class="safe" style="transform:scale(.92)"><div class="camera">
+      <div id="perfil">
+        <div class="abs user">kayke.hs<span>⌄</span></div>
+        <div class="abs" id="avatar"><img src="assets/foto.jpg"></div>
+        <div class="abs nome">Kayke Henrique | Motion e IA</div>
+        <div class="abs stat" style="left:186px"><b>7</b><span>posts</span></div>
+        <div class="abs stat" id="seg" style="left:264px"><b>366</b><span>seguidores</span></div>
+        <div class="abs stat" style="left:420px"><b>50</b><span>seguindo</span></div>
+        <div class="abs bio">✦ Motion para empresas que querem se destacar<br>✦ Ensino a criar motions com o Claude<br>✉️ Orçamentos via WhatsApp ↓</div>
+        <div class="abs botoes"><div style="background:var(--marca);color:#fff">Seguir</div><div style="background:#262626">Mensagem</div></div>
+        <div class="abs" id="destaque"><div class="c"><div></div></div><span>FEEDBACKS</span></div>
+        <div class="abs abas"><i></i>
+          <svg class="abs" style="left:76px;top:10px" width="28" height="28" viewBox="0 0 24 24" fill="#f5f5f5"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>
+          <svg class="abs" style="left:256px;top:10px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l5.5-3.5z" fill="#a8a8a8" stroke="none"/></svg>
+          <svg class="abs" style="left:436px;top:10px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><circle cx="12" cy="11" r="3"/><path d="M7 19c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>
+        </div>
+        <div class="abs grade"><img src="assets/post1.jpg"><img src="assets/post2.jpg"><img src="assets/post3.jpg"></div>
+      </div>
+      <div class="abs" id="dm">
+        <div class="topo"><img src="assets/foto.jpg">Mensagens</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 03: e eu decidi → meta 10.000 -->
+  <section class="cena" id="c03">
+    <div class="fundo" id="c03-fundo" style="background:radial-gradient(55% 35% at 50% 44%,rgba(10,132,255,.22),transparent 70%),#000"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" id="decidi" style="top:300px;color:#fff;font-size:40px" data-palavras>e eu <span class="chave">decidi</span></div>
+      <div class="abs" id="meta-l">meta</div>
+      <div class="abs" id="tog"><div class="fill"></div><div class="knob"></div></div>
+      <div class="abs" id="pill">366</div>
+      <div class="abs" id="part3" style="inset:0"></div>
+    </div></div>
+  </section>
+
+  <!-- 04: eu... → Seguir → segue pra descobrir -->
+  <section class="cena" id="c04">
+    <div class="safe"><div class="camera">
+      <div class="titulo" id="descobrir" style="top:318px;color:#fff;font-size:44px" data-palavras>segue pra <span class="chave">descobrir</span></div>
+      <div class="abs" id="digita"><span id="dtxt"></span><span id="caret"></span></div>
+      <div class="abs" id="bot"><span class="pontos" id="bpontos"><i></i><i></i><i></i></span><span id="bseg" style="color:#111">Seguir</span><span id="bsdo" style="color:#fff">Seguindo ✓</span></div>
+      <div class="abs" id="mini"><div class="t"><i></i></div>367 / 10.000</div>
+      <div class="abs" id="part4" style="inset:0"></div>
+    </div></div>
+  </section>
+
+  <!-- 05: assinatura -->
+  <section class="cena" id="c05">
+    <div class="fundo" id="c05-fundo" style="background:radial-gradient(55% 35% at 50% 42%,rgba(10,132,255,.25),transparent 70%),#000"></div>
+    <div class="safe"><div class="camera">
+      <div class="abs" id="fim-foto" style="left:190px;top:290px;width:160px;height:160px;border-radius:50%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)"><img src="assets/foto.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="titulo" id="fim-nome" style="top:478px;color:#fff;font-size:58px">kayke.hs</div>
+      <div class="titulo" id="fim-sub" style="top:556px;color:#a1a1a8;font:500 24px Inter;letter-spacing:-.01em" data-palavras>Motion e <span class="chave">IA</span></div>
+    </div></div>
+  </section>
+
+</div>
+<script>
+// ---------- curvas ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const inCubic = (x) => x * x * x;
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const $ = (s) => document.querySelector(s);
+// câmera: o ponto f (coord. da cena) vai para c, com escala s
+const cam = (el, s, fx, fy, cx = fx, cy = fy) => { el.style.transform = `translate(${cx}px,${cy}px) scale(${s}) translate(${-fx}px,${-fy}px)`; };
+// coordenada da cena (dentro do .safe) → tela
+const G = 1.35; // aumento das cenas de tipografia
+const tela = (x, y) => [270 + (x - 270) * 0.74, 400.3 + (y - 400.3) * 0.74];
+
+// ---------- linha do tempo ----------
+const CENAS = [
+  { id: 'c01', start: 0.0, end: 4.2 },
+  { id: 'c02', start: 3.6, end: 12.8 },
+  { id: 'c03', start: 12.8, end: 18.6 },
+  { id: 'c04', start: 18.1, end: 24.1 },
+  { id: 'c05', start: 23.7, end: 27.2 },
+];
+window.VIDEO = { duration: 27.2, width: 540, height: 960 };
+// uma imagem por momento (para aprovação)
+window.SCENES = [
+  { id: 'c01', start: 0, end: 4.2, key: 1.75 },
+  { id: 'c01', start: 0, end: 4.2, key: 2.95 },
+  { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 3.0 },
+  { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 5.6 },
+  { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 8.45 },
+  { id: 'c03', start: 12.8, end: 18.6, key: 12.8 + 1.5 },
+  { id: 'c03', start: 12.8, end: 18.6, key: 12.8 + 4.75 },
+  { id: 'c04', start: 18.1, end: 24.1, key: 18.1 + 1.5 },
+  { id: 'c04', start: 18.1, end: 24.1, key: 18.1 + 4.6 },
+  { id: 'c05', start: 23.7, end: 27.2, key: 23.7 + 2.6 },
+];
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    const cls = n.nodeType === 3 ? '' : n.className;
+    n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p ${cls}">${w}</span>`));
+  });
+  el.innerHTML = partes.join(' ');
+});
+function palavras(el, lt, t0, passo = 0.07, sobe = 22) {
+  el.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
+    p.style.opacity = x; p.style.filter = `blur(${(1 - x) * 9}px)`; p.style.transform = `translateY(${(1 - x) * sobe}px)`;
+  });
+}
+// nome letra por letra
+const fimNome = $('#fim-nome');
+fimNome.innerHTML = [...'kayke.hs'].map((c) => `<span class="p">${c}</span>`).join('');
+
+// ---------- DMs ----------
+const MSGS = [
+  ['me passa a skill?', '#b7c4d6'],
+  ['como faço pra ter a skill?', '#c9d6b3'],
+  ['quero a skill 🙏', '#d6c3b7'],
+  ['libera a skill pfv', '#b9b7d6'],
+  ['manda o link da <span style="color:var(--marca)">skill</span>', '#b3d6cf'],
+];
+const dm = $('#dm');
+const linhas = MSGS.map(([txt, cor], i) => {
+  const d = document.createElement('div');
+  d.className = 'msg'; d.style.top = `${70 + i * 56}px`;
+  d.innerHTML = `<div class="av" style="background:${cor}"></div><div class="bal"><span class="pontos"><i></i><i></i><i></i></span><span class="txt" style="position:absolute;left:15px">${txt}</span></div>`;
+  dm.appendChild(d);
+  return d;
+});
+// balão cresce do tamanho dos pontinhos até o texto
+
+// ---------- partículas (semente fixa) ----------
+function particulas(box, seed, n, caixas) {
+  const r = mulberry32(seed);
+  const ps = [];
+  for (let i = 0; i < n; i++) {
+    const c = caixas[Math.floor(r() * caixas.length)];
+    const x = c.x + r() * c.w, y = c.y + r() * c.h;
+    const ang = Math.atan2(y - (c.y + c.h / 2), x - (c.x + c.w / 2)) + (r() - .5) * 1.4;
+    const v = 40 + r() * 170;
+    const d = document.createElement('div');
+    d.className = 'particula';
+    const s = 1.5 + r() * 3.5;
+    d.style.cssText += `left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${r() < .55 ? '#4aa3ff' : '#ffffff'}`;
+    box.appendChild(d);
+    ps.push({ d, dx: Math.cos(ang) * v, dy: Math.sin(ang) * v * 0.7 - 20, atraso: r() * 0.18, vida: 0.7 + r() * 0.5 });
+  }
+  return (lt) => ps.forEach((p) => {
+    const x = clamp((lt - p.atraso) / p.vida);
+    if (lt <= p.atraso) { p.d.style.opacity = 0; return; }
+    const e = outCubic(x);
+    p.d.style.opacity = (1 - x) * clamp(x * 8);
+    p.d.style.transform = `translate(${p.dx * e}px,${p.dy * e + 30 * x * x}px)`;
+  });
+}
+const part3 = particulas($('#part3'), 7, 160, [{ x: 60, y: 330, w: 420, h: 70 }, { x: 70, y: 420, w: 400, h: 14 }]);
+const part4 = particulas($('#part4'), 11, 170, [{ x: 90, y: 318, w: 360, h: 56 }, { x: 180, y: 402, w: 180, h: 56 }, { x: 170, y: 486, w: 200, h: 30 }]);
+
+// ---------- cenas ----------
+const RENDER = {
+  c01(el, lt) {
+    const camEl = el.querySelector('.camera');
+    cam(camEl, G * (1 + 0.05 * inOut(prog(lt, 0, 4.2))), 270, 470);
+    const tit = el.querySelector('.titulo'), rot = $('#rotulo'), pasta = $('#pasta'), roda = $('#roda');
+    palavras(tit, lt, 0.1);
+    // pasta entra com mola
+    const p = spring(lt - 0.35, 0.78, 9);
+    // documento cai dentro da pasta
+    const dcai = inOut(prog(lt, 0.95, 1.55));
+    $('#doc').style.transform = `translateY(${lerp(-330, 40, dcai)}px) rotate(${lerp(-14, 0, dcai)}deg)`;
+    $('#doc').style.opacity = clamp((lt - 0.9) / 0.15);
+    const pulo = Math.sin(clamp((lt - 1.5) / 0.35) * Math.PI) * 0.06;
+    el.querySelector('#pasta .frente').style.transform = `scaleY(${1 - pulo}) rotateX(${pulo * 120}deg)`;
+    rot.style.opacity = outCubic(prog(lt, 0.8, 1.3)) * (1 - prog(lt, 2.0, 2.3));
+    // saída da pasta: encolhe e some enquanto o círculo nasce
+    const sai = inOut(prog(lt, 2.0, 2.45));
+    pasta.style.opacity = clamp(p * 2) * (1 - sai);
+    pasta.style.transform = `translateY(${(1 - p) * 90}px) scale(${lerp(0.6, 1, p) * lerp(1, 0.55, sai)})`;
+    pasta.style.filter = `blur(${sai * 8}px)`;
+    tit.style.opacity = 1 - inOut(prog(lt, 2.0, 2.4));
+    tit.style.filter = `blur(${prog(lt, 2.0, 2.4) * 10}px)`;
+    // círculo com os trabalhos e depois a foto
+    const rd = spring(lt - 2.1, 0.8, 10);
+    roda.style.opacity = clamp((lt - 2.1) / 0.15);
+    roda.style.transform = `scale(${lerp(0.35, 1, rd)})`;
+    const imgs = roda.querySelectorAll('img');
+    const trocas = [2.1, 2.55, 3.0, 3.45];
+    imgs.forEach((im, i) => {
+      const e = inOut(prog(lt, trocas[i], trocas[i] + 0.3));
+      const s = i < 3 ? inOut(prog(lt, trocas[i + 1], trocas[i + 1] + 0.3)) : 0;
+      im.style.opacity = i === 0 ? 1 - 0 : 1;
+      im.style.transform = `translateX(${(1 - e) * 211 - s * 211}px)`;
+      im.style.filter = `blur(${(Math.sin(e * Math.PI) + Math.sin(s * Math.PI)) * 5}px)`;
+      im.style.visibility = (lt >= trocas[i] - 0.01 || i === 0) ? 'visible' : 'hidden';
+    });
+  },
+  c02(el, lt) {
+    const camEl = el.querySelector('.camera');
+    const perfil = $('#perfil'), segB = $('#seg b');
+    // entrada: o círculo da cena 1 abre e a foto vira o avatar
+    const e = inOut(prog(lt, 0, 0.7));
+    const [ccx, ccy] = tela(270, 470);
+    el.style.clipPath = e < 1 ? `circle(${lerp(105.4, 1150, e)}px at ${ccx}px ${ccy}px)` : 'none';
+    const av = [94, 234], num = [300, 227];
+    const z = inOut(prog(lt, 0, 1.1));
+    if (lt < 1.1) cam(camEl, lerp(1.736, 1, z), av[0], av[1], lerp(270, av[0], z), lerp(456.5, av[1], z));
+    else if (lt < 4.4) { // zoom nos seguidores enquanto o número sonha alto
+      const zi = inOut(prog(lt, 1.1, 3.6)) * 0.8 + 0.1 * prog(lt, 3.6, 4.4);
+      cam(camEl, 1 + zi, num[0], num[1], lerp(num[0], 250, zi / 0.9), lerp(num[1], 330, zi / 0.9));
+    } else { // volta para a realidade
+      const zo = 1 - inOut(prog(lt, 4.4, 5.6));
+      const d = (0.9 * zo);
+      cam(camEl, 1 + d, num[0], num[1], lerp(num[0], 250, d / 0.9), lerp(num[1], 330, d / 0.9));
+    }
+    // contador
+    let n, azul;
+    if (lt < 3.6) { const x = prog(lt, 0.9, 3.6); n = lerp(366, 9998, 1 - Math.pow(1 - x, 4)); azul = clamp((lt - 0.9) / 0.3); }
+    else if (lt < 4.3) { n = lt < 3.95 ? 9998 : 9999; azul = 1; }
+    else { const x = inCubic(prog(lt, 4.3, 5.2)); n = lerp(9999, 366, x); azul = 1 - prog(lt, 4.9, 5.3); }
+    segB.textContent = fmt(n);
+    segB.style.color = `rgb(${lerp(245, 10, azul)},${lerp(245, 132, azul)},${lerp(245, 255, azul)})`;
+    const queda = Math.sin(prog(lt, 4.3, 5.2) * Math.PI);
+    segB.style.filter = queda > 0.01 ? `blur(${queda * 2.5}px)` : 'none';
+    segB.style.transform = `translateY(${queda * 4}px) scale(${1 + 0.06 * Math.sin(prog(lt, 3.9, 4.15) * Math.PI)})`;
+    // perfil vira card no fundo claro, DMs chegando
+    const k = inOut(prog(lt, 5.6, 6.3));
+    $('#c02-fundo').style.background = `rgb(${lerp(0, 236, k)},${lerp(0, 236, k)},${lerp(0, 239, k)})`;
+    const some = inOut(prog(lt, 8.5, 9.1));
+    perfil.style.transformOrigin = '50% 45%';
+    perfil.style.transform = `scale(${lerp(1, 0.84, k) - 0.03 * prog(lt, 6.3, 9.2)})`;
+    perfil.style.borderRadius = `${k * 34}px`;
+    perfil.style.filter = k > 0 ? `blur(${k * 7 + some * 6}px) brightness(${1 - k * 0.3})` : 'none';
+    perfil.style.opacity = 1 - some;
+    $('#c02-fundo').style.opacity = 1 - some;
+    // painel das mensagens
+    const d = spring(lt - 6.0, 0.8, 9);
+    dm.style.opacity = clamp((lt - 6.0) / 0.2);
+    const tempos = [6.45, 6.9, 7.35, 7.8, 8.25];
+    linhas.forEach((ln, i) => {
+      const a = spring(lt - tempos[i] + 0.3, 0.8, 11);
+      ln.style.opacity = clamp(a * 1.5) * (1 - prog(lt, 8.55, 8.8));
+      ln.style.transform = `translateY(${(1 - a) * 14}px)`;
+      const tx = inOut(prog(lt, tempos[i], tempos[i] + 0.25));
+      const bal = ln.querySelector('.bal');
+      if (!ln._w) ln._w = ln.querySelector('.txt').offsetWidth + 30;
+      bal.style.width = `${lerp(62, ln._w, tx)}px`;
+      ln.querySelector('.pontos').style.opacity = 1 - tx;
+      ln.querySelector('.pontos').querySelectorAll('i').forEach((p, j) => { p.style.transform = `translateY(${Math.sin(lt * 9 - j * 0.9) * 2}px)`; });
+      ln.querySelector('.txt').style.opacity = tx;
+      ln.querySelector('.txt').style.filter = `blur(${(1 - tx) * 4}px)`;
+    });
+    $('#dm .topo').style.opacity = 1 - prog(lt, 8.55, 8.8);
+    // morph: o painel vira o botão (toggle) da cena seguinte
+    const m = inOut(prog(lt, 8.55, 9.2));
+    const W = lerp(360, 130.3, m), H = lerp(360, 71.7, m);
+    const cx = 270, cy = lerp(430, 424.2, m);
+    dm.style.left = `${cx - W / 2}px`; dm.style.top = `${cy - H / 2}px`; dm.style.width = `${W}px`; dm.style.height = `${H}px`;
+    dm.style.borderRadius = `${lerp(26, 35.85, m)}px`;
+    dm.style.background = `rgb(${lerp(255, 57, m)},${lerp(255, 57, m)},${lerp(255, 61, m)})`;
+    dm.style.transform = `translateY(${(1 - d) * 50}px) scale(${lerp(0.75, 1, d)})`;
+    dm.style.boxShadow = `0 30px 70px rgba(0,0,0,${0.35 * (1 - m)})`;
+  },
+  c03(el, lt, dur) {
+    const camEl = el.querySelector('.camera');
+    cam(camEl, G * (1 + 0.06 * inOut(prog(lt, 0, dur))), 270, 430);
+    $('#c03-fundo').style.opacity = inOut(prog(lt, 0, 0.8));
+    const tit = $('#decidi');
+    palavras(tit, lt, 0.15);
+    const sai = inOut(prog(lt, 1.8, 2.2));
+    tit.style.opacity = 1 - sai; tit.style.filter = `blur(${sai * 10}px)`;
+    const tog = $('#tog'), knob = tog.querySelector('.knob'), fill = tog.querySelector('.fill');
+    // liga o botão
+    const on = inOut(prog(lt, 0.9, 1.25));
+    // vira barra
+    const m = inOut(prog(lt, 1.9, 2.5));
+    const W = lerp(120, 400, m), H = lerp(66, 14, m);
+    tog.style.left = `${270 - W / 2}px`; tog.style.top = `${430 - H / 2}px`; tog.style.width = `${W}px`; tog.style.height = `${H}px`;
+    tog.style.borderRadius = `${H / 2}px`;
+    tog.style.background = m > 0 ? '#2c2c30' : '#39393d';
+    knob.style.opacity = clamp(lt / 0.25) * (1 - prog(lt, 1.9, 2.2));
+    knob.style.transform = `translateX(${on * 54}px) scale(${1 - m * 0.6})`;
+    const c = inOut(prog(lt, 2.6, 4.6));
+    const n = lerp(366, 10000, c);
+    const frac = m < 1 ? lerp(on, 0.0366, m) : n / 10000;
+    fill.style.width = `${frac * 100}%`;
+    fill.style.boxShadow = `0 0 ${18 * prog(lt, 4.4, 4.8)}px rgba(10,132,255,.9)`;
+    // meta + número
+    const ap = outCubic(prog(lt, 2.2, 2.7));
+    const ml = $('#meta-l'), pill = $('#pill');
+    ml.style.opacity = ap; ml.style.filter = `blur(${(1 - ap) * 6}px)`;
+    pill.textContent = fmt(n);
+    const pw = pill.offsetWidth;
+    const fimX = 70 + 400 * frac;
+    pill.style.left = `${clamp(fimX - pw / 2, 70, 470 - pw)}px`;
+    pill.style.opacity = ap; pill.style.transform = `translateY(${(1 - ap) * 12}px) scale(${1 + 0.06 * Math.sin(prog(lt, 4.55, 4.9) * Math.PI)})`;
+    const az = prog(lt, 4.5, 4.8);
+    pill.style.color = `rgb(${lerp(255, 74, az)},${lerp(255, 163, az)},255)`;
+    pill.style.textShadow = `0 0 ${16 * az}px rgba(10,132,255,${az * .8})`;
+    // dissolve em partículas
+    const pd = prog(lt, 4.95, 5.45);
+    [ml, pill, tog].forEach((x) => { x.style.opacity = (x === tog ? 1 : ap) * (1 - pd); x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : (x === tog ? 'none' : x.style.filter); });
+    part3(lt - 4.95);
+  },
+  c04(el, lt, dur) {
+    const camEl = el.querySelector('.camera');
+    cam(camEl, G * (1 + 0.07 * inOut(prog(lt, 0, dur))), 270, 430);
+    // digitando "eu"
+    const txt = lt < 0.6 ? '' : lt < 0.8 ? 'e' : 'eu';
+    $('#dtxt').textContent = txt;
+    const caretOn = lt > 0.3 && (Math.floor(lt * 2.2) % 2 === 0 || (lt > 0.55 && lt < 1.0));
+    const dsai = inOut(prog(lt, 1.95, 2.4));
+    $('#caret').style.opacity = caretOn ? (1 - prog(lt, 1.0, 1.1)) : 0;
+    const dig = $('#digita');
+    dig.style.opacity = clamp((lt - 0.3) / 0.2) * (1 - dsai);
+    dig.style.filter = `blur(${dsai * 10}px)`;
+    dig.style.transform = `translateX(${lerp(0, -40, outCubic(prog(lt, 1.0, 1.4)))}px)`;
+    // pontinhos → botão Seguir → Seguindo
+    const bot = $('#bot');
+    const ap = spring(lt - 1.05, 0.8, 11);
+    const m = inOut(prog(lt, 2.0, 2.55));
+    const W = lerp(70, 190, m), H = lerp(36, 56, m);
+    const cx = lerp(316, 270, m);
+    bot.style.left = `${cx - W / 2}px`; bot.style.top = `${430 - H / 2 + (1 - m) * 2}px`;
+    bot.style.width = `${W}px`; bot.style.height = `${H}px`; bot.style.borderRadius = `${H / 2}px`;
+    const toque = Math.sin(prog(lt, 2.9, 3.25) * Math.PI);
+    const ligado = inOut(prog(lt, 3.0, 3.2));
+    const bg = m < 1 ? [lerp(44, 255, m), lerp(44, 255, m), lerp(48, 255, m)] : [lerp(255, 10, ligado), lerp(255, 132, ligado), 255];
+    bot.style.background = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
+    bot.style.opacity = clamp(ap * 1.5);
+    bot.style.transform = `scale(${lerp(0.4, 1, ap) * (1 - 0.08 * toque)})`;
+    $('#bpontos').style.opacity = 1 - prog(lt, 2.0, 2.2);
+    $('#bpontos').querySelectorAll('i').forEach((p, j) => { p.style.transform = `translateY(${Math.sin(lt * 9 - j * 0.9) * 2}px)`; p.style.background = '#8e8e93'; });
+    $('#bseg').style.opacity = prog(lt, 2.3, 2.55) * (1 - ligado);
+    $('#bsdo').style.opacity = ligado;
+    const mi = outCubic(prog(lt, 3.2, 3.6));
+    $('#mini').style.opacity = mi; $('#mini').style.transform = `translateY(${(1 - mi) * 10}px)`;
+    $('#mini .t i').style.width = `${lerp(0, 3.67, inOut(prog(lt, 3.3, 3.9)))}%`;
+    // frase
+    const tit = $('#descobrir');
+    palavras(tit, lt, 3.4, 0.12);
+    // dissolve em partículas
+    const pd = prog(lt, 5.2, 5.7);
+    [tit, bot, $('#mini')].forEach((x) => { x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : 'none'; });
+    el.querySelector('.camera').style.opacity = 1;
+    tit.style.opacity = 1 - pd; bot.style.opacity = clamp(ap * 1.5) * (1 - pd); $('#mini').style.opacity = mi * (1 - pd);
+    part4(lt - 5.2);
+  },
+  c05(el, lt, dur) {
+    const camEl = el.querySelector('.camera');
+    cam(camEl, G * (1 + 0.06 * inOut(prog(lt, 0, dur))), 270, 430);
+    $('#c05-fundo').style.opacity = inOut(prog(lt, 0, 0.9));
+    const f = spring(lt - 0.25, 0.8, 8);
+    const foto = $('#fim-foto');
+    foto.style.opacity = clamp((lt - 0.25) / 0.3);
+    foto.style.transform = `scale(${lerp(0.6, 1, f)})`;
+    foto.style.filter = `blur(${(1 - clamp(f)) * 12}px)`;
+    fimNome.querySelectorAll('.p').forEach((p, i) => {
+      const x = outExpo(prog(lt, 0.6 + i * 0.07, 0.6 + i * 0.07 + 0.5));
+      p.style.opacity = x; p.style.filter = `blur(${(1 - x) * 8}px)`; p.style.transform = `translateY(${(1 - x) * 16}px)`;
+    });
+    palavras($('#fim-sub'), lt, 1.4, 0.1, 10);
+  },
+};
+
+window.setTime = function (t) {
+  CENAS.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    const vis = t >= s.start && (t < s.end || (i === CENAS.length - 1 && t <= s.end));
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = i + 1;
+    if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
+  });
+};
+window.setTime(0);
+</script>
+</body>
+</html>
