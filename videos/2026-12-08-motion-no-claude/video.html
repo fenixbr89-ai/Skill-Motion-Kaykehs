@@ -1,0 +1,595 @@
+<!doctype html>
+<!--
+  "Motion no Claude em 5 passos" (Kayke.hs). 9:16, 12 cenas, ~37 s.
+  Referências só de ritmo/estilo: tutorial passo a passo (paleta creme + terracota) e vídeo do Muse
+  (cards flutuando, fundo com brilhos desfocados, ícone em squircle acima do título, final escuro com "Seguir").
+  Interface de chat desenhada do zero, sem logo de ninguém.
+  Contrato: window.VIDEO, window.SCENES, window.setTime(t).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --marca:#D9724F;       /* terracota */
+    --marca-esc:#B9553A;
+    --marca-clara:#F3D2C2;
+    --creme:#F5F2EC;
+    --escuro:#141110;
+    --tinta:#1C1917;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--creme)}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0;overflow:hidden}
+  .fundo.claro{background:var(--creme)}
+  .fundo.marca{background:radial-gradient(80% 55% at 50% 42%, #E48A68, var(--marca) 60%, var(--marca-esc))}
+  .fundo.escuro{background:radial-gradient(70% 45% at 50% 44%, rgba(217,114,79,.22), transparent 70%), var(--escuro)}
+  .blob{position:absolute;border-radius:50%;filter:blur(38px);will-change:transform}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
+  .camera{position:absolute;inset:0;transform-origin:50% 50%}
+
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:50px;line-height:1.06;letter-spacing:-.04em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .fino{font-family:Inter;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#8A817A;margin-bottom:6px}
+  .escuro-t .fino{color:rgba(255,255,255,.6)}
+  .chave{color:var(--marca)}
+
+  .icone{position:absolute;left:241px;width:58px;height:58px;border-radius:18px;
+    background:linear-gradient(160deg,#EE9A78 0%,var(--marca) 45%,var(--marca-esc) 100%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.45), inset 0 -3px 6px rgba(120,40,20,.25), 0 14px 26px rgba(217,114,79,.38), 0 3px 6px rgba(120,50,30,.2);
+    display:flex;align-items:center;justify-content:center}
+  .icone::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:22px;border-radius:14px 14px 30px 30px;
+    background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0))}
+  .icone svg{width:28px;height:28px;position:relative;z-index:1}
+
+  .card{position:absolute;background:#fff;border-radius:24px;font-family:Inter,system-ui,sans-serif;color:var(--tinta);
+    box-shadow:0 30px 60px rgba(70,40,25,.13),0 6px 16px rgba(70,40,25,.07)}
+  .rot{font:600 13px Inter;color:#9A918A;letter-spacing:.01em}
+  .bolha{background:#EFEAE2;border-radius:18px;padding:12px 15px;font:500 15.5px/1.35 Inter;color:#2A2522}
+  .chip{position:absolute;padding:11px 18px;border-radius:30px;background:#fff;font:700 17px Inter;letter-spacing:-.01em;
+    box-shadow:0 16px 34px rgba(70,40,25,.12)}
+  .barra{height:8px;border-radius:8px;background:#EFE9E1;overflow:hidden}
+  .barra i{display:block;height:100%;width:100%;border-radius:8px;background:var(--marca);transform-origin:0 50%}
+  .mini{position:absolute;border-radius:12px;overflow:hidden;background:var(--creme);box-shadow:0 8px 18px rgba(70,40,25,.12)}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script src="assets/camera.js"></script>
+<script>
+// =================================================================== utilidades
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const inOutSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inCubic = (x) => x * x * x;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+
+// =================================================================== ícones (brancos)
+const IC = {
+  chat: '<svg viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.2 1.1 4.2 3 5.6L5.2 20.5l4.4-2.2c.8.2 1.6.3 2.4.3 5 0 9-3.3 9-7.5S17 3.5 12 3.5z" fill="#fff"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8c.6-.4.6-1.2 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z" fill="#fff"/></svg>',
+  paleta: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.9c2.6 0 4.7-2.1 4.7-4.7C21 6.5 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.5" fill="#D9724F"/><circle cx="10.5" cy="7.5" r="1.5" fill="#D9724F"/><circle cx="15.5" cy="8" r="1.5" fill="#D9724F"/></svg>',
+  telas: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  onda: '<svg viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></g></svg>',
+  render: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#fff"/><path d="M10 9.2v5.6l4.6-2.8z" fill="#D9724F"/></svg>',
+};
+const check = (s = 22, c = '#fff', bg = 'var(--marca)') => `<span style="display:inline-flex;width:${s}px;height:${s}px;border-radius:50%;background:${bg};align-items:center;justify-content:center"><svg width="${s * .6}" height="${s * .6}" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+
+// =================================================================== construção das cenas
+const palco = $('#palco');
+function cena(id, fundo, inner) {
+  const s = document.createElement('section');
+  s.className = 'cena'; s.id = id;
+  s.innerHTML = `<div class="fundo ${fundo}"></div><div class="safe"><div class="camera">${inner}</div></div>`;
+  palco.appendChild(s);
+  if (fundo === 'claro') blobs($('.fundo', s), ['rgba(236,156,120,.42)', 'rgba(246,206,180,.55)', 'rgba(226,128,96,.22)']);
+  if (fundo === 'escuro') blobs($('.fundo', s), ['rgba(217,114,79,.20)', 'rgba(217,114,79,.10)', 'rgba(255,255,255,.04)']);
+  return s;
+}
+// brilhos desfocados (como o fundo do Muse), posição em função do tempo global: iguais em todas as cenas claras
+function blobs(f, cores) {
+  [[-60, -40, 300], [330, -90, 320], [300, 700, 360]].forEach(([x, y, d], i) => {
+    const b = document.createElement('div');
+    b.className = 'blob';
+    b.style.cssText = `left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:radial-gradient(circle,${cores[i]},transparent 68%)`;
+    b.dataset.i = i;
+    f.appendChild(b);
+  });
+}
+function moverBlobs(el, t) {
+  $$('.blob', el).forEach((b) => {
+    const i = +b.dataset.i;
+    b.style.transform = `translate(${Math.sin(t * .35 + i * 2) * 26}px,${Math.cos(t * .28 + i) * 22}px) scale(${1 + .06 * Math.sin(t * .4 + i)})`;
+  });
+}
+const titulo = (top, fino, l1, l2, extra = '') =>
+  `<div class="titulo" style="top:${top}px;${extra}">${fino ? `<div class="fino" data-palavras>${fino}</div>` : ''}<div data-palavras>${l1}</div>${l2 ? `<div data-palavras>${l2}</div>` : ''}</div>`;
+const icone = (top, svg) => `<div class="icone" style="top:${top}px">${svg}</div>`;
+
+// ---------- c01: gancho. Chat flutuando, prévia do motion nasce dentro dele
+cena('c01', 'claro', `
+  ${titulo(140, '', 'Esse motion foi feito', 'só <span class="chave">conversando</span>')}
+  <div class="card" id="c01-chat" style="left:58px;top:330px;width:424px;height:450px;padding:20px 20px">
+    <div class="rot" style="display:flex;justify-content:space-between"><span>Novo chat</span><span>motion 9:16</span></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:18px"><div class="bolha" id="c01-msg" style="max-width:290px">faz um motion explicando o meu processo, ritmo calmo</div></div>
+    <div id="c01-resp" style="display:flex;gap:10px;margin-top:18px;align-items:flex-start">
+      <span style="flex:none;width:22px;height:22px;border-radius:7px;background:var(--marca);margin-top:2px"></span>
+      <div style="font:500 15.5px/1.4 Inter;color:#2A2522">Fechado. Montei 12 cenas,<br>olha a prévia:</div>
+    </div>
+    <div id="c01-previa" class="mini" style="left:52px;top:220px;width:104px;height:170px;background:linear-gradient(170deg,#F7EDE5,#F1D9CB)">
+      <div style="position:absolute;left:14px;right:14px;top:34px;height:9px;border-radius:5px;background:#2A2522"></div>
+      <div style="position:absolute;left:24px;right:24px;top:49px;height:9px;border-radius:5px;background:var(--marca)"></div>
+      <div style="position:absolute;left:18px;right:18px;top:76px;height:60px;border-radius:9px;background:#fff;box-shadow:0 6px 12px rgba(70,40,25,.1)"></div>
+      <div style="position:absolute;left:36px;top:94px;width:30px;height:24px;border-radius:7px;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#fff"/></svg></div>
+    </div>
+    <div id="c01-arq" style="position:absolute;left:172px;top:300px;font:600 14px Inter;color:#2A2522">motion.mp4<div class="rot" style="margin-top:4px">1080×1920 · 37 s</div></div>
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;height:48px;border-radius:16px;border:1.5px solid #ECE6DD;display:flex;align-items:center;padding:0 8px 0 16px;font:500 15px Inter;color:#AEA59D">
+      Responder…<span style="margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+  </div>`);
+
+// ---------- c02: sem programa de edição, sem código
+cena('c02', 'claro', `
+  <div class="titulo" style="top:300px"><div data-palavras>Sem After Effects.</div><div><span data-palavras>Sem <span class="chave">programar</span></span><span id="c02-bola" style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--marca);margin-left:3px"></span></div></div>
+  <div class="chip" id="c02-k1" style="left:58px;top:170px">timeline</div>
+  <div class="chip" id="c02-k2" style="left:318px;top:150px">keyframes</div>
+  <div class="chip" id="c02-k3" style="left:84px;top:520px">&lt;código&gt;</div>
+  <div class="chip" id="c02-k4" style="left:300px;top:548px">plugins</div>`);
+
+// ---------- c03: cor da marca, "são só 5 passos"
+cena('c03', 'marca', `
+  <div class="titulo" style="top:250px;color:#fff">
+    <div class="fino" style="color:rgba(255,255,255,.75)" data-palavras>são só</div>
+    <div id="c03-num" style="font-size:250px;line-height:.92;letter-spacing:-.06em">5</div>
+    <div data-palavras>passos</div>
+  </div>`);
+
+// ---------- passos (mesmo palco: ícone + linha fina + título + card)
+const passo = (id, svg, fino, l1, l2, card) => cena(id, 'claro', `${icone(128, svg)}${titulo(204, fino, l1, l2)}${card}`);
+
+passo('c04', IC.play, 'passo 1', 'mande uma', '<span class="chave">referência</span>', `
+  <div class="card" id="c04-card" style="left:70px;top:405px;width:400px;height:330px;padding:20px">
+    <div class="rot">Anexos</div>
+    <div style="display:flex;gap:14px;margin-top:14px">
+      <div id="c04-vid" style="position:relative;width:92px;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#3A2C25,#1B1512)">
+        <div style="position:absolute;left:12px;right:30px;top:26px;height:7px;border-radius:4px;background:#fff;opacity:.85"></div>
+        <div style="position:absolute;left:12px;right:44px;top:38px;height:7px;border-radius:4px;background:var(--marca)"></div>
+        <div style="position:absolute;left:16px;right:16px;top:62px;height:56px;border-radius:9px;background:rgba(255,255,255,.12)"></div>
+        <div style="position:absolute;left:30px;top:74px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#1B1512"/></svg></div>
+      </div>
+      <div style="flex:1;padding-top:6px">
+        <div style="font:700 17px Inter;letter-spacing:-.01em">referencia.mp4</div>
+        <div class="rot" style="margin-top:4px">vídeo · 0:41</div>
+        <div class="barra" style="margin-top:16px"><i id="c04-bar"></i></div>
+        <div class="rot" id="c04-pct" style="margin-top:7px">enviando</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px"><div class="bolha" id="c04-msg">quero nesse ritmo e nessa vibe</div></div>
+  </div>`);
+
+passo('c05', IC.paleta, 'passo 2', 'diga cores, fonte', 'e <span class="chave">ritmo</span>', `
+  <div class="card" id="c05-card" style="left:70px;top:405px;width:400px;height:330px;padding:22px">
+    <div class="rot">Cores</div>
+    <div style="display:flex;gap:12px;margin-top:10px">
+      ${['#F5F2EC', '#D9724F', '#F3D2C2', '#1C1917', '#8A817A'].map((c, i) => `<span class="c05-cor" style="width:48px;height:48px;border-radius:15px;background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)"></span>`).join('')}
+    </div>
+    <div class="rot" style="margin-top:20px">Fonte</div>
+    <div id="c05-fonte" style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span style="font:800 40px 'Inter Display';letter-spacing:-.04em">Aa</span><span style="font:600 16px Inter;color:#5E5650">Inter Display · ExtraBold</span></div>
+    <div class="rot" style="margin-top:18px;display:flex;justify-content:space-between"><span>Ritmo</span><span id="c05-ritmo" style="color:var(--marca)">calmo</span></div>
+    <div style="position:relative;margin-top:12px;height:8px;border-radius:8px;background:#EFE9E1">
+      <div id="c05-fill" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:8px;background:var(--marca-clara);transform-origin:0 50%"></div>
+      <div id="c05-knob" style="position:absolute;top:-9px;left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(70,40,25,.25),inset 0 0 0 6px var(--marca)"></div>
+    </div>
+  </div>`);
+
+passo('c06', IC.telas, 'passo 3', 'aprove as telas', '<span class="chave">antes</span> do vídeo', `
+  <div id="c06-grade" style="position:absolute;left:66px;top:390px;width:408px;height:380px">
+    ${Array.from({ length: 6 }, (_, i) => {
+      const x = (i % 3) * 140, y = Math.floor(i / 3) * 196;
+      const escuro = i === 2 || i === 4;
+      return `<div class="mini c06-m" style="left:${x}px;top:${y}px;width:128px;height:184px;background:${escuro ? 'linear-gradient(170deg,#2A211D,#151110)' : i === 1 ? 'linear-gradient(170deg,#E48A68,#C9603F)' : 'linear-gradient(170deg,#FBF8F3,#F1E6DC)'}">
+        <div style="position:absolute;left:8px;top:7px;font:700 11px Inter;color:${escuro || i === 1 ? 'rgba(255,255,255,.7)' : '#A59C94'}">${String(i + 1).padStart(2, '0')}</div>
+        <div style="position:absolute;left:20px;right:20px;top:46px;height:8px;border-radius:4px;background:${escuro || i === 1 ? '#fff' : '#2A2522'}"></div>
+        <div style="position:absolute;left:32px;right:32px;top:60px;height:8px;border-radius:4px;background:${i === 1 ? '#fff' : 'var(--marca)'};opacity:${i === 1 ? .6 : 1}"></div>
+        <div style="position:absolute;left:22px;right:22px;top:${88 + (i % 2) * 6}px;height:${58 - (i % 3) * 8}px;border-radius:10px;background:${escuro ? 'rgba(255,255,255,.1)' : '#fff'};box-shadow:0 6px 12px rgba(70,40,25,.08)"></div>
+      </div>`;
+    }).join('')}
+    <div id="c06-ok" class="chip" style="left:206px;top:150px;display:flex;align-items:center;gap:8px;font-size:15px;padding:9px 14px 9px 9px">${check(24)}aprovado</div>
+  </div>`);
+
+passo('c07', IC.mic, 'passo 4', 'grave a sua', '<span class="chave">voz</span>', `
+  <div class="card" id="c07-card" style="left:70px;top:405px;width:400px;height:330px;padding:22px">
+    <div class="rot" style="display:flex;justify-content:space-between"><span>Narração</span><span id="c07-tempo" style="color:var(--tinta)">0:00</span></div>
+    <div id="c07-onda" style="position:absolute;left:24px;right:24px;top:70px;height:110px;display:flex;align-items:center;gap:3.6px"></div>
+    <div id="c07-btn" style="position:absolute;left:162px;top:206px;width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,#EE9A78,var(--marca) 50%,var(--marca-esc));box-shadow:0 14px 28px rgba(217,114,79,.4);display:flex;align-items:center;justify-content:center">
+      <svg width="34" height="34" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+  </div>`);
+
+passo('c08', IC.onda, 'aí ele', 'encaixa cada cena', 'na sua <span class="chave">fala</span>', `
+  <div class="card" id="c08-card" style="left:52px;top:415px;width:436px;height:300px;padding:20px">
+    <div class="rot">Linha do tempo</div>
+    <div id="c08-onda" style="position:absolute;left:20px;right:20px;top:56px;height:70px;display:flex;align-items:center;gap:3px"></div>
+    <div id="c08-clipes" style="position:absolute;left:20px;right:20px;top:150px;height:56px"></div>
+    <div id="c08-frases" style="position:absolute;left:20px;right:20px;top:220px;height:50px"></div>
+    <div id="c08-cab" style="position:absolute;left:20px;top:46px;width:2.5px;height:236px;border-radius:2px;background:var(--tinta)"></div>
+  </div>`);
+
+passo('c09', IC.render, 'passo 5', 'ele renderiza', '<span class="chave">quadro a quadro</span>', `
+  <div class="card" id="c09-card" style="left:70px;top:405px;width:400px;height:330px;padding:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 17px Inter">motion.mp4</span><span class="rot">1080×1920 · 30 fps</span></div>
+    <div id="c09-tiras" style="position:absolute;left:22px;right:22px;top:66px;height:150px;overflow:hidden;border-radius:14px"></div>
+    <div style="position:absolute;left:22px;right:22px;top:238px;display:flex;justify-content:space-between;font:700 15px Inter"><span>Renderizando</span><span id="c09-pct" style="color:var(--marca)">0%</span></div>
+    <div class="barra" style="position:absolute;left:22px;right:22px;top:266px;height:10px"><i id="c09-bar"></i></div>
+    <div class="rot" id="c09-quadro" style="position:absolute;left:22px;top:288px">quadro 0 de 1110</div>
+  </div>`);
+
+// ---------- c10: Pronto (cor da marca, vinda da barra de progresso)
+cena('c10', 'marca', `
+  <div id="c10-card" class="mini" style="left:186px;top:150px;width:168px;height:290px;border-radius:22px;background:linear-gradient(170deg,#FBF8F3,#F1E0D4);box-shadow:0 30px 60px rgba(90,30,10,.3)">
+    <div style="position:absolute;left:22px;right:22px;top:58px;height:13px;border-radius:7px;background:#2A2522"></div>
+    <div style="position:absolute;left:40px;right:40px;top:80px;height:13px;border-radius:7px;background:var(--marca)"></div>
+    <div style="position:absolute;left:24px;right:24px;top:118px;height:110px;border-radius:14px;background:#fff;box-shadow:0 8px 16px rgba(70,40,25,.1)"></div>
+    <div style="position:absolute;left:62px;top:150px;width:44px;height:44px;border-radius:50%;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#fff"/></svg></div>
+  </div>
+  <div id="c10-ok" style="position:absolute;left:326px;top:126px">${check(54, 'var(--marca)', '#fff')}</div>
+  <div class="titulo" style="top:500px;color:#fff;font-size:92px;letter-spacing:-.05em"><div data-palavras>Pronto.</div></div>
+  <div class="titulo" style="top:612px;color:rgba(255,255,255,.82);font:600 22px Inter;letter-spacing:-.01em"><div data-palavras>da referência ao vídeo final</div></div>`);
+
+// ---------- c11: frase de efeito (escuro)
+cena('c11', 'escuro', `
+  <div class="titulo escuro-t" style="top:350px;color:#fff;font-size:58px">
+    <div data-palavras>Você dirige.</div>
+    <div data-palavras>O Claude <span class="chave">executa</span>.</div>
+  </div>`);
+
+// ---------- c12: CTA (escuro, botão Seguir)
+cena('c12', 'escuro', `
+  <div class="titulo escuro-t" style="top:250px;color:#fff;font-size:46px">
+    <div class="fino" data-palavras>quer ver cada passo de perto?</div>
+    <div data-palavras>Me segue que</div>
+    <div data-palavras>eu te <span class="chave">ensino</span>.</div>
+  </div>
+  <div id="c12-perfil" style="position:absolute;left:100px;top:470px;width:340px;height:76px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 14px;gap:12px;font-family:Inter;color:#fff">
+    <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#EE9A78,var(--marca-esc));display:flex;align-items:center;justify-content:center;font:800 20px 'Inter Display'">K</div>
+    <div><div style="font:700 17px Inter">@kayke.hs</div><div style="font:500 13px Inter;opacity:.55">motion com IA</div></div>
+    <div id="c12-btn" style="margin-left:auto;position:relative;width:104px;height:40px;border-radius:12px;background:var(--marca);font:700 15px Inter;overflow:hidden">
+      <span id="c12-seguir" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Seguir</span>
+      <span id="c12-seguindo" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px">Seguindo</span>
+    </div>
+  </div>`);
+
+// ---------- texto palavra por palavra (mantém spans de destaque)
+$$('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    const cls = n.nodeType === 3 ? '' : n.className;
+    n.textContent.split(/\s+/).filter(Boolean).forEach((w) => {
+      if (/^[.,!?:]+$/.test(w) && partes.length) partes[partes.length - 1] = partes[partes.length - 1].replace(/<\/span>$/, `<span class="${cls}">${w}</span></span>`);
+      else partes.push(`<span class="p ${cls}">${w}</span>`);
+    });
+  });
+  el.innerHTML = partes.join(' ');
+});
+// entrada: opacidade + desfoque + subida. modo 'blur' = só desfoque
+function palavras(scope, lt, t0, passo = 0.06, modo = 'sobe') {
+  $$('.p', scope).forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.6));
+    p.style.opacity = x;
+    p.style.filter = x < 1 ? `blur(${(1 - x) * (modo === 'blur' ? 7 : 9)}px)` : 'none';
+    p.style.transform = modo === 'sobe' ? `translateY(${(1 - x) * 24}px)` : 'none';
+  });
+}
+function sair(el, x, { dx = 0, dy = 0, s = 1, blur = 10 } = {}) {   // saída genérica (x: 0 → 1)
+  el.style.opacity = 1 - x;
+  el.style.filter = x > 0 ? `blur(${x * blur}px)` : 'none';
+  el.style.transform = `translate(${dx * x}px,${dy * x}px) scale(${lerp(1, s, x)})`;
+}
+
+// ---------- conteúdo gerado
+const rnd = mulberry32(7);
+const ondaC07 = $('#c07-onda');
+for (let i = 0; i < 48; i++) { const b = document.createElement('i'); b.style.cssText = 'flex:1;border-radius:3px;background:var(--marca);height:100%;transform-origin:50% 50%'; b.dataset.a = .18 + rnd() * .82; ondaC07.appendChild(b); }
+const ondaC08 = $('#c08-onda');
+const pausas = [10, 21, 33, 44];   // colunas onde a fala pausa
+for (let i = 0; i < 56; i++) {
+  const b = document.createElement('i');
+  const pausa = pausas.some((p) => Math.abs(i - p) <= 1);
+  b.style.cssText = `flex:1;border-radius:3px;background:${pausa ? '#E7DFD6' : 'var(--marca)'};height:${pausa ? 8 : Math.round(14 + rnd() * 56)}px`;
+  ondaC08.appendChild(b);
+}
+// clipes (cenas) com os limites nas pausas
+const larg08 = 396;
+const lims = [0, ...pausas.map((p) => (p + .5) / 56 * larg08), larg08];
+const coresClip = ['#2A2522', 'var(--marca)', '#E9B49C', '#2A2522', 'var(--marca)'];
+const clipes = $('#c08-clipes');
+for (let i = 0; i < 5; i++) {
+  const c = document.createElement('div');
+  c.className = 'c08-clip';
+  c.style.cssText = `position:absolute;top:0;height:56px;left:${lims[i] + 2}px;width:${lims[i + 1] - lims[i] - 4}px;border-radius:12px;background:${coresClip[i]};color:${i === 2 ? '#5A2B1C' : '#fff'};font:700 13px Inter;padding:9px 10px`;
+  c.textContent = `cena ${i + 1}`;
+  clipes.appendChild(c);
+}
+const tiras = $('#c09-tiras');
+for (let i = 0; i < 9; i++) {
+  const m = document.createElement('div');
+  m.className = 'c09-m';
+  const fundo = ['linear-gradient(170deg,#FBF8F3,#F1E6DC)', 'linear-gradient(170deg,#E48A68,#C9603F)', 'linear-gradient(170deg,#2A211D,#151110)'][i % 3];
+  m.style.cssText = `position:absolute;top:0;left:${i * 98}px;width:88px;height:150px;border-radius:12px;background:${fundo}`;
+  m.innerHTML = `<div style="position:absolute;left:14px;right:14px;top:38px;height:7px;border-radius:4px;background:${i % 3 === 0 ? '#2A2522' : '#fff'}"></div><div style="position:absolute;left:16px;right:16px;top:64px;height:52px;border-radius:9px;background:${i % 3 === 2 ? 'rgba(255,255,255,.1)' : '#fff'};opacity:${i % 3 === 1 ? .9 : 1}"></div>`;
+  tiras.appendChild(m);
+}
+
+// =================================================================== linha do tempo
+const T = 0.6;
+const DUR = [3.4, 3.0, 2.5, 3.3, 3.3, 3.6, 3.1, 3.4, 3.4, 2.6, 2.6, 4.2];
+const IDS = ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12'];
+window.SCENES = [];
+let acc = 0;
+IDS.forEach((id, i) => { const start = i ? acc - T : 0; acc = start + DUR[i]; SCENES.push({ id, start, end: acc }); });
+// keyframes: momento de pose completa de cada cena
+const KEY = { c01: .82, c02: .72, c03: .7, c06: .78, c07: .7, c08: .72, c09: .74, c10: .72, c12: .82 };
+SCENES.forEach((s) => (s.key = s.start + (s.end - s.start) * (KEY[s.id] ?? .7)));
+window.VIDEO = { duration: +acc.toFixed(2), width: 540, height: 960 };
+let T_GLOBAL = 0;
+
+// câmera calma contínua: zoom lento em volta de py
+function cameraCalma(el, lt, dur, py = 420, k = 1) {
+  const x = lt / dur;
+  const s = 1 + .07 * k * inOutSine(clamp(x));
+  const dy = py - 480;
+  $('.camera', el).style.transform = `translate(0,${dy}px) scale(${s}) translate(0,${-dy}px)`;
+}
+// câmera dos passos: mesma para todos (função do tempo global), não salta na troca
+function cameraPassos(el) {
+  const t = T_GLOBAL;
+  const s = 1.015 + .02 * Math.sin(t * .55);
+  $('.camera', el).style.transform = `translateY(${3 * Math.sin(t * .42)}px) scale(${s})`;
+}
+
+// entrada/saída "mesmo palco" dos passos: fundo igual, ícone troca, título troca com desfoque, card em carrossel lateral
+function passoComum(el, lt, dur, card) {
+  cameraPassos(el);
+  const ent = lt < T;                         // a cena anterior continua visível por baixo
+  $('.fundo', el).style.opacity = ent ? 0 : 1;
+  const sai = inOut(prog(lt, dur - T, dur));
+  const ic = $('.icone', el);
+  const si = spring(lt - .05, .78, 10);
+  ic.style.opacity = clamp(si * 1.6) * (1 - sai);
+  ic.style.transform = `scale(${lerp(.55, 1, si) * lerp(1, .6, sai)})`;
+  ic.style.filter = sai > 0 ? `blur(${sai * 6}px)` : 'none';
+  const tit = $('.titulo', el);
+  palavras(tit, lt, .12, .07, 'blur');
+  tit.style.opacity = 1 - sai;
+  tit.style.filter = sai > 0 ? `blur(${sai * 9}px)` : 'none';
+  if (card) {
+    const c = spring(lt - .05, .86, 7.5);
+    const x = lerp(360, 0, c) - inCubic(prog(lt, dur - T, dur)) * 380;
+    const bl = Math.abs(1 - c) * 10 + inCubic(prog(lt, dur - T, dur)) * 10;
+    card.style.transform = `translateX(${x}px) scale(${lerp(.92, 1, c)})`;
+    card.style.opacity = clamp(c * 1.5) * (1 - inCubic(prog(lt, dur - T * .4, dur)));
+    card.style.filter = bl > .2 ? `blur(${bl}px)` : 'none';
+  }
+}
+
+// =================================================================== render de cada cena
+const RENDER = {
+  c01(el, lt, dur) {
+    cameraCalma(el, lt, dur, 470);
+    palavras($('.titulo', el), lt, .05, .06);
+    const chat = $('#c01-chat');
+    const c = spring(lt - .25, .84, 7.5);
+    chat.style.opacity = clamp(c * 1.6);
+    chat.style.transform = `translateY(${lerp(140, 0, c) + Math.sin(Math.max(0, lt - 1.2) * 1.8) * 3}px) scale(${lerp(.9, 1, c)})`;
+    // mensagem digitada, depois a resposta e a prévia
+    const msg = $('#c01-msg'), txt = 'faz um motion explicando o meu processo, ritmo calmo';
+    const n = Math.round(txt.length * inOutSine(prog(lt, .55, 1.45)));
+    msg.textContent = txt.slice(0, Math.max(1, n));
+    msg.style.opacity = lt > .5 ? 1 : 0;
+    const r = outExpo(prog(lt, 1.55, 2.1));
+    $('#c01-resp').style.opacity = r; $('#c01-resp').style.transform = `translateY(${(1 - r) * 10}px)`;
+    const p = spring(lt - 1.9, .78, 9);
+    const pv = $('#c01-previa');
+    pv.style.opacity = clamp(p * 1.6); pv.style.transform = `translateY(${(1 - p) * 30}px) scale(${lerp(.7, 1, p)})`;
+    const a = outExpo(prog(lt, 2.15, 2.7));
+    $('#c01-arq').style.opacity = a; $('#c01-arq').style.filter = `blur(${(1 - a) * 6}px)`;
+    // saída: chicote lateral para a esquerda
+    const s = inOut(prog(lt, dur - T, dur));
+    el.style.transform = `translateX(${-540 * s}px)`;
+    el.style.filter = s > 0 ? `blur(${Math.sin(s * Math.PI) * 10}px)` : 'none';
+  },
+  c02(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));          // chicote: entra junto da saída de c01
+    el.style.transform = e < 1 ? `translateX(${540 * (1 - e)}px)` : 'none';
+    el.style.filter = e < 1 ? `blur(${Math.sin(e * Math.PI) * 10}px)` : 'none';
+    cameraCalma(el, lt, dur, 380);
+    palavras($('.titulo', el), lt, .35, .08);
+    // chips entram e ficam apagados (riscados pela opacidade)
+    ['#c02-k1', '#c02-k2', '#c02-k3', '#c02-k4'].forEach((id, i) => {
+      const k = $(id);
+      const c = spring(lt - .25 - i * .12, .8, 9);
+      const apaga = inOut(prog(lt, 1.35 + i * .1, 1.85 + i * .1));
+      k.style.opacity = clamp(c * 1.5) * lerp(1, .7, apaga);
+      k.style.color = apaga > .5 ? '#B5ACA4' : '#2A2522';
+      k.style.textDecoration = apaga > .5 ? 'line-through' : 'none';
+      k.style.filter = `blur(${apaga * 1.2}px)`;
+      k.style.transform = `translateY(${(1 - c) * 40 + Math.sin(lt * 1.6 + i) * 4}px) scale(${lerp(.8, 1, c) * lerp(1, .94, apaga)})`;
+    });
+    // bolinha (ponto final de "programar") aparece e, na saída, cresce e vira o fundo de c03
+    const b = spring(lt - 1.5, .7, 11);
+    $('#c02-bola').style.transform = `scale(${b})`;
+  },
+  c03(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));
+    if (e < 1) {
+      const r = $('#c02-bola').getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      el.style.clipPath = `circle(${lerp(r.width / 2, 1150, e)}px at ${cx}px ${cy}px)`;
+    } else el.style.clipPath = 'none';
+    cameraCalma(el, lt, dur, 430, 1.2);
+    palavras($('.titulo', el), lt, .25, .12);
+    const n = $('#c03-num');
+    const s = spring(lt - .35, .72, 8);
+    n.style.opacity = clamp(s * 1.8);
+    n.style.transform = `scale(${lerp(.6, 1, s)})`;
+    n.style.filter = s < 1 ? `blur(${Math.max(0, 1 - s) * 12}px)` : 'none';
+    // saída: chicote lateral
+    const sai = inOut(prog(lt, dur - T, dur));
+    el.style.transform = `translateX(${-540 * sai}px)`;
+    el.style.filter = sai > 0 ? `blur(${Math.sin(sai * Math.PI) * 10}px)` : 'none';
+  },
+  c04(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));          // entra com o chicote de c03 (fundo próprio, não "mesmo palco")
+    el.style.transform = e < 1 ? `translateX(${540 * (1 - e)}px)` : 'none';
+    el.style.filter = e < 1 ? `blur(${Math.sin(e * Math.PI) * 10}px)` : 'none';
+    passoComum(el, lt + T, dur + T, $('#c04-card'));   // atrasa os elementos para depois do chicote
+    $('.fundo', el).style.opacity = 1;
+    const u = inOutSine(prog(lt, 1.0, 2.1));
+    $('#c04-bar').style.transform = `scaleX(${u})`;
+    $('#c04-pct').textContent = u < 1 ? `enviando · ${Math.round(u * 100)}%` : 'enviado';
+    $('#c04-pct').style.color = u < 1 ? '#9A918A' : 'var(--marca)';
+    const m = spring(lt - 2.0, .8, 9);
+    $('#c04-msg').style.opacity = clamp(m * 1.6);
+    $('#c04-msg').style.transform = `translateY(${(1 - m) * 16}px) scale(${lerp(.9, 1, m)})`;
+    $('#c04-vid').style.transform = `scale(${1 + .03 * Math.sin(lt * 1.3)})`;
+  },
+  c05(el, lt, dur) {
+    passoComum(el, lt, dur, $('#c05-card'));
+    $$('.c05-cor', el).forEach((c, i) => {
+      const s = spring(lt - .55 - i * .09, .75, 10);
+      c.style.transform = `scale(${s}) translateY(${Math.sin(lt * 2 + i) * 1.5}px)`;
+    });
+    const f = outExpo(prog(lt, 1.15, 1.7));
+    $('#c05-fonte').style.opacity = f; $('#c05-fonte').style.filter = `blur(${(1 - f) * 6}px)`;
+    const k = inOut(prog(lt, 1.6, 2.6));
+    const pos = lerp(.88, .28, k);
+    $('#c05-knob').style.transform = `translateX(${pos * 356}px)`;
+    $('#c05-fill').style.transform = `scaleX(${pos})`;
+    $('#c05-ritmo').textContent = pos > .66 ? 'acelerado' : pos > .45 ? 'médio' : 'calmo';
+  },
+  c06(el, lt, dur) {
+    passoComum(el, lt, dur, $('#c06-grade'));
+    $$('.c06-m', el).forEach((m, i) => {
+      const s = spring(lt - .45 - i * .1, .8, 9);
+      const destaque = i === 4 ? inOut(prog(lt, 1.7, 2.2)) : 0;
+      const apaga = i !== 4 ? inOut(prog(lt, 1.7, 2.2)) * .45 : 0;
+      m.style.opacity = clamp(s * 1.6) * (1 - apaga);
+      m.style.transform = `translateY(${(1 - s) * 50 + Math.sin(lt * 1.5 + i) * 2.5}px) scale(${lerp(.85, 1, s) * (1 + destaque * .1)})`;
+      m.style.zIndex = i === 4 ? 2 : 1;
+    });
+    const ok = spring(lt - 2.0, .75, 10);
+    const okEl = $('#c06-ok');
+    okEl.style.opacity = clamp(ok * 1.8); okEl.style.transform = `translate(-20px,${(1 - ok) * 24 + 228}px) scale(${lerp(.7, 1, ok)})`;
+    okEl.style.zIndex = 3;
+  },
+  c07(el, lt, dur) {
+    passoComum(el, lt, dur, $('#c07-card'));
+    const gr = prog(lt, .7, dur);
+    $$('#c07-onda i').forEach((b, i, arr) => {
+      const vivo = i / arr.length < gr * 1.25;
+      const a = +b.dataset.a;
+      const h = vivo ? a * (.55 + .45 * Math.abs(Math.sin(lt * 7 + i * .9))) : .06;
+      b.style.transform = `scaleY(${h})`;
+      b.style.opacity = vivo ? 1 : .35;
+    });
+    const sec = Math.floor(Math.max(0, lt - .7) * 4.2);
+    $('#c07-tempo').textContent = `0:${String(sec).padStart(2, '0')}`;
+    $('#c07-btn').style.transform = `scale(${1 + .045 * Math.sin(lt * 5.5) * prog(lt, .6, 1)})`;
+  },
+  c08(el, lt, dur) {
+    passoComum(el, lt, dur, $('#c08-card'));
+    $$('.c08-clip', el).forEach((c, i) => {
+      const s = spring(lt - .7 - i * .16, .82, 9);
+      c.style.opacity = clamp(s * 1.6);
+      c.style.transform = `translateX(${(1 - s) * 120}px)`;
+    });
+    const play = inOutSine(prog(lt, .6, dur - .2));
+    $('#c08-cab').style.transform = `translateX(${play * 396}px)`;
+    $('#c08-cab').style.opacity = clamp(lt / .5);
+  },
+  c09(el, lt, dur) {
+    passoComum(el, lt, dur, null);
+    const card = $('#c09-card');
+    const c = spring(lt - .05, .86, 7.5);
+    card.style.transform = `translateX(${lerp(360, 0, c)}px) scale(${lerp(.92, 1, c)})`;
+    card.style.opacity = clamp(c * 1.5);
+    card.style.filter = Math.abs(1 - c) * 10 > .2 ? `blur(${Math.abs(1 - c) * 10}px)` : 'none';
+    const u = inOutSine(prog(lt, .5, dur - .75));
+    $('#c09-bar').style.transform = `scaleX(${u})`;
+    $('#c09-pct').textContent = `${Math.round(u * 100)}%`;
+    $('#c09-quadro').textContent = `quadro ${Math.round(u * 1110)} de 1110`;
+    $$('.c09-m', el).forEach((m) => { m.style.transform = `translateX(${-u * 490}px)`; });
+  },
+  c10(el, lt, dur) {
+    // entrada: a barra de progresso cresce e vira o fundo terracota
+    const e = inOut(prog(lt, 0, T));
+    if (e < 1) {
+      const r = $('#c09-bar').getBoundingClientRect();
+      el.style.clipPath = `inset(${lerp(r.top, 0, e)}px ${lerp(540 - r.right, 0, e)}px ${lerp(960 - r.bottom, 0, e)}px ${lerp(r.left, 0, e)}px round ${lerp(5, 0, e)}px)`;
+    } else el.style.clipPath = 'none';
+    cameraCalma(el, lt, dur, 420);
+    const c = spring(lt - .35, .8, 8);
+    const card = $('#c10-card');
+    card.style.opacity = clamp(c * 1.6);
+    card.style.transform = `translateY(${(1 - c) * 80 + Math.sin(lt * 1.6) * 3}px) scale(${lerp(.8, 1, c)})`;
+    const ok = spring(lt - .9, .7, 11);
+    $('#c10-ok').style.transform = `scale(${ok})`;
+    palavras($$('.titulo', el)[0], lt, .55, .08, 'blur');
+    palavras($$('.titulo', el)[1], lt, .95, .05);
+    // saída: o escuro invade em círculo a partir do centro (c11 cuida disso)
+  },
+  c11(el, lt, dur) {
+    const e = inOut(prog(lt, 0, T));
+    el.style.clipPath = e < 1 ? `circle(${lerp(0, 1150, e)}px at 270px 470px)` : 'none';
+    cameraCalma(el, lt, dur, 430, 1.1);
+    palavras($('.titulo', el), lt, .35, .09);
+    const sai = inOut(prog(lt, dur - T, dur));
+    $('.titulo', el).style.opacity = 1 - sai;
+    $('.titulo', el).style.filter = sai > 0 ? `blur(${sai * 10}px)` : 'none';
+    $('.titulo', el).style.transform = `scale(${lerp(1, .94, sai)})`;
+  },
+  c12(el, lt, dur) {
+    $('.fundo', el).style.opacity = lt < T ? 0 : 1;   // mesmo fundo escuro de c11: só o texto troca
+    cameraCalma(el, lt, dur, 420, .9);
+    palavras($('.titulo', el), lt, .2, .07);
+    const p = spring(lt - 1.0, .82, 8.5);
+    const perfil = $('#c12-perfil');
+    perfil.style.opacity = clamp(p * 1.6);
+    perfil.style.transform = `translateY(${(1 - p) * 50}px) scale(${lerp(.9, 1, p)})`;
+    const seg = inOut(prog(lt, 2.2, 2.6));
+    $('#c12-btn').style.background = seg > .5 ? 'rgba(255,255,255,.12)' : 'var(--marca)';
+    $('#c12-seguir').style.transform = `translateY(${-seg * 40}px)`;
+    $('#c12-seguindo').style.transform = `translateY(${(1 - seg) * 40}px)`;
+    $('#c12-btn').style.transform = `scale(${1 - .06 * Math.sin(seg * Math.PI)})`;
+  },
+};
+
+window.setTime = function (t) {
+  T_GLOBAL = t;
+  SCENES.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = i + 1;
+    if (vis) { moverBlobs(el, t); RENDER[s.id](el, t - s.start, s.end - s.start); }
+  });
+};
+window.setTime(0);
+</script>
+</body>
+</html>
