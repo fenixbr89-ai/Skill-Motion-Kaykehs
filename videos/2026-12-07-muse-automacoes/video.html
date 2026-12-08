@@ -281,10 +281,12 @@ function spring(t, z = 0.8, w = 9) {
 const $ = (s) => document.querySelector(s);
 
 // ---------- linha do tempo (provisória, ~2,6 palavras/s) ----------
-const PASSOS = [3.0, 5.2, 7.4, 10.0, 12.5, 14.7, 18.4, 21.8, 25.4, 28.0];   // início de cada automação
-const SUP = [null, null, null, null, null, 16.4, 20.3, 23.9, null, null];    // frase de apoio substitui o título (máx. 2 linhas)
-const CTA = 30.8, CTA2 = 33.0, CLIQUE = 33.4;
-const DUR = 35.6;
+// tempos da narração (assets/narracao.wav): o passo entra 0,4 s antes do número falado
+const PASSOS = [4.15, 6.10, 8.00, 10.70, 13.25, 15.30, 19.25, 22.95, 27.05, 29.90];   // início de cada automação
+const FALA = [5.07, 6.98, 8.96, 11.72, 14.27, 16.43, 20.43, 24.03, 28.13, 30.89];      // início da frase de cada item
+const SUP = [null, null, null, null, null, 17.90, 21.95, 25.95, null, null];    // frase de apoio substitui o título (máx. 2 linhas)
+const CTA = 33.0, CTA2 = 34.55, CLIQUE = 34.90;
+const DUR = 36.6;
 const N = PASSOS.length;
 window.VIDEO = { duration: DUR, width: 540, height: 960 };
 const fim = (i) => (i < N - 1 ? PASSOS[i + 1] : CTA);
@@ -358,8 +360,8 @@ window.setTime = function (t) {
     n.style.transform = `translateY(${(1 - ns) * -70 - saiAb * 40}px) scale(${lerp(.92, 1, ns)})`;
     palavras($('#ab-l1'), t, 0.4);
     palavras($('#ab-l2'), t, 0.7);
-    some($('#ab-l2'), inOut(prog(t, 1.75, 2.0)));
-    palavras($('#ab-l3'), t, 2.0);
+    some($('#ab-l2'), inOut(prog(t, 2.55, 2.8)));
+    palavras($('#ab-l3'), t, 2.8);
     const j = $('#ab-j'); const js = spring(t - 0.05, .8, 7);
     jolly(j, 'direct', t + 0.4, 'uma');
     j.style.opacity = clamp(js * 2) * (1 - saiAb);
@@ -398,7 +400,7 @@ window.setTime = function (t) {
     const num = p.querySelector('.num');
     const ns = spring(l, .65, 12); num.style.opacity = clamp(ns * 3); num.style.transform = `scale(${lerp(.4, 1, ns)}) translateY(${Math.sin(t * 2 + i) * 3}px)`;
     const [tit, leve] = p.querySelectorAll('.tit');
-    palavras(tit, l, 0.1);
+    palavras(tit, t, FALA[i] - 0.15);
     if (SUP[i] != null) { some(tit, inOut(prog(t, SUP[i] - 0.3, SUP[i]))); palavras(leve, t, SUP[i]); }
     const card = p.querySelector('.card'); pop(card, l, 0.3, 40);
     card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.65 + ii * 0.25, 1.0 + ii * 0.25)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
