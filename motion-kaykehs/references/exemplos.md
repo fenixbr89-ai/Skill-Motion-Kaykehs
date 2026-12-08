@@ -1,6 +1,6 @@
 # Exemplos aprovados (memória)
 
-Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guarda o ritmo de referência e o que já foi pedido ou rejeitado.
+Vídeos que o Kayke aprovou (Mercado Pago, Meta 10 mil). Antes de um vídeo novo, ler este arquivo: ele guarda o ritmo de referência e o que já foi pedido ou rejeitado.
 
 ## Pedidos fixos do Kayke (valem para todo vídeo)
 
@@ -51,6 +51,32 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Linha clara em só um lado da imagem do cartão: tirar a coluna e usar um contorno igual em volta.
 - Brilho do cartão aparecendo de repente na troca de cena: deixar o brilho fora do cartão na cena seguinte.
 - Tela parada enquanto a voz fala: manter um movimento leve de câmera no tempo real.
+
+## Meta 10 mil (reels pessoal do Kayke, aprovado em 08/12/2026)
+
+- Pasta: `videos/2026-12-08-meta-10mil/`. Arquivo final: `meta-10mil.mp4` (21,8 s, 9:16, narração `narracao-v2.wav` + efeitos sonoros).
+- Página: `video.html`. Áudio: `mixar.py` (narração + efeitos, cada um com segundo, volume e duração). Os efeitos são da pasta de SFX que ele mandou no Drive (Epidemic Sound); ficam em `sfx/`, fora do git.
+- Origem: um vídeo de referência de outro criador ("meta de seguidores"). Ele pediu "um desse em 9:16" e depois pediu para mudar o que estava igual demais (a pasta do início virou uma janela de editor).
+
+**Sequência (uma cena por frase da narração):**
+
+1. "Depois de criar uma skill que faz vídeos em motion": só a barra da janela "SKILL.md" aparece (como notificação do iPhone), depois **abre para baixo** e o texto é digitado; selo "✓ skill criada". Ele pediu esse jeito de abrir.
+2. A janela vira um círculo azul que passa por telas genéricas (play, "14 mil views", cards) e termina na foto dele. **Sem posts de marca** (ele tirou o Nubank do círculo).
+3. "milhares de pessoas vie—": o círculo abre o perfil real dele (foto, 7 posts, 366 seguidores, 50 seguindo, bio) e a câmera chega perto dos seguidores, que sobem até 9.999 em azul.
+4. "ééé… não tanto assim" / "um pouco menos" / "tá, vai": o número cai em etapas (3.000 → 912 → 366). A câmera dá um tranco e **entorta de leve só nas quedas**: ele **gostou** desse efeito.
+5. "Algumas pessoas vieram pedir a skill": o perfil vira card desfocado em fundo claro e chegam DMs pedindo a skill. O painel **centralizado** o tempo todo.
+6. "E eu decidi": o painel encolhe e vira um botão de ligar (morph).
+7. "se a gente bater a meta de dez mil seguidores": o botão vira barra, "meta" vai de 366 a 10.000 com brilho e se desfaz em partículas.
+8. "eu vou liberar a minha skill pra vocês" + "então já me segue aí…": "eu vou liberar" digitado, "a minha skill pra vocês", botão Seguir → **Seguindo ✓** (367 / 10.000). O vídeo **termina aí**, sem cena de assinatura.
+
+**O que ele pediu ou rejeitou (vale para os próximos):**
+
+- **Nada torto.** Câmera reta em todas as cenas (ele rejeitou entrada girando e perfil inclinado). Inclinação só como efeito rápido em um momento de impacto.
+- Elemento que sai do centro sem motivo = erro. Conferir o centro da câmera depois de um zoom (bug: o ponto de foco e o ponto na tela ficavam diferentes quando o zoom zerava, empurrando a cena para o lado).
+- Câmera dinâmica (zoom forte, tranco nas quedas, soco de zoom no 10.000 e no Seguir, desfoque de movimento) + efeitos sonoros: ele achou a versão só calma "pouco dinâmica".
+- Narração com chamada para seguir no final.
+- Final sem foto e nome dele: termina no CTA.
+- O texto da narração ele grava (ou gera) e manda em WAV; os tempos das cenas saem das pausas do áudio.
 
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
