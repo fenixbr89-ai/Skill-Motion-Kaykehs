@@ -115,7 +115,7 @@
       <div class="it row"><i class="av" style="background:#FDE7CF"></i><span class="bal eu">oi! ainda tem horário amanhã?</span></div>
       <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">tem sim! 10h ou 15h? 😊</span></div>
     </div>
-    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
+    <canvas class="jolly" data-clip="whatsapp" width="480" height="480"></canvas>
   </div>
 
   <!-- 02 Direct -->
@@ -128,7 +128,7 @@
       <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">te mandei os valores aqui 👇</span></div>
       <div class="it" style="text-align:right;margin-top:6px"><span class="chipz">link da página</span></div>
     </div>
-    <img class="jolly" src="../2026-12-07-muse/assets/jolly-busto.png" style="-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)">
+    <canvas class="jolly" data-clip="direct" width="480" height="480"></canvas>
   </div>
 
   <!-- 03 voz -->
@@ -168,7 +168,7 @@
         <div class="it" style="margin-top:10px"><span class="chipz cheio" id="p5-pub">✓ publicado</span></div>
       </div>
     </div>
-    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
+    <canvas class="jolly" data-clip="instagram" width="480" height="480"></canvas>
   </div>
 
   <!-- 06 perfil -->
@@ -182,7 +182,7 @@
       <div class="it row" style="justify-content:space-between"><span>retenção nos 3 s</span><b style="color:var(--verm)">32%</b></div>
       <div class="it" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--azulc);font:700 13px Inter;color:var(--azul)">travando: ganchos fracos no começo</div>
     </div>
-    <img class="jolly" src="../2026-12-07-muse/assets/jolly-busto.png" style="-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)">
+    <canvas class="jolly" data-clip="perfil" width="480" height="480"></canvas>
   </div>
 
   <!-- 07 viral -->
@@ -199,7 +199,7 @@
       </div>
       <div class="it" style="margin-top:10px"><span class="chipz cheio">✎ roteiro sugerido pra você</span></div>
     </div>
-    <canvas class="jolly" data-clip="criando" width="480" height="480"></canvas>
+    <canvas class="jolly" data-clip="viral" width="480" height="480"></canvas>
   </div>
 
   <!-- 08 conteúdo pronto -->
@@ -296,11 +296,12 @@ window.SCENES = [{ id: 'abertura', start: 0, end: PASSOS[0], key: 2.6 }]
 // ---------- quadros do Jolly ----------
 const FR = {};
 const pre = $('#preload');
-for (const [n, q] of [['parado', 121], ['criando', 121], ['comemorando', 121], ['virando', 97]]) {
+const NOVOS = ['whatsapp', 'direct', 'instagram', 'perfil', 'viral'];   // clipes gerados para este vídeo (assets/frames)
+for (const [n, q] of [['parado', 121], ['criando', 121], ['comemorando', 121], ['virando', 97], ...NOVOS.map((x) => [x, 120])]) {
   FR[n] = [];
   for (let i = 1; i <= q; i++) {
     const im = new Image();
-    im.src = `../2026-12-07-muse/assets/frames/${n}/${String(i).padStart(3, '0')}.jpg`;
+    im.src = `${NOVOS.includes(n) ? 'assets' : '../2026-12-07-muse/assets'}/frames/${n}/${String(i).padStart(3, '0')}.jpg`;
     pre.appendChild(im); FR[n].push(im);
   }
 }
@@ -399,7 +400,7 @@ window.setTime = function (t) {
     card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.65 + ii * 0.25, 1.0 + ii * 0.25)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
     const jl = p.querySelector('.jolly'); pop(jl, l, 0.45, 50, .75, 9);
     jl.style.transform += ` translateY(${Math.sin(t * 2) * 3}px)`;
-    if (jl.dataset.clip) jolly(jl, jl.dataset.clip, l + 1);
+    if (jl.dataset.clip) { const c = jl.dataset.clip; if (NOVOS.includes(c)) jolly(jl, c, l - 0.3, 'uma'); else jolly(jl, c, l + 1); }
     if (i === 2) onda.querySelectorAll('i').forEach((bar, bi) => {
       const ativo = clamp(prog(l, 0.5, 1.6) * 40 - bi);
       const h = 8 + (Math.abs(Math.sin(bi * 1.7 + t * 7)) * 0.6 + Math.abs(Math.sin(bi * 0.45))) * 26;
