@@ -66,4 +66,4 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Contato da Driver Shopping: **62 99878-7596** (está no fim dos vídeos de referência dele; sem @). CTA no formato da referência: logo, "me chama no WhatsApp e ...", pílula com telefone.
 - Valores do aluguel: **por dia**.
 - **Nada torto:** sem câmera girando (o modo `calma` do camera.js inclina 1,2°), sem cards/ícones em rotateY/rotateX/rotate, nem na entrada. Câmera = só zoom leve, tudo reto.
-- Cena 1: foto da moto de lado **dentro** do quadrado amarelo do ícone. A mão da cena 9 é a arte 3D que o Kayke mandou (`assets/maos-chave.png`, separada em `mao-entrega` e `mao-recebe`, que entram de lados opostos).
+- Cena 1: foto da moto de lado **dentro** do quadrado amarelo do ícone. A mão da cena 9 é a arte 3D que o Kayke mandou (`assets/maos-chave.png`, separada em `mao-entrega` e `mao-recebe`, que entram de lados opostos) **dentro de um quadrado preto arredondado**, como o ícone da moto na cena 1. Ele prefere elementos 3D dentro de quadrados.

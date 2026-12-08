@@ -226,10 +226,10 @@
   <div class="fundo amarelo"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
-    <div id="c09-maos" style="position:absolute;left:40px;width:460px;top:200px;height:319px;filter:drop-shadow(0 24px 30px rgba(120,70,0,.35))">
-      <div style="position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);">
-      <img id="c09-entrega" src="assets/mao-entrega.png" style="position:absolute;inset:0;width:100%">
-      <img id="c09-recebe" src="assets/mao-recebe.png" style="position:absolute;inset:0;width:100%">
+    <div class="ico preto" id="c09-quadro" style="left:110px;top:170px;width:320px;height:320px;border-radius:84px;overflow:hidden">
+      <div id="c09-maos" style="position:absolute;left:-30px;width:380px;top:22px;height:264px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))">
+        <img id="c09-entrega" src="assets/mao-entrega.png" style="position:absolute;inset:0;width:100%">
+        <img id="c09-recebe" src="assets/mao-recebe.png" style="position:absolute;inset:0;width:100%">
       </div>
     </div>
     <div class="titulo escuro-txt" style="top:560px">
@@ -403,11 +403,12 @@ const RENDER = {
     entradaCirculo(el, lt, '30%');
     zoom(el, lt, dur, 380, 0.1);
     // a mão sobe para receber; a chave desce girando e assenta na palma
-    const e = outCubic(prog(lt, 0.05, 1.1)), r = outCubic(prog(lt, 0.2, 1.25));
+    pop(el.querySelector('#c09-quadro'), lt, 0.05);
+    const e = outCubic(prog(lt, 0.2, 1.2)), r = outCubic(prog(lt, 0.35, 1.35));
     const ent = el.querySelector('#c09-entrega'), rec = el.querySelector('#c09-recebe');
-    ent.style.transform = `translateX(${lerp(-200, 0, e) + lt * 3}px)`;
-    rec.style.transform = `translateX(${lerp(200, 0, r) - lt * 3}px)`;
-    ent.style.opacity = clamp(lt / 0.3); rec.style.opacity = clamp((lt - 0.15) / 0.3);
+    ent.style.transform = `translateX(${lerp(-170, 0, e) + lt * 2}px)`;
+    rec.style.transform = `translateX(${lerp(170, 0, r) - lt * 2}px)`;
+    ent.style.opacity = 1; rec.style.opacity = 1;
     palavras(el, lt, 0.4, 0.1);
   },
   c10(el, lt, dur) {
