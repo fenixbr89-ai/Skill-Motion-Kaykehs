@@ -226,22 +226,11 @@
   <div class="fundo amarelo"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
-    <div class="ico preto" id="c09-mao" style="left:140px;top:210px;width:260px;height:260px;border-radius:72px">
+    <div id="c09-maos" style="position:absolute;left:-100px;width:740px;top:120px;height:517px;filter:drop-shadow(0 24px 30px rgba(120,70,0,.35))">
+      <img id="c09-entrega" src="assets/mao-entrega.png" style="position:absolute;inset:0;width:100%">
+      <img id="c09-recebe" src="assets/mao-recebe.png" style="position:absolute;inset:0;width:100%">
     </div>
-    <div id="c09-chave" style="position:absolute;left:232px;top:236px;width:76px;transform-origin:50% 20%">
-      <svg viewBox="0 0 110 300" style="width:76px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">
-        <defs><linearGradient id="c09-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c9c9c"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
-        <linearGradient id="c09-cabeca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#333"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
-        <circle cx="55" cy="22" r="20" fill="none" stroke="url(#c09-metal)" stroke-width="6"/>
-        <rect x="15" y="38" width="80" height="96" rx="30" fill="url(#c09-cabeca)"/>
-        <rect x="15" y="38" width="80" height="96" rx="30" fill="none" stroke="#FFCB05" stroke-width="4"/>
-        <circle cx="55" cy="62" r="9" fill="#FFCB05"/>
-        <path d="M40 132 H70 V250 L62 262 H48 L40 250 Z" fill="url(#c09-metal)"/>
-        <path d="M40 160 h10 v12 h-10 M40 186 h12 v14 h-12 M40 216 h9 v12 h-9" fill="#6d6d6d"/>
-        <path d="M55 140 V244" stroke="#bdbdbd" stroke-width="3"/>
-      </svg>
-    </div>
-    <div class="titulo escuro-txt" style="top:540px">
+    <div class="titulo escuro-txt" style="top:660px">
       <div class="fino" data-palavras>e no fim</div>
       <div class="forte" data-palavras style="font-size:66px">a moto é sua</div>
     </div>
@@ -412,11 +401,11 @@ const RENDER = {
     entradaCirculo(el, lt, '30%');
     zoom(el, lt, dur, 380, 0.1);
     // a mão sobe para receber; a chave desce girando e assenta na palma
-    pop(el.querySelector('#c09-mao'), lt, 0.1);
-    const c = spring(lt - 0.55, 0.6, 8);
-    const ch = el.querySelector('#c09-chave');
-    ch.style.opacity = clamp((lt - 0.5) * 5);
-    ch.style.transform = `translateZ(110px) translateY(${lerp(-300, 0, c)}px)`;
+    const e = outCubic(prog(lt, 0.05, 1.1)), r = outCubic(prog(lt, 0.2, 1.25));
+    const ent = el.querySelector('#c09-entrega'), rec = el.querySelector('#c09-recebe');
+    ent.style.transform = `translateX(${lerp(-260, 0, e) + lt * 4}px)`;
+    rec.style.transform = `translateX(${lerp(260, 0, r) - lt * 4}px)`;
+    ent.style.opacity = clamp(lt / 0.3); rec.style.opacity = clamp((lt - 0.15) / 0.3);
     palavras(el, lt, 0.4, 0.1);
   },
   c10(el, lt, dur) {
