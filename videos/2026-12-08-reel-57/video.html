@@ -142,9 +142,9 @@
       <i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i></div>
     <div id="cResp" class="bolha" style="left:16px;top:186px;width:200px;background:#f1f3f6;padding:8px 8px 12px;border-bottom-left-radius:6px">
       <div style="position:relative;width:184px;height:150px;border-radius:14px;overflow:hidden">
-        <img src="assets/muse/thumb.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 92%">
+        <img src="assets/meta/thumb.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%">
         <div class="abs" style="left:8px;bottom:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
-        <div class="abs" style="right:8px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);font:700 11px Inter;color:#fff">0:40</div>
+        <div class="abs" style="right:8px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);font:700 11px Inter;color:#fff">0:21</div>
       </div>
       <div style="padding:9px 6px 0">seu vídeo tá pronto ✅</div>
     </div>
@@ -242,9 +242,9 @@ const TW = 368 * CS, TH = 822 * CS, TR = 51 * CS;
 const KS = TH / 960;                               // escala da tela 1 dentro do celular
 const INX = (540 - TW / KS) / 2;                   // corte lateral (coordenadas da tela 1)
 const FRASE = 'Quer o seu?';
-// trecho do vídeo do Muse (10,0–16,5 s do original) tocando no celular
+// vídeo "Meta 10 mil" (1,6–8,1 s do original) tocando no celular
 const NQ = 195, QUADROS = [];
-for (let i = 1; i <= NQ; i++) { const im = new Image(); im.src = `assets/muse/f${String(i).padStart(3, '0')}.jpg`; QUADROS.push(im); document.getElementById('pre').appendChild(im); }
+for (let i = 1; i <= NQ; i++) { const im = new Image(); im.src = `assets/meta/f${String(i).padStart(3, '0')}.jpg`; QUADROS.push(im); document.getElementById('pre').appendChild(im); }
 const mctx = document.getElementById('museCv').getContext('2d');
 let ultimoQ = -1;
 
