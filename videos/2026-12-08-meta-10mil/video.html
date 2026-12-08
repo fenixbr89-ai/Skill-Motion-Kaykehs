@@ -222,13 +222,14 @@ const CENAS = [
   { id: 'c01', start: 0.0, end: 3.4 },
   { id: 'c02', start: 2.8, end: 11.4 },
   { id: 'c03', start: 11.4, end: 15.7 },
-  { id: 'c04', start: 14.6, end: 21.3 },
-  { id: 'c05', start: 20.9, end: 23.6 },
+  { id: 'c04', start: 14.6, end: 21.8 },
 ];
-window.VIDEO = { duration: 23.6, width: 540, height: 960 };
+window.VIDEO = { duration: 21.8, width: 540, height: 960 };
 // uma imagem por momento da narração (para aprovação)
 const K = (id, key) => { const c = CENAS.find((x) => x.id === id); return { id, start: c.start, end: c.end, key }; };
 window.SCENES = [
+  K('c01', 0.45),  // só a barra (notificação)
+  K('c01', 0.75),  // abrindo para baixo
   K('c01', 1.5),   // depois de criar uma skill...
   K('c01', 2.3),   // ...que faz vídeos em motion
   K('c02', 5.6),   // milhares de pessoas vie— ééé (9.999)
@@ -240,7 +241,6 @@ window.SCENES = [
   K('c03', 14.1),  // se a gente bater a meta de dez mil seguidores
   K('c04', 16.6),  // eu vou liberar a minha skill pra vocês
   K('c04', 19.0),  // então já me segue aí
-  K('c05', 22.8),
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -312,8 +312,8 @@ const RENDER = {
   c01(el, lt) {
     lt *= 1.286; // abertura mais curta para caber na narração
     const camEl = el.querySelector('.camera');
-    camDin(camEl, (x) => ({ s: G * (1.12 - 0.12 * inOut(prog(x, 0, 1.6)) + 0.05 * prog(x, 1.6, 4.3) + 0.1 * bump(x, 1.95, 2.75)),
-      fx: 270, fy: 470, rot: -6 * (1 - inOut(prog(x, 0, 1.6))) + 2 * bump(x, 1.95, 2.75) }), lt);
+    camDin(camEl, (x) => ({ s: G * (1.12 - 0.12 * inOut(prog(x, 0, 1.6)) + 0.05 * prog(x, 1.6, 4.3) + 0.1 * bump(x, 2.05, 2.85)),
+      fx: 270, fy: 470, rot: 0 }), lt);
     const tit = el.querySelector('.titulo'), jan = $('#janela'), selo = $('#selo'), roda = $('#roda');
     palavras(tit, lt, 0.1);
     // janela do editor entra com mola
@@ -321,35 +321,37 @@ const RENDER = {
     // a SKILL.md sendo escrita
     const L = ['# Motion Kayke.hs', '✦ movimento fluido', '✦ 3D em HTML e CSS', '✦ câmera calma'];
     const total = L.join('').length;
-    let n = Math.floor(clamp((lt - 0.55) / 1.15) * total), html = [];
+    let n = Math.floor(clamp((lt - 1.05) / 0.7) * total), html = [];
     L.forEach((ln, i) => {
       const k = Math.min(ln.length, Math.max(0, n)); n -= ln.length;
       const txt = ln.slice(0, k);
       if (k > 0 || i === 0) html.push(i === 0 ? `<span class="h">${txt}</span>` : txt);
     });
-    const piscar = lt < 1.75 || Math.floor(lt * 2.4) % 2 === 0;
+    const piscar = lt < 1.8 || Math.floor(lt * 2.4) % 2 === 0;
     $('#codigo').innerHTML = html.join('\n') + (piscar ? '<span id="cur"></span>' : '');
     // selo "skill criada"
-    const sl = spring(lt - 1.75, 0.75, 11);
+    const sl = spring(lt - 1.8, 0.75, 11);
+    const ex = spring(lt - 0.8, 0.78, 10); // a notificação abre para baixo
     // a janela vira o círculo azul
-    const m = inOut(prog(lt, 2.0, 2.5));
-    const W = lerp(300, 211, m), H = lerp(210, 211, m);
-    jan.style.left = `${270 - W / 2}px`; jan.style.top = `${470 - H / 2}px`; jan.style.width = `${W}px`; jan.style.height = `${H}px`;
+    const m = inOut(prog(lt, 2.1, 2.55));
+    const W = lerp(300, 211, m), H = lerp(lerp(37, 210, ex), 211, m);
+    jan.style.left = `${270 - W / 2}px`; jan.style.top = `${m > 0 ? 470 - H / 2 : 365}px`; jan.style.width = `${W}px`; jan.style.height = `${H}px`;
     jan.style.borderRadius = `${lerp(18, 105.5, m)}px`;
     jan.style.background = `rgb(${lerp(255, 10, m)},${lerp(255, 132, m)},255)`;
-    jan.style.opacity = clamp(p * 2) * (lt < 2.5 ? 1 : 0);
+    jan.style.opacity = clamp(p * 2) * (lt < 2.55 ? 1 : 0);
     jan.style.transform = `translateY(${(1 - p) * 70}px) scale(${lerp(0.85, 1, p)})`;
-    const ct = 1 - prog(lt, 2.0, 2.2);
-    jan.querySelector('.barra').style.opacity = ct; $('#codigo').style.opacity = ct;
-    selo.style.opacity = clamp(sl * 1.5) * (1 - prog(lt, 2.0, 2.25));
-    selo.style.transform = `translateY(${(1 - sl) * 16 - 20 * inOut(prog(lt, 2.0, 2.4))}px) scale(${lerp(0.7, 1, sl)})`;
-    tit.style.opacity = 1 - inOut(prog(lt, 2.0, 2.4));
-    tit.style.filter = `blur(${prog(lt, 2.0, 2.4) * 10}px)`;
+    const ct = 1 - prog(lt, 2.1, 2.3);
+    jan.querySelector('.barra').style.opacity = ct; $('#codigo').style.opacity = ct * clamp((ex - 0.35) / 0.5);
+    jan.querySelector('.barra').style.borderBottomColor = `rgba(236,238,242,${clamp(ex * 2)})`;
+    selo.style.opacity = clamp(sl * 1.5) * (1 - prog(lt, 2.1, 2.3));
+    selo.style.transform = `translateY(${(1 - sl) * 16 - 20 * inOut(prog(lt, 2.1, 2.45))}px) scale(${lerp(0.7, 1, sl)})`;
+    tit.style.opacity = 1 - inOut(prog(lt, 2.1, 2.5));
+    tit.style.filter = `blur(${prog(lt, 2.1, 2.5) * 10}px)`;
     // círculo com os trabalhos e depois a foto
-    roda.style.opacity = clamp((lt - 2.42) / 0.08);
-    roda.style.transform = `scale(${1 + 0.04 * Math.sin(prog(lt, 2.45, 2.9) * Math.PI)})`;
+    roda.style.opacity = clamp((lt - 2.5) / 0.06);
+    roda.style.transform = `scale(${1 + 0.04 * Math.sin(prog(lt, 2.5, 2.9) * Math.PI)})`;
     const imgs = roda.querySelectorAll(':scope > .tela, :scope > img');
-    const trocas = [2.45, 2.8, 3.1, 3.35];
+    const trocas = [2.5, 2.8, 3.1, 3.35];
     imgs.forEach((im, i) => {
       const e = i === 0 ? 1 : inOut(prog(lt, trocas[i], trocas[i] + 0.3));
       const s = i < 3 ? inOut(prog(lt, trocas[i + 1], trocas[i + 1] + 0.3)) : 0;
@@ -371,17 +373,16 @@ const RENDER = {
     // quedas do número: "não tanto assim", "um pouco menos", "tá, vai"
     const Q = [[3.82, 4.3], [4.52, 4.95], [5.24, 5.7]];
     camDin(camEl, (x) => {
-      if (x < 1.1) { const zz = inOut(prog(x, 0, 1.1)); return { s: lerp(1.736, 1, zz), fx: av[0], fy: av[1], cx: lerp(270, av[0], zz), cy: lerp(456.5, av[1], zz), rot: 4 * (1 - zz) }; }
+      if (x < 1.1) { const zz = inOut(prog(x, 0, 1.1)); return { s: lerp(1.736, 1, zz), fx: av[0], fy: av[1], cx: lerp(270, av[0], zz), cy: lerp(456.5, av[1], zz), rot: 0 }; }
       const q1 = inOut(prog(x, Q[0][0], Q[0][1] + 0.2)), q2 = inOut(prog(x, Q[1][0], Q[1][1] + 0.2)), q3 = inOut(prog(x, Q[2][0], 6.3));
       let d = 1.05 * inOut(prog(x, 1.1, 2.4)) + 0.12 * prog(x, 2.4, Q[0][0]) - 0.35 * q1 - 0.3 * q2 - 0.52 * q3;
       d = Math.max(0, d);
       const k = d / 1.17;
-      const rot = -3.5 * inOut(prog(x, 1.1, 2.4)) * (1 - q3) + 3 * bump(x, Q[0][0], Q[0][1] + 0.25) - 3 * bump(x, Q[1][0], Q[1][1] + 0.25) + 2.5 * bump(x, Q[2][0], Q[2][1] + 0.3);
+      const rot = 3 * bump(x, Q[0][0], Q[0][1] + 0.25) - 3 * bump(x, Q[1][0], Q[1][1] + 0.25) + 2.5 * bump(x, Q[2][0], Q[2][1] + 0.3);
       // nas DMs a câmera aproxima um pouco e volta para a troca de cena
       const dmz = 0.1 * inOut(prog(x, 5.7, 7.6)) * (1 - inOut(prog(x, 7.9, 8.6)));
-      return { s: 1 + d + dmz, fx: k > 0 ? num[0] : 270, fy: k > 0 ? num[1] : 430, cx: lerp(num[0], 250, k), cy: lerp(num[1], 330, k), rot };
+      return { s: 1 + d + dmz, fx: k > 0 ? num[0] : 270, fy: k > 0 ? num[1] : 430, cx: k > 0 ? lerp(num[0], 250, k) : 270, cy: k > 0 ? lerp(num[1], 330, k) : 430, rot };
     }, lt);
-    if (lt > 1.1 && lt < 6.4) { /* mantém o foco no número; depois disso o zoom já zerou */ }
     // contador: sonha com 9.999 e vai caindo até o número real
     let n;
     if (lt < 2.3) { const x = prog(lt, 0.6, 2.3); n = lerp(366, 9998, 1 - Math.pow(1 - x, 4)); }
@@ -438,7 +439,7 @@ const RENDER = {
     lt *= 1.45; dur *= 1.45; // ritmo da narração
     const camEl = el.querySelector('.camera');
     camDin(camEl, (x) => ({ s: G * (1 + 0.1 * inOut(prog(x, 0, 4.6)) + 0.14 * bump(x, 4.45, 5.3) - 0.08 * inOut(prog(x, 5.0, 6.0))),
-      fx: 270, fy: 430, rot: -2.5 * inOut(prog(x, 1.8, 4.6)) + 2.5 * inOut(prog(x, 4.6, 5.4)) }), lt);
+      fx: 270, fy: 430, rot: 0 }), lt);
     $('#c03-fundo').style.opacity = inOut(prog(lt, 0, 0.8));
     const tit = $('#decidi');
     palavras(tit, lt, 0.15);
@@ -480,8 +481,8 @@ const RENDER = {
   c04(el, lt, dur) {
     lt *= 1.2; dur *= 1.2; // ritmo da narração
     const camEl = el.querySelector('.camera');
-    camDin(camEl, (x) => ({ s: G * (1.15 - 0.15 * inOut(prog(x, 0, 1.4)) + 0.18 * bump(x, 4.0, 4.8) + 0.12 * inOut(prog(x, 4.6, 8.1))),
-      fx: 270, fy: 470, rot: 5 * (1 - inOut(prog(x, 0, 1.4))) }), lt);
+    camDin(camEl, (x) => ({ s: G * (1.15 - 0.15 * inOut(prog(x, 0, 1.4)) + 0.18 * bump(x, 4.0, 4.8) + 0.12 * inOut(prog(x, 4.6, 8.7))),
+      fx: 270, fy: 470, rot: 0 }), lt);
     // digitando "eu vou liberar"
     const FR = 'eu vou liberar';
     const nch = Math.floor(clamp((lt - 0.5) / 1.0) * FR.length + 0.0001);
@@ -515,11 +516,11 @@ const RENDER = {
     $('#mini').style.transform = `translateY(${(1 - mi) * 10}px)`;
     $('#mini .t i').style.width = `${lerp(0, 3.67, inOut(prog(lt, 4.6, 5.2)))}%`;
     // dissolve em partículas
-    const pd = prog(lt, 7.56, 8.06);
+    const pd = 0; // termina no CTA, sem dissolver
     [dig, fr, bot, $('#mini')].forEach((x) => { x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : 'none'; });
     dig.style.opacity = clamp((lt - 0.25) / 0.2) * (1 - pd);
     fr.style.opacity = 1 - pd; bot.style.opacity = clamp(ap * 1.5) * (1 - pd); $('#mini').style.opacity = mi * (1 - pd);
-    part4(lt - 7.56);
+    part4(-1);
   },
   c05(el, lt, dur) {
     const camEl = el.querySelector('.camera');
