@@ -226,11 +226,13 @@
   <div class="fundo amarelo"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
-    <div id="c09-maos" style="position:absolute;left:-100px;width:740px;top:120px;height:517px;filter:drop-shadow(0 24px 30px rgba(120,70,0,.35))">
+    <div id="c09-maos" style="position:absolute;left:40px;width:460px;top:200px;height:319px;filter:drop-shadow(0 24px 30px rgba(120,70,0,.35))">
+      <div style="position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);">
       <img id="c09-entrega" src="assets/mao-entrega.png" style="position:absolute;inset:0;width:100%">
       <img id="c09-recebe" src="assets/mao-recebe.png" style="position:absolute;inset:0;width:100%">
+      </div>
     </div>
-    <div class="titulo escuro-txt" style="top:660px">
+    <div class="titulo escuro-txt" style="top:560px">
       <div class="fino" data-palavras>e no fim</div>
       <div class="forte" data-palavras style="font-size:66px">a moto é sua</div>
     </div>
@@ -403,8 +405,8 @@ const RENDER = {
     // a mão sobe para receber; a chave desce girando e assenta na palma
     const e = outCubic(prog(lt, 0.05, 1.1)), r = outCubic(prog(lt, 0.2, 1.25));
     const ent = el.querySelector('#c09-entrega'), rec = el.querySelector('#c09-recebe');
-    ent.style.transform = `translateX(${lerp(-260, 0, e) + lt * 4}px)`;
-    rec.style.transform = `translateX(${lerp(260, 0, r) - lt * 4}px)`;
+    ent.style.transform = `translateX(${lerp(-200, 0, e) + lt * 3}px)`;
+    rec.style.transform = `translateX(${lerp(200, 0, r) - lt * 3}px)`;
     ent.style.opacity = clamp(lt / 0.3); rec.style.opacity = clamp((lt - 0.15) / 0.3);
     palavras(el, lt, 0.4, 0.1);
   },
