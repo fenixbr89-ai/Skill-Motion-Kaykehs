@@ -57,3 +57,12 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Referências: um tutorial "como criar um motion no Claude" (estrutura de passos) e um vídeo do Muse.
 - **Do vídeo do Muse, só as cores**: azul #0A62E4, branco, cinza claro #F4F4F4 com brilhos azuis desfocados, final preto. **Nunca usar o bonequinho/personagem do Muse.**
 - Depois o Kayke pediu **o vídeo exatamente igual à referência do tutorial** (mesmo roteiro, cenas e animações), com as cores do Muse: `videos/2026-12-08-motion-no-claude-igual/` (67,5 s, tempos tirados da transcrição da narração original). Quando ele pedir "igual", o pedido dele vale mais que a regra "nada copiado" e que o estilo calmo (contornos ovais, caixas de seleção, cursor e chicotes rápidos ficam como na referência).
+- Ajustes que ele pediu depois:
+  - Tirar os "?" dos balões de pergunta.
+  - Balões não podem cobrir outros elementos (ex.: "Projetos").
+  - **Efeitos sonoros: usar os dele** (pasta do Drive, Epidemic Sound e "SFX- Ui"). Ele não gostou dos gerados por código. O "Select, Confirm, Dry, Bright" no "copiar roteiro" ele também não gostou.
+  - **Legendas como as do Muse**:
+    - Fonte Inter Display Bold/ExtraBold.
+    - Cada palavra entra no lugar, saindo do desfoque e subindo uns px em ~0,16 s.
+    - A legenda sai deslizando para a esquerda com borrão de movimento horizontal.
+    - **Sem rabisco oval nas palavras azuis**: o destaque é só a cor.

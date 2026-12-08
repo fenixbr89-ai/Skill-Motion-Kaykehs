@@ -15,6 +15,9 @@
   @font-face{font-family:P;src:url(assets/poppins-latin-700-normal.woff2);font-weight:700}
   @font-face{font-family:P;src:url(assets/poppins-latin-800-normal.woff2);font-weight:800}
   @font-face{font-family:P;src:url(assets/poppins-latin-900-normal.woff2);font-weight:900}
+  @font-face{font-family:ID;src:url(assets/InterDisplay-SemiBold.otf);font-weight:600}
+  @font-face{font-family:ID;src:url(assets/InterDisplay-Bold.otf);font-weight:700}
+  @font-face{font-family:ID;src:url(assets/InterDisplay-ExtraBold.otf);font-weight:800}
   :root{
     --a:#0964E3;          /* azul (cor do Muse) */
     --a2:#5B9BF2;         /* azul claro */
@@ -77,11 +80,11 @@
   #leg{position:absolute;inset:0;pointer-events:none;z-index:20}
   .ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transform:translateY(-50%)}
   .ln .w{display:inline-block;position:relative;white-space:pre}
-  .fino{font:500 21.5px P;color:#2B2E33;letter-spacing:-.01em}
-  .big{font:800 35px P;color:var(--tinta);letter-spacing:-.02em}
-  .small{font:500 18.5px P;color:#2B2E33;letter-spacing:-.005em}
-  .huge{font:900 64px P;letter-spacing:-.03em}
-  .big2{font:800 41px P;color:var(--tinta);letter-spacing:-.02em}
+  .fino{font:700 23px ID;color:var(--tinta);letter-spacing:-.025em}
+  .big{font:800 36px ID;color:var(--tinta);letter-spacing:-.03em}
+  .small{font:700 20px ID;color:var(--tinta);letter-spacing:-.02em}
+  .huge{font:800 66px ID;letter-spacing:-.035em}
+  .big2{font:800 42px ID;color:var(--tinta);letter-spacing:-.03em}
   .acc{color:var(--a)}
   .deco{position:absolute;pointer-events:none;overflow:visible}
 </style>
@@ -297,30 +300,34 @@ const gravaHTML = `<span style="display:flex;align-items:center;gap:7px;height:2
 // sintaxe: palavra@tempo  (*destaque  !destaque+oval  #destaque+caixa)  >saída antecipada
 const Y = { fino: 640, big: 686, small: 734 };
 const G = [
-  [0, 3.62, [['fino', 'Muita@0 gente@.36 tem@.58'], ['big', '!dúvidas@.82'], ['small', 'sobre@1.40 como@1.62 criar@1.98 um@2.28 motion@2.44 no@2.76 Claude@2.98']]],
+  [0, 3.62, [['fino', 'Muita@0 gente@.36 tem@.58'], ['big', '*dúvidas@.82'], ['small', 'sobre@1.40 como@1.62 criar@1.98 um@2.28 motion@2.44 no@2.76 Claude@2.98']]],
   [3.9, 6.75, [['fino', 'aqui@3.94>6.35 vai@4.48>6.35 o@4.68>6.35'], ['big', '*passo@4.84 *a@5.12 *passo@5.26'], ['small', 'bem@5.60>6.35 detalhado@6.02>6.35']]],
   [7.0, 9.95, [['fino', 'primeiro:@7.0'], ['big', 'crie@8.84 um@9.04 *projeto@9.18']]],
-  [10.06, 12.5, [['fino', 'anexe@10.06 as@10.22'], ['big', 'fontes@10.52'], ['small', 'e@11.02 as@11.12 referências@11.20 !visuais@11.70']]],
+  [10.06, 12.5, [['fino', 'anexe@10.06 as@10.22'], ['big', 'fontes@10.52'], ['small', 'e@11.02 as@11.12 referências@11.20 *visuais@11.70']]],
   [12.66, 14.85, [['fino', 'é@12.66 daqui@12.80 que@13.12 ele@13.34 tira@13.44 o@13.66'], ['big', '*padrão@13.72 *de@14.04 *tudo@14.18']]],
-  [15.0, 20.65, [['fino', 'segundo:@15.0'], ['big', 'grave@15.94 um@16.12 !áudio@16.34'], ['small', 'formato,@17.86 cores,@18.76 estilo@19.32 e@19.72 ritmo@20.04']]],
+  [15.0, 20.65, [['fino', 'segundo:@15.0'], ['big', 'grave@15.94 um@16.12 *áudio@16.34'], ['small', 'formato,@17.86 cores,@18.76 estilo@19.32 e@19.72 ritmo@20.04']]],
   [20.72, 24.35, [['fino', 'envie@20.72>23.75 no@21.02>23.75 chat@21.12>23.75 e@21.74>23.75 o@21.82>23.75'], ['big', 'Claude@21.92>23.75 *entende@23.18']]],
   [24.48, 30.35, [['fino', 'terceiro:@24.48'], ['big', 'peça@25.32 o@25.60 *roteiro@25.74'], ['small', 'com@26.96 as@27.10 palavras@27.22 de@27.50 destaque@27.74']]],
-  [30.5, 32.75, [['fino', 'ajuste@30.50 até@31.06 soar@31.32'], ['big', 'do@31.72 seu@31.84 !jeito@32.04']]],
+  [30.5, 32.75, [['fino', 'ajuste@30.50 até@31.06 soar@31.32'], ['big', 'do@31.72 seu@31.84 *jeito@32.04']]],
   [32.86, 38.2, [['fino', 'quarto:@32.86'], ['big', 'copie@33.46 e@34.46 cole@34.66'], ['small', 'na@36.20 *IA@36.36 *de@36.64 *áudio@36.82 que@37.12 você@37.26 preferir@37.52']]],
-  [38.3, 40.55, [['fino', 'escolha@38.30 a@38.64 voz@38.78 e@38.96'], ['big', 'gere@39.34 a@39.62 !narração@39.74']]],
+  [38.3, 40.55, [['fino', 'escolha@38.30 a@38.64 voz@38.78 e@38.96'], ['big', 'gere@39.34 a@39.62 *narração@39.74']]],
   [40.68, 43.1, [['fino', 'quinto:@40.68>42.9'], ['big', 'mande@42.24>42.9 *de@42.54 *volta@42.64']]],
-  [43.86, 47.7, [['fino', 'ele@43.86 marca@44.0 o@44.24'], ['big', '!tempo@44.40 de@44.64 cada@44.84 palavra@45.10'], ['small', 'cria@45.90 os@46.08 *assets@46.32 e@46.64 monta@46.96 a@47.30 animação@47.36']]],
+  [43.86, 47.7, [['fino', 'ele@43.86 marca@44.0 o@44.24'], ['big', '*tempo@44.40 de@44.64 cada@44.84 palavra@45.10'], ['small', 'cria@45.90 os@46.08 *assets@46.32 e@46.64 monta@46.96 a@47.30 animação@47.36']]],
   [47.76, 50.2, [['fino', 'em@47.76'], ['big', '*Python@47.90'], ['small', 'sincronizada@48.46 com@49.12 a@49.38 sua@49.48 voz@49.68']]],
   [50.44, 52.85, [['fino', 'sexto:@50.44>51.85'], ['big', 'refine@51.26>51.85 *precisão@51.90']]],
   [52.96, 56.35, [['fino', 'assista,@52.96 compare@53.78'], ['big', 'peça@55.12 cada@55.42 ajuste@55.86']]],
-  [56.38, 59.95, [['fino', 'com@56.38 detalhe:@56.54'], ['big', 'o@57.12 que,@57.44 quando@58.3 !e@58.88 !quanto@59.26']]],
+  [56.38, 59.95, [['fino', 'com@56.38 detalhe:@56.54'], ['big', 'o@57.12 que,@57.44 quando@58.3 *e@58.88 *quanto@59.26']]],
   [60.04, 61.95, [['fino', 'e@60.04 assim@60.20 o@60.48 Claude@60.66'], ['big', 'gera@61.04 o@61.30 seu@61.42 *motion@61.54']]],
-  [62.22, 62.8, [['huge', '!Pronto.@62.22', 660]]],
-  [62.84, 67.6, [['big2', '!salva@62.84', 630], ['fino', 'esse@63.26 passo@63.38 a@63.60 passo@63.72 e@64.06', 680], ['big2', '*comenta@64.18', 728], ['fino', 'qual@64.54 etapa@64.84 quer@65.54 ver@65.70 mais@65.90 de@66.22 perto@66.36', 776]]],
+  [62.22, 62.8, [['huge', '*Pronto.@62.22', 660]]],
+  [62.84, 67.6, [['big2', '*salva@62.84', 630], ['fino', 'esse@63.26 passo@63.38 a@63.60 passo@63.72 e@64.06', 680], ['big2', '*comenta@64.18', 728], ['fino', 'qual@64.54 etapa@64.84 quer@65.54 ver@65.70 mais@65.90 de@66.22 perto@66.36', 776]]],
 ];
 const leg = $('#leg');
 const GRUPOS = G.map(([a, b, linhas], gi) => {
-  const g = { a: novoT(a), b: novoT(b), el: document.createElement('div'), words: [], decos: [] };
+  const g = { i: gi, a: novoT(a), b: novoT(b), el: document.createElement('div'), words: [], decos: [] };
+  const fs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  fs.setAttribute('width', 0); fs.setAttribute('height', 0); fs.style.position = 'absolute';
+  fs.innerHTML = `<filter id="mb${gi}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0 0"/></filter>`;
+  leg.appendChild(fs); g.mb = fs.querySelector('feGaussianBlur');
   g.el.style.cssText = 'position:absolute;inset:0;display:none';
   leg.appendChild(g.el);
   linhas.forEach(([cls, txt, y]) => {
@@ -385,10 +392,10 @@ function montarDecos() {
 }
 function legendas(t) {
   GRUPOS.forEach((g) => {
-    const vis = t >= g.a - .05 && t < g.b + .25;
+    const vis = t >= g.a - .05 && t < g.b + .32;
     g.el.style.display = vis ? 'block' : 'none';
     if (!vis) return;
-    const saiG = prog(t, g.b, g.b + .22);
+    const saiG = prog(t, g.b, g.b + .3);
     const desl = new Map();
     g.words.forEach((w) => {
       if (w.sai !== null || desl.has(w.ln)) return;
@@ -398,15 +405,22 @@ function legendas(t) {
       const l = fic[0].el.offsetLeft, r = fic.at(-1).el.offsetLeft + fic.at(-1).el.offsetWidth;
       desl.set(w.ln, (w.ln.offsetWidth / 2 - (l + r) / 2) * inOut(prog(t, t0 + .05, t0 + .4)));
     });
+    // saída do grupo (Muse): desliza para a esquerda acelerando, com borrão de movimento horizontal
+    const xg = -170 * saiG * saiG;
+    g.el.style.transform = xg ? `translateX(${xg}px)` : 'none';
+    if (g.mb) {
+      g.mb.setAttribute('stdDeviation', `${(14 * saiG).toFixed(2)} 0`);
+      g.el.style.filter = saiG > .01 ? `url(#mb${g.i})` : 'none';
+    }
     g.words.forEach((w) => {
-      const e = outCubic(prog(t, w.t, w.t + .2));
+      // entrada (Muse): cada palavra surge no lugar, sai do desfoque e sobe um pouquinho
+      const e = outCubic(prog(t, w.t, w.t + .16));
       const dx = desl.get(w.ln) || 0;
-      const s = Math.max(saiG, w.sai ? prog(t, w.sai, w.sai + .22) : 0);
-      const xs = (1 - e) * -26;
-      w.el.style.opacity = e * (1 - s);
-      const bl = (1 - e) * 8 + s * 10;
+      const s = w.sai ? prog(t, w.sai, w.sai + .22) : 0;
+      w.el.style.opacity = e * (1 - s) * (1 - saiG * saiG);
+      const bl = (1 - e) * 5 + s * 8;
       w.el.style.filter = bl > .2 ? `blur(${bl}px)` : 'none';
-      w.el.style.transform = `translateX(${xs + dx}px) scaleX(${1 + (1 - e) * .25}) scaleY(${1 + s * .5})`;
+      w.el.style.transform = `translate(${dx - s * 30}px,${(1 - e) * 5}px)`;
     });
     g.decos.forEach((d) => {
       const s = saiG;
