@@ -20,7 +20,6 @@
   .abs{position:absolute}
   .fundoClaro{position:absolute;inset:0;background:
     radial-gradient(45% 28% at 14% 14%, rgba(61,155,255,.30), rgba(61,155,255,0) 70%),
-    radial-gradient(50% 30% at 88% 86%, rgba(61,155,255,.22), rgba(61,155,255,0) 70%),
     radial-gradient(60% 40% at 50% 50%, #ffffff, rgba(255,255,255,0) 70%),var(--claro)}
   .tit{position:absolute;left:30px;right:30px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.04}
   .tit .p{display:inline-block;white-space:pre}
@@ -52,14 +51,13 @@
 </style>
 </head>
 <body>
+<div id="pre" style="position:absolute;width:0;height:0;overflow:hidden"></div>
 <div class="fundoClaro"></div>
 
 <!-- cena do celular (a tela 1 fica dentro dela) -->
 <div id="grpE">
   <div id="escuro"></div>
   <div id="camE" class="abs" style="inset:0">
-    <div class="bok" id="bk3" style="left:-70px;top:250px;width:150px;height:150px;opacity:.55"></div>
-    <div class="bok" id="bk4" style="right:-50px;top:640px;width:120px;height:120px;opacity:.45"></div>
     <div id="tE" class="tit" style="top:142px;color:#fff">
       <div class="fino" style="font-size:28px;opacity:.7;margin-bottom:4px"><span data-t="3.60">olha</span> <span data-t="4.08">como</span> <span data-t="4.28">fica</span></div>
       <div style="font-size:46px"><span data-t="4.48">o</span> <span data-t="4.64">seu</span> <span data-t="4.74">vídeo</span> <span class="azc" data-t="4.94">pronto.</span></div>
@@ -68,8 +66,6 @@
 
     <div id="tela1">
       <div class="fundoClaro"></div>
-      <div class="bok" id="bk1" style="left:-60px;top:110px;width:170px;height:170px;opacity:.35"></div>
-      <div class="bok" id="bk2" style="right:-70px;top:690px;width:200px;height:200px;opacity:.3"></div>
       <div id="tA" class="tit" style="top:372px;color:#0b0b0b">
         <div class="fino" style="font-size:34px;opacity:.7;margin-bottom:2px"><span data-t="0.00">Seu</span> <span data-t="0.40">vídeo</span> <span data-t="0.72">em</span></div>
         <div style="font-size:86px"><span class="az" data-t="1.00">motion</span></div>
@@ -81,6 +77,7 @@
           <span class="odo" id="d1"><span class="tira"></span></span><span class="odo" id="d2"><span class="tira"></span></span>
         </div>
       </div>
+      <canvas id="museCv" width="1080" height="1920" class="abs" style="left:0;top:0;width:540px;height:960px;opacity:0"></canvas>
       <!-- interface do Reels (aparece quando a câmera recua) -->
       <div id="reels" class="reels">
         <div class="abs" style="left:0;right:0;bottom:0;height:380px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
@@ -145,11 +142,9 @@
       <i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i></div>
     <div id="cResp" class="bolha" style="left:16px;top:186px;width:200px;background:#f1f3f6;padding:8px 8px 12px;border-bottom-left-radius:6px">
       <div style="position:relative;width:184px;height:150px;border-radius:14px;overflow:hidden">
-        <div class="fundoClaro"></div>
-        <div class="abs" style="left:0;right:0;top:26px;text-align:center;font:800 22px 'Inter Display';letter-spacing:-.03em;color:var(--azul)">motion</div>
-        <div class="abs" style="left:0;right:0;top:58px;text-align:center;font:900 56px 'Inter Display';letter-spacing:-.06em;color:var(--azul);line-height:1"><span style="font-size:22px;vertical-align:24px;letter-spacing:-.02em">R$ </span>57</div>
+        <img src="assets/muse/thumb.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 92%">
         <div class="abs" style="left:8px;bottom:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
-        <div class="abs" style="right:8px;bottom:9px;font:700 11px Inter;color:#0b0b0b;opacity:.6">0:12</div>
+        <div class="abs" style="right:8px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);font:700 11px Inter;color:#fff">0:40</div>
       </div>
       <div style="padding:9px 6px 0">seu vídeo tá pronto ✅</div>
     </div>
@@ -247,6 +242,11 @@ const TW = 368 * CS, TH = 822 * CS, TR = 51 * CS;
 const KS = TH / 960;                               // escala da tela 1 dentro do celular
 const INX = (540 - TW / KS) / 2;                   // corte lateral (coordenadas da tela 1)
 const FRASE = 'Quer o seu?';
+// trecho do vídeo do Muse (10,0–16,5 s do original) tocando no celular
+const NQ = 195, QUADROS = [];
+for (let i = 1; i <= NQ; i++) { const im = new Image(); im.src = `assets/muse/f${String(i).padStart(3, '0')}.jpg`; QUADROS.push(im); document.getElementById('pre').appendChild(im); }
+const mctx = document.getElementById('museCv').getContext('2d');
+let ultimoQ = -1;
 
 window.setTime = function (t) {
   // ---- tela 1: título → preço ----
@@ -275,7 +275,15 @@ window.setTime = function (t) {
   const ns = spring(t - 1.62, 0.82, 8);
   num.style.transform = `scale(${lerp(0.9, 1, ns)})`;
   $('#preco1').style.transform = `translateY(${-14 * inOutSine(prog(t, 2.2, 5.3))}px)`;
-  ['#bk1', '#bk2'].forEach((s, i) => ($(s).style.transform = `translate(${Math.sin(t * 0.6 + i) * 14}px,${Math.cos(t * 0.5 + i) * 18}px)`));
+
+  // vídeo do Muse entra na tela enquanto a câmera recua
+  const mq = clamp(Math.floor((t - 3.9) * 30), 0, NQ - 1);
+  if (mq !== ultimoQ) { mctx.drawImage(QUADROS[mq], 0, 0, 1080, 1920); ultimoQ = mq; }
+  const mv = inOut(prog(t, 3.85, 4.35));
+  const cv = document.getElementById('museCv');
+  cv.style.opacity = mv;
+  cv.style.transform = `scale(${lerp(1.06, 1, mv)})`;
+  cv.style.filter = mv > 0 && mv < 1 ? `blur(${(1 - mv) * 6}px)` : 'none';
 
   // ---- recuo de câmera: a tela 1 vira o Reels dentro do celular ----
   const r = inOut(prog(t, 3.25, 4.15));
@@ -296,8 +304,6 @@ window.setTime = function (t) {
   cor.setAttribute('fill', t > 4.95 ? '#ff3b5c' : 'none');
   cor.setAttribute('stroke', t > 4.95 ? '#ff3b5c' : '#fff');
   $('#cor').style.transform = t > 4.95 ? `scale(${lerp(0.6, 1, lk)})` : 'none';
-  ['#bk3', '#bk4'].forEach((s, i) => ($(s).style.transform = `translate(${Math.sin(t * 0.7 + i) * 10}px,${Math.cos(t * 0.6 + i) * 14}px)`));
-  $('#bk3').style.opacity = 0.55 * prog(t, 3.6, 4.2); $('#bk4').style.opacity = 0.45 * prog(t, 3.6, 4.2);
   $('#camE').style.transform = zoom(270, 540, 1 + 0.04 * inOutSine(prog(t, 3.9, 6.0)));
   const tE = $('#tE');
   falas(tE, t, 0.08);
