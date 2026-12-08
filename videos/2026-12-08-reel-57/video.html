@@ -1,194 +1,141 @@
 <!doctype html>
 <!--
-  Reel de anúncio "Seu vídeo em motion por R$ 57" (refeito do reel R$ 80 com as cores do Muse: off-white #F5F5F5, azul #0A66E4, destaque #3D9BFF no escuro, preto) (12,5 s, tempos presos à narração, 1080x1920, 30 fps).
-  O exemplo de vídeo pronto é um trecho do vídeo Spotify Wrapped do Kayke (0,0–5,4 s do original, o começo),
-  extraído em assets/trecho/ e desenhado quadro a quadro num canvas.
-  01 0,0–5,3  celular já tocando o trecho + "Seu vídeo em motion por R$ 57";
-              depois o mesmo celular sobe e cresce: "o seu vídeo pronto" + cards de preço/CTA
-  02 4,7–10,3 chat: "você manda a ideia" → "a gente entrega pronto no mesmo dia"
-  03 9,7–15,0 CTA: ícone 3D, "Quer o seu?", card R$ 57, botão "Chamar no WhatsApp"
+  Reel "Seu vídeo em motion por R$ 57" (1080x1920, 30 fps, 15,4 s). Cores do Muse: off-white #F5F5F5, azul #0A66E4,
+  destaque #3D9BFF no escuro, preto.
+  Animações no estilo da referência que o Kayke mandou (2026-12-08): um elemento vira o próximo, sem cortes.
+  A 0,0–2,0  "Seu vídeo em motion" → o texto encolhe e vira um ícone azul (entra girando com desfoque, para reto)
+  B 2,0–3,6  o ícone cresce e vira um círculo branco: "por R$ 57"
+  C 3,6–4,6  o círculo escurece e vira uma lente tocando o vídeo genérico
+  D 4,6–5,6  a lente se abre na tela do celular; fundo fica preto
+  E 5,6–7,6  "olha como fica o seu vídeo pronto." + barra 0→100% → "pronto pra postar"
+  F/G 7,6–11 a cena encolhe e desfoca; card de mensagens: pedido → "algumas horas depois" → vídeo pronto
+  H 11–11,8  cortina circular preta
+  I 11,8–15,4 "Quer o seu?" digitado, R$ 57, botão clicado pelo cursor
+  O vídeo dentro do celular é genérico, desenhado em código (gen()).
 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <style>
-  :root{--azul:#0A66E4;--azulc:#3D9BFF;--escuro:#050505;--claro:#F5F5F5}
+  :root{--azul:#0A66E4;--azulc:#3D9BFF;--claro:#F5F5F5}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:540px;height:960px;overflow:hidden;background:#000}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  #palco{position:absolute;inset:0;overflow:hidden}
-  #pre{position:absolute;width:0;height:0;overflow:hidden}
-  .cena{position:absolute;inset:0;display:none;overflow:hidden}
-  .fundo{position:absolute;inset:0}
-  .fundo.escuro{background:radial-gradient(55% 38% at 50% 62%, rgba(10,102,228,.34), rgba(10,102,228,0) 70%),var(--escuro)}
-  .fundo.claro{background:radial-gradient(45% 30% at 18% 16%, rgba(61,155,255,.32), rgba(61,155,255,0) 70%),radial-gradient(45% 30% at 86% 88%, rgba(61,155,255,.22), rgba(61,155,255,0) 70%),
-    radial-gradient(60% 40% at 50% 60%, #ffffff, rgba(255,255,255,0) 70%),var(--claro)}
-  .camera{position:absolute;inset:0;transform-origin:0 0}
-  /* destaque: mesma fonte reta e pesada do título, só muda a cor (nada de itálico) */
-  .serif{font-family:"Inter Display",Inter,sans-serif;font-style:normal;font-weight:800;letter-spacing:-.035em;font-size:inherit!important}
-  .lim{color:var(--azulc)}
-  .tit{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+  .abs{position:absolute}
+  #claro{position:absolute;inset:0;background:
+    radial-gradient(45% 28% at 14% 14%, rgba(61,155,255,.30), rgba(61,155,255,0) 70%),
+    radial-gradient(50% 30% at 88% 86%, rgba(61,155,255,.22), rgba(61,155,255,0) 70%),var(--claro)}
+  .tit{position:absolute;left:30px;right:30px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.04}
   .tit .p{display:inline-block;white-space:pre}
   .fino{font-weight:500;letter-spacing:-.01em}
-  .vidro{position:absolute;border-radius:24px;background:rgba(22,22,22,.82);border:1px solid rgba(255,255,255,.12);
+  .az{color:var(--azul)} .azc{color:var(--azulc)}
+  /* ícone/lente que vira tudo */
+  #lente{position:absolute;overflow:hidden;background:var(--azul)}
+  #lente .pr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0b0b0b}
+  /* grupo escuro do celular */
+  #grpE{position:absolute;inset:0;overflow:hidden;
+    background:radial-gradient(55% 36% at 50% 60%, rgba(10,102,228,.36), rgba(10,102,228,0) 70%),#050505}
+  #grpE .cam{position:absolute;inset:0}
+  #celPai{position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px}
+  .pilula{position:absolute;border-radius:22px;background:rgba(24,24,26,.86);border:1px solid rgba(255,255,255,.12);
     box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);color:#fff;font-family:Inter,sans-serif}
-  .chat{position:absolute;left:46px;width:448px;top:300px;height:440px;border-radius:30px;background:#fff;
-    box-shadow:0 30px 70px rgba(0,0,0,.14);overflow:hidden;font-family:Inter,sans-serif;color:#111}
-  .bolha{position:absolute;border-radius:20px;padding:12px 16px;font:600 17px/1.3 Inter;letter-spacing:-.01em}
-  .botao-cta{position:absolute;left:58px;right:58px;height:80px;border-radius:40px;background:var(--azul);color:#fff;
-    display:flex;align-items:center;justify-content:center;gap:12px;font:800 26px Inter;letter-spacing:-.02em;
-    box-shadow:0 18px 50px rgba(10,102,228,.35)}
-  .icone3d{position:absolute;border-radius:30%;background:linear-gradient(160deg,#6db4ff,#0A66E4 50%,#0749b0);
-    box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 14px rgba(0,0,0,.12),0 26px 60px rgba(10,102,228,.35);
-    display:flex;align-items:center;justify-content:center}
+  /* chat */
+  #chat{position:absolute;left:52px;width:436px;top:330px;height:400px;border-radius:28px;background:#fff;
+    box-shadow:0 40px 90px rgba(0,0,0,.35);overflow:hidden;font-family:Inter,sans-serif;color:#111}
+  .bolha{position:absolute;border-radius:20px;padding:11px 15px;font:600 16px/1.3 Inter;letter-spacing:-.01em}
+  /* final */
+  #preto{position:absolute;inset:0;background:radial-gradient(55% 34% at 50% 52%, rgba(10,102,228,.30), rgba(10,102,228,0) 70%),#000}
+  #botao{position:absolute;left:62px;right:62px;top:598px;height:78px;border-radius:39px;display:flex;align-items:center;
+    justify-content:center;gap:12px;font:800 25px Inter;letter-spacing:-.02em}
+  .gen{position:absolute;left:50%;top:50%;width:368px;height:822px;overflow:hidden;font-family:"Inter Display",Inter,sans-serif;
+    background:linear-gradient(165deg,#2a86ff 0%,#0A66E4 38%,#05306f 100%)}
 </style>
 </head>
 <body>
-<div id="pre"></div>
-<script>
-  // quadros do trecho: <img> no DOM para segurar o evento load até carregarem
-  const NQ = 162;
-  document.getElementById('pre').innerHTML =
-    Array.from({ length: NQ }, (_, i) => `<img src="assets/trecho/f${String(i + 1).padStart(3, '0')}.jpg">`).join('');
-</script>
-<div id="palco">
+<div id="claro"></div>
 
-  <!-- 01: celular tocando o trecho + gancho; depois o vídeo pronto -->
-  <section class="cena" id="c01">
-    <div class="fundo escuro"></div>
-    <div class="camera">
-      <div id="c01-ga">
-        <div class="tit" style="top:122px;color:#fff;font-size:46px">
-          <div data-palavras>Seu vídeo em <span class="serif lim" style="font-size:60px">motion</span></div>
-        </div>
-        <div class="tit" style="top:186px;color:#fff;line-height:1">
-          <span id="c01-por" class="fino" style="display:inline-block;font-size:34px;opacity:.8;margin-right:10px">por</span><span id="c01-preco" class="lim" style="display:inline-block;font-size:124px;font-weight:900;letter-spacing:-.05em;transform-origin:50% 60%"><span style="font-size:56px;letter-spacing:-.02em">R$ </span>57</span>
-        </div>
-      </div>
-      <div id="c01-gb" class="tit" style="top:130px;color:#fff;font-size:48px">
-        <div class="fino" data-palavras style="font-size:28px;opacity:.7;margin-bottom:4px">olha como fica</div>
-        <div data-palavras>o seu vídeo <span class="serif lim" style="font-size:62px">pronto.</span></div>
-      </div>
-      <div id="c01-cel" style="position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px"></div>
-      <div id="c01-ok" class="vidro" style="left:30px;top:300px;height:58px;padding:0 18px 0 10px;display:flex;align-items:center;gap:10px;border-radius:29px;white-space:nowrap">
-        <div style="width:38px;height:38px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <div style="font:700 16px Inter;letter-spacing:-.01em">Pronto pra postar</div>
-      </div>
-      <div id="c01-preco2" class="vidro" style="left:70px;right:70px;top:674px;height:72px;display:flex;align-items:center;gap:14px;padding:0 14px 0 22px">
-        <div style="font:900 40px 'Inter Display';letter-spacing:-.04em;color:var(--azulc);white-space:nowrap"><span style="font-size:20px;vertical-align:12px">R$ </span>57</div>
-        <div style="width:1px;height:34px;background:rgba(255,255,255,.18)"></div>
-        <div style="flex:1;font:700 17px/1.15 Inter;letter-spacing:-.01em">Chama no<br>WhatsApp</div>
-        <div style="width:52px;height:52px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center">
-          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#fff"/></svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02: chat - você manda a ideia / a gente entrega no mesmo dia -->
-  <section class="cena" id="c02">
-    <div class="fundo claro"></div>
-    <div class="camera">
-      <div id="c02-ta" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
-        <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">Você manda</div>
-        <div data-palavras>a <span class="serif" style="font-size:66px;color:var(--azul)">ideia,</span></div>
-      </div>
-      <div id="c02-tb" class="tit" style="top:140px;color:#0a0a0a;font-size:50px">
-        <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:6px">a gente entrega pronto</div>
-        <div data-palavras>no <span class="serif" style="font-size:66px;color:var(--azul)">mesmo dia.</span></div>
-      </div>
-      <div class="chat" id="c02-chat">
-        <div style="position:absolute;left:0;right:0;top:0;height:66px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;padding:0 20px">
-          <div style="width:38px;height:38px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center">
-            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
-          <div><div style="font:800 16px Inter;letter-spacing:-.01em">Vídeo em motion</div>
-            <div style="font:500 12px Inter;color:#7a7a7a">online</div></div>
-        </div>
-        <div style="position:absolute;left:0;right:0;top:66px;bottom:62px;overflow:hidden">
-          <div id="c02-eu" class="bolha" style="right:16px;top:16px;max-width:300px;background:var(--azul);color:#fff">Quero um vídeo pro meu negócio</div>
-          <div id="c02-dia" style="position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:#eef3fb;font:700 12px Inter;color:#666;letter-spacing:.02em;white-space:nowrap">HOJE, ALGUMAS HORAS DEPOIS</div>
-          <div id="c02-resp" class="bolha" style="left:16px;top:122px;width:226px;background:#f1f3f6;padding:8px 8px 12px">
-            <div style="position:relative;width:210px;height:136px;border-radius:14px;overflow:hidden;background:#111">
-              <img src="assets/trecho/capa.jpg" style="position:absolute;left:0;top:-118px;width:210px;height:373px;object-fit:cover">
-              <div style="position:absolute;right:8px;bottom:6px;font:700 11px Inter;color:#fff">0:15</div>
-            </div>
-            <div style="padding:9px 6px 0">Seu vídeo tá pronto ✅</div>
-          </div>
-        </div>
-        <div style="position:absolute;left:14px;right:14px;bottom:12px;height:42px;border-radius:21px;background:#f1f3f6;display:flex;align-items:center;padding:0 6px 0 16px">
-          <div id="c02-digita" style="flex:1;font:500 14px Inter;color:#333;white-space:nowrap;overflow:hidden"></div>
-          <div style="width:32px;height:32px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center">
-            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="#fff"/></svg></div>
-        </div>
-      </div>
-      <div id="c02-selo" class="vidro" style="left:226px;top:662px;width:240px;height:84px;border-radius:22px;background:#0d0d0d;display:flex;align-items:center;gap:14px;padding:0 18px">
-        <div style="width:48px;height:48px;border-radius:14px;background:var(--azul);display:flex;align-items:center;justify-content:center">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-        <div><div style="font:600 13px Inter;color:rgba(255,255,255,.6)">entregue</div>
-          <div style="font:900 24px 'Inter Display';letter-spacing:-.03em;white-space:nowrap">no mesmo dia</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03: CTA em 3 opções (escolha pela URL: #cta=a, #cta=b ou #cta=c) -->
-  <!-- A: celular com o chat -->
-  <section class="cena" id="c03a">
-    <div class="fundo" style="background:#0d0d0d"></div>
-    <div class="fundo brilho" style="background:radial-gradient(55% 34% at 50% 62%, rgba(10,102,228,.34), rgba(10,102,228,0) 70%)"></div>
-    <div class="camera">
-      <div class="tit" style="top:118px;color:#fff;font-size:64px">
-        <div data-palavras>Quer o <span class="serif lim" style="font-size:82px">seu?</span></div>
-      </div>
-      <div class="tit" style="top:200px;color:#fff;font-size:30px">
-        <div data-palavras><span class="fino" style="opacity:.75">Chama no</span> <span class="serif lim" style="font-size:40px">WhatsApp.</span></div>
-      </div>
-      <div id="c03a-cel" style="position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px"></div>
-      <div class="preco-chip vidro" style="left:24px;top:400px;height:74px;padding:0 20px;display:flex;align-items:center;border-radius:22px">
-        <div style="font:900 44px 'Inter Display';letter-spacing:-.05em;color:var(--azulc);white-space:nowrap"><span style="font-size:22px;vertical-align:14px">R$ </span>57</div>
-      </div>
-      <div class="botao-cta bt" style="top:676px;height:74px"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#fff"/></svg> Chamar no WhatsApp</div>
-    </div>
-  </section>
-
-  <!-- B: fundo limão -->
-  <section class="cena" id="c03b">
-    <div class="fundo" style="background:var(--azul)"></div>
-    <div class="fundo" style="background:radial-gradient(50% 30% at 50% 40%, rgba(61,155,255,.75), rgba(61,155,255,0) 70%),radial-gradient(60% 30% at 50% 100%, rgba(5,40,110,.45), rgba(255,255,255,0) 70%)"></div>
-    <div class="fundo escurecer" style="background:#0d0d0d"></div>
-    <div class="camera">
-      <div class="tit" style="top:150px;color:#fff;font-size:70px">
-        <div data-palavras>Quer o <span class="serif" style="font-size:92px">seu?</span></div>
-      </div>
-      <div class="tit" style="top:246px;color:#fff;font-size:32px">
-        <div data-palavras><span class="fino">Chama no</span> <span class="serif" style="font-size:42px">WhatsApp.</span></div>
-      </div>
-      <div class="tit preco" style="top:330px;color:#fff;font-size:170px;font-weight:900;letter-spacing:-.06em;line-height:1"><span style="font-size:70px;vertical-align:66px;letter-spacing:-.02em">R$ </span>57</div>
-      <div class="botao-cta bt" style="top:572px;background:#fff;color:var(--azul);box-shadow:0 20px 50px rgba(0,30,90,.35)"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#0A66E4"/></svg> Chamar no WhatsApp</div>
-      <div class="tit fino rod" style="top:676px;color:rgba(255,255,255,.75);font-size:18px;letter-spacing:0">vídeo em motion · pronto no mesmo dia</div>
-    </div>
-  </section>
-
-  <!-- C: volta o celular do começo tocando o vídeo -->
-  <section class="cena" id="c03c">
-    <div class="fundo" style="background:#0d0d0d"></div>
-    <div class="fundo brilho" style="background:radial-gradient(55% 34% at 50% 62%, rgba(10,102,228,.34), rgba(10,102,228,0) 70%)"></div>
-    <div class="camera">
-      <div class="tit" style="top:118px;color:#fff;font-size:64px">
-        <div data-palavras>Quer o <span class="serif lim" style="font-size:82px">seu?</span></div>
-      </div>
-      <div class="tit" style="top:200px;color:#fff;font-size:30px">
-        <div data-palavras><span class="fino" style="opacity:.75">Chama no</span> <span class="serif lim" style="font-size:40px">WhatsApp.</span></div>
-      </div>
-      <div id="c03c-cel" style="position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px"></div>
-      <div class="preco-chip vidro" style="left:24px;top:400px;height:74px;padding:0 20px;display:flex;align-items:center;border-radius:22px">
-        <div style="font:900 44px 'Inter Display';letter-spacing:-.05em;color:var(--azulc);white-space:nowrap"><span style="font-size:22px;vertical-align:14px">R$ </span>57</div>
-      </div>
-      <div class="botao-cta bt" style="top:676px;height:74px"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#fff"/></svg> Chamar no WhatsApp</div>
-    </div>
-  </section>
-
+<!-- A: título que vira ícone -->
+<div id="tA" class="tit" style="top:372px;color:#0b0b0b">
+  <div class="fino" data-palavras style="font-size:34px;opacity:.7;margin-bottom:2px">Seu vídeo em</div>
+  <div data-palavras style="font-size:86px"><span class="az">motion</span></div>
 </div>
+
+<!-- E: celular no escuro -->
+<div id="grpE">
+  <div class="cam">
+    <div id="tE" class="tit" style="top:142px;color:#fff">
+      <div class="fino" data-palavras style="font-size:28px;opacity:.7;margin-bottom:4px">olha como fica</div>
+      <div data-palavras style="font-size:46px">o seu vídeo <span class="azc">pronto.</span></div>
+    </div>
+    <div id="celPai"></div>
+    <div id="barra" class="pilula" style="left:96px;right:96px;top:690px;height:76px;padding:0 20px">
+      <div id="bRend" class="abs" style="left:20px;right:20px;top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font:600 14px Inter;color:rgba(255,255,255,.6)">renderizando</div>
+          <div id="bNum" style="font:800 26px 'Inter Display';letter-spacing:-.03em">0%</div>
+        </div>
+        <div style="margin-top:8px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden">
+          <div id="bFill" style="height:100%;width:0;border-radius:3px;background:var(--azulc)"></div></div>
+      </div>
+      <div id="bOk" class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;gap:12px">
+        <div id="bOkI" style="width:42px;height:42px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="font:800 22px 'Inter Display';letter-spacing:-.02em">pronto pra postar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B/C/D: ícone → círculo → lente → tela -->
+<div id="lente">
+  <div id="lGen" class="abs" style="inset:0"></div>
+  <div id="lPlay" class="abs" style="inset:0;display:flex;align-items:center;justify-content:center">
+    <svg width="52" height="52" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="#fff"/></svg></div>
+  <div id="lPr" class="pr">
+    <div class="fino" style="font-size:30px;opacity:.6">por</div>
+    <div style="font-weight:900;font-size:104px;letter-spacing:-.06em;line-height:.95;color:var(--azul)"><span style="font-size:44px;letter-spacing:-.02em;vertical-align:42px">R$ </span>57</div>
+  </div>
+</div>
+
+<!-- G: mensagens -->
+<div id="grpG" class="abs" style="inset:0">
+  <div id="tG1" class="tit" style="top:138px;color:#0b0b0b">
+    <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:4px">você manda</div>
+    <div data-palavras style="font-size:58px">a <span class="az">ideia,</span></div>
+  </div>
+  <div id="tG2" class="tit" style="top:138px;color:#0b0b0b">
+    <div class="fino" data-palavras style="font-size:30px;opacity:.6;margin-bottom:4px">a gente entrega pronto</div>
+    <div data-palavras style="font-size:58px">no <span class="az">mesmo dia.</span></div>
+  </div>
+  <div id="chat">
+    <div style="position:absolute;left:0;right:0;top:0;height:64px;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:12px;padding:0 20px">
+      <div style="width:38px;height:38px;border-radius:12px;background:var(--azul);display:flex;align-items:center;justify-content:center">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
+      <div><div style="font:800 17px Inter;letter-spacing:-.01em">Mensagens</div>
+        <div id="cSt" style="font:500 12px Inter;color:#8a8f98">online</div></div>
+    </div>
+    <div id="cEu" class="bolha" style="right:16px;top:84px;max-width:300px;background:var(--azul);color:#fff;border-bottom-right-radius:6px">quero um vídeo pro meu negócio</div>
+    <div id="cDia" style="position:absolute;left:50%;top:150px;padding:5px 14px;border-radius:12px;background:#eef3fb;font:700 11px Inter;color:#5b6474;letter-spacing:.03em;white-space:nowrap">HOJE, ALGUMAS HORAS DEPOIS</div>
+    <div id="cDots" class="bolha" style="left:16px;top:186px;background:#f1f3f6;display:flex;gap:6px;padding:15px 16px;border-bottom-left-radius:6px">
+      <i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i><i style="width:9px;height:9px;border-radius:50%;background:#a3a9b3"></i></div>
+    <div id="cResp" class="bolha" style="left:16px;top:186px;width:236px;background:#f1f3f6;padding:8px 8px 12px;border-bottom-left-radius:6px">
+      <div id="cThumb" style="position:relative;width:220px;height:150px;border-radius:14px;overflow:hidden;background:#0A66E4"></div>
+      <div style="padding:9px 6px 0">seu vídeo tá pronto ✅</div>
+    </div>
+  </div>
+</div>
+
+<!-- H/I: cortina preta e CTA -->
+<div id="preto">
+  <div class="cam abs" style="inset:0">
+    <div id="tI" class="tit" style="top:300px;color:#fff;font-size:62px;white-space:nowrap"><span id="tIx"></span><span id="caret" style="display:inline-block;width:4px;height:56px;margin-left:4px;vertical-align:-6px;background:#fff;border-radius:2px"></span></div>
+    <div id="preco" class="tit" style="top:392px;color:var(--azulc);font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:1"><span style="font-size:60px;letter-spacing:-.02em;vertical-align:60px">R$ </span>57</div>
+    <div id="botao"><svg id="bIco" width="28" height="28" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg> <span>Chamar no WhatsApp</span></div>
+    <div id="rod" class="tit fino" style="top:700px;color:rgba(255,255,255,.6);font-size:19px;letter-spacing:0">vídeo em motion · pronto no mesmo dia</div>
+    <svg id="cursor" class="abs" width="34" height="40" viewBox="0 0 24 28" style="left:0;top:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))"><path d="M3 2l17 12.5-7.6 1.2 4.4 8.4-3.4 1.7-4.3-8.5L3 22.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
 <script src="../../motion-kaykehs/assets/celular-3d.js"></script>
 <script>
 // ---------- curvas ----------
@@ -198,7 +145,6 @@ const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const inOutSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
 const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 const outCubic = (x) => 1 - Math.pow(1 - x, 3);
-const inCubic = (x) => x * x * x;
 const lerp = (a, b, x) => a + (b - a) * x;
 function spring(t, z = 0.8, w = 9) {
   if (t <= 0) return 0;
@@ -206,21 +152,20 @@ function spring(t, z = 0.8, w = 9) {
   return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
 }
 const zoom = (px, py, s) => `translate(${px}px,${py}px) scale(${s}) translate(${-px}px,${-py}px)`;
+const $ = (s) => document.querySelector(s);
 
-// ---------- linha do tempo ----------
-const CTA = (location.hash.match(/cta=([abc])/) || [])[1] || 'b';
-const TL = [
-  { id: 'c01', start: 0.0, end: 4.9 },
-  { id: 'c02', start: 4.3, end: 8.7 },
-  { id: 'c03' + CTA, start: 8.1, end: 12.5 },
-];
-window.VIDEO = { duration: 12.5, width: 540, height: 960 };
-window.SCENES = [                       // keyframes para aprovação
-  { id: 'c01', start: 0, end: 4.9, key: 2.3 },
-  { id: 'c01', start: 0, end: 4.9, key: 4.1 },
-  { id: 'c02', start: 4.3, end: 8.7, key: 5.6 },
-  { id: 'c02', start: 4.3, end: 8.7, key: 8.0 },
-  { id: 'c03' + CTA, start: 8.1, end: 12.5, key: 11.3 },
+const DUR = 15.4;
+window.VIDEO = { duration: DUR, width: 540, height: 960 };
+window.SCENES = [
+  { id: 'tA', start: 0, end: 2, key: 1.3 },
+  { id: 'lente', start: 2, end: 3.6, key: 3.3 },
+  { id: 'lente', start: 3.6, end: 4.6, key: 4.4 },
+  { id: 'grpE', start: 5.6, end: 7.6, key: 6.6 },
+  { id: 'grpE', start: 5.6, end: 7.6, key: 7.5 },
+  { id: 'grpG', start: 7.6, end: 11, key: 9.0 },
+  { id: 'grpG', start: 7.6, end: 11, key: 10.8 },
+  { id: 'preto', start: 11.8, end: 15.4, key: 12.7 },
+  { id: 'preto', start: 11.8, end: 15.4, key: 15.2 },
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -232,212 +177,206 @@ document.querySelectorAll('[data-palavras]').forEach((el) => {
   });
   el.innerHTML = partes.join(' ');
 });
-function palavras(raiz, lt, t0, passo = 0.06, dur = 0.55) {
+function palavras(raiz, t, t0, passo = 0.08, dur = 0.55) {
   raiz.querySelectorAll('.p').forEach((p, i) => {
-    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + dur));
+    const x = outExpo(prog(t, t0 + i * passo, t0 + i * passo + dur));
     p.style.opacity = x;
     p.style.filter = x < 1 ? `blur(${(1 - x) * 9}px)` : 'none';
-    p.style.transform = `translateY(${(1 - x) * 24}px)`;
+    p.style.transform = `translateY(${(1 - x) * 22}px)`;
   });
 }
-function sai(raiz, lt, t0, dur = 0.4) {   // saída suave para cima com desfoque
-  const x = inOut(prog(lt, t0, t0 + dur));
-  raiz.style.opacity = 1 - x;
-  raiz.style.filter = x > 0 ? `blur(${x * 8}px)` : 'none';
-  raiz.style.transform = `translateY(${-18 * x}px)`;
+function sai(el, t, t0, dur = 0.45) {
+  const x = inOut(prog(t, t0, t0 + dur));
+  el.style.opacity = 1 - x;
+  el.style.filter = x > 0 ? `blur(${x * 9}px)` : 'none';
+  el.style.transform = `translateY(${-16 * x}px)`;
 }
-function pop(el, lt, t0, { y = 40, s0 = 0.85, bal = 0 } = {}) {   // card saltando com mola, depois balanço leve
-  const p = spring(lt - t0, 0.8, 9);
-  const b = bal ? Math.sin(Math.max(0, lt - t0 - 0.6) * 2.1) * bal * prog(lt, t0 + 0.6, t0 + 1.1) : 0;
-  el.style.opacity = clamp(p * 1.6);
-  el.style.transform = `translateY(${(1 - p) * y + b}px) scale(${lerp(s0, 1, p)})`;
+function pop(el, t, t0, { y = 30, s0 = 0.7, origem = '50% 50%' } = {}) {
+  const p = spring(t - t0, 0.8, 10);
+  el.style.opacity = clamp(p * 2);
+  el.style.transformOrigin = origem;
+  el.style.transform = `translateY(${(1 - p) * y}px) scale(${lerp(s0, 1, p)})`;
+  return p;
 }
 
-// ---------- trecho do vídeo no celular ----------
-const QUADROS = [...document.querySelectorAll('#pre img')];
-function telaTrecho(c) {
-  const cv = document.createElement('canvas');
-  cv.width = 736; cv.height = 1644;              // 368x822 em 2x
-  cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
-  c.tela.appendChild(cv);
-  c.el.querySelector('.status').style.color = '#fff';
-  c.el.querySelector('.home').style.background = 'rgba(255,255,255,.8)';
-  return cv.getContext('2d');
-}
-function desenhaTrecho(ctx, t) {                 // t em segundos dentro do trecho
-  const tela = ctx.canvas;
-  const img = QUADROS[clamp(Math.floor(t * 30), 0, NQ - 1)];
-  const sw = img.naturalWidth, sh = img.naturalHeight;
-  // o quadro inteiro na largura da tela; em cima e embaixo, a própria borda do quadro esticada
-  // (o fundo do vídeo é um degradê liso, então não aparece emenda nem faixa)
-  const W = tela.width, h = sh * (W / sw), y0 = (tela.height - h) / 2;
-  ctx.drawImage(img, 0, 2, sw, 2, 0, 0, W, y0 + 2);
-  ctx.drawImage(img, 0, sh - 4, sw, 2, 0, y0 + h - 2, W, tela.height - (y0 + h) + 2);
-  ctx.drawImage(img, 0, y0, W, h);
-}
-const cel = criarCelular(document.getElementById('c01-cel'), { escala: 1 });
-const ctx1 = telaTrecho(cel);
-const celA = criarCelular(document.getElementById('c03a-cel'), { escala: 1 });
-celA.el.querySelector('.status').style.color = '#fff';
-celA.el.querySelector('.home').style.background = 'rgba(255,255,255,.8)';
-celA.tela.innerHTML = `
-  <div style="position:absolute;inset:0;background:#0f0f0f;font-family:Inter,sans-serif;color:#fff">
-    <div style="position:absolute;left:0;right:0;top:60px;height:74px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;padding:0 22px">
-      <div style="width:46px;height:46px;border-radius:50%;background:#0A66E4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
-      <div><div style="font:800 21px Inter;letter-spacing:-.01em">Vídeo em motion</div><div class="st" style="font:500 15px Inter;color:#9a9a9a">online</div></div>
+// ---------- vídeo genérico (desenhado em código, laço de 3 s) ----------
+const GENS = [];
+function gen(pai, w, h) {
+  const g = document.createElement('div');
+  g.className = 'gen';
+  g.innerHTML = `
+    <div class="b1 abs" style="width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,190,255,.75),rgba(120,190,255,0))"></div>
+    <div class="b2 abs" style="width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))"></div>
+    <div class="ic abs" style="left:124px;top:250px;width:120px;height:120px;border-radius:34px;background:#fff;
+      box-shadow:0 24px 50px rgba(0,20,70,.45),inset 0 -6px 14px rgba(10,102,228,.15);display:flex;align-items:center;justify-content:center">
+      <svg width="56" height="56" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="#0A66E4"/></svg></div>
+    <div class="c1 abs" style="left:34px;top:300px;width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)"></div>
+    <div class="c2 abs" style="left:252px;top:236px;width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.18)"></div>
+    <div class="tx abs" style="left:0;right:0;top:420px;text-align:center;color:#fff">
+      <div class="w1" style="font-weight:800;font-size:46px;letter-spacing:-.04em">Sua marca</div>
+      <div class="w2" style="font-weight:800;font-size:46px;letter-spacing:-.04em;color:#bfe0ff">em movimento</div>
     </div>
-    <div class="m1" style="position:absolute;right:18px;top:160px;padding:14px 20px;border-radius:24px 24px 6px 24px;background:#0A66E4;color:#fff;font:700 24px Inter;letter-spacing:-.01em;white-space:nowrap">Quero o meu vídeo!</div>
-    <div class="dots" style="position:absolute;left:18px;top:232px;padding:16px 20px;border-radius:24px 24px 24px 6px;background:#262626;display:flex;gap:7px"><i style="width:10px;height:10px;border-radius:50%;background:#bbb"></i><i style="width:10px;height:10px;border-radius:50%;background:#bbb"></i><i style="width:10px;height:10px;border-radius:50%;background:#bbb"></i></div>
-    <div class="m2" style="position:absolute;left:18px;top:232px;padding:14px 20px;border-radius:24px 24px 24px 6px;background:#262626;font:600 24px/1.3 Inter;letter-spacing:-.01em;width:270px">Bora! Me conta a sua ideia 🙌</div>
-    <div style="position:absolute;left:16px;right:16px;top:350px;height:60px;border-radius:30px;background:#1e1e1e;display:flex;align-items:center;padding:0 8px 0 22px">
-      <div class="dig" style="flex:1;font:500 20px Inter;color:#ddd;white-space:nowrap;overflow:hidden"></div>
-      <div style="width:46px;height:46px;border-radius:50%;background:#0A66E4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="#fff"/></svg></div>
-    </div>
-  </div>`;
-const celC = criarCelular(document.getElementById('c03c-cel'), { escala: 1 });
-const ctxC = telaTrecho(celC);
-const MSG = 'Quero um vídeo pro meu negócio';
-
-// entrada conectada do CTA: o selo escuro da cena 2 cresce e vira o fundo; câmera lenta; títulos
-function entradaCTA(el, lt) {
-  const e = inOut(prog(lt, 0, 0.6));
-  if (e < 1) {
-    const r = document.getElementById('c02-selo').getBoundingClientRect();
-    const ins = [lerp(r.top, 0, e), lerp(540 - r.right, 0, e), lerp(960 - r.bottom, 0, e), lerp(r.left, 0, e)];
-    el.style.clipPath = `inset(${ins.map((v) => v.toFixed(2) + 'px').join(' ')} round ${lerp(22, 0, e)}px)`;
-  } else el.style.clipPath = 'none';
-  const br = el.querySelector('.brilho');
-  if (br) br.style.opacity = inOut(prog(lt, 0.2, 1.0));
-  el.querySelector('.camera').style.transform = zoom(270, 420, 1 + 0.05 * inOutSine(lt / 4.4));
-  const tits = el.querySelectorAll('.tit');
-  palavras(tits[0], lt, 0.45, 0.09);
-  palavras(tits[1], lt, 1.15, 0.08);
+    <div class="bar abs" style="left:84px;right:84px;top:560px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden">
+      <div class="bf" style="height:100%;background:#fff;border-radius:3px"></div></div>`;
+  pai.appendChild(g);
+  const s = Math.max(w / 368, h / 822);
+  g.style.transform = `translate(-50%,-50%) scale(${s}) translateY(${h / s < 822 ? 60 : 0}px)`;
+  GENS.push(g);
+  return g;
 }
-function botaoCTA(el, lt, t0) {
-  const b = spring(lt - t0, 0.8, 9);
-  const pulso = 1 + 0.022 * Math.sin(Math.max(0, lt - t0 - 0.7) * 3.6) * prog(lt, t0 + 0.7, t0 + 1.1);
-  const bt = el.querySelector('.bt');
-  bt.style.opacity = clamp(b * 1.6);
-  bt.style.transform = `translateY(${(1 - b) * 40}px) scale(${lerp(0.9, 1, b) * pulso})`;
+function genSet(g, t) {
+  const q = (sel) => g.querySelector(sel);
+  q('.b1').style.transform = `translate(${-60 + Math.sin(t * 0.9) * 80}px,${80 + Math.cos(t * 0.7) * 90}px)`;
+  q('.b2').style.transform = `translate(${120 + Math.cos(t * 0.8) * 70}px,${420 + Math.sin(t * 0.6) * 80}px)`;
+  const f = t % 3;
+  const p = spring(f, 0.75, 9);
+  q('.ic').style.transform = `translateY(${(1 - p) * 60 + Math.sin(t * 2) * 5}px) scale(${lerp(0.5, 1, p)})`;
+  q('.ic').style.opacity = clamp(p * 2) * (1 - prog(f, 2.7, 3));
+  q('.c1').style.transform = `translateY(${Math.sin(t * 1.6) * 10}px)`;
+  q('.c2').style.transform = `translateY(${Math.cos(t * 1.4) * 10}px)`;
+  [q('.w1'), q('.w2')].forEach((w, i) => {
+    const x = outExpo(prog(f, 0.35 + i * 0.25, 0.95 + i * 0.25)) * (1 - prog(f, 2.7, 3));
+    w.style.opacity = x; w.style.filter = x < 1 ? `blur(${(1 - x) * 8}px)` : 'none';
+    w.style.transform = `translateY(${(1 - x) * 20}px)`;
+  });
+  q('.bf').style.width = `${inOutSine(prog(f, 0.2, 2.8)) * 100}%`;
 }
 
-// ---------- cenas ----------
-const RENDER = {
-  c01(el, lt, dur) {
-    // tempos presos à narração. Fase A (0–2,6): gancho. Fase B (2,6–4,9): o mesmo celular sobe e cresce, cards de preço e CTA
-    const b = inOut(prog(lt, 2.6, 3.5));
-    el.querySelector('.camera').style.transform = zoom(270, 520, 1 + 0.04 * lt / dur);
-    const ga = el.querySelector('#c01-ga');
-    palavras(ga, lt, -0.15, 0.07, 0.45);
-    sai(ga, lt, 2.5);
-    const pr = spring(lt - 1.65, 0.78, 10);
-    const preco = el.querySelector('#c01-preco');
-    preco.style.opacity = clamp(pr * 2);
-    preco.style.transform = `scale(${lerp(0.7, 1, pr)})`;
-    preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    el.querySelector('#c01-por').style.opacity = 0.8 * outExpo(prog(lt, 1.5, 1.9));
-    palavras(el.querySelector('#c01-gb'), lt, 2.8, 0.07);
-    // celular reto: sobe com mola desde o quadro 0; na fase B sobe e cresce
-    const sobe = spring(lt + 0.35, 0.85, 7);
-    cel.pose({ y: lerp(750, 565, b) - 480 + (1 - sobe) * 160, rx: 0, ry: 0, rz: 0, s: lerp(0.68, 0.72, b) });
-    desenhaTrecho(ctx1, lt);
-    pop(el.querySelector('#c01-ok'), lt, 3.3, { y: 30, bal: 3 });
-    pop(el.querySelector('#c01-preco2'), lt, 3.6, { y: 50, bal: 3 });
-    // saída: chicote para cima (a cena 2 vem junto, mesma curva)
-    const s = inOut(prog(lt, dur - 0.6, dur));
-    el.style.transform = `translateY(${-960 * s}px)`;
-    el.style.filter = s > 0 && s < 1 ? `blur(${Math.sin(s * Math.PI) * 6}px)` : 'none';
-  },
-  c02(el, lt, dur) {
-    const ent = inOut(prog(lt, 0, 0.6));
-    el.style.transform = ent < 1 ? `translateY(${960 * (1 - ent)}px)` : 'none';
-    el.style.filter = ent > 0 && ent < 1 ? `blur(${Math.sin(ent * Math.PI) * 6}px)` : 'none';
-    // câmera lenta; no fim aproxima do selo (que vira o fundo da cena 3)
-    const fim = inCubic(prog(lt, dur - 0.6, dur));
-    el.querySelector('.camera').style.transform = zoom(346, lerp(470, 704, prog(lt, 2.2, dur)), (1 + 0.05 * lt / dur) * lerp(1, 1.35, fim));
-    const ta = el.querySelector('#c02-ta'), tb = el.querySelector('#c02-tb');
-    palavras(ta, lt, 0.4, 0.08);
-    sai(ta, lt, 1.45);
-    palavras(tb, lt, 1.75, 0.08);
-    const c = spring(lt - 0.15, 0.85, 7.5);
-    const chat = el.querySelector('#c02-chat');
-    chat.style.transform = `translateY(${(1 - c) * 120}px)`;
-    chat.style.opacity = clamp(c * 1.5);
-    const n = Math.round(MSG.length * prog(lt, 0.55, 1.2));
-    const enviou = lt > 1.3;
-    const dg = el.querySelector('#c02-digita');
-    dg.textContent = enviou ? 'Mensagem' : MSG.slice(0, n) + (lt > 0.5 ? '|' : '');
-    dg.style.color = enviou ? '#aaa' : '#333';
-    const eu = spring(lt - 1.3, 0.8, 10);
-    const bEu = el.querySelector('#c02-eu');
-    bEu.style.opacity = clamp(eu * 2);
-    bEu.style.transformOrigin = '100% 100%';
-    bEu.style.transform = `translateY(${(1 - eu) * 40}px) scale(${lerp(0.7, 1, eu)})`;
-    const dia = outCubic(prog(lt, 1.95, 2.35));
-    const dv = el.querySelector('#c02-dia');
-    dv.style.opacity = dia; dv.style.transform = `translateX(-50%) translateY(${(1 - dia) * 14}px)`;
-    const rp = spring(lt - 2.2, 0.8, 9);
-    const br = el.querySelector('#c02-resp');
-    br.style.opacity = clamp(rp * 2); br.style.transformOrigin = '0 100%';
-    br.style.transform = `translateY(${(1 - rp) * 40}px) scale(${lerp(0.7, 1, rp)})`;
-    const sl = spring(lt - 2.7, 0.78, 9);
-    const selo = el.querySelector('#c02-selo');
-    selo.style.opacity = clamp(sl * 2);
-    selo.style.transform = `translateY(${(1 - sl) * 50 + Math.sin(Math.max(0, lt - 3.3) * 2.2) * 3 * (1 - fim)}px) scale(${lerp(0.8, 1, sl)})`;
-  },
-  c03a(el, lt, dur) {
-    entradaCTA(el, lt);
-    const c = spring(lt - 0.3, 0.85, 7);
-    celA.pose({ y: 660 - 480 + (1 - c) * 300, rx: 0, ry: 0, rz: 0, s: 0.64 });
-    const sc = celA.tela;
-    const msg = 'Quero o meu vídeo!';
-    const n = Math.round(msg.length * prog(lt, 0.9, 1.8));
-    const env = lt > 2.0;
-    sc.querySelector('.dig').textContent = env ? '' : msg.slice(0, n) + (lt > 0.8 ? '|' : '');
-    const m1 = spring(lt - 2.0, 0.8, 10);
-    sc.querySelector('.m1').style.opacity = clamp(m1 * 2);
-    sc.querySelector('.m1').style.transformOrigin = '100% 100%';
-    sc.querySelector('.m1').style.transform = `translateY(${(1 - m1) * 40}px) scale(${lerp(0.7, 1, m1)})`;
-    const dts = prog(lt, 2.4, 2.6) * (1 - prog(lt, 2.9, 3.1));
-    sc.querySelector('.dots').style.opacity = dts;
-    sc.querySelectorAll('.dots i').forEach((d, k) => (d.style.transform = `translateY(${Math.sin(lt * 9 - k * 0.9) * 3}px)`));
-    sc.querySelector('.st').textContent = lt > 2.4 && lt < 3.0 ? 'digitando...' : 'online';
-    const m2 = spring(lt - 3.0, 0.8, 10);
-    sc.querySelector('.m2').style.opacity = clamp(m2 * 2);
-    sc.querySelector('.m2').style.transformOrigin = '0 100%';
-    sc.querySelector('.m2').style.transform = `translateY(${(1 - m2) * 40}px) scale(${lerp(0.7, 1, m2)})`;
-    pop(el.querySelector('.preco-chip'), lt, 1.2, { y: 40, bal: 3 });
-    botaoCTA(el, lt, 1.5);
-  },
-  c03b(el, lt, dur) {
-    entradaCTA(el, lt);
-    el.querySelector('.escurecer').style.opacity = 1 - inOut(prog(lt, 0.15, 0.75));
-    const pr = spring(lt - 1.55, 0.78, 9);
-    const preco = el.querySelector('.preco');
-    preco.style.opacity = clamp(pr * 2);
-    preco.style.transform = `scale(${lerp(0.75, 1, pr)})`;
-    preco.style.filter = pr < 0.9 ? `blur(${(1 - pr) * 8}px)` : 'none';
-    botaoCTA(el, lt, 2.0);
-    el.querySelector('.rod').style.opacity = outCubic(prog(lt, 2.5, 3.0));
-  },
-  c03c(el, lt, dur) {
-    entradaCTA(el, lt);
-    const c = spring(lt - 0.3, 0.85, 7);
-    celC.pose({ y: 615 - 480 + (1 - c) * 300, rx: 0, ry: 0, rz: 0, s: 0.64 });
-    desenhaTrecho(ctxC, lt * (NQ / 30) / dur);   // o começo do vídeo de novo, cabendo na cena
-    pop(el.querySelector('.preco-chip'), lt, 1.2, { y: 40, bal: 3 });
-    botaoCTA(el, lt, 1.5);
-  },
-};
+// ---------- montagem ----------
+const LW = 300;                                  // círculo B/C
+const cel = criarCelular($('#celPai'), { escala: 1 });
+cel.el.querySelector('.status').style.color = '#fff';
+cel.el.querySelector('.home').style.background = 'rgba(255,255,255,.8)';
+const gCel = gen(cel.tela, 368, 822);
+const gLen = gen($('#lGen'), 368, 822);
+const gTh = gen($('#cThumb'), 220, 150);
+const CS = 0.6, CY = 560;                        // pose do celular (centro 270, CY)
+const TW = 368 * CS, TH = 822 * CS, TR = 51 * CS; // retângulo da tela
+const FRASE = 'Quer o seu?';
 
 window.setTime = function (t) {
-  TL.forEach((s, i) => {
-    const el = document.getElementById(s.id);
-    const vis = t >= s.start && (t < s.end || (i === TL.length - 1 && t <= s.end));
-    el.style.display = vis ? 'block' : 'none';
-    el.style.zIndex = i + 1;
-    if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
-  });
+  GENS.forEach((g) => genSet(g, t));
+
+  // A: título → ícone
+  const tA = $('#tA');
+  tA.style.display = t < 2.1 ? 'block' : 'none';
+  palavras(tA, t, -0.1, 0.1, 0.5);
+  const enc = inOut(prog(t, 1.45, 1.9));
+  if (enc > 0) {
+    tA.style.transformOrigin = '50% 60%';
+    tA.style.transform = `scale(${lerp(1, 0.35, enc)})`;
+    tA.style.opacity = 1 - enc;
+    tA.style.filter = `blur(${enc * 10}px)`;
+  } else { tA.style.transform = 'none'; tA.style.opacity = 1; tA.style.filter = 'none'; }
+
+  // lente: ícone (A) → círculo (B) → escuro com vídeo (C) → tela do celular (D)
+  const L = $('#lente');
+  const ic = spring(t - 1.6, 0.72, 9);           // entrada do ícone
+  const cr = inOut(prog(t, 2.2, 3.0));           // cresce e vira círculo
+  const ab = inOut(prog(t, 4.6, 5.5));           // abre na tela do celular
+  let w = lerp(120, LW, cr), h = w, cy = 470, rad = lerp(w * 0.3, w / 2, cr);
+  if (ab > 0) { w = lerp(LW, TW, ab); h = lerp(LW, TH, ab); cy = lerp(470, CY, ab); rad = lerp(LW / 2, TR, ab); }
+  L.style.display = t >= 1.6 && t < 5.9 ? 'block' : 'none';
+  gLen.style.transform = `translate(-50%,-50%) scale(${(w / 368).toFixed(4)})`;
+  L.style.left = `${270 - w / 2}px`; L.style.top = `${cy - h / 2}px`;
+  L.style.width = `${w}px`; L.style.height = `${h}px`; L.style.borderRadius = `${rad}px`;
+  const giro = (1 - ic) * -140;                  // entra girando e para reto
+  const vel = Math.abs(spring(t - 1.6 + 0.02, 0.72, 9) - ic) * 50;
+  L.style.transform = t < 2.4 ? `scale(${clamp(ic, 0, 1.2)}) rotate(${giro}deg)` : 'none';
+  L.style.filter = t < 2.4 && vel > 0.05 ? `blur(${Math.min(vel * 6, 8)}px)` : 'none';
+  const branco = inOut(prog(t, 2.3, 2.9)), escuro = inOut(prog(t, 3.55, 4.05));
+  const mix = (a, b, x) => a.map((v, i) => Math.round(lerp(v, b[i], x)));
+  const cor = mix([10, 102, 228], [255, 255, 255], branco);
+  L.style.background = `rgb(${cor.join(',')})`;
+  const halo = branco * (1 - escuro);
+  L.style.boxShadow = t < 4.6 ? `0 30px 70px rgba(10,102,228,${0.25 + 0.2 * halo}), 0 0 ${80 * halo}px rgba(61,155,255,${0.45 * halo})` : `0 30px 70px rgba(0,0,0,${0.4 * (1 - ab)})`;
+  $('#lPlay').style.opacity = 1 - inOut(prog(t, 2.2, 2.5));
+  const pr = spring(t - 2.65, 0.8, 9) * (1 - inOut(prog(t, 3.5, 3.8)));
+  const lPr = $('#lPr');
+  lPr.style.opacity = clamp(pr * 1.6);
+  lPr.style.transform = `scale(${lerp(0.75, 1, pr)})`;
+  lPr.style.filter = pr < 0.95 ? `blur(${(1 - pr) * 8}px)` : 'none';
+  $('#lGen').style.opacity = inOut(prog(t, 3.6, 4.2));
+  L.style.opacity = 1 - inOut(prog(t, 5.5, 5.8));
+  // fundo claro → escuro enquanto a lente abre; o celular aparece em volta dela
+  const E = $('#grpE');
+  E.style.display = t >= 4.5 && t < 11.9 ? 'block' : 'none';
+  E.style.opacity = inOut(prog(t, 4.55, 5.3));
+  const celA = inOut(prog(t, 5.05, 5.65));
+  cel.el.style.opacity = celA;
+  cel.pose({ x: 0, y: CY - 480, z: 0, rx: 0, ry: 0, rz: 0, s: CS * lerp(1.03, 1, celA) });
+  E.querySelector('.cam').style.transform = zoom(270, 560, 1 + 0.045 * inOutSine(prog(t, 5.3, 8.3)));
+  palavras($('#tE'), t, 5.55, 0.08);
+  if (t > 7.4) sai($('#tE'), t, 7.45, 0.4); else $('#tE').style.opacity = 1;
+  // barra 0 → 100% → pronto pra postar
+  const bar = $('#barra');
+  pop(bar, t, 5.95, { y: 40, s0: 0.85 });
+  const n = inOutSine(prog(t, 6.15, 7.0));
+  $('#bNum').textContent = `${Math.round(n * 100)}%`;
+  $('#bFill').style.width = `${n * 100}%`;
+  const ok = inOut(prog(t, 7.05, 7.35));
+  $('#bRend').style.opacity = 1 - ok; $('#bRend').style.filter = ok > 0 ? `blur(${ok * 6}px)` : 'none';
+  $('#bOk').style.opacity = ok;
+  const oi = spring(t - 7.1, 0.7, 11);
+  $('#bOkI').style.transform = `scale(${lerp(0.4, 1, oi)})`;
+  // F: a cena do celular encolhe e desfoca atrás do card de mensagens
+  const f = inOut(prog(t, 7.65, 8.35));
+  E.style.transform = zoom(270, 960, lerp(1, 0.72, f));
+  E.style.borderRadius = `${lerp(0, 34, f)}px`;
+  E.style.filter = f > 0 ? `blur(${f * 9}px) brightness(${lerp(1, 0.55, f)})` : 'none';
+  E.style.boxShadow = `0 40px 90px rgba(0,0,0,${0.3 * f})`;
+
+  // G: mensagens
+  const G = $('#grpG');
+  G.style.display = t >= 7.8 && t < 11.9 ? 'block' : 'none';
+  const ch = pop($('#chat'), t, 7.95, { y: 70, s0: 0.86 });
+  const tg1 = $('#tG1'), tg2 = $('#tG2');
+  palavras(tg1, t, 8.15, 0.08); sai(tg1, t, 9.45);
+  palavras(tg2, t, 9.75, 0.08);
+  pop($('#cEu'), t, 8.45, { y: 30, origem: '100% 100%' });
+  const dia = outCubic(prog(t, 9.0, 9.4));
+  $('#cDia').style.opacity = dia; $('#cDia').style.transform = `translateX(-50%) translateY(${(1 - dia) * 12}px)`;
+  const dts = prog(t, 9.3, 9.45) * (1 - prog(t, 9.95, 10.1));
+  $('#cDots').style.opacity = dts;
+  document.querySelectorAll('#cDots i').forEach((d, k) => (d.style.transform = `translateY(${Math.sin(t * 9 - k * 0.9) * 3}px)`));
+  $('#cSt').textContent = t > 9.3 && t < 10.05 ? 'digitando...' : 'online';
+  pop($('#cResp'), t, 10.05, { y: 30, origem: '0% 100%' });
+  G.style.transform = zoom(270, 480, 1 + 0.03 * inOutSine(prog(t, 8, 11.8)));
+
+  // H: cortina circular preta (nasce no vídeo pronto) e I: CTA
+  const P = $('#preto');
+  const c = inOut(prog(t, 11.0, 11.75));
+  P.style.display = t >= 11.0 ? 'block' : 'none';
+  const r = lerp(0, 1150, c);
+  P.style.clipPath = c < 1 ? `circle(${r.toFixed(1)}px at 140px 580px)` : 'none';
+  P.querySelector('.cam').style.transform = zoom(270, 500, 1 + 0.04 * inOutSine(prog(t, 11.4, DUR)));
+  const nch = Math.round(FRASE.length * prog(t, 11.85, 12.6));
+  $('#tIx').textContent = FRASE.slice(0, nch);
+  const pisca = t < 12.7 ? 1 : (Math.sin((t - 12.7) * 9) > 0 ? 1 : 0) * (1 - prog(t, 13.0, 13.2));
+  $('#caret').style.opacity = t < 11.75 ? 0 : pisca;
+  const pp = spring(t - 12.75, 0.8, 9);
+  const preco = $('#preco');
+  preco.style.opacity = clamp(pp * 2);
+  preco.style.transform = `scale(${lerp(0.7, 1, pp)})`;
+  preco.style.filter = pp < 0.95 ? `blur(${(1 - pp) * 9}px)` : 'none';
+  // botão branco → cursor clica → azul
+  const bt = $('#botao');
+  const bb = spring(t - 13.15, 0.8, 9);
+  const clique = t > 14.05 ? Math.sin(clamp((t - 14.05) / 0.28) * Math.PI) : 0;
+  bt.style.opacity = clamp(bb * 2);
+  bt.style.transform = `translateY(${(1 - bb) * 40}px) scale(${lerp(0.88, 1, bb) * (1 - 0.06 * clique)})`;
+  const az = inOut(prog(t, 14.08, 14.4));
+  const bc = mix([255, 255, 255], [10, 102, 228], az);
+  bt.style.background = `rgb(${bc.join(',')})`;
+  const tc = mix([10, 102, 228], [255, 255, 255], az);
+  bt.style.color = `rgb(${tc.join(',')})`;
+  bt.style.boxShadow = `0 18px 50px rgba(10,102,228,${0.15 + 0.3 * az})`;
+  const cu = inOut(prog(t, 13.35, 14.0));
+  const cur = $('#cursor');
+  cur.style.opacity = prog(t, 13.3, 13.5) * (1 - inOut(prog(t, 14.55, 14.9)));
+  cur.style.transform = `translate(${lerp(470, 318, cu) + 18 * Math.sin(cu * Math.PI)}px,${lerp(880, 640, cu)}px) scale(${1 - 0.12 * clique})`;
+  const ro = outCubic(prog(t, 14.35, 14.85));
+  $('#rod').style.opacity = ro; $('#rod').style.transform = `translateY(${(1 - ro) * 12}px)`;
 };
 window.addEventListener('load', () => window.setTime(0));
 </script>
