@@ -200,6 +200,19 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const A = '#0964E3';
 
+// ---------- tempo da narração do Kayke (narracao.wav)
+// MAPA_W: [tempo da referência, tempo da narração nova] de cada palavra (legendas).
+// MAPA_P: só o início de cada frase (cenas, câmera, cursor), para o movimento não mudar de velocidade a cada palavra.
+const MAPA_W = [[0, 0], [0.36, 0.66], [0.58, 0.84], [0.82, 1.06], [1.4, 1.46], [1.62, 1.7], [1.98, 1.92], [2.28, 2.24], [2.44, 2.42], [2.76, 2.76], [2.98, 3.0], [3.54, 3.52], [3.94, 3.9], [4.48, 4.1], [4.68, 4.26], [4.84, 4.38], [5.12, 4.56], [5.26, 4.68], [5.6, 4.96], [6.02, 5.18], [7.0, 6.06], [7.74, 6.8], [8.06, 7.04], [8.22, 7.22], [8.66, 7.6], [8.84, 7.8], [9.04, 7.96], [9.18, 8.08], [10.06, 8.86], [10.52, 9.34], [11.02, 9.96], [11.12, 10.06], [11.2, 10.14], [11.7, 10.58], [12.66, 11.44], [12.8, 11.62], [13.12, 11.82], [13.34, 12.0], [13.44, 12.08], [13.66, 12.28], [13.72, 12.36], [14.04, 12.64], [14.18, 12.78], [15.0, 13.54], [15.94, 14.5], [16.12, 14.64], [16.34, 14.84], [16.64, 15.08], [17.16, 15.48], [17.26, 15.56], [17.86, 16.14], [18.76, 16.82], [19.32, 17.3], [19.72, 17.62], [20.04, 17.82], [20.72, 18.44], [21.02, 18.74], [21.12, 18.84], [21.74, 19.12], [21.82, 19.3], [21.92, 19.38], [22.22, 19.6], [22.96, 20.3], [23.18, 20.42], [23.6, 20.72], [23.68, 20.84], [24.48, 21.84], [25.32, 22.64], [25.6, 22.8], [25.74, 22.88], [26.16, 23.28], [26.3, 23.4], [26.96, 24.08], [27.1, 24.24], [27.22, 24.36], [27.5, 24.62], [27.74, 24.84], [28.28, 25.42], [28.5, 25.6], [28.54, 25.66], [28.66, 25.72], [28.88, 25.86], [29.16, 26.1], [29.48, 26.32], [29.8, 26.48], [30.5, 27.22], [31.06, 27.66], [31.32, 27.82], [31.72, 28.0], [31.84, 28.16], [32.04, 28.3], [32.86, 29.48], [33.46, 29.96], [33.9, 30.44], [34.02, 30.52], [34.46, 30.94], [34.66, 31.14], [34.94, 31.4], [35.1, 31.56], [35.42, 31.84], [35.82, 32.26], [36.2, 32.46], [36.36, 32.6], [36.64, 32.78], [36.82, 32.96], [37.12, 33.2], [37.26, 33.3], [37.52, 33.48], [38.3, 34.22], [38.64, 34.58], [38.78, 34.7], [38.96, 34.88], [39.34, 35.14], [39.62, 35.34], [39.74, 35.46], [40.68, 36.38], [41.3, 37.22], [41.64, 37.64], [41.76, 37.74], [42.08, 38.02], [42.24, 38.16], [42.54, 38.4], [42.64, 38.5], [42.94, 38.8], [43.2, 39.02], [43.3, 39.08], [43.86, 39.7], [44.0, 39.86], [44.24, 40.06], [44.4, 40.2], [44.64, 40.42], [44.84, 40.58], [45.1, 40.74], [45.9, 41.46], [46.08, 41.64], [46.32, 41.84], [46.64, 42.18], [46.96, 42.44], [47.3, 42.76], [47.36, 42.82], [47.76, 43.16], [47.9, 43.3], [48.46, 43.82], [49.12, 44.36], [49.38, 44.6], [49.48, 44.66], [49.68, 44.82], [50.44, 45.66], [51.26, 46.46], [51.7, 46.78], [51.9, 46.96], [52.96, 48.02], [53.78, 48.64], [54.1, 48.9], [54.3, 49.06], [54.42, 49.12], [54.82, 49.54], [55.12, 49.68], [55.42, 49.9], [55.86, 50.22], [56.38, 50.66], [56.54, 50.78], [57.12, 51.54], [57.44, 51.66], [57.56, 51.74], [58.22, 52.28], [58.34, 52.38], [58.48, 52.48], [58.88, 52.74], [59.26, 53.1], [60.04, 54.04], [60.2, 54.24], [60.48, 54.44], [60.66, 54.7], [61.04, 54.94], [61.3, 55.1], [61.42, 55.22], [61.54, 55.28], [62.22, 56.0], [62.84, 56.7], [63.26, 57.04], [63.38, 57.14], [63.6, 57.32], [63.72, 57.42], [64.06, 57.64], [64.18, 57.74], [64.54, 58.04], [64.84, 58.3], [65.3, 58.68], [65.54, 58.86], [65.7, 59.02], [65.9, 59.14], [66.22, 59.3], [66.36, 59.4], [67.5, 60.5]];
+const MAPA_P = [[0, 0], [7.0, 6.06], [7.74, 6.8], [10.06, 8.86], [12.66, 11.44], [15.0, 13.54], [15.94, 14.5], [17.86, 16.14], [20.72, 18.44], [24.48, 21.84], [25.32, 22.64], [26.96, 24.08], [30.5, 27.22], [32.86, 29.48], [38.3, 34.22], [40.68, 36.38], [41.3, 37.22], [43.86, 39.7], [45.9, 41.46], [50.44, 45.66], [51.26, 46.46], [52.96, 48.02], [57.12, 51.54], [58.22, 52.28], [60.04, 54.04], [62.22, 56.0], [62.84, 56.7], [67.5, 60.5]];
+function interp(m, x, de, para) {
+  if (x <= m[0][de]) return m[0][para] + (x - m[0][de]);
+  for (let i = 1; i < m.length; i++) if (x <= m[i][de]) { const a = m[i - 1], b = m[i]; return a[para] + (b[para] - a[para]) * (x - a[de]) / (b[de] - a[de]); }
+  const z = m.at(-1); return z[para] + (x - z[de]);
+}
+const novoT = (o) => interp(MAPA_W, o, 0, 1);       // referência → narração nova
+const paraOrig = (n) => interp(MAPA_P, n, 1, 0);    // narração nova → tempo interno das cenas
+
 // ícones repetidos
 const burstSVG = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><g stroke="${A}" stroke-width="3" stroke-linecap="round">${[0, 45, 90, 135].map((r) => `<path d="M12 3.2v17.6" transform="rotate(${r} 12 12)"/>`).join('')}</g></svg>`;
 $$('.burst').forEach((b) => (b.outerHTML = burstSVG(+b.dataset.s)));
@@ -308,7 +321,7 @@ const G = [
 ];
 const leg = $('#leg');
 const GRUPOS = G.map(([a, b, linhas], gi) => {
-  const g = { a, b, el: document.createElement('div'), words: [], decos: [] };
+  const g = { a: novoT(a), b: novoT(b), el: document.createElement('div'), words: [], decos: [] };
   g.el.style.cssText = 'position:absolute;inset:0;display:none';
   leg.appendChild(g.el);
   linhas.forEach(([cls, txt, y]) => {
@@ -325,7 +338,7 @@ const GRUPOS = G.map(([a, b, linhas], gi) => {
       s.textContent = w;
       ln.appendChild(s);
       if (i < arr.length - 1) ln.appendChild(document.createTextNode(' '));
-      const W = { el: s, t: +ti, sai: sai ? +sai : null, cls, ln };
+      const W = { el: s, t: novoT(+ti), sai: sai ? novoT(+sai) : null, cls, ln };
       g.words.push(W);
       if (deco) { if (run && run.tipo === deco && run.ultimo === i - 1 && run.ln === ln) { run.ws.push(W); run.ultimo = i; } else { run = { tipo: deco, ws: [W], ultimo: i, ln }; g.decos.push(run); } }
       else run = null;
@@ -429,8 +442,8 @@ function camera(t) {
   const x = b[0] === a[0] ? 1 : inOut(prog(t, a[0], b[0]));
   const s = lerp(a[1], b[1], x), tx = lerp(a[2], b[2], x), ty = lerp(a[3], b[3], x);
   // toque da skill: a câmera nunca fica parada (respiro lento e contínuo em volta do centro da interface)
-  const d = 1 + .014 * (.5 - .5 * Math.cos(t * .42));
-  $('#ui').style.transform = `translate(270px,380px) scale(${d}) translate(-270px,-380px) translate(${tx}px,${ty}px) scale(${s})`;
+  const d = 1 + .04 * (.5 - .5 * Math.cos(t * .5)), dy = 5 * Math.sin(t * .55);
+  $('#ui').style.transform = `translate(0,${dy}px) translate(270px,380px) scale(${d}) translate(-270px,-380px) translate(${tx}px,${ty}px) scale(${s})`;
 }
 
 // =================================================================== cursor  [t, x, y, clique?]
@@ -689,7 +702,7 @@ function fim(t) {
 }
 // "motion" da legenda (grupo 20) voando até o card
 function motionVoa(t) {
-  const g = GRUPOS.find((x) => x.a === 60.04); const w = g.words.at(-1);
+  const g = GRUPOS.find((x) => x.words.at(-1).el.textContent === 'motion'); const w = g.words.at(-1);
   const v = inCubic(prog(t, 61.8, 62.05));
   if (t >= 61.8 && t < 62.25) {
     w.el.style.transform = `translateY(${-v * 300}px) scale(${1 + v * .6})`;
@@ -698,7 +711,7 @@ function motionVoa(t) {
 }
 
 // =================================================================== linha do tempo
-window.VIDEO = { duration: 67.5, width: 540, height: 960 };
+window.VIDEO = { duration: 60.5, width: 540, height: 960 };
 window.SCENES = [
   { id: 'duvidas', start: 0, end: 3.6, key: 2.9 }, { id: 'passo-a-passo', start: 3.6, end: 6.8, key: 5.9 },
   { id: 'crie-projeto', start: 6.8, end: 10, key: 9.6 }, { id: 'anexe', start: 10, end: 12.6, key: 12.2 }, { id: 'padrao', start: 12.6, end: 15, key: 14.6 },
@@ -710,12 +723,14 @@ window.SCENES = [
   { id: 'assista', start: 52.9, end: 56.4, key: 56.1 }, { id: 'o-que-quando', start: 56.4, end: 60, key: 59.6 },
   { id: 'gera-motion', start: 60, end: 62, key: 61.7 }, { id: 'pronto', start: 62, end: 62.8, key: 62.5 }, { id: 'salva-comenta', start: 62.8, end: 67.5, key: 67.2 },
 ];
+SCENES.forEach((c) => { c.start = novoT(c.start); c.end = novoT(c.end); c.key = novoT(c.key); });
 SCENES.forEach((c) => { const d = document.createElement('div'); d.id = c.id; d.style.display = 'none'; document.body.appendChild(d); });
 let pronto = false;
 function iniciar() { montarDecos(); chat(66); alvos(); pronto = true; }
 window.setTime = function (t) {
   if (!pronto) iniciar();
-  camera(t); cursor(t); home(t); projeto(t); chat(t); ia(t); fim(t); legendas(t); motionVoa(t);
+  const o = paraOrig(t);
+  camera(o); cursor(o); home(o); projeto(o); chat(o); ia(o); fim(o); legendas(t); motionVoa(o);
 };
 document.fonts.ready.then(() => window.setTime(0));
 </script>
