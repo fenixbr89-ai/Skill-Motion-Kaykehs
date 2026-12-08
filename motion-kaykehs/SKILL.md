@@ -11,7 +11,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 ## Regras que valem sempre
 
-1. **Imagens antes do vídeo.** Primeiro as telas estáticas (keyframes) de cada cena e a prancha numerada. **Nunca renderizar antes da aprovação**, nem quando o estilo de um vídeo pronto mudar.
+1. **Imagens antes do vídeo (pedido fixo do Kayke).** Sempre, antes de construir o vídeo, entregar uma imagem de **cada cena** mostrando como ela vai ficar, mais a prancha numerada, e enviar as imagens para ele ver. **Nunca animar nem renderizar antes da aprovação**, nem quando o estilo de um vídeo pronto mudar, nem quando o pedido vier com uma referência pronta.
 2. **Cores do cliente.** Usar as cores da marca de quem o vídeo é. Sem marca definida, perguntar ou propor uma paleta pelo ramo (`references/estilo.md`). Nunca uma paleta fixa da skill.
 3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa. **Exceção:** `references/tipos/serie-marcas.md` (série de marca famosa, sempre "projeto não oficial").
 4. **Nada inventado.** Só recursos, fotos e dados reais do cliente. O que não estiver confirmado, avisar.

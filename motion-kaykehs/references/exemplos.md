@@ -2,6 +2,10 @@
 
 Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guarda o ritmo de referência e o que já foi pedido ou rejeitado.
 
+## Pedidos fixos do Kayke (valem para todo vídeo)
+
+- **Imagens de cada cena antes de construir o vídeo.** Primeiro montar as telas estáticas de todas as cenas, enviar as imagens (uma por cena + prancha) e esperar ele aprovar. Só depois animar e renderizar. Vale mesmo quando ele manda um vídeo de referência e pede "um desse" (pedido de 08/12/2026).
+
 ## Referência de ritmo: Spotify Wrapped
 
 - Arquivo: `videos/referencias/spotify-wrapped-2026-9x16.mp4` (24,4 s, 1080×1920).
