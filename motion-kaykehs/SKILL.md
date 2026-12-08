@@ -44,6 +44,15 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 | Série marcas / vídeo diário de marca famosa | `references/tipos/serie-marcas.md` |
 | Qualquer outro negócio | `references/tipos/qualquer-negocio.md` |
 
+## Copiar o movimento de uma referência (skill `reanimate`)
+
+Quando mandarem um vídeo, gif, Lottie ou site e pedirem **"faz igual a esse movimento"**, "mesmo ritmo", "mesma animação": usar a skill `reanimate` (`.claude/skills/reanimate/`) para medir e conferir o movimento, dentro do fluxo desta skill.
+
+- **Sempre no nível motion-faithful:** copiar tempo, curva (easing), ordem, stagger e direção. Conteúdo, cores, fontes e fotos são do cliente (regras 2, 3 e 4). Pixel-faithful só na série de marcas (`references/tipos/serie-marcas.md`).
+- **Antes dos keyframes:** extrair os frames da referência (`frames.ts`, ou `capture.ts` para site), montar a prancha (`sheet.ts filmstrip`) e escrever o `spec.md` com uma linha por movimento. A aprovação dos keyframes continua obrigatória (regra 1).
+- **Depois do render:** extrair os frames do `.mp4` final com `frames.ts` no mesmo fps e recorte da referência, depois rodar `compare.ts` e `sheet.ts compare`. Ajustar e renderizar de novo até o tempo bater (±0,08 s). Se algum movimento da referência violar as regras 5 a 9 (tremer, slam, corte de 1 s), avisar e propor a versão suave em vez de copiar.
+- Arquivos de trabalho ficam em `.reanimate/<nome>/` (fora do git).
+
 ## Referências
 
 - `references/estilo.md`: visual, cores, tipografia, área segura, o que não fazer.
