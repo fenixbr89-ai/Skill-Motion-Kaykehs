@@ -66,3 +66,4 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
     - Cada palavra entra no lugar, saindo do desfoque e subindo uns px em ~0,16 s.
     - A legenda sai deslizando para a esquerda com borrão de movimento horizontal.
     - **Sem rabisco oval nas palavras azuis**: o destaque é só a cor.
+  - Depois ele reclamou que a legenda ainda não estava igual à do Muse e pediu **no máximo 2 linhas**. Ficou assim: um estilo só, sem a hierarquia fino/grande/pequeno da referência, em blocos de até 2 linhas equilibradas (regra salva em `tecnica.md`).

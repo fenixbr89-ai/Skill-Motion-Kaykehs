@@ -76,7 +76,13 @@ O caminho mais simples é gerar um HTML por versão (substituindo os valores) e 
 ## Legendas (só quando pedirem)
 
 - Texto com tempos: `[{ "texto": "eu crio", "ini": 0.12, "fim": 0.48 }, ...]` (da transcrição da narração ou digitado pela pessoa).
-- Mostrar 2 linhas no máximo; a palavra falada no momento ganha a cor da marca; sem caixa atrás.
+- **Nunca mais de 2 linhas de legenda na tela** (regra do Kayke). Frase longa vira blocos seguidos de até 2 linhas; com 2 linhas, quebrar onde elas ficam mais parecidas e sem separar um destaque ("passo a passo").
+- **Estilo padrão = legenda do Muse** (o Kayke pediu "igual o vídeo do Muse"):
+  - Fonte e tamanho: Inter Display Bold (OFL), ~60 px a 1080 de largura, entrelinha ~1,07 e espaçamento -0,02em. Todas as linhas com o mesmo tamanho e peso.
+  - Cores: texto #0D101F e palavras de destaque só na cor da marca. **Sem oval, rabisco ou caixa.**
+  - Entrada: cada palavra surge no lugar já definido (o bloco é diagramado antes), saindo do desfoque (~5 px) e subindo ~5 px em 0,16 s.
+  - Saída: o bloco inteiro desliza para a esquerda acelerando, com borrão de movimento só na horizontal (`feGaussianBlur stdDeviation="x 0"`), em ~0,3 s. O bloco seguinte entra logo depois.
+  - Implementação de referência: `montarLegendas()` em `videos/2026-12-08-motion-no-claude-igual/video.html`.
 - Posição: parte de baixo da área segura (acima dos 420 px da base).
 - Tudo calculado em `setTime(t)` como o resto.
 

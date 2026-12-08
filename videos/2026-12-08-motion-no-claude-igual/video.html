@@ -80,12 +80,8 @@
   #leg{position:absolute;inset:0;pointer-events:none;z-index:20}
   .ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transform:translateY(-50%)}
   .ln .w{display:inline-block;position:relative;white-space:pre}
-  .fino{font:700 23px ID;color:var(--tinta);letter-spacing:-.025em}
-  .big{font:800 36px ID;color:var(--tinta);letter-spacing:-.03em}
-  .small{font:700 20px ID;color:var(--tinta);letter-spacing:-.02em}
-  .huge{font:800 66px ID;letter-spacing:-.035em}
-  .big2{font:800 42px ID;color:var(--tinta);letter-spacing:-.03em}
-  .acc{color:var(--a)}
+  .muse{font:700 30px/32px ID;color:#0D101F;letter-spacing:-.02em}
+  .ln.muse .acc{color:var(--a)}
   .deco{position:absolute;pointer-events:none;overflow:visible}
 </style>
 </head>
@@ -298,7 +294,7 @@ const gravaHTML = `<span style="display:flex;align-items:center;gap:7px;height:2
 
 // =================================================================== legendas
 // sintaxe: palavra@tempo  (*destaque  !destaque+oval  #destaque+caixa)  >saída antecipada
-const Y = { fino: 640, big: 686, small: 734 };
+const LEG_Y = 688, LEG_MAX = 440, LEG_LH = 32;   // centro, largura máxima e entrelinha (máx. 2 linhas)
 const G = [
   [0, 3.62, [['fino', 'Muita@0 gente@.36 tem@.58'], ['big', '*dúvidas@.82'], ['small', 'sobre@1.40 como@1.62 criar@1.98 um@2.28 motion@2.44 no@2.76 Claude@2.98']]],
   [3.9, 6.75, [['fino', 'aqui@3.94>6.35 vai@4.48>6.35 o@4.68>6.35'], ['big', '*passo@4.84 *a@5.12 *passo@5.26'], ['small', 'bem@5.60>6.35 detalhado@6.02>6.35']]],
@@ -322,73 +318,76 @@ const G = [
   [62.84, 67.6, [['big2', '*salva@62.84', 630], ['fino', 'esse@63.26 passo@63.38 a@63.60 passo@63.72 e@64.06', 680], ['big2', '*comenta@64.18', 728], ['fino', 'qual@64.54 etapa@64.84 quer@65.54 ver@65.70 mais@65.90 de@66.22 perto@66.36', 776]]],
 ];
 const leg = $('#leg');
-const GRUPOS = G.map(([a, b, linhas], gi) => {
-  const g = { i: gi, a: novoT(a), b: novoT(b), el: document.createElement('div'), words: [], decos: [] };
-  const fs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  fs.setAttribute('width', 0); fs.setAttribute('height', 0); fs.style.position = 'absolute';
-  fs.innerHTML = `<filter id="mb${gi}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0 0"/></filter>`;
-  leg.appendChild(fs); g.mb = fs.querySelector('feGaussianBlur');
-  g.el.style.cssText = 'position:absolute;inset:0;display:none';
-  leg.appendChild(g.el);
-  linhas.forEach(([cls, txt, y]) => {
-    const ln = document.createElement('div');
-    ln.className = `ln ${cls}`; ln.style.top = `${y ?? Y[cls]}px`;
-    g.el.appendChild(ln);
-    let run = null;
-    txt.split(' ').forEach((tok, i, arr) => {
-      let m = tok[0], deco = null, acc = false;
-      if ('*!#'.includes(m)) { acc = true; deco = m === '!' ? 'oval' : m === '#' ? 'caixa' : null; tok = tok.slice(1); }
-      const [w, resto] = tok.split('@'); const [ti, sai] = resto.split('>');
-      const s = document.createElement('span');
-      s.className = 'w' + (acc ? ' acc' : '');
-      s.textContent = w;
-      ln.appendChild(s);
-      if (i < arr.length - 1) ln.appendChild(document.createTextNode(' '));
-      const W = { el: s, t: novoT(+ti), sai: sai ? novoT(+sai) : null, cls, ln };
-      g.words.push(W);
-      if (deco) { if (run && run.tipo === deco && run.ultimo === i - 1 && run.ln === ln) { run.ws.push(W); run.ultimo = i; } else { run = { tipo: deco, ws: [W], ultimo: i, ln }; g.decos.push(run); } }
-      else run = null;
+const GRUPOS = [];
+function montarLegendas() {
+  const med = document.createElement('span');
+  med.className = 'ln muse'; med.style.cssText = 'position:absolute;left:auto;right:auto;visibility:hidden;transform:none';
+  leg.appendChild(med);
+  const larg = (ws) => { med.textContent = ws.map((w) => w.txt).join(' '); return med.offsetWidth; };
+  // palavras de todos os grupos, com o tempo de cada uma e o fim do grupo de origem
+  const blocos = [];
+  G.forEach(([a, b, linhas]) => {
+    const ws = [];
+    linhas.forEach(([, txt]) => txt.split(' ').forEach((tok) => {
+      let acc = false;
+      if ('*!#'.includes(tok[0])) { acc = true; tok = tok.slice(1); }
+      const [w, resto] = tok.split('@');
+      ws.push({ txt: w, t: novoT(+resto.split('>')[0]), acc });
+    }));
+    // quebra em blocos: cada bloco cabe em 2 linhas de LEG_MAX
+    let atual = [];
+    const cabe = (arr) => {
+      for (let k = 1; k < arr.length; k++) if (larg(arr.slice(0, k)) <= LEG_MAX && larg(arr.slice(k)) <= LEG_MAX) return true;
+      return larg(arr) <= LEG_MAX;
+    };
+    ws.forEach((w) => {
+      if (atual.length && !cabe([...atual, w])) { blocos.push({ ws: atual, fim: null }); atual = []; }
+      atual.push(w);
     });
+    blocos.push({ ws: atual, fim: novoT(b) });
   });
-  return g;
-});
-// desenhos (oval à mão / caixa de seleção) medidos depois que as fontes carregarem
-function montarDecos() {
-  GRUPOS.forEach((g) => {
-    g.el.style.display = 'block';
-    g.decos.forEach((d) => {
-      const r0 = d.ws[0].el.getBoundingClientRect(), r1 = d.ws.at(-1).el.getBoundingClientRect();
-      const x0 = r0.left, x1 = r1.right, yc = (r0.top + r0.bottom) / 2, h = r0.height;
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'deco'); svg.setAttribute('width', 540); svg.setAttribute('height', 960);
-      svg.style.cssText = 'position:absolute;left:0;top:0';
-      g.el.appendChild(svg);
-      if (d.tipo === 'oval') {
-        const rx = (x1 - x0) / 2 + 13, ry = h * .48 + 4, cx = (x0 + x1) / 2, cy = yc + 1;
-        // traço à mão: começa em cima à esquerda, dá a volta e passa um pouco do ponto inicial
-        const pts = [];
-        for (let k = 0; k <= 64; k++) {
-          const a = -2.2 + (k / 64) * (Math.PI * 2 + .55);
-          const j = 1 + .03 * Math.sin(k * .7);
-          pts.push(`${(cx + Math.cos(a) * rx * j).toFixed(1)},${(cy + Math.sin(a) * ry * j - (k / 64) * 3).toFixed(1)}`);
-        }
-        const p = document.createElementNS(svg.namespaceURI, 'polyline');
-        p.setAttribute('points', pts.join(' ')); p.setAttribute('fill', 'none'); p.setAttribute('stroke', A);
-        p.setAttribute('stroke-width', d.ws[0].cls === 'huge' ? 3.2 : 2.4); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
-        svg.appendChild(p);
-        d.forma = p; d.len = p.getTotalLength(); p.style.strokeDasharray = d.len;
-      } else {
-        const pad = 4, x = x0 - pad, y = yc - h * .42, w = x1 - x0 + pad * 2, hh = h * .84;
-        const g2 = document.createElementNS(svg.namespaceURI, 'g');
-        g2.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="${A}" stroke-width="1.5"/>` +
-          [[x, y], [x + w, y], [x, y + hh], [x + w, y + hh]].map(([a, b]) => `<rect x="${a - 3.5}" y="${b - 3.5}" width="7" height="7" fill="#fff" stroke="${A}" stroke-width="1.3"/>`).join('');
-        g2.style.transformOrigin = `${x + w / 2}px ${yc}px`;
-        svg.appendChild(g2); d.forma = g2;
+  blocos.forEach((bl, i) => {
+    const prox = blocos[i + 1];
+    // bloco cortado no meio de uma frase sai pouco antes da próxima palavra
+    bl.fim = bl.fim ?? prox.ws[0].t - .12;
+    if (prox && bl.fim > prox.ws[0].t - .12) bl.fim = prox.ws[0].t - .12;
+    // 1 ou 2 linhas; com 2, a quebra que deixa as linhas mais parecidas (como no Muse)
+    let linhas = [bl.ws];
+    if (larg(bl.ws) > LEG_MAX) {
+      let melhor = null;
+      for (let k = 1; k < bl.ws.length; k++) {
+        const l1 = larg(bl.ws.slice(0, k)), l2 = larg(bl.ws.slice(k));
+        if (l1 > LEG_MAX || l2 > LEG_MAX) continue;
+        // não separa palavras do mesmo destaque azul ("passo a passo")
+        const custo = Math.max(l1, l2) + (l2 > l1 ? 0 : 6) + (bl.ws[k - 1].acc && bl.ws[k].acc ? 80 : 0);
+        if (!melhor || custo < melhor.c) melhor = { k, c: custo };
       }
-      d.t = d.ws[0].t + .1;
+      linhas = [bl.ws.slice(0, melhor.k), bl.ws.slice(melhor.k)];
+    }
+    const g = { i, a: bl.ws[0].t, b: bl.fim, el: document.createElement('div'), words: [], decos: [] };
+    g.el.style.cssText = 'position:absolute;inset:0;display:none';
+    leg.appendChild(g.el);
+    const fs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    fs.setAttribute('width', 0); fs.setAttribute('height', 0); fs.style.position = 'absolute';
+    fs.innerHTML = `<filter id="mb${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0 0"/></filter>`;
+    leg.appendChild(fs); g.mb = fs.querySelector('feGaussianBlur');
+    linhas.forEach((lw, li) => {
+      const ln = document.createElement('div');
+      ln.className = 'ln muse';
+      ln.style.top = `${LEG_Y + (li - (linhas.length - 1) / 2) * LEG_LH}px`;
+      g.el.appendChild(ln);
+      lw.forEach((w, k) => {
+        const sp = document.createElement('span');
+        sp.className = 'w' + (w.acc ? ' acc' : '');
+        sp.textContent = w.txt;
+        ln.appendChild(sp);
+        if (k < lw.length - 1) ln.appendChild(document.createTextNode(' '));
+        g.words.push({ el: sp, t: w.t, sai: null, ln });
+      });
     });
-    g.el.style.display = 'none';
+    GRUPOS.push(g);
   });
+  med.remove();
 }
 function legendas(t) {
   GRUPOS.forEach((g) => {
@@ -739,7 +738,7 @@ window.SCENES = [
 SCENES.forEach((c) => { c.start = novoT(c.start); c.end = novoT(c.end); c.key = novoT(c.key); });
 SCENES.forEach((c) => { const d = document.createElement('div'); d.id = c.id; d.style.display = 'none'; document.body.appendChild(d); });
 let pronto = false;
-function iniciar() { montarDecos(); chat(66); alvos(); pronto = true; }
+function iniciar() { montarLegendas(); chat(66); alvos(); pronto = true; }
 window.setTime = function (t) {
   if (!pronto) iniciar();
   const o = paraOrig(t);

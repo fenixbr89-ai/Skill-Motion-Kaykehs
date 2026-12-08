@@ -22,6 +22,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 9. **Fundo limpo:** sem linhas, padrões, rabiscos, raios ou anéis em volta de elementos. Só sombra suave.
 10. **Uma versão, sem marca d'água**, sem assinatura do criador nas cenas. Sem áudio, a menos que mandem a narração ou peçam trilha.
 11. **Formato padrão:** 1080×1920, 30 fps (amostrado a 60 fps e mesclado, para motion blur). Aula em tela cheia: 1920×1080.
+12. **Legenda:** no máximo **2 linhas** na tela, no estilo da legenda do Muse (`references/tecnica.md`, Legendas).
 
 ## Fluxo (detalhe em `references/fluxo.md`)
 
