@@ -81,12 +81,12 @@
     display:flex;align-items:center;letter-spacing:-.01em;white-space:nowrap}
 
   /* CTA */
-  #digita{left:0;right:0;top:400px;text-align:center;color:#fff;font:600 44px Inter;letter-spacing:-.02em;white-space:nowrap}
+  #digita{left:0;right:0;top:392px;text-align:center;color:#fff;font:600 44px Inter;letter-spacing:-.02em;white-space:nowrap}
   #caret{display:inline-block;width:3px;height:46px;background:#fff;vertical-align:-8px;margin-left:3px}
   #bot{top:402px;height:56px;border-radius:28px;background:#2c2c30;display:flex;align-items:center;justify-content:center;
     font:600 22px Inter;overflow:hidden}
   #bot span{position:absolute;white-space:nowrap}
-  #mini{left:170px;top:486px;width:200px;text-align:center;color:#8e8e93;font:500 20px Inter}
+  #mini{left:170px;top:552px;width:200px;text-align:center;color:#8e8e93;font:500 20px Inter}
   #mini .t{height:4px;border-radius:2px;background:#2c2c30;margin-bottom:10px;overflow:hidden}
   #mini .t i{display:block;height:100%;width:3.67%;background:var(--marca)}
 
@@ -164,10 +164,10 @@
     </div></div>
   </section>
 
-  <!-- 04: eu... → Seguir → segue pra descobrir -->
+  <!-- 04: eu vou liberar a minha skill pra vocês → Seguir -->
   <section class="cena" id="c04">
     <div class="safe"><div class="camera">
-      <div class="titulo" id="descobrir" style="top:318px;color:#fff;font-size:44px" data-palavras>segue pra <span class="chave">descobrir</span></div>
+      <div class="titulo" id="frase" style="top:394px;color:#fff;font-size:34px" data-palavras>a minha <span class="chave">skill</span> pra vocês</div>
       <div class="abs" id="digita"><span id="dtxt"></span><span id="caret"></span></div>
       <div class="abs" id="bot"><span class="pontos" id="bpontos"><i></i><i></i><i></i></span><span id="bseg" style="color:#111">Seguir</span><span id="bsdo" style="color:#fff">Seguindo ✓</span></div>
       <div class="abs" id="mini"><div class="t"><i></i></div>367 / 10.000</div>
@@ -214,10 +214,10 @@ const CENAS = [
   { id: 'c01', start: 0.0, end: 4.2 },
   { id: 'c02', start: 3.6, end: 12.8 },
   { id: 'c03', start: 12.8, end: 18.6 },
-  { id: 'c04', start: 18.1, end: 24.1 },
-  { id: 'c05', start: 23.7, end: 27.2 },
+  { id: 'c04', start: 18.1, end: 24.5 },
+  { id: 'c05', start: 24.1, end: 27.6 },
 ];
-window.VIDEO = { duration: 27.2, width: 540, height: 960 };
+window.VIDEO = { duration: 27.6, width: 540, height: 960 };
 // uma imagem por momento (para aprovação)
 window.SCENES = [
   { id: 'c01', start: 0, end: 4.2, key: 1.75 },
@@ -227,9 +227,9 @@ window.SCENES = [
   { id: 'c02', start: 3.6, end: 12.8, key: 3.6 + 8.45 },
   { id: 'c03', start: 12.8, end: 18.6, key: 12.8 + 1.5 },
   { id: 'c03', start: 12.8, end: 18.6, key: 12.8 + 4.75 },
-  { id: 'c04', start: 18.1, end: 24.1, key: 18.1 + 1.5 },
-  { id: 'c04', start: 18.1, end: 24.1, key: 18.1 + 4.6 },
-  { id: 'c05', start: 23.7, end: 27.2, key: 23.7 + 2.6 },
+  { id: 'c04', start: 18.1, end: 24.5, key: 18.1 + 1.2 },
+  { id: 'c04', start: 18.1, end: 24.5, key: 18.1 + 5.4 },
+  { id: 'c05', start: 24.1, end: 27.6, key: 24.1 + 2.6 },
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -294,7 +294,7 @@ function particulas(box, seed, n, caixas) {
   });
 }
 const part3 = particulas($('#part3'), 7, 160, [{ x: 60, y: 330, w: 420, h: 70 }, { x: 70, y: 420, w: 400, h: 14 }]);
-const part4 = particulas($('#part4'), 11, 170, [{ x: 90, y: 318, w: 360, h: 56 }, { x: 180, y: 402, w: 180, h: 56 }, { x: 170, y: 486, w: 200, h: 30 }]);
+const part4 = particulas($('#part4'), 11, 170, [{ x: 60, y: 330, w: 420, h: 110 }, { x: 180, y: 477, w: 180, h: 56 }, { x: 170, y: 552, w: 200, h: 30 }]);
 
 // ---------- cenas ----------
 const RENDER = {
@@ -443,47 +443,45 @@ const RENDER = {
   },
   c04(el, lt, dur) {
     const camEl = el.querySelector('.camera');
-    cam(camEl, G * (1 + 0.07 * inOut(prog(lt, 0, dur))), 270, 430);
-    // digitando "eu"
-    const txt = lt < 0.6 ? '' : lt < 0.8 ? 'e' : 'eu';
-    $('#dtxt').textContent = txt;
-    const caretOn = lt > 0.3 && (Math.floor(lt * 2.2) % 2 === 0 || (lt > 0.55 && lt < 1.0));
-    const dsai = inOut(prog(lt, 1.95, 2.4));
-    $('#caret').style.opacity = caretOn ? (1 - prog(lt, 1.0, 1.1)) : 0;
+    cam(camEl, G * (1 + 0.07 * inOut(prog(lt, 0, dur))), 270, 450);
+    // digitando "eu vou liberar"
+    const FR = 'eu vou liberar';
+    const nch = Math.floor(clamp((lt - 0.5) / 1.0) * FR.length + 0.0001);
+    $('#dtxt').textContent = FR.slice(0, nch);
+    const pisca = Math.floor(lt * 2.4) % 2 === 0 || (lt > 0.45 && lt < 1.6);
+    $('#caret').style.opacity = lt > 0.25 && pisca ? 1 - prog(lt, 1.7, 1.85) : 0;
     const dig = $('#digita');
-    dig.style.opacity = clamp((lt - 0.3) / 0.2) * (1 - dsai);
-    dig.style.filter = `blur(${dsai * 10}px)`;
-    dig.style.transform = `translateX(${lerp(0, -40, outCubic(prog(lt, 1.0, 1.4)))}px)`;
+    const sobe = inOut(prog(lt, 1.65, 2.2));
+    dig.style.opacity = clamp((lt - 0.25) / 0.2);
+    dig.style.transform = `translateY(${-62 * sobe}px)`;
+    // "a minha skill pra vocês"
+    const fr = $('#frase');
+    palavras(fr, lt, 1.95, 0.11);
     // pontinhos → botão Seguir → Seguindo
     const bot = $('#bot');
-    const ap = spring(lt - 1.05, 0.8, 11);
-    const m = inOut(prog(lt, 2.0, 2.55));
+    const ap = spring(lt - 2.9, 0.8, 11);
+    const m = inOut(prog(lt, 3.4, 3.9));
     const W = lerp(70, 190, m), H = lerp(36, 56, m);
-    const cx = lerp(316, 270, m);
-    bot.style.left = `${cx - W / 2}px`; bot.style.top = `${430 - H / 2 + (1 - m) * 2}px`;
+    bot.style.left = `${270 - W / 2}px`; bot.style.top = `${505 - H / 2}px`;
     bot.style.width = `${W}px`; bot.style.height = `${H}px`; bot.style.borderRadius = `${H / 2}px`;
-    const toque = Math.sin(prog(lt, 2.9, 3.25) * Math.PI);
-    const ligado = inOut(prog(lt, 3.0, 3.2));
+    const toque = Math.sin(prog(lt, 4.2, 4.55) * Math.PI);
+    const ligado = inOut(prog(lt, 4.3, 4.5));
     const bg = m < 1 ? [lerp(44, 255, m), lerp(44, 255, m), lerp(48, 255, m)] : [lerp(255, 10, ligado), lerp(255, 132, ligado), 255];
     bot.style.background = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
-    bot.style.opacity = clamp(ap * 1.5);
     bot.style.transform = `scale(${lerp(0.4, 1, ap) * (1 - 0.08 * toque)})`;
-    $('#bpontos').style.opacity = 1 - prog(lt, 2.0, 2.2);
+    $('#bpontos').style.opacity = 1 - prog(lt, 3.4, 3.6);
     $('#bpontos').querySelectorAll('i').forEach((p, j) => { p.style.transform = `translateY(${Math.sin(lt * 9 - j * 0.9) * 2}px)`; p.style.background = '#8e8e93'; });
-    $('#bseg').style.opacity = prog(lt, 2.3, 2.55) * (1 - ligado);
+    $('#bseg').style.opacity = prog(lt, 3.7, 3.9) * (1 - ligado);
     $('#bsdo').style.opacity = ligado;
-    const mi = outCubic(prog(lt, 3.2, 3.6));
-    $('#mini').style.opacity = mi; $('#mini').style.transform = `translateY(${(1 - mi) * 10}px)`;
-    $('#mini .t i').style.width = `${lerp(0, 3.67, inOut(prog(lt, 3.3, 3.9)))}%`;
-    // frase
-    const tit = $('#descobrir');
-    palavras(tit, lt, 3.4, 0.12);
+    const mi = outCubic(prog(lt, 4.5, 4.9));
+    $('#mini').style.transform = `translateY(${(1 - mi) * 10}px)`;
+    $('#mini .t i').style.width = `${lerp(0, 3.67, inOut(prog(lt, 4.6, 5.2)))}%`;
     // dissolve em partículas
-    const pd = prog(lt, 5.2, 5.7);
-    [tit, bot, $('#mini')].forEach((x) => { x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : 'none'; });
-    el.querySelector('.camera').style.opacity = 1;
-    tit.style.opacity = 1 - pd; bot.style.opacity = clamp(ap * 1.5) * (1 - pd); $('#mini').style.opacity = mi * (1 - pd);
-    part4(lt - 5.2);
+    const pd = prog(lt, 5.8, 6.3);
+    [dig, fr, bot, $('#mini')].forEach((x) => { x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : 'none'; });
+    dig.style.opacity = clamp((lt - 0.25) / 0.2) * (1 - pd);
+    fr.style.opacity = 1 - pd; bot.style.opacity = clamp(ap * 1.5) * (1 - pd); $('#mini').style.opacity = mi * (1 - pd);
+    part4(lt - 5.8);
   },
   c05(el, lt, dur) {
     const camEl = el.querySelector('.camera');
