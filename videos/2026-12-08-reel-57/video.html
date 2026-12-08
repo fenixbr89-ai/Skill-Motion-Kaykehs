@@ -155,7 +155,7 @@
 <!-- cortina preta e CTA -->
 <div id="preto">
   <div id="camI" class="abs" style="inset:0">
-    <div id="tI" class="tit" style="top:300px;color:#fff;font-size:62px;white-space:nowrap"><span id="tIx"></span><span id="caret" style="display:inline-block;width:4px;height:56px;margin-left:4px;vertical-align:-6px;background:#fff;border-radius:2px"></span></div>
+    <div id="tI" class="tit" style="top:300px;color:#fff;font-size:62px;white-space:nowrap"><span id="tIx"></span><span id="caret" style="display:inline-block;width:4px;height:56px;margin:0 -2px;vertical-align:-6px;background:#fff;border-radius:2px"></span><span id="tIr" style="opacity:0"></span></div>
     <div id="preco" class="tit" style="top:392px;color:var(--azulc);font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:1"><span style="font-size:60px;letter-spacing:-.02em;vertical-align:60px">R$ </span>57</div>
     <div id="botao"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg> <span>Chamar no WhatsApp</span></div>
     <div id="rod" class="tit fino" style="top:700px;color:rgba(255,255,255,.6);font-size:19px;letter-spacing:0">vídeo em motion · pronto no mesmo dia</div>
@@ -345,7 +345,9 @@ window.setTime = function (t) {
   P.style.display = t >= 9.2 ? 'block' : 'none';
   P.style.clipPath = c < 1 ? `circle(${lerp(0, 1150, c).toFixed(1)}px at 130px 560px)` : 'none';
   $('#camI').style.transform = zoom(270, 500, 1 + 0.04 * inOutSine(prog(t, 9.4, DUR)));
-  $('#tIx').textContent = FRASE.slice(0, Math.round(FRASE.length * prog(t, 9.9, 10.42)));
+  const nI = Math.round(FRASE.length * prog(t, 9.9, 10.42));
+  $('#tIx').textContent = FRASE.slice(0, nI);
+  $('#tIr').textContent = FRASE.slice(nI);
   const pisca = t < 10.5 ? 1 : (Math.sin((t - 10.5) * 9) > 0 ? 1 : 0) * (1 - prog(t, 10.75, 10.9));
   $('#caret').style.opacity = t < 9.8 ? 0 : pisca;
   const pp = spring(t - 10.5, 0.8, 9);
