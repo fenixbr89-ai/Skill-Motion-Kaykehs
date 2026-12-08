@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
   "Motion no Claude em 5 passos" (Kayke.hs). 9:16, 12 cenas, ~37 s.
-  Referências só de ritmo/estilo: tutorial passo a passo (paleta creme + terracota) e vídeo do Muse
-  (cards flutuando, fundo com brilhos desfocados, ícone em squircle acima do título, final escuro com "Seguir").
+  Referências só de ritmo/estilo: tutorial passo a passo (só a estrutura de passo a passo) e vídeo do Muse
+  (SÓ as cores: azul, branco, cinza claro e preto. Sem o personagem do Muse).
   Interface de chat desenhada do zero, sem logo de ninguém.
   Contrato: window.VIDEO, window.SCENES, window.setTime(t).
 -->
@@ -11,12 +11,12 @@
 <meta charset="utf-8">
 <style>
   :root{
-    --marca:#D9724F;       /* terracota */
-    --marca-esc:#B9553A;
-    --marca-clara:#F3D2C2;
-    --creme:#F5F2EC;
-    --escuro:#141110;
-    --tinta:#1C1917;
+    --marca:#0A62E4;       /* azul (cores do vídeo do Muse) */
+    --marca-esc:#0650C0;
+    --marca-clara:#CFE0FA;
+    --creme:#F4F4F4;
+    --escuro:#050506;
+    --tinta:#16191D;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:540px;height:960px;overflow:hidden;background:var(--creme)}
@@ -25,35 +25,35 @@
   .cena{position:absolute;inset:0;display:none;overflow:hidden}
   .fundo{position:absolute;inset:0;overflow:hidden}
   .fundo.claro{background:var(--creme)}
-  .fundo.marca{background:radial-gradient(80% 55% at 50% 42%, #E48A68, var(--marca) 60%, var(--marca-esc))}
-  .fundo.escuro{background:radial-gradient(70% 45% at 50% 44%, rgba(217,114,79,.22), transparent 70%), var(--escuro)}
+  .fundo.marca{background:radial-gradient(80% 55% at 50% 42%, #2A7AF0, var(--marca) 60%, var(--marca-esc))}
+  .fundo.escuro{background:radial-gradient(70% 45% at 50% 44%, rgba(10,98,228,.22), transparent 70%), var(--escuro)}
   .blob{position:absolute;border-radius:50%;filter:blur(38px);will-change:transform}
   .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
   .camera{position:absolute;inset:0;transform-origin:50% 50%}
 
   .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:50px;line-height:1.06;letter-spacing:-.04em}
   .titulo .p{display:inline-block;white-space:pre}
-  .fino{font-family:Inter;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#8A817A;margin-bottom:6px}
+  .fino{font-family:Inter;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#868B93;margin-bottom:6px}
   .escuro-t .fino{color:rgba(255,255,255,.6)}
   .chave{color:var(--marca)}
 
   .icone{position:absolute;left:241px;width:58px;height:58px;border-radius:18px;
-    background:linear-gradient(160deg,#EE9A78 0%,var(--marca) 45%,var(--marca-esc) 100%);
-    box-shadow:inset 0 2px 1px rgba(255,255,255,.45), inset 0 -3px 6px rgba(120,40,20,.25), 0 14px 26px rgba(217,114,79,.38), 0 3px 6px rgba(120,50,30,.2);
+    background:linear-gradient(160deg,#3D8BF5 0%,var(--marca) 45%,var(--marca-esc) 100%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.45), inset 0 -3px 6px rgba(5,40,110,.25), 0 14px 26px rgba(10,98,228,.38), 0 3px 6px rgba(5,40,110,.2);
     display:flex;align-items:center;justify-content:center}
   .icone::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:22px;border-radius:14px 14px 30px 30px;
     background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0))}
   .icone svg{width:28px;height:28px;position:relative;z-index:1}
 
   .card{position:absolute;background:#fff;border-radius:24px;font-family:Inter,system-ui,sans-serif;color:var(--tinta);
-    box-shadow:0 30px 60px rgba(70,40,25,.13),0 6px 16px rgba(70,40,25,.07)}
-  .rot{font:600 13px Inter;color:#9A918A;letter-spacing:.01em}
-  .bolha{background:#EFEAE2;border-radius:18px;padding:12px 15px;font:500 15.5px/1.35 Inter;color:#2A2522}
+    box-shadow:0 30px 60px rgba(20,40,80,.13),0 6px 16px rgba(20,40,80,.07)}
+  .rot{font:600 13px Inter;color:#959AA2;letter-spacing:.01em}
+  .bolha{background:#EDF0F4;border-radius:18px;padding:12px 15px;font:500 15.5px/1.35 Inter;color:#1E2227}
   .chip{position:absolute;padding:11px 18px;border-radius:30px;background:#fff;font:700 17px Inter;letter-spacing:-.01em;
-    box-shadow:0 16px 34px rgba(70,40,25,.12)}
-  .barra{height:8px;border-radius:8px;background:#EFE9E1;overflow:hidden}
+    box-shadow:0 16px 34px rgba(20,40,80,.12)}
+  .barra{height:8px;border-radius:8px;background:#E9EDF2;overflow:hidden}
   .barra i{display:block;height:100%;width:100%;border-radius:8px;background:var(--marca);transform-origin:0 50%}
-  .mini{position:absolute;border-radius:12px;overflow:hidden;background:var(--creme);box-shadow:0 8px 18px rgba(70,40,25,.12)}
+  .mini{position:absolute;border-radius:12px;overflow:hidden;background:var(--creme);box-shadow:0 8px 18px rgba(20,40,80,.12)}
 </style>
 </head>
 <body>
@@ -82,11 +82,11 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const IC = {
   chat: '<svg viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.2 1.1 4.2 3 5.6L5.2 20.5l4.4-2.2c.8.2 1.6.3 2.4.3 5 0 9-3.3 9-7.5S17 3.5 12 3.5z" fill="#fff"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8c.6-.4.6-1.2 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z" fill="#fff"/></svg>',
-  paleta: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.9c2.6 0 4.7-2.1 4.7-4.7C21 6.5 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.5" fill="#D9724F"/><circle cx="10.5" cy="7.5" r="1.5" fill="#D9724F"/><circle cx="15.5" cy="8" r="1.5" fill="#D9724F"/></svg>',
+  paleta: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.9c2.6 0 4.7-2.1 4.7-4.7C21 6.5 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.5" fill="#0A62E4"/><circle cx="10.5" cy="7.5" r="1.5" fill="#0A62E4"/><circle cx="15.5" cy="8" r="1.5" fill="#0A62E4"/></svg>',
   telas: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   onda: '<svg viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></g></svg>',
-  render: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#fff"/><path d="M10 9.2v5.6l4.6-2.8z" fill="#D9724F"/></svg>',
+  render: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#fff"/><path d="M10 9.2v5.6l4.6-2.8z" fill="#0A62E4"/></svg>',
 };
 const check = (s = 22, c = '#fff', bg = 'var(--marca)') => `<span style="display:inline-flex;width:${s}px;height:${s}px;border-radius:50%;background:${bg};align-items:center;justify-content:center"><svg width="${s * .6}" height="${s * .6}" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
 
@@ -97,8 +97,8 @@ function cena(id, fundo, inner) {
   s.className = 'cena'; s.id = id;
   s.innerHTML = `<div class="fundo ${fundo}"></div><div class="safe"><div class="camera">${inner}</div></div>`;
   palco.appendChild(s);
-  if (fundo === 'claro') blobs($('.fundo', s), ['rgba(236,156,120,.42)', 'rgba(246,206,180,.55)', 'rgba(226,128,96,.22)']);
-  if (fundo === 'escuro') blobs($('.fundo', s), ['rgba(217,114,79,.20)', 'rgba(217,114,79,.10)', 'rgba(255,255,255,.04)']);
+  if (fundo === 'claro') blobs($('.fundo', s), ['rgba(120,170,245,.40)', 'rgba(190,215,250,.55)', 'rgba(90,150,240,.22)']);
+  if (fundo === 'escuro') blobs($('.fundo', s), ['rgba(10,98,228,.20)', 'rgba(10,98,228,.10)', 'rgba(255,255,255,.04)']);
   return s;
 }
 // brilhos desfocados (como o fundo do Muse), posição em função do tempo global: iguais em todas as cenas claras
@@ -129,16 +129,16 @@ cena('c01', 'claro', `
     <div style="display:flex;justify-content:flex-end;margin-top:18px"><div class="bolha" id="c01-msg" style="max-width:290px">faz um motion explicando o meu processo, ritmo calmo</div></div>
     <div id="c01-resp" style="display:flex;gap:10px;margin-top:18px;align-items:flex-start">
       <span style="flex:none;width:22px;height:22px;border-radius:7px;background:var(--marca);margin-top:2px"></span>
-      <div style="font:500 15.5px/1.4 Inter;color:#2A2522">Fechado. Montei 12 cenas,<br>olha a prévia:</div>
+      <div style="font:500 15.5px/1.4 Inter;color:#1E2227">Fechado. Montei 12 cenas,<br>olha a prévia:</div>
     </div>
-    <div id="c01-previa" class="mini" style="left:52px;top:220px;width:104px;height:170px;background:linear-gradient(170deg,#F7EDE5,#F1D9CB)">
-      <div style="position:absolute;left:14px;right:14px;top:34px;height:9px;border-radius:5px;background:#2A2522"></div>
+    <div id="c01-previa" class="mini" style="left:52px;top:220px;width:104px;height:170px;background:linear-gradient(170deg,#F2F6FC,#DCE8F9)">
+      <div style="position:absolute;left:14px;right:14px;top:34px;height:9px;border-radius:5px;background:#1E2227"></div>
       <div style="position:absolute;left:24px;right:24px;top:49px;height:9px;border-radius:5px;background:var(--marca)"></div>
-      <div style="position:absolute;left:18px;right:18px;top:76px;height:60px;border-radius:9px;background:#fff;box-shadow:0 6px 12px rgba(70,40,25,.1)"></div>
+      <div style="position:absolute;left:18px;right:18px;top:76px;height:60px;border-radius:9px;background:#fff;box-shadow:0 6px 12px rgba(20,40,80,.1)"></div>
       <div style="position:absolute;left:36px;top:94px;width:30px;height:24px;border-radius:7px;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#fff"/></svg></div>
     </div>
-    <div id="c01-arq" style="position:absolute;left:172px;top:300px;font:600 14px Inter;color:#2A2522">motion.mp4<div class="rot" style="margin-top:4px">1080×1920 · 37 s</div></div>
-    <div style="position:absolute;left:16px;right:16px;bottom:16px;height:48px;border-radius:16px;border:1.5px solid #ECE6DD;display:flex;align-items:center;padding:0 8px 0 16px;font:500 15px Inter;color:#AEA59D">
+    <div id="c01-arq" style="position:absolute;left:172px;top:300px;font:600 14px Inter;color:#1E2227">motion.mp4<div class="rot" style="margin-top:4px">1080×1920 · 37 s</div></div>
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;height:48px;border-radius:16px;border:1.5px solid #E6E9EE;display:flex;align-items:center;padding:0 8px 0 16px;font:500 15px Inter;color:#A9AEB5">
       Responder…<span style="margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
   </div>`);
@@ -166,11 +166,11 @@ passo('c04', IC.play, 'passo 1', 'mande uma', '<span class="chave">referência</
   <div class="card" id="c04-card" style="left:70px;top:405px;width:400px;height:330px;padding:20px">
     <div class="rot">Anexos</div>
     <div style="display:flex;gap:14px;margin-top:14px">
-      <div id="c04-vid" style="position:relative;width:92px;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#3A2C25,#1B1512)">
+      <div id="c04-vid" style="position:relative;width:92px;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#2B3038,#121418)">
         <div style="position:absolute;left:12px;right:30px;top:26px;height:7px;border-radius:4px;background:#fff;opacity:.85"></div>
         <div style="position:absolute;left:12px;right:44px;top:38px;height:7px;border-radius:4px;background:var(--marca)"></div>
         <div style="position:absolute;left:16px;right:16px;top:62px;height:56px;border-radius:9px;background:rgba(255,255,255,.12)"></div>
-        <div style="position:absolute;left:30px;top:74px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#1B1512"/></svg></div>
+        <div style="position:absolute;left:30px;top:74px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#121418"/></svg></div>
       </div>
       <div style="flex:1;padding-top:6px">
         <div style="font:700 17px Inter;letter-spacing:-.01em">referencia.mp4</div>
@@ -186,14 +186,14 @@ passo('c05', IC.paleta, 'passo 2', 'diga cores, fonte', 'e <span class="chave">r
   <div class="card" id="c05-card" style="left:70px;top:405px;width:400px;height:330px;padding:22px">
     <div class="rot">Cores</div>
     <div style="display:flex;gap:12px;margin-top:10px">
-      ${['#F5F2EC', '#D9724F', '#F3D2C2', '#1C1917', '#8A817A'].map((c, i) => `<span class="c05-cor" style="width:48px;height:48px;border-radius:15px;background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)"></span>`).join('')}
+      ${['#F4F4F4', '#0A62E4', '#CFE0FA', '#16191D', '#868B93'].map((c, i) => `<span class="c05-cor" style="width:48px;height:48px;border-radius:15px;background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)"></span>`).join('')}
     </div>
     <div class="rot" style="margin-top:20px">Fonte</div>
-    <div id="c05-fonte" style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span style="font:800 40px 'Inter Display';letter-spacing:-.04em">Aa</span><span style="font:600 16px Inter;color:#5E5650">Inter Display · ExtraBold</span></div>
+    <div id="c05-fonte" style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span style="font:800 40px 'Inter Display';letter-spacing:-.04em">Aa</span><span style="font:600 16px Inter;color:#575C64">Inter Display · ExtraBold</span></div>
     <div class="rot" style="margin-top:18px;display:flex;justify-content:space-between"><span>Ritmo</span><span id="c05-ritmo" style="color:var(--marca)">calmo</span></div>
-    <div style="position:relative;margin-top:12px;height:8px;border-radius:8px;background:#EFE9E1">
+    <div style="position:relative;margin-top:12px;height:8px;border-radius:8px;background:#E9EDF2">
       <div id="c05-fill" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:8px;background:var(--marca-clara);transform-origin:0 50%"></div>
-      <div id="c05-knob" style="position:absolute;top:-9px;left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(70,40,25,.25),inset 0 0 0 6px var(--marca)"></div>
+      <div id="c05-knob" style="position:absolute;top:-9px;left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(20,40,80,.25),inset 0 0 0 6px var(--marca)"></div>
     </div>
   </div>`);
 
@@ -202,11 +202,11 @@ passo('c06', IC.telas, 'passo 3', 'aprove as telas', '<span class="chave">antes<
     ${Array.from({ length: 6 }, (_, i) => {
       const x = (i % 3) * 140, y = Math.floor(i / 3) * 196;
       const escuro = i === 2 || i === 4;
-      return `<div class="mini c06-m" style="left:${x}px;top:${y}px;width:128px;height:184px;background:${escuro ? 'linear-gradient(170deg,#2A211D,#151110)' : i === 1 ? 'linear-gradient(170deg,#E48A68,#C9603F)' : 'linear-gradient(170deg,#FBF8F3,#F1E6DC)'}">
-        <div style="position:absolute;left:8px;top:7px;font:700 11px Inter;color:${escuro || i === 1 ? 'rgba(255,255,255,.7)' : '#A59C94'}">${String(i + 1).padStart(2, '0')}</div>
-        <div style="position:absolute;left:20px;right:20px;top:46px;height:8px;border-radius:4px;background:${escuro || i === 1 ? '#fff' : '#2A2522'}"></div>
+      return `<div class="mini c06-m" style="left:${x}px;top:${y}px;width:128px;height:184px;background:${escuro ? 'linear-gradient(170deg,#22262C,#0E1013)' : i === 1 ? 'linear-gradient(170deg,#2A7AF0,#0756CF)' : 'linear-gradient(170deg,#FFFFFF,#E8EEF7)'}">
+        <div style="position:absolute;left:8px;top:7px;font:700 11px Inter;color:${escuro || i === 1 ? 'rgba(255,255,255,.7)' : '#A0A5AC'}">${String(i + 1).padStart(2, '0')}</div>
+        <div style="position:absolute;left:20px;right:20px;top:46px;height:8px;border-radius:4px;background:${escuro || i === 1 ? '#fff' : '#1E2227'}"></div>
         <div style="position:absolute;left:32px;right:32px;top:60px;height:8px;border-radius:4px;background:${i === 1 ? '#fff' : 'var(--marca)'};opacity:${i === 1 ? .6 : 1}"></div>
-        <div style="position:absolute;left:22px;right:22px;top:${88 + (i % 2) * 6}px;height:${58 - (i % 3) * 8}px;border-radius:10px;background:${escuro ? 'rgba(255,255,255,.1)' : '#fff'};box-shadow:0 6px 12px rgba(70,40,25,.08)"></div>
+        <div style="position:absolute;left:22px;right:22px;top:${88 + (i % 2) * 6}px;height:${58 - (i % 3) * 8}px;border-radius:10px;background:${escuro ? 'rgba(255,255,255,.1)' : '#fff'};box-shadow:0 6px 12px rgba(20,40,80,.08)"></div>
       </div>`;
     }).join('')}
     <div id="c06-ok" class="chip" style="left:206px;top:150px;display:flex;align-items:center;gap:8px;font-size:15px;padding:9px 14px 9px 9px">${check(24)}aprovado</div>
@@ -216,7 +216,7 @@ passo('c07', IC.mic, 'passo 4', 'grave a sua', '<span class="chave">voz</span>',
   <div class="card" id="c07-card" style="left:70px;top:405px;width:400px;height:330px;padding:22px">
     <div class="rot" style="display:flex;justify-content:space-between"><span>Narração</span><span id="c07-tempo" style="color:var(--tinta)">0:00</span></div>
     <div id="c07-onda" style="position:absolute;left:24px;right:24px;top:70px;height:110px;display:flex;align-items:center;gap:3.6px"></div>
-    <div id="c07-btn" style="position:absolute;left:162px;top:206px;width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,#EE9A78,var(--marca) 50%,var(--marca-esc));box-shadow:0 14px 28px rgba(217,114,79,.4);display:flex;align-items:center;justify-content:center">
+    <div id="c07-btn" style="position:absolute;left:162px;top:206px;width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,#3D8BF5,var(--marca) 50%,var(--marca-esc));box-shadow:0 14px 28px rgba(10,98,228,.4);display:flex;align-items:center;justify-content:center">
       <svg width="34" height="34" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
     </div>
   </div>`);
@@ -241,10 +241,10 @@ passo('c09', IC.render, 'passo 5', 'ele renderiza', '<span class="chave">quadro 
 
 // ---------- c10: Pronto (cor da marca, vinda da barra de progresso)
 cena('c10', 'marca', `
-  <div id="c10-card" class="mini" style="left:186px;top:150px;width:168px;height:290px;border-radius:22px;background:linear-gradient(170deg,#FBF8F3,#F1E0D4);box-shadow:0 30px 60px rgba(90,30,10,.3)">
-    <div style="position:absolute;left:22px;right:22px;top:58px;height:13px;border-radius:7px;background:#2A2522"></div>
+  <div id="c10-card" class="mini" style="left:186px;top:150px;width:168px;height:290px;border-radius:22px;background:linear-gradient(170deg,#FFFFFF,#E6EEF9);box-shadow:0 30px 60px rgba(5,30,90,.3)">
+    <div style="position:absolute;left:22px;right:22px;top:58px;height:13px;border-radius:7px;background:#1E2227"></div>
     <div style="position:absolute;left:40px;right:40px;top:80px;height:13px;border-radius:7px;background:var(--marca)"></div>
-    <div style="position:absolute;left:24px;right:24px;top:118px;height:110px;border-radius:14px;background:#fff;box-shadow:0 8px 16px rgba(70,40,25,.1)"></div>
+    <div style="position:absolute;left:24px;right:24px;top:118px;height:110px;border-radius:14px;background:#fff;box-shadow:0 8px 16px rgba(20,40,80,.1)"></div>
     <div style="position:absolute;left:62px;top:150px;width:44px;height:44px;border-radius:50%;background:var(--marca);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#fff"/></svg></div>
   </div>
   <div id="c10-ok" style="position:absolute;left:326px;top:126px">${check(54, 'var(--marca)', '#fff')}</div>
@@ -266,7 +266,7 @@ cena('c12', 'escuro', `
     <div data-palavras>eu te <span class="chave">ensino</span>.</div>
   </div>
   <div id="c12-perfil" style="position:absolute;left:100px;top:470px;width:340px;height:76px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 14px;gap:12px;font-family:Inter;color:#fff">
-    <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#EE9A78,var(--marca-esc));display:flex;align-items:center;justify-content:center;font:800 20px 'Inter Display'">K</div>
+    <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#3D8BF5,var(--marca-esc));display:flex;align-items:center;justify-content:center;font:800 20px 'Inter Display'">K</div>
     <div><div style="font:700 17px Inter">@kayke.hs</div><div style="font:500 13px Inter;opacity:.55">motion com IA</div></div>
     <div id="c12-btn" style="margin-left:auto;position:relative;width:104px;height:40px;border-radius:12px;background:var(--marca);font:700 15px Inter;overflow:hidden">
       <span id="c12-seguir" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Seguir</span>
@@ -310,18 +310,18 @@ const pausas = [10, 21, 33, 44];   // colunas onde a fala pausa
 for (let i = 0; i < 56; i++) {
   const b = document.createElement('i');
   const pausa = pausas.some((p) => Math.abs(i - p) <= 1);
-  b.style.cssText = `flex:1;border-radius:3px;background:${pausa ? '#E7DFD6' : 'var(--marca)'};height:${pausa ? 8 : Math.round(14 + rnd() * 56)}px`;
+  b.style.cssText = `flex:1;border-radius:3px;background:${pausa ? '#DDE3EA' : 'var(--marca)'};height:${pausa ? 8 : Math.round(14 + rnd() * 56)}px`;
   ondaC08.appendChild(b);
 }
 // clipes (cenas) com os limites nas pausas
 const larg08 = 396;
 const lims = [0, ...pausas.map((p) => (p + .5) / 56 * larg08), larg08];
-const coresClip = ['#2A2522', 'var(--marca)', '#E9B49C', '#2A2522', 'var(--marca)'];
+const coresClip = ['#1E2227', 'var(--marca)', '#9CC2F7', '#1E2227', 'var(--marca)'];
 const clipes = $('#c08-clipes');
 for (let i = 0; i < 5; i++) {
   const c = document.createElement('div');
   c.className = 'c08-clip';
-  c.style.cssText = `position:absolute;top:0;height:56px;left:${lims[i] + 2}px;width:${lims[i + 1] - lims[i] - 4}px;border-radius:12px;background:${coresClip[i]};color:${i === 2 ? '#5A2B1C' : '#fff'};font:700 13px Inter;padding:9px 10px`;
+  c.style.cssText = `position:absolute;top:0;height:56px;left:${lims[i] + 2}px;width:${lims[i + 1] - lims[i] - 4}px;border-radius:12px;background:${coresClip[i]};color:${i === 2 ? '#0B2E66' : '#fff'};font:700 13px Inter;padding:9px 10px`;
   c.textContent = `cena ${i + 1}`;
   clipes.appendChild(c);
 }
@@ -329,9 +329,9 @@ const tiras = $('#c09-tiras');
 for (let i = 0; i < 9; i++) {
   const m = document.createElement('div');
   m.className = 'c09-m';
-  const fundo = ['linear-gradient(170deg,#FBF8F3,#F1E6DC)', 'linear-gradient(170deg,#E48A68,#C9603F)', 'linear-gradient(170deg,#2A211D,#151110)'][i % 3];
+  const fundo = ['linear-gradient(170deg,#FFFFFF,#E8EEF7)', 'linear-gradient(170deg,#2A7AF0,#0756CF)', 'linear-gradient(170deg,#22262C,#0E1013)'][i % 3];
   m.style.cssText = `position:absolute;top:0;left:${i * 98}px;width:88px;height:150px;border-radius:12px;background:${fundo}`;
-  m.innerHTML = `<div style="position:absolute;left:14px;right:14px;top:38px;height:7px;border-radius:4px;background:${i % 3 === 0 ? '#2A2522' : '#fff'}"></div><div style="position:absolute;left:16px;right:16px;top:64px;height:52px;border-radius:9px;background:${i % 3 === 2 ? 'rgba(255,255,255,.1)' : '#fff'};opacity:${i % 3 === 1 ? .9 : 1}"></div>`;
+  m.innerHTML = `<div style="position:absolute;left:14px;right:14px;top:38px;height:7px;border-radius:4px;background:${i % 3 === 0 ? '#1E2227' : '#fff'}"></div><div style="position:absolute;left:16px;right:16px;top:64px;height:52px;border-radius:9px;background:${i % 3 === 2 ? 'rgba(255,255,255,.1)' : '#fff'};opacity:${i % 3 === 1 ? .9 : 1}"></div>`;
   tiras.appendChild(m);
 }
 
@@ -425,7 +425,7 @@ const RENDER = {
       const c = spring(lt - .25 - i * .12, .8, 9);
       const apaga = inOut(prog(lt, 1.35 + i * .1, 1.85 + i * .1));
       k.style.opacity = clamp(c * 1.5) * lerp(1, .7, apaga);
-      k.style.color = apaga > .5 ? '#B5ACA4' : '#2A2522';
+      k.style.color = apaga > .5 ? '#B0B5BC' : '#1E2227';
       k.style.textDecoration = apaga > .5 ? 'line-through' : 'none';
       k.style.filter = `blur(${apaga * 1.2}px)`;
       k.style.transform = `translateY(${(1 - c) * 40 + Math.sin(lt * 1.6 + i) * 4}px) scale(${lerp(.8, 1, c) * lerp(1, .94, apaga)})`;
@@ -462,7 +462,7 @@ const RENDER = {
     const u = inOutSine(prog(lt, 1.0, 2.1));
     $('#c04-bar').style.transform = `scaleX(${u})`;
     $('#c04-pct').textContent = u < 1 ? `enviando · ${Math.round(u * 100)}%` : 'enviado';
-    $('#c04-pct').style.color = u < 1 ? '#9A918A' : 'var(--marca)';
+    $('#c04-pct').style.color = u < 1 ? '#959AA2' : 'var(--marca)';
     const m = spring(lt - 2.0, .8, 9);
     $('#c04-msg').style.opacity = clamp(m * 1.6);
     $('#c04-msg').style.transform = `translateY(${(1 - m) * 16}px) scale(${lerp(.9, 1, m)})`;

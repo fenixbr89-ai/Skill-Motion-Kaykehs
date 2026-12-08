@@ -50,3 +50,9 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+## Motion no Claude em 5 passos (2026-12-08)
+
+- Pasta: `videos/2026-12-08-motion-no-claude/`. Tutorial passo a passo (12 cenas, ~37 s).
+- Referências: um tutorial "como criar um motion no Claude" (estrutura de passos) e um vídeo do Muse.
+- **Do vídeo do Muse, só as cores**: azul #0A62E4, branco, cinza claro #F4F4F4 com brilhos azuis desfocados, final preto. **Nunca usar o bonequinho/personagem do Muse.**
