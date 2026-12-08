@@ -19,7 +19,6 @@
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   .abs{position:absolute}
   .fundoClaro{position:absolute;inset:0;background:
-    radial-gradient(45% 28% at 14% 14%, rgba(61,155,255,.30), rgba(61,155,255,0) 70%),
     radial-gradient(60% 40% at 50% 50%, #ffffff, rgba(255,255,255,0) 70%),var(--claro)}
   .tit{position:absolute;left:30px;right:30px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.04}
   .tit .p{display:inline-block;white-space:pre}
@@ -32,7 +31,7 @@
   #tela1{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;transform-origin:270px 480px}
   .bok{position:absolute;border-radius:30%;background:linear-gradient(160deg,#7cbcff,#0A66E4 55%,#0748a8);filter:blur(22px)}
   .odo{display:inline-block;height:1em;overflow:hidden;vertical-align:top;
-    -webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 18%,#000 82%,rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,0),#000 18%,#000 82%,rgba(0,0,0,0))}
+    -webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 6%,#000 94%,rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,0),#000 6%,#000 94%,rgba(0,0,0,0))}
   .odo .tira{display:block;background:linear-gradient(100deg,#0A66E4 0%,#0A66E4 42%,#9fd0ff 50%,#0A66E4 58%,#0A66E4 100%);
     background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
   .odo .tira span{display:block;height:1em;line-height:1em}
@@ -70,10 +69,10 @@
         <div class="fino" style="font-size:34px;opacity:.7;margin-bottom:2px"><span data-t="0.00">Seu</span> <span data-t="0.40">vídeo</span> <span data-t="0.72">em</span></div>
         <div style="font-size:86px"><span class="az" data-t="1.00">motion</span></div>
       </div>
-      <div id="preco1" class="abs" style="left:0;right:0;top:420px;text-align:center;color:var(--azul);font-weight:900;line-height:1;white-space:nowrap">
+      <div id="preco1" class="abs" style="left:0;right:0;top:452px;text-align:center;color:var(--azul);font-weight:900;line-height:1;white-space:nowrap">
         <div id="por" class="fino" style="font-size:32px;color:#0b0b0b;opacity:.55;margin-bottom:6px">por</div>
-        <div id="numero" style="display:inline-flex;align-items:flex-start;font-size:170px;letter-spacing:-.06em;filter:drop-shadow(0 22px 34px rgba(10,102,228,.22))">
-          <span id="rs" style="font-size:64px;letter-spacing:-.02em;margin:20px 10px 0 0">R$</span>
+        <div id="numero" style="display:inline-flex;align-items:flex-start;font-size:150px;letter-spacing:-.06em">
+          <span id="rs" style="font-size:58px;letter-spacing:-.02em;margin:17px 8px 0 0">R$</span>
           <span class="odo" id="d1"><span class="tira"></span></span><span class="odo" id="d2"><span class="tira"></span></span>
         </div>
       </div>
@@ -105,19 +104,21 @@
       </div>
     </div>
 
-    <div id="ch1" class="vidro" style="left:30px;top:452px;height:58px">
+    <div id="ch1" class="vidro" style="left:30px;top:420px;height:58px">
       <div style="width:38px;height:38px;border-radius:12px;background:rgba(61,155,255,.18);display:flex;align-items:center;justify-content:center">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D9BFF" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
       <div><div style="font:800 15px Inter;letter-spacing:-.01em">1080 × 1920</div>
         <div style="font:600 12px Inter;color:rgba(255,255,255,.6)">vertical · 30 fps</div></div>
     </div>
-    <div id="ch2" class="vidro" style="left:252px;top:668px;height:62px">
+    <div id="ch2" class="vidro" style="left:252px;top:712px;height:62px">
       <div id="ch2i" style="width:40px;height:40px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(10,102,228,.5)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div style="font:800 19px 'Inter Display';letter-spacing:-.02em">pronto pra postar</div>
     </div>
   </div>
 </div>
+
+<div id="wipeC" class="fundoClaro" style="display:none"></div>
 
 <!-- mensagens -->
 <div id="grpG" class="abs" style="inset:0">
@@ -237,7 +238,7 @@ function posOdo(k, t) {
 // ---------- celular ----------
 const cel = criarCelular($('#celPai'), { escala: 1 });
 cel.tela.style.background = '#000';
-const CS = 0.58, CY = 540;
+const CS = 0.64, CY = 560;
 const TW = 368 * CS, TH = 822 * CS, TR = 51 * CS;
 const KS = TH / 960;                               // escala da tela 1 dentro do celular
 const INX = (540 - TW / KS) / 2;                   // corte lateral (coordenadas da tela 1)
@@ -253,7 +254,7 @@ window.setTime = function (t) {
   const tA = $('#tA');
   falas(tA, t, 0.08);
   const sobe = inOut(prog(t, 1.3, 1.95));
-  tA.style.transform = `translateY(${-196 * sobe}px) scale(${lerp(1, 0.62, sobe)})`;
+  tA.style.transform = `translateY(${-112 * sobe}px) scale(${lerp(1, 0.7, sobe)})`;
   tA.style.transformOrigin = '50% 0';
   const pz = outExpo(prog(t, 1.32, 1.8));
   const por = $('#por');
@@ -315,12 +316,13 @@ window.setTime = function (t) {
 
   // ---- a cena do celular encolhe e desfoca atrás do card de mensagens ----
   const E = $('#grpE');
-  E.style.display = t < 9.95 ? 'block' : 'none';
-  const f = inOut(prog(t, 5.3, 6.0));
-  E.style.transform = zoom(270, 960, lerp(1, 0.72, f));
-  E.style.borderRadius = `${lerp(0, 34, f)}px`;
-  E.style.filter = f > 0 ? `blur(${f * 9}px) brightness(${lerp(1, 0.55, f)})` : 'none';
-  E.style.boxShadow = `0 40px 90px rgba(0,0,0,${0.3 * f})`;
+  E.style.display = t < 5.95 ? 'block' : 'none';
+  const f = inOut(prog(t, 5.3, 5.9));
+  E.style.transform = zoom(270, 560, lerp(1, 0.94, f));
+  E.style.filter = f > 0 ? `blur(${f * 8}px)` : 'none';
+  const W = $('#wipeC'), wc = inOut(prog(t, 5.3, 5.9));
+  W.style.display = t >= 5.3 && t < 9.95 ? 'block' : 'none';
+  W.style.clipPath = wc < 1 ? `circle(${lerp(0, 1150, wc).toFixed(1)}px at 400px 740px)` : 'none';
 
   const G = $('#grpG');
   G.style.display = t >= 5.35 && t < 9.95 ? 'block' : 'none';
