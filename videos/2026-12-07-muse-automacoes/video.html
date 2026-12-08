@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Muse - "5 automações que o Muse faz por você" (comercial não oficial).
-  Estrutura do reel de referência que o usuário mandou (lista 01/05 fixa no topo, número grande, título à esquerda,
-  card de interface + personagem, CTA tipográfico), padronizada no estilo do vídeo de referência do Muse:
+  Muse - "10 automações que o Muse faz por você" (comercial não oficial).
+  Estrutura do reel de referência que o usuário mandou (lista "no automático" fixa no topo com contador, número grande,
+  título à esquerda, card de interface + personagem, CTA tipográfico), padronizada no estilo do vídeo de referência do Muse:
   azul #0A66E4, branco e off-white, Jolly, no máximo 2 linhas de legenda, CTA "Me segue que eu vou te ensinar".
   Contrato: window.VIDEO, window.SCENES, window.setTime(t). Viewport 540x960, render 2x = 1080x1920.
   Tempos provisórios (sem narração): ajustar PASSOS, SUP e CTA quando a narração chegar.
@@ -11,7 +11,7 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root{ --azul:#0A66E4; --azul2:#0A84FF; --azulc:#E6EFFE; --tinta:#0E1220; --cinza:#6B7280; --claro:#F5F5F5; --verde:#16A34A; }
+  :root{ --azul:#0A66E4; --azulc:#E6EFFE; --tinta:#0E1220; --cinza:#6B7280; --verde:#16A34A; --verm:#E11D48; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:540px;height:960px;overflow:hidden;background:#F5F5F5}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
@@ -21,34 +21,42 @@
                radial-gradient(50% 30% at 10% 92%, rgba(10,102,228,.08), transparent 70%),
                radial-gradient(rgba(14,18,32,.07) 1px, transparent 1.3px) 0 0/16px 16px,#F5F5F5}
   .abs{position:absolute}
-  .card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(16,24,60,.12),0 2px 6px rgba(16,24,60,.05);
-    font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
-  .jolly{position:absolute;mix-blend-mode:multiply;
+  .card{position:absolute;left:40px;top:560px;width:300px;padding:14px 16px;background:#fff;border-radius:18px;
+    box-shadow:0 16px 40px rgba(16,24,60,.12),0 2px 6px rgba(16,24,60,.05);font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
+  .jolly{position:absolute;left:318px;top:532px;width:210px;height:210px;mix-blend-mode:multiply;
     -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+  img.jolly{object-fit:contain}
   .p{display:inline-block;white-space:pre}
 
-  /* lista fixa no topo */
   #lista{position:absolute;left:40px;right:40px;top:92px;font-family:Inter}
   #lista .cab{display:flex;justify-content:space-between;font:500 15px Inter;color:var(--cinza);margin-bottom:8px}
   #lista .cont{font:800 15px Inter;color:var(--azul)}
+  #janela{position:relative;height:160px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 150px,transparent 160px)}
+  #rolo{position:absolute;left:0;right:0;top:0}
   #lista .linha{position:relative;display:flex;align-items:center;height:32px;padding:0 12px;font:600 14px Inter;color:#B8BDC8}
   #lista .linha b{width:28px;font-weight:800}
   #lista .tg{margin-left:auto;width:32px;height:18px;border-radius:9px;background:#E3E6EC;position:relative}
   #lista .tg i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-  #luz{position:absolute;left:0;right:0;height:32px;border-radius:10px;background:#fff;box-shadow:0 8px 20px rgba(16,24,60,.10)}
+  #luz{position:absolute;left:0;right:0;top:0;height:32px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(16,24,60,.10)}
 
-  .num{position:absolute;left:40px;top:322px;font:italic 400 70px "Liberation Serif",serif;color:var(--azul);letter-spacing:-.02em;line-height:1}
-  .tit{position:absolute;left:40px;right:30px;top:400px;font:800 40px/1.06 "Inter Display";letter-spacing:-.04em}
+  .num{position:absolute;left:40px;top:330px;font:italic 400 70px "Liberation Serif",serif;color:var(--azul);letter-spacing:-.02em;line-height:1}
+  .tit{position:absolute;left:40px;right:30px;top:408px;font:800 40px/1.06 "Inter Display";letter-spacing:-.04em}
   .tit.leve{font-weight:400;color:#2A2F3A}
   .az{color:var(--azul)}
 
   .ccab{display:flex;justify-content:space-between;align-items:center;font:800 14px Inter}
   .ccab span{font:600 12px Inter;color:var(--cinza)}
-  .bal{display:inline-block;padding:8px 12px;border-radius:14px;font:600 14px Inter}
+  .row{display:flex;align-items:center;gap:8px;margin-top:9px;font:600 13px Inter}
+  .av{width:22px;height:22px;border-radius:50%;flex:none}
+  .bal{display:inline-block;padding:7px 11px;border-radius:14px;font:600 13px Inter;max-width:250px}
+  .bal.eu{background:#F1F3F8;border-bottom-left-radius:4px}
   .bal.az{background:var(--azul);color:#fff;border-bottom-right-radius:4px}
-  .chipz{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--azulc);color:var(--azul);font:700 13px Inter}
-  .barra{height:8px;border-radius:4px;background:#EEF0F5;overflow:hidden}
-  .barra i{display:block;height:100%;border-radius:4px;background:var(--azul)}
+  .chipz{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--azulc);color:var(--azul);font:700 12px Inter}
+  .chipz.cheio{background:var(--azul);color:#fff}
+  .barra{height:8px;border-radius:4px;background:#EEF0F5;overflow:hidden;margin-top:4px}
+  .barra i{display:block;height:100%;border-radius:4px;background:var(--azul);width:0}
+  .ok{color:var(--verde);font-weight:800}
 
   #notif{position:absolute;left:34px;right:34px;top:110px;padding:16px 18px;border-radius:24px;background:rgba(255,255,255,.92);
     box-shadow:0 18px 44px rgba(16,24,60,.14);font-family:Inter}
@@ -70,7 +78,7 @@
       <div style="display:flex;align-items:center;gap:8px;font:600 14px Inter;color:var(--cinza)">
         <img src="../2026-12-07-muse/assets/muse-m.png" style="width:24px"><b style="color:var(--tinta)">muse</b> · conectado
         <i style="width:8px;height:8px;border-radius:50%;background:var(--verde)"></i></div>
-      <div style="font:800 34px 'Inter Display';letter-spacing:-.04em;margin-top:8px" id="ab-l1" data-palavras>5 automações</div>
+      <div style="font:800 34px 'Inter Display';letter-spacing:-.04em;margin-top:8px" id="ab-l1" data-palavras>10 automações</div>
       <div style="position:relative;height:26px;margin-top:2px">
         <div class="abs" id="ab-l2" style="left:0;top:0;font:500 22px Inter;color:#3B4150" data-palavras>que o <b>Muse</b> faz por você</div>
         <div class="abs" id="ab-l3" style="left:0;top:0;font:700 22px Inter;color:var(--azul)" data-palavras>enquanto você descansa.</div>
@@ -78,92 +86,160 @@
     </div>
   </div>
 
-  <!-- lista fixa -->
+  <!-- lista fixa (janela de 5 linhas que rola) -->
   <div id="lista">
-    <div class="cab"><span>no automático</span><span class="cont" id="cont">01/05</span></div>
-    <div style="position:relative">
+    <div class="cab"><span>no automático</span><span class="cont" id="cont">01/10</span></div>
+    <div id="janela"><div id="rolo">
       <div id="luz"></div>
-      <div class="linha"><b>01</b>comentou, recebeu o link<div class="tg"><i></i></div></div>
-      <div class="linha"><b>02</b>boas-vindas pra quem segue<div class="tg"><i></i></div></div>
-      <div class="linha"><b>03</b>resumo da manhã<div class="tg"><i></i></div></div>
-      <div class="linha"><b>04</b>alerta de preço<div class="tg"><i></i></div></div>
-      <div class="linha"><b>05</b>relatório do público<div class="tg"><i></i></div></div>
-    </div>
+      <div class="linha"><b>01</b>respondeu o WhatsApp<div class="tg"><i></i></div></div>
+      <div class="linha"><b>02</b>respondeu o Direct<div class="tg"><i></i></div></div>
+      <div class="linha"><b>03</b>narração com a sua voz<div class="tg"><i></i></div></div>
+      <div class="linha"><b>04</b>e-mails organizados<div class="tg"><i></i></div></div>
+      <div class="linha"><b>05</b>post no Instagram<div class="tg"><i></i></div></div>
+      <div class="linha"><b>06</b>análise do perfil<div class="tg"><i></i></div></div>
+      <div class="linha"><b>07</b>viral do seu nicho<div class="tg"><i></i></div></div>
+      <div class="linha"><b>08</b>roteiro, carrossel e legenda<div class="tg"><i></i></div></div>
+      <div class="linha"><b>09</b>orçamentos comparados<div class="tg"><i></i></div></div>
+      <div class="linha"><b>10</b>documentos do Drive<div class="tg"><i></i></div></div>
+    </div></div>
   </div>
 
-  <!-- passos -->
-  <div class="passo" id="p1">
+  <!-- 01 WhatsApp -->
+  <div class="passo">
     <div class="num">01</div>
-    <div class="tit" data-palavras>mandar mensagem pra quem <span class="az">comentar</span></div>
-    <div class="tit leve" data-palavras>a palavra que você escolher.</div>
-    <div class="card" style="left:40px;top:548px;width:300px;padding:14px 16px">
-      <div class="ccab">comentários<span id="p1-env">✓ link enviado</span></div>
-      <div class="it" style="display:flex;align-items:center;gap:8px;margin-top:12px;font:600 14px Inter">
-        <i style="width:22px;height:22px;border-radius:50%;background:#FDE7CF"></i>ana <span class="chipz">quero</span></div>
-      <div class="it" style="text-align:right;margin-top:10px"><span class="bal az">oi, Ana! segue o link:</span></div>
-      <div class="it" style="text-align:right;margin-top:6px"><span class="chipz" style="text-decoration:underline">seusite.com/guia</span></div>
+    <div class="tit" data-palavras>responder o <span class="az">WhatsApp</span></div>
+    <div class="card">
+      <div class="ccab"><span style="display:flex;align-items:center;gap:6px;font:800 14px Inter;color:var(--tinta)"><i style="width:10px;height:10px;border-radius:50%;background:#25D366"></i>WhatsApp</span><span class="it">respondido pelo muse</span></div>
+      <div class="it row"><i class="av" style="background:#FDE7CF"></i><span class="bal eu">oi! ainda tem horário amanhã?</span></div>
+      <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">tem sim! 10h ou 15h? 😊</span></div>
     </div>
-    <canvas class="jolly" data-clip="parado" width="480" height="480" style="left:318px;top:520px;width:210px;height:210px"></canvas>
+    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
   </div>
 
-  <div class="passo" id="p2">
+  <!-- 02 Direct -->
+  <div class="passo">
     <div class="num">02</div>
-    <div class="tit" data-palavras>mandar mensagem pros seus <span class="az">novos seguidores.</span></div>
-    <div class="tit leve" style="display:none"></div>
-    <div class="card" style="left:40px;top:548px;width:300px;padding:14px 16px">
-      <div class="ccab">novos seguidores<span id="p2-env">● enviado</span></div>
-      <div class="it" style="display:flex;align-items:center;gap:8px;margin-top:12px;font:600 14px Inter">
-        <i style="width:22px;height:22px;border-radius:50%;background:#DCFCE7"></i>lucas começou a seguir você</div>
-      <div class="it" style="margin-top:10px"><span class="bal az" style="border-bottom-right-radius:14px;border-bottom-left-radius:4px">oi, Lucas! que bom ter você aqui 💙</span></div>
+    <div class="tit" data-palavras>responder o <span class="az">Direct</span></div>
+    <div class="card">
+      <div class="ccab">Direct<span class="it">3 respondidas</span></div>
+      <div class="it row"><i class="av" style="background:#FCE7F3"></i><span class="bal eu">quanto custa a mentoria?</span></div>
+      <div class="it" style="text-align:right;margin-top:8px"><span class="bal az">te mandei os valores aqui 👇</span></div>
+      <div class="it" style="text-align:right;margin-top:6px"><span class="chipz">link da página</span></div>
     </div>
-    <img class="jolly" src="../2026-12-07-muse/assets/jolly-busto.png" style="left:330px;top:534px;width:190px;-webkit-mask-image:none">
+    <img class="jolly" src="../2026-12-07-muse/assets/jolly-busto.png" style="-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)">
   </div>
 
-  <div class="passo" id="p3">
+  <!-- 03 voz -->
+  <div class="passo">
     <div class="num">03</div>
-    <div class="tit" data-palavras>todo dia de <span class="az">manhã,</span></div>
-    <div class="tit leve" data-palavras>um resumo dos seus e-mails e da sua agenda.</div>
-    <div class="card" style="left:40px;top:548px;width:300px;padding:14px 16px">
-      <div class="ccab">07:00 · bom dia<span>resumo do muse</span></div>
-      <div class="it" style="display:flex;align-items:center;gap:8px;margin-top:12px;font:600 14px Inter"><i class="abs-i" style="width:18px;height:18px;border-radius:5px;background:var(--azul)"></i>3 e-mails importantes</div>
-      <div class="it" style="display:flex;align-items:center;gap:8px;margin-top:8px;font:600 14px Inter"><i style="width:18px;height:18px;border-radius:5px;background:var(--tinta)"></i>reunião às 10h</div>
-      <div class="it" style="display:flex;align-items:center;gap:8px;margin-top:8px;font:600 14px Inter"><i style="width:18px;height:18px;border-radius:5px;background:#E11D48"></i>boleto vence hoje</div>
+    <div class="tit" data-palavras>clonar a sua <span class="az">voz</span> pra narrar vídeo</div>
+    <div class="card">
+      <div class="ccab">sua voz<span class="it">clonada ✓</span></div>
+      <div class="onda" style="display:flex;align-items:center;gap:3px;height:56px;margin-top:8px"></div>
+      <div class="it" style="margin-top:6px"><span class="chipz cheio">▶ narração pronta · 0:32</span></div>
     </div>
-    <canvas class="jolly" data-clip="criando" width="480" height="480" style="left:318px;top:520px;width:210px;height:210px"></canvas>
+    <canvas class="jolly" data-clip="criando" width="480" height="480"></canvas>
   </div>
 
-  <div class="passo" id="p4">
+  <!-- 04 e-mail -->
+  <div class="passo">
     <div class="num">04</div>
-    <div class="tit" data-palavras>ficar de olho no <span class="az">preço</span> de um produto</div>
-    <div class="tit leve" data-palavras>e te avisar quando baixar.</div>
-    <div class="card" style="left:40px;top:548px;width:300px;padding:14px 16px">
-      <div class="ccab">fone bluetooth<span id="p4-preco" style="font:800 14px Inter;color:var(--azul)">R$ 749</span></div>
-      <svg width="268" height="84" viewBox="0 0 268 84" style="display:block;margin-top:8px">
-        <line x1="0" y1="58" x2="268" y2="58" stroke="#0A66E4" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>
-        <text x="0" y="74" font-family="Inter" font-size="10" font-weight="700" fill="#0A66E4">seu alvo · R$ 650</text>
-        <path id="p4-linha" d="M0 14 L30 18 L58 12 L90 24 L120 22 L150 34 L180 32 L210 46 L240 50 L262 64" fill="none" stroke="#0E1220" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle id="p4-pt" cx="262" cy="64" r="4.5" fill="#0A66E4"/>
-      </svg>
-      <div id="p4-ok" class="chipz" style="background:var(--azul);color:#fff;margin-top:6px">✓ baixou! R$ 634</div>
+    <div class="tit" data-palavras>organizar e responder <span class="az">e-mail</span></div>
+    <div class="card">
+      <div class="ccab">caixa de entrada<span>hoje</span></div>
+      <div class="it row" style="justify-content:space-between"><span>Studio Bia · orçamento</span><span class="chipz">respondido</span></div>
+      <div class="it row" style="justify-content:space-between"><span>Banco · fatura</span><span class="chipz" style="background:#FFE1E6;color:var(--verm)">importante</span></div>
+      <div class="it row" style="justify-content:space-between"><span>Newsletter · semana</span><span class="chipz" style="background:#F1F3F8;color:var(--cinza)">arquivado</span></div>
     </div>
-    <canvas class="jolly" data-clip="parado" width="480" height="480" style="left:318px;top:520px;width:210px;height:210px"></canvas>
+    <img class="jolly" src="../2026-12-07-muse/assets/jolly-trabalhando.png" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent 100%)">
   </div>
 
-  <div class="passo" id="p5">
+  <!-- 05 Instagram -->
+  <div class="passo">
     <div class="num">05</div>
-    <div class="tit" data-palavras>montar um relatório do seu <span class="az">público-alvo</span></div>
-    <div class="tit leve" data-palavras>pra você acordar sabendo o que postar.</div>
-    <div class="card" style="left:40px;top:548px;width:300px;padding:14px 16px">
-      <div class="ccab">seu público-alvo<span>o que ele mais assiste</span></div>
-      <div class="it" style="margin-top:12px;font:600 13px Inter;display:flex;justify-content:space-between">ia no dia a dia<b>86%</b></div>
-      <div class="barra" style="margin-top:4px"><i data-v="86"></i></div>
-      <div class="it" style="margin-top:8px;font:600 13px Inter;display:flex;justify-content:space-between">edição de vídeo<b>64%</b></div>
-      <div class="barra" style="margin-top:4px"><i data-v="64"></i></div>
-      <div class="it" style="margin-top:8px;font:600 13px Inter;display:flex;justify-content:space-between">produtividade<b>41%</b></div>
-      <div class="barra" style="margin-top:4px"><i data-v="41"></i></div>
-      <div id="p5-ok" class="chipz" style="background:var(--azul);color:#fff;margin-top:10px">✓ 3 ideias de post prontas</div>
+    <div class="tit" data-palavras>postar no <span class="az">Instagram</span></div>
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <div style="width:86px;height:108px;border-radius:12px;background:linear-gradient(160deg,#7CC6FF,#0A66E4);flex:none"></div>
+      <div>
+        <div style="font:800 15px Inter">Reel · 5 dicas</div>
+        <div class="it" style="font:600 13px Inter;color:var(--cinza);margin-top:4px">agendado · hoje 18h</div>
+        <div class="it" style="margin-top:10px"><span class="chipz cheio" id="p5-pub">✓ publicado</span></div>
+      </div>
     </div>
-    <canvas class="jolly" data-clip="comemorando" width="480" height="480" style="left:318px;top:520px;width:210px;height:210px"></canvas>
+    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
+  </div>
+
+  <!-- 06 perfil -->
+  <div class="passo">
+    <div class="num">06</div>
+    <div class="tit" data-palavras>analisar o seu <span class="az">perfil</span></div>
+    <div class="tit leve" data-palavras>e ver o que tá travando o seu crescimento.</div>
+    <div class="card">
+      <div class="ccab">@seuperfil<span>últimos 30 dias</span></div>
+      <div class="it row" style="justify-content:space-between"><span>alcance</span><b style="color:var(--verm)">↓ 18%</b></div>
+      <div class="it row" style="justify-content:space-between"><span>retenção nos 3 s</span><b style="color:var(--verm)">32%</b></div>
+      <div class="it" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--azulc);font:700 13px Inter;color:var(--azul)">travando: ganchos fracos no começo</div>
+    </div>
+    <img class="jolly" src="../2026-12-07-muse/assets/jolly-busto.png" style="-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)">
+  </div>
+
+  <!-- 07 viral -->
+  <div class="passo">
+    <div class="num">07</div>
+    <div class="tit" data-palavras>achar o que tá <span class="az">viral</span> no seu nicho</div>
+    <div class="tit leve" data-palavras>e sugerir roteiro.</div>
+    <div class="card">
+      <div class="ccab">em alta no seu nicho<span>hoje</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="vid" style="position:relative;flex:1;height:84px;border-radius:10px;background:linear-gradient(170deg,#FFB86B,#FF5E7E)"><b class="vv abs" style="left:6px;bottom:6px;font:800 11px Inter;color:#fff">▲ 1,2 mi</b></div>
+        <div class="vid" style="position:relative;flex:1;height:84px;border-radius:10px;background:linear-gradient(170deg,#7CC6FF,#1F5BFF)"><b class="vv abs" style="left:6px;bottom:6px;font:800 11px Inter;color:#fff">▲ 860 mil</b></div>
+        <div class="vid" style="position:relative;flex:1;height:84px;border-radius:10px;background:linear-gradient(170deg,#9EE6B8,#139A5B)"><b class="vv abs" style="left:6px;bottom:6px;font:800 11px Inter;color:#fff">▲ 540 mil</b></div>
+      </div>
+      <div class="it" style="margin-top:10px"><span class="chipz cheio">✎ roteiro sugerido pra você</span></div>
+    </div>
+    <canvas class="jolly" data-clip="criando" width="480" height="480"></canvas>
+  </div>
+
+  <!-- 08 conteúdo pronto -->
+  <div class="passo">
+    <div class="num">08</div>
+    <div class="tit" data-palavras>criar <span class="az">roteiro, carrossel</span> e legenda</div>
+    <div class="tit leve" data-palavras>prontos pra postar.</div>
+    <div class="card">
+      <div class="ccab">conteúdo da semana<span>pronto</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="doc" style="flex:1;padding:10px 8px;border-radius:12px;background:#F1F3F8;text-align:center;font:700 12px Inter"><div style="font-size:22px">📝</div>roteiro<div class="ok">✓</div></div>
+        <div class="doc" style="flex:1;padding:10px 8px;border-radius:12px;background:#F1F3F8;text-align:center;font:700 12px Inter"><div style="font-size:22px">🖼️</div>carrossel<div class="ok">✓</div></div>
+        <div class="doc" style="flex:1;padding:10px 8px;border-radius:12px;background:#F1F3F8;text-align:center;font:700 12px Inter"><div style="font-size:22px">💬</div>legenda<div class="ok">✓</div></div>
+      </div>
+    </div>
+    <img class="jolly" src="../2026-12-07-muse/assets/jolly-trabalhando.png" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent 100%)">
+  </div>
+
+  <!-- 09 orçamentos -->
+  <div class="passo">
+    <div class="num">09</div>
+    <div class="tit" data-palavras>pedir <span class="az">orçamentos</span> e comparar os preços</div>
+    <div class="card">
+      <div class="ccab">ring light 18"<span>3 lojas</span></div>
+      <div class="it row" style="justify-content:space-between"><span>Loja A</span><b>R$ 289</b></div>
+      <div class="it row" style="justify-content:space-between"><span>Loja B</span><b>R$ 312</b></div>
+      <div class="it row melhor" style="justify-content:space-between;padding:6px 8px;margin-left:-8px;margin-right:-8px;border-radius:10px;background:var(--azulc)"><span style="color:var(--azul);font-weight:800">Loja C · mais barata</span><b style="color:var(--azul)">R$ 239</b></div>
+    </div>
+    <canvas class="jolly" data-clip="parado" width="480" height="480"></canvas>
+  </div>
+
+  <!-- 10 Drive -->
+  <div class="passo">
+    <div class="num">10</div>
+    <div class="tit" data-palavras>analisar os documentos do <span class="az">Google Drive</span></div>
+    <div class="card">
+      <div class="ccab">Google Drive<span>4 arquivos lidos</span></div>
+      <div class="it row"><i style="width:18px;height:22px;border-radius:4px;background:var(--verm);flex:none"></i>contrato-cliente.pdf</div>
+      <div class="it row"><i style="width:18px;height:22px;border-radius:4px;background:var(--verde);flex:none"></i>financeiro-dezembro.xlsx</div>
+      <div class="it" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--azulc);font:700 13px Inter;color:var(--azul)">resumo: 3 pontos de atenção</div>
+    </div>
+    <canvas class="jolly" data-clip="comemorando" width="480" height="480"></canvas>
   </div>
 
   <!-- CTA -->
@@ -179,7 +255,7 @@
     </div>
     <svg id="cursor" class="abs" width="34" height="34" viewBox="0 0 24 24" style="left:0;top:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))">
       <path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#0E1220" stroke-width="1.6" stroke-linejoin="round"/></svg>
-    <canvas class="jolly" id="cta-j" width="480" height="480" style="left:150px;top:450px;width:300px;height:300px"></canvas>
+    <canvas class="jolly" id="cta-j" width="480" height="480" style="left:120px;top:450px;width:300px;height:300px"></canvas>
     <div class="abs" style="left:40px;right:40px;top:790px;height:5px;border-radius:3px;background:#E3E6EC;overflow:hidden"><i id="cta-bar" style="display:block;height:100%;background:var(--azul);width:0"></i></div>
   </div>
 </div>
@@ -199,21 +275,17 @@ function spring(t, z = 0.8, w = 9) {
 }
 const $ = (s) => document.querySelector(s);
 
-// ---------- linha do tempo (provisória) ----------
-const PASSOS = [3.4, 7.4, 10.4, 14.4, 18.4];      // início de cada automação
-const SUP = [5.5, null, 11.9, 16.5, 20.6];        // a frase de apoio substitui o título (máx. 2 linhas)
-const CTA = 23.0, CTA2 = 25.4, CLIQUE = 25.8;
-const DUR = 28.0;
+// ---------- linha do tempo (provisória, ~2,6 palavras/s) ----------
+const PASSOS = [3.0, 5.2, 7.4, 10.0, 12.5, 14.7, 18.4, 21.8, 25.4, 28.0];   // início de cada automação
+const SUP = [null, null, null, null, null, 16.4, 20.3, 23.9, null, null];    // frase de apoio substitui o título (máx. 2 linhas)
+const CTA = 30.8, CTA2 = 33.0, CLIQUE = 33.4;
+const DUR = 35.6;
+const N = PASSOS.length;
 window.VIDEO = { duration: DUR, width: 540, height: 960 };
-window.SCENES = [
-  { id: 'abertura', start: 0, end: PASSOS[0], key: 2.9 },
-  { id: 'p1', start: PASSOS[0], end: PASSOS[1], key: 7.1 },
-  { id: 'p2', start: PASSOS[1], end: PASSOS[2], key: 10.1 },
-  { id: 'p3', start: PASSOS[2], end: PASSOS[3], key: 14.1 },
-  { id: 'p4', start: PASSOS[3], end: PASSOS[4], key: 18.1 },
-  { id: 'p5', start: PASSOS[4], end: CTA, key: 22.7 },
-  { id: 'cta', start: CTA, end: DUR, key: 27.6 },
-];
+const fim = (i) => (i < N - 1 ? PASSOS[i + 1] : CTA);
+window.SCENES = [{ id: 'abertura', start: 0, end: PASSOS[0], key: 2.6 }]
+  .concat(PASSOS.map((p, i) => ({ id: 'p' + String(i + 1).padStart(2, '0'), start: p, end: fim(i), key: fim(i) - 0.3 })))
+  .concat([{ id: 'cta', start: CTA, end: DUR, key: DUR - 0.4 }]);
 
 // ---------- quadros do Jolly ----------
 const FR = {};
@@ -259,85 +331,78 @@ function pop(el, lt, t0, dy = 30, z = .75, w = 11) {
   el.style.transform = `translateY(${(1 - s) * dy}px) scale(${lerp(.88, 1, s)})`;
   return s;
 }
+// onda da voz (passo 03)
+const onda = document.querySelector('.onda');
+for (let i = 0; i < 40; i++) { const b = document.createElement('i'); b.style.cssText = 'flex:1;border-radius:2px;background:#0A66E4'; onda.appendChild(b); }
 
 // ---------- quadro ----------
 const linhas = [...document.querySelectorAll('#lista .linha')];
+const passos = [...document.querySelectorAll('.passo')];
 window.setTime = function (t) {
   // abertura
-  const abre = $('#abre');
   const saiAb = inOut(prog(t, PASSOS[0] - 0.5, PASSOS[0] + 0.1));
-  abre.style.display = saiAb < 1 ? 'block' : 'none';
+  $('#abre').style.display = saiAb < 1 ? 'block' : 'none';
   if (saiAb < 1) {
     const n = $('#notif'); const ns = spring(t - 0.15, .72, 9);
     n.style.opacity = clamp(ns * 3) * (1 - saiAb);
     n.style.transform = `translateY(${(1 - ns) * -70 - saiAb * 40}px) scale(${lerp(.92, 1, ns)})`;
-    palavras($('#ab-l1'), t, 0.45);
-    palavras($('#ab-l2'), t, 0.75);
-    const tr = inOut(prog(t, 1.9, 2.15));
-    some($('#ab-l2'), tr);
-    palavras($('#ab-l3'), t, 2.15);
+    palavras($('#ab-l1'), t, 0.4);
+    palavras($('#ab-l2'), t, 0.7);
+    some($('#ab-l2'), inOut(prog(t, 1.75, 2.0)));
+    palavras($('#ab-l3'), t, 2.0);
     const j = $('#ab-j'); const js = spring(t - 0.05, .8, 7);
     j.style.opacity = clamp(js * 2) * (1 - saiAb);
     j.style.transform = `translateY(${(1 - js) * 120 + saiAb * 80}px) scale(${lerp(1, 1.04, t / 3) * lerp(1, .9, saiAb)})`;
   }
 
-  // lista fixa (entra com o passo 1, sai no CTA)
+  // lista fixa: entra com o passo 1, sai no CTA; o destaque desce e a janela rola
   const lista = $('#lista');
   const le = spring(t - (PASSOS[0] - 0.35), .8, 10);
   const ls = inOut(prog(t, CTA - 0.45, CTA + 0.15));
   lista.style.opacity = clamp(le * 3) * (1 - ls);
   lista.style.transform = `translateY(${(1 - le) * -30 - ls * 40}px)`;
   let k = 0; PASSOS.forEach((p, i) => { if (t >= p - 0.2) k = i; });
-  $('#cont').textContent = `0${k + 1}/05`;
-  // destaque desliza entre as linhas
-  let y = 0;
-  PASSOS.forEach((p, i) => { if (i > 0) y += inOut(prog(t, p - 0.25, p + 0.2)) * 32; });
-  $('#luz').style.transform = `translateY(${y}px)`;
+  $('#cont').textContent = `${String(k + 1).padStart(2, '0')}/10`;
+  let f = 0; PASSOS.forEach((p, i) => { if (i > 0) f += inOut(prog(t, p - 0.25, p + 0.2)); });
+  $('#luz').style.transform = `translateY(${f * 32}px)`;
+  $('#rolo').style.transform = `translateY(${-clamp(f - 2, 0, N - 5) * 32}px)`;
   linhas.forEach((l, i) => {
     const on = inOut(prog(t, PASSOS[i] + 0.15, PASSOS[i] + 0.45));
     const tg = l.querySelector('.tg');
     tg.style.background = `rgb(${Math.round(lerp(227, 10, on))},${Math.round(lerp(230, 102, on))},${Math.round(lerp(236, 228, on))})`;
     tg.querySelector('i').style.transform = `translateX(${on * 14}px)`;
-    const ativo = i === k;
-    l.style.color = ativo ? 'var(--azul)' : (t >= PASSOS[i] ? '#0E1220' : '#B8BDC8');
+    l.style.color = i === k ? 'var(--azul)' : (t >= PASSOS[i] ? '#0E1220' : '#B8BDC8');
   });
 
   // passos
-  for (let i = 0; i < 5; i++) {
-    const p = $('#p' + (i + 1));
-    const a = PASSOS[i], b = i < 4 ? PASSOS[i + 1] : CTA;
+  passos.forEach((p, i) => {
+    const a = PASSOS[i], b = fim(i);
     const vis = t >= a - 0.05 && t < b + 0.05;
     p.style.display = vis ? 'block' : 'none';
-    if (!vis) continue;
+    if (!vis) return;
     const l = t - a;
-    const sai = inOut(prog(t, b - 0.35, b));
+    const sai = inOut(prog(t, b - 0.3, b));
     p.style.opacity = 1 - sai; p.style.filter = sai > 0.01 ? `blur(${sai * 8}px)` : 'none';
     p.style.transform = `translateY(${-sai * 20}px)`;
-    const num = p.querySelector('.num'); const nx = outExpo(prog(l, 0, 0.5));
+    const num = p.querySelector('.num'); const nx = outExpo(prog(l, 0, 0.45));
     num.style.opacity = nx; num.style.transform = `translateX(${(1 - nx) * -24}px)`;
     const [tit, leve] = p.querySelectorAll('.tit');
-    palavras(tit, l, 0.12);
-    if (SUP[i] != null) { const tr = inOut(prog(t, SUP[i] - 0.3, SUP[i])); some(tit, tr); palavras(leve, t, SUP[i]); }
-    const card = p.querySelector('.card'); pop(card, l, 0.45, 40);
-    card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.9 + ii * 0.3, 1.3 + ii * 0.3)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
-    const jl = p.querySelector('.jolly'); const js = pop(jl, l, 0.6, 50, .75, 9);
+    palavras(tit, l, 0.1);
+    if (SUP[i] != null) { some(tit, inOut(prog(t, SUP[i] - 0.3, SUP[i]))); palavras(leve, t, SUP[i]); }
+    const card = p.querySelector('.card'); pop(card, l, 0.3, 40);
+    card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.65 + ii * 0.25, 1.0 + ii * 0.25)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
+    const jl = p.querySelector('.jolly'); pop(jl, l, 0.45, 50, .75, 9);
     jl.style.transform += ` translateY(${Math.sin(t * 2) * 3}px)`;
     if (jl.dataset.clip) jolly(jl, jl.dataset.clip, l + 1);
-    if (i === 0) { const x = outCubic(prog(l, 2.0, 2.4)); $('#p1-env').style.opacity = x; }
-    if (i === 1) { const x = outCubic(prog(l, 1.6, 2.0)); $('#p2-env').style.opacity = x; $('#p2-env').style.color = 'var(--azul)'; }
-    if (i === 3) {
-      const d = outCubic(prog(l, 0.9, 2.6));
-      const ln = $('#p4-linha'); const L = ln.getTotalLength();
-      ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L * (1 - d);
-      const pt = ln.getPointAtLength(L * d); $('#p4-pt').setAttribute('cx', pt.x); $('#p4-pt').setAttribute('cy', pt.y);
-      $('#p4-preco').textContent = 'R$ ' + Math.round(lerp(749, 634, d));
-      pop($('#p4-ok'), l, 2.7, 10, .6, 13);
-    }
-    if (i === 4) {
-      card.querySelectorAll('.barra i').forEach((bi, bii) => { bi.style.width = bi.dataset.v * outCubic(prog(l, 1.0 + bii * 0.3, 1.9 + bii * 0.3)) + '%'; });
-      pop($('#p5-ok'), l, 2.4, 10, .6, 13);
-    }
-  }
+    if (i === 2) onda.querySelectorAll('i').forEach((bar, bi) => {
+      const ativo = clamp(prog(l, 0.5, 1.6) * 40 - bi);
+      const h = 8 + (Math.abs(Math.sin(bi * 1.7 + t * 7)) * 0.6 + Math.abs(Math.sin(bi * 0.45))) * 26;
+      bar.style.height = lerp(4, h, ativo) + 'px'; bar.style.opacity = lerp(.25, 1, ativo);
+    });
+    if (i === 6) p.querySelectorAll('.vid').forEach((v, vi) => { const s = spring(l - 0.6 - vi * 0.12, .75, 11); v.style.transform = `scale(${lerp(.7, 1, s)})`; v.style.opacity = clamp(s * 3); });
+    if (i === 7) p.querySelectorAll('.doc').forEach((d, di) => { const s = spring(l - 0.6 - di * 0.2, .62, 12); d.style.transform = `scale(${lerp(.6, 1, s)})`; d.style.opacity = clamp(s * 3); });
+    if (i === 8) { const m = p.querySelector('.melhor'); const s = spring(l - 1.6, .55, 13); m.style.transform = `scale(${lerp(1, 1.04, Math.sin(Math.PI * clamp(s)))})`; }
+  });
 
   // CTA
   const cta = $('#cta');
@@ -354,12 +419,11 @@ window.setTime = function (t) {
     sg.style.transform = `scale(${1 - aperta * 0.07})`;
     sg.style.background = `rgb(${Math.round(lerp(10, 238, vira))},${Math.round(lerp(102, 240, vira))},${Math.round(lerp(228, 245, vira))})`;
     $('#sg1').style.opacity = 1 - vira; $('#sg2').style.opacity = vira;
-    // cursor vem de baixo e clica no botão
     const cm = inOut(prog(t, CLIQUE - 1.0, CLIQUE - 0.15));
     const cur = $('#cursor');
     cur.style.opacity = clamp(prog(t, CLIQUE - 1.1, CLIQUE - 0.8)) * (1 - prog(t, CLIQUE + 0.9, CLIQUE + 1.2));
-    cur.style.transform = `translate(${lerp(330, 430, cm)}px,${lerp(620, 372, cm)}px) scale(${1 - aperta * 0.15})`;
-    const j = $('#cta-j'); const js = pop(j, l, 1.1, 60, .75, 9);
+    cur.style.transform = `translate(${lerp(470, 430, cm)}px,${lerp(640, 372, cm)}px) scale(${1 - aperta * 0.15})`;
+    const j = $('#cta-j'); pop(j, l, 1.1, 60, .75, 9);
     jolly(j, t < CLIQUE ? 'parado' : 'comemorando', t < CLIQUE ? l + 2 : t - CLIQUE, t < CLIQUE ? 'vaivem' : 'uma');
     $('#cta-bar').style.width = (prog(l, 0, DUR - CTA) * 100) + '%';
   }
