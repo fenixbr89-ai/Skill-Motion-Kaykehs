@@ -65,3 +65,5 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Cor do produto: pode ajustar a foto para combinar com a marca (moto vermelha virou amarela).
 - Contato da Driver Shopping: **62 99878-7596** (está no fim dos vídeos de referência dele; sem @). CTA no formato da referência: logo, "me chama no WhatsApp e ...", pílula com telefone.
 - Valores do aluguel: **por dia**.
+- **Nada torto:** sem câmera girando (o modo `calma` do camera.js inclina 1,2°), sem cards/ícones em rotateY/rotateX/rotate, nem na entrada. Câmera = só zoom leve, tudo reto.
+- Cena 1: foto da moto de lado **dentro** do quadrado amarelo do ícone. A mão da cena 9 o Kayke vai fazer; a chave fica no quadrado preto esperando a arte dele.
