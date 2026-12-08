@@ -415,7 +415,7 @@ function legendas(t) {
 // [t, escala, x, y]; entre chaves: ease-in-out. A interface está em coordenadas 540x960.
 const CAM = [
   [0, 1, 0, 0], [7.45, 1, 0, 0], [8.25, 1.1, -30, 141], [8.85, 1.1, -30, 141],
-  [8.86, 1.14, -38, 4], [9.9, 1.12, -32, 14], [11.3, 1, 0, 0], [14.95, 1, 0, 0],
+  [8.86, 1.14, -38, 4], [9.9, 1.12, -32, 14], [10.2, 1.12, -32, -71], [11.0, 1.05, -14, -21], [12.0, 1, 0, 0], [14.95, 1, 0, 0],
   [14.96, .93, 19, 138], [15.55, .93, 19, 138], [16.05, 1, 0, -104], [20.5, 1, 0, -104],
   [20.95, .95, 13, 130], [24.3, .95, 13, 130], [24.8, 1, 0, -100], [26.45, 1, 0, -100],
   [27.0, .98, 5, 48], [28.6, .98, 5, 40], [29.6, 1, 0, 0], [32.9, 1, 0, 0], [33.4, .98, 5, 80], [40.3, .98, 5, 80],
@@ -443,6 +443,7 @@ const CUR = [
   [42.15, 380, 470], [43.2, 300, 420], [44.6, 150, 160], [46.3, 120, 220], [47.6, 150, 300], [49.3, 120, 420], [50.6, 120, 420], [51.3, 150, 245, 1],
   [53.0, 300, 300], [54.9, 300, 471, 1], [59.4, 470, 471], [59.6, 470, 471, 1], [60.5, 300, 420], [67.6, 300, 420],
 ];
+let CURPOS = [0, 0];
 function cursor(t) {
   const c = $('#cursor');
   let i = CUR.findIndex((k) => k[0] > t);
@@ -451,6 +452,7 @@ function cursor(t) {
   const a = CUR[i - 1], b = CUR[Math.min(i, CUR.length - 1)];
   const x = b[0] === a[0] ? 1 : inOut(prog(t, a[0], b[0]));
   const px = lerp(a[1], b[1], x), py = lerp(a[2], b[2], x);
+  CURPOS = [px, py];
   const ocultar = (t > 34.6 && t < 40.7) || t > 61.4;
   c.style.opacity = ocultar ? 0 : clamp((t - 7.2) / .2);
   let k = 1, anel = 0;
@@ -521,8 +523,7 @@ function projeto(t) {
   if (drag) {
     if (arr._h !== drag[0]) { arr.innerHTML = drag[0]; arr._h = drag[0]; }
     // segue o cursor (o cursor está na mesma camada)
-    const m = $('#cursor').style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);
-    arr.style.transform = `translate(${+m[1] - 20}px,${+m[2] - 18}px) rotate(-4deg)`;
+    arr.style.transform = `translate(${CURPOS[0] - 24}px,${CURPOS[1] - 20}px)`;
     arr.style.boxShadow = '0 14px 30px rgba(20,30,50,.18)';
   }
   const ins = spring(t - 12.55, .8, 14);
@@ -714,7 +715,7 @@ let pronto = false;
 function iniciar() { montarDecos(); chat(66); alvos(); pronto = true; }
 window.setTime = function (t) {
   if (!pronto) iniciar();
-  camera(t); home(t); projeto(t); chat(t); ia(t); cursor(t); fim(t); legendas(t); motionVoa(t);
+  camera(t); cursor(t); home(t); projeto(t); chat(t); ia(t); fim(t); legendas(t); motionVoa(t);
 };
 document.fonts.ready.then(() => window.setTime(0));
 </script>
