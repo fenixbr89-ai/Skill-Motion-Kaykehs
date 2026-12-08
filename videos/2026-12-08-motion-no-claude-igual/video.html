@@ -16,7 +16,7 @@
   @font-face{font-family:P;src:url(assets/poppins-latin-800-normal.woff2);font-weight:800}
   @font-face{font-family:P;src:url(assets/poppins-latin-900-normal.woff2);font-weight:900}
   :root{
-    --a:#0A62E4;          /* azul (cor do Muse) */
+    --a:#0964E3;          /* azul (cor do Muse) */
     --a2:#5B9BF2;         /* azul claro */
     --a-bg:#DCE8FB;       /* fundo de destaque */
     --bg:#F4F4F4;
@@ -141,11 +141,11 @@
       <div style="position:absolute;left:0;right:0;top:105px;text-align:center;font:600 20px P;letter-spacing:-.01em">IA de áudio</div>
       <div style="position:absolute;left:0;right:0;top:133px;text-align:center;font:400 13px P;color:var(--cinza)">ElevenLabs ou a sua preferida</div>
       <div id="ia-aneis" style="position:absolute;left:270px;top:235px">
-        <div class="anel" style="position:absolute;left:-132px;top:-132px;width:264px;height:264px;border-radius:50%;border:1.3px solid rgba(10,98,228,.25)"></div>
-        <div class="anel" style="position:absolute;left:-104px;top:-104px;width:208px;height:208px;border-radius:50%;border:1.3px solid rgba(10,98,228,.4)"></div>
-        <div class="anel" style="position:absolute;left:-76px;top:-76px;width:152px;height:152px;border-radius:50%;border:1.3px solid rgba(10,98,228,.6)"></div>
+        <div class="anel" style="position:absolute;left:-132px;top:-132px;width:264px;height:264px;border-radius:50%;border:1.3px solid rgba(9,100,227,.25)"></div>
+        <div class="anel" style="position:absolute;left:-104px;top:-104px;width:208px;height:208px;border-radius:50%;border:1.3px solid rgba(9,100,227,.4)"></div>
+        <div class="anel" style="position:absolute;left:-76px;top:-76px;width:152px;height:152px;border-radius:50%;border:1.3px solid rgba(9,100,227,.6)"></div>
       </div>
-      <div id="ia-mic" style="position:absolute;left:207px;top:172px;width:126px;height:126px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(10,98,228,.3)">
+      <div id="ia-mic" style="position:absolute;left:207px;top:172px;width:126px;height:126px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(9,100,227,.3)">
         <svg width="62" height="62" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="11.5" rx="3.4" fill="#fff"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4v3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></div>
       <div id="ia-vozes" style="position:absolute;left:105px;top:331px;display:flex;gap:16px">
         <span class="voz">Paulo</span><span class="voz">Ana</span><span class="voz">Rafa</span></div>
@@ -165,7 +165,7 @@
   <div id="fim" style="position:absolute;inset:0;z-index:15">
     <div id="fim-card" style="position:absolute;left:150px;top:172px;width:240px;height:404px;border-radius:10px;background:var(--a);box-shadow:0 26px 60px rgba(10,60,160,.28)">
       <div style="position:absolute;left:0;right:0;top:180px;text-align:center;color:#fff;font:800 31px P;letter-spacing:-.02em">motion</div>
-      <div style="position:absolute;left:101px;top:240px;width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0A62E4" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div style="position:absolute;left:101px;top:240px;width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0964E3" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
     <svg id="fim-salvar" width="80" height="108" viewBox="0 0 80 108" style="position:absolute;left:110px;top:330px;overflow:visible">
       <defs><clipPath id="fim-clip"><path d="M4 4h72v100L40 76 4 104z"/></clipPath></defs>
@@ -198,7 +198,7 @@ function spring(t, z = 0.7, w = 14) {
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const A = '#0A62E4';
+const A = '#0964E3';
 
 // ícones repetidos
 const burstSVG = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><g stroke="${A}" stroke-width="3" stroke-linecap="round">${[0, 45, 90, 135].map((r) => `<path d="M12 3.2v17.6" transform="rotate(${r} 12 12)"/>`).join('')}</g></svg>`;
@@ -428,7 +428,9 @@ function camera(t) {
   const a = CAM[i - 1], b = CAM[Math.min(i, CAM.length - 1)];
   const x = b[0] === a[0] ? 1 : inOut(prog(t, a[0], b[0]));
   const s = lerp(a[1], b[1], x), tx = lerp(a[2], b[2], x), ty = lerp(a[3], b[3], x);
-  $('#ui').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  // toque da skill: a câmera nunca fica parada (respiro lento e contínuo em volta do centro da interface)
+  const d = 1 + .014 * (.5 - .5 * Math.cos(t * .42));
+  $('#ui').style.transform = `translate(270px,380px) scale(${d}) translate(-270px,-380px) translate(${tx}px,${ty}px) scale(${s})`;
 }
 
 // =================================================================== cursor  [t, x, y, clique?]
