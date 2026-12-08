@@ -212,27 +212,27 @@ const tela = (x, y) => [270 + (x - 270) * 0.74, 400.3 + (y - 400.3) * 0.74];
 // ---------- linha do tempo ----------
 const CENAS = [
   { id: 'c01', start: 0.0, end: 3.4 },
-  { id: 'c02', start: 2.8, end: 14.4 },
-  { id: 'c03', start: 14.4, end: 18.7 },
-  { id: 'c04', start: 17.6, end: 22.9 },
-  { id: 'c05', start: 22.5, end: 26.0 },
+  { id: 'c02', start: 2.8, end: 13.9 },
+  { id: 'c03', start: 13.9, end: 18.2 },
+  { id: 'c04', start: 17.3, end: 22.2 },
+  { id: 'c05', start: 21.8, end: 24.8 },
 ];
-window.VIDEO = { duration: 26.0, width: 540, height: 960 };
+window.VIDEO = { duration: 24.8, width: 540, height: 960 };
 // uma imagem por momento da narração (para aprovação)
 const K = (id, key) => { const c = CENAS.find((x) => x.id === id); return { id, start: c.start, end: c.end, key }; };
 window.SCENES = [
   K('c01', 1.5),   // depois de criar uma skill...
   K('c01', 2.3),   // ...que faz vídeos em motion
-  K('c02', 5.4),   // milhares de pessoas vie—  (9.999)
-  K('c02', 7.6),   // não tanto assim (3.000)
+  K('c02', 6.6),   // milhares de pessoas vie— ééé (9.999)
+  K('c02', 7.8),   // não tanto assim (3.000)
   K('c02', 9.6),   // um pouco menos (912)
-  K('c02', 10.9),  // tá, vai (366)
-  K('c02', 13.4),  // algumas pessoas vieram pedir a skill
+  K('c02', 10.7),  // tá, vai (366)
+  K('c02', 13.0),  // algumas pessoas vieram pedir a skill
   K('c03', 14.8),  // e eu decidi que
-  K('c03', 16.9),  // se batermos a meta de dez mil seguidores
-  K('c04', 18.5),  // eu vou liberar
-  K('c04', 21.5),  // a minha skill pra vocês
-  K('c05', 24.6),
+  K('c03', 17.0),  // se batermos a meta de dez mil seguidores
+  K('c04', 18.3),  // eu vou liberar
+  K('c04', 21.0),  // a minha skill pra vocês
+  K('c05', 24.0),
 ];
 
 // ---------- texto palavra por palavra ----------
@@ -361,42 +361,42 @@ const RENDER = {
     const z = inOut(prog(lt, 0, 1.1));
     if (lt < 1.1) cam(camEl, lerp(1.736, 1, z), av[0], av[1], lerp(270, av[0], z), lerp(456.5, av[1], z));
     else { // zoom nos seguidores; a cada "correção" da narração a câmera recua um pouco
-      const q1 = inOut(prog(lt, 3.8, 4.4)), q2 = inOut(prog(lt, 5.1, 5.6)), q3 = inOut(prog(lt, 7.2, 8.2));
-      let d = 0.8 * inOut(prog(lt, 1.1, 2.6)) + 0.1 * prog(lt, 2.6, 3.8) - 0.3 * q1 - 0.25 * q2 - 0.35 * q3;
-      d += 0.05 * prog(lt, 4.4, 5.1) * (1 - q2) + 0.05 * prog(lt, 5.6, 7.2) * (1 - q3);
+      const q1 = inOut(prog(lt, 4.3, 4.9)), q2 = inOut(prog(lt, 5.1, 5.6)), q3 = inOut(prog(lt, 7.2, 8.2));
+      let d = 0.8 * inOut(prog(lt, 1.1, 2.6)) + 0.1 * prog(lt, 2.6, 4.3) - 0.3 * q1 - 0.25 * q2 - 0.35 * q3;
+      d += 0.05 * prog(lt, 4.9, 5.1) * (1 - q2) + 0.05 * prog(lt, 5.6, 7.2) * (1 - q3);
       d = Math.max(0, d);
       cam(camEl, 1 + d, num[0], num[1], lerp(num[0], 250, d / 0.9), lerp(num[1], 330, d / 0.9));
     }
     // contador: sonha com 9.999 e vai caindo até o número real
     let n;
     if (lt < 2.3) { const x = prog(lt, 0.6, 2.3); n = lerp(366, 9998, 1 - Math.pow(1 - x, 4)); }
-    else if (lt < 3.8) n = lt < 2.5 ? 9998 : 9999;
-    else if (lt < 5.1) n = lerp(9999, 3000, outCubic(prog(lt, 3.8, 4.4)));
+    else if (lt < 4.3) n = lt < 2.5 ? 9998 : 9999;
+    else if (lt < 5.1) n = lerp(9999, 3000, outCubic(prog(lt, 4.3, 4.8)));
     else if (lt < 7.2) n = lerp(3000, 912, outCubic(prog(lt, 5.1, 5.6)));
     else n = lerp(912, 366, outCubic(prog(lt, 7.2, 7.7)));
     const azul = clamp((lt - 0.6) / 0.3) * (1 - prog(lt, 7.4, 7.9));
     segB.textContent = fmt(n);
     segB.style.color = `rgb(${lerp(245, 10, azul)},${lerp(245, 132, azul)},${lerp(245, 255, azul)})`;
-    const queda = Math.max(Math.sin(prog(lt, 3.8, 4.4) * Math.PI), Math.sin(prog(lt, 5.1, 5.6) * Math.PI), Math.sin(prog(lt, 7.2, 7.7) * Math.PI));
+    const queda = Math.max(Math.sin(prog(lt, 4.3, 4.8) * Math.PI), Math.sin(prog(lt, 5.1, 5.6) * Math.PI), Math.sin(prog(lt, 7.2, 7.7) * Math.PI));
     segB.style.filter = queda > 0.01 ? `blur(${queda * 2.5}px)` : 'none';
     segB.style.transform = `translateY(${queda * 4}px) scale(${1 + 0.06 * Math.sin(prog(lt, 2.5, 2.75) * Math.PI)})`;
     // perfil vira card no fundo claro, DMs chegando
     const k = inOut(prog(lt, 8.0, 8.7));
     $('#c02-fundo').style.background = `rgb(${lerp(0, 236, k)},${lerp(0, 236, k)},${lerp(0, 239, k)})`;
-    const some = inOut(prog(lt, 10.95, 11.55));
+    const some = inOut(prog(lt, 10.45, 11.05));
     perfil.style.transformOrigin = '50% 45%';
-    perfil.style.transform = `scale(${lerp(1, 0.84, k) - 0.03 * prog(lt, 8.7, 11.6)})`;
+    perfil.style.transform = `scale(${lerp(1, 0.84, k) - 0.03 * prog(lt, 8.7, 11.1)})`;
     perfil.style.borderRadius = `${k * 34}px`;
     perfil.style.filter = k > 0 ? `blur(${k * 7 + some * 6}px) brightness(${1 - k * 0.3})` : 'none';
     perfil.style.opacity = 1 - some;
     $('#c02-fundo').style.opacity = 1 - some;
     // painel das mensagens
-    const d = spring(lt - 8.4, 0.8, 9);
-    dm.style.opacity = clamp((lt - 8.4) / 0.2);
-    const tempos = [8.85, 9.3, 9.75, 10.2, 10.65];
+    const d = spring(lt - 8.2, 0.8, 9);
+    dm.style.opacity = clamp((lt - 8.2) / 0.2);
+    const tempos = [8.55, 8.95, 9.35, 9.75, 10.15];
     linhas.forEach((ln, i) => {
       const a = spring(lt - tempos[i] + 0.3, 0.8, 11);
-      ln.style.opacity = clamp(a * 1.5) * (1 - prog(lt, 10.95, 11.2));
+      ln.style.opacity = clamp(a * 1.5) * (1 - prog(lt, 10.5, 10.75));
       ln.style.transform = `translateY(${(1 - a) * 14}px)`;
       const tx = inOut(prog(lt, tempos[i], tempos[i] + 0.25));
       const bal = ln.querySelector('.bal');
@@ -407,9 +407,9 @@ const RENDER = {
       ln.querySelector('.txt').style.opacity = tx;
       ln.querySelector('.txt').style.filter = `blur(${(1 - tx) * 4}px)`;
     });
-    $('#dm .topo').style.opacity = 1 - prog(lt, 10.95, 11.2);
+    $('#dm .topo').style.opacity = 1 - prog(lt, 10.5, 10.75);
     // morph: o painel vira o botão (toggle) da cena seguinte
-    const m = inOut(prog(lt, 10.95, 11.6));
+    const m = inOut(prog(lt, 10.5, 11.1));
     const W = lerp(360, 130.3, m), H = lerp(360, 71.7, m);
     const cx = 270, cy = lerp(430, 424.2, m);
     dm.style.left = `${cx - W / 2}px`; dm.style.top = `${cy - H / 2}px`; dm.style.width = `${W}px`; dm.style.height = `${H}px`;
@@ -497,11 +497,11 @@ const RENDER = {
     $('#mini').style.transform = `translateY(${(1 - mi) * 10}px)`;
     $('#mini .t i').style.width = `${lerp(0, 3.67, inOut(prog(lt, 4.6, 5.2)))}%`;
     // dissolve em partículas
-    const pd = prog(lt, 5.8, 6.3);
+    const pd = prog(lt, 5.2, 5.7);
     [dig, fr, bot, $('#mini')].forEach((x) => { x.style.filter = pd > 0 ? `blur(${pd * 8}px)` : 'none'; });
     dig.style.opacity = clamp((lt - 0.25) / 0.2) * (1 - pd);
     fr.style.opacity = 1 - pd; bot.style.opacity = clamp(ap * 1.5) * (1 - pd); $('#mini').style.opacity = mi * (1 - pd);
-    part4(lt - 5.8);
+    part4(lt - 5.2);
   },
   c05(el, lt, dur) {
     const camEl = el.querySelector('.camera');
