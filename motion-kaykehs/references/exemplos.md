@@ -50,3 +50,14 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+## Driver Shopping: aluguel de moto (em andamento)
+
+- Pasta: `videos/2026-12-08-driver-shopping-moto/`. Cliente: Driver Shopping (preto + amarelo `#FFCB05`, logo DS).
+- Referências: os 2 vídeos da Driver Shopping que o Kayke mandou (estilo) **e** as referências da skill (ritmo do Spotify Wrapped, produto real grande como no Mercado Pago).
+
+**O que ele pediu (vale para os próximos):**
+
+- **Sempre usar as referências da skill junto com as que ele mandar.** Assistir aos vídeos de verdade, não só ler a memória.
+- **Fotos do produto: puxar da internet** (site oficial do fabricante) sem esperar ele mandar. Nunca desenhar o produto em código no lugar da foto. Se a rede bloquear, liberar o site no ambiente em vez de improvisar.
+- Fotos da moto: site oficial da Shineray (`shineray.com.br/produto/jef-150/`), recorte da JEF 150 vermelha e closes da galeria.

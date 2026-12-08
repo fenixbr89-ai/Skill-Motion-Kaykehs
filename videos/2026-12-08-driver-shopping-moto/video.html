@@ -3,8 +3,8 @@
   Driver Shopping — aluguel de moto (Shineray JEF 150), 9:16, ~29 s.
   Estilo: referências da Driver Shopping (fundo preto com brilho amarelo, ícones 3D amarelos,
   cards de vidro, telas amarelas nos momentos de marca, DS pequeno no topo).
-  PENDENTE: foto real da moto (a moto aqui é ilustração provisória), período dos valores
-  (por dia?), WhatsApp/@ do CTA.
+  Fotos da moto: site oficial da Shineray (JEF 150 vermelha). PENDENTE: cor real da moto do
+  cliente, período dos valores (por dia?), WhatsApp/@ do CTA.
 -->
 <html lang="pt-BR">
 <head>
@@ -58,7 +58,9 @@
     box-shadow:inset 0 2px 1px rgba(255,255,255,.18),0 30px 60px rgba(120,70,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .appicon img{width:118%;margin-left:-2%}
 
-  .moto{position:absolute;width:520px;left:10px}
+  .moto{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+  .foto{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
   .sombra{position:absolute;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
   .chip{position:absolute;padding:10px 18px;border-radius:30px;font:700 20px Inter;letter-spacing:-.01em;
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
@@ -73,71 +75,6 @@
 <body>
 <div id="palco">
 
-<!-- moto provisória (ilustração genérica, sai quando chegar a foto real) -->
-<template id="tpl-moto">
-<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="IDtanque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".35" stop-color="#1d1d20"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
-    <linearGradient id="IDcromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
-    <linearGradient id="IDfaixa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE15A"/><stop offset="1" stop-color="#F3A900"/></linearGradient>
-    <radialGradient id="IDfarol"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffe680"/><stop offset="1" stop-color="#c79a00"/></radialGradient>
-  </defs>
-  <g class="roda" data-cx="132" data-cy="268">
-    <circle cx="132" cy="268" r="84" fill="#0d0d0d" stroke="#262626" stroke-width="3"/>
-    <circle cx="132" cy="268" r="62" fill="none" stroke="#1e1e1e" stroke-width="10"/>
-    <circle cx="132" cy="268" r="66" fill="none" stroke="url(#IDfaixa)" stroke-width="2.5"/>
-    <g stroke="#3a3a3a" stroke-width="9" stroke-linecap="round">
-      <line x1="132" y1="268" x2="132" y2="210"/><line x1="132" y1="268" x2="187" y2="250"/><line x1="132" y1="268" x2="166" y2="315"/><line x1="132" y1="268" x2="98" y2="315"/><line x1="132" y1="268" x2="77" y2="250"/>
-    </g>
-    <circle cx="132" cy="268" r="22" fill="#5a5a5a" stroke="#888" stroke-width="2"/>
-  </g>
-  <g class="roda" data-cx="472" data-cy="268">
-    <circle cx="472" cy="268" r="84" fill="#0d0d0d" stroke="#262626" stroke-width="3"/>
-    <circle cx="472" cy="268" r="62" fill="none" stroke="#1e1e1e" stroke-width="10"/>
-    <circle cx="472" cy="268" r="66" fill="none" stroke="url(#IDfaixa)" stroke-width="2.5"/>
-    <g stroke="#3a3a3a" stroke-width="9" stroke-linecap="round">
-      <line x1="472" y1="268" x2="472" y2="210"/><line x1="472" y1="268" x2="527" y2="250"/><line x1="472" y1="268" x2="506" y2="315"/><line x1="472" y1="268" x2="438" y2="315"/><line x1="472" y1="268" x2="417" y2="250"/>
-    </g>
-    <circle cx="472" cy="268" r="34" fill="none" stroke="#7a7a7a" stroke-width="4"/>
-    <circle cx="472" cy="268" r="16" fill="#5a5a5a" stroke="#888" stroke-width="2"/>
-  </g>
-  <!-- balança e amortecedor -->
-  <path d="M132 268 L300 238" stroke="#2c2c2e" stroke-width="16" stroke-linecap="round"/>
-  <path d="M212 168 L250 248" stroke="url(#IDfaixa)" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <path d="M212 168 L250 248" stroke="#222" stroke-width="3"/>
-  <!-- escapamento -->
-  <path d="M352 292 C 320 300, 260 296, 222 272" stroke="url(#IDcromo)" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <rect x="96" y="226" width="140" height="30" rx="15" transform="rotate(-14 166 241)" fill="url(#IDcromo)"/>
-  <rect x="96" y="226" width="140" height="30" rx="15" transform="rotate(-14 166 241)" fill="none" stroke="#666" stroke-width="1"/>
-  <!-- quadro -->
-  <path d="M448 104 L360 196 L300 238 M448 104 L300 150 L232 160" stroke="#1a1a1c" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- motor -->
-  <path d="M276 196 L366 186 L392 236 L372 290 L300 294 L268 258 Z" fill="#2a2a2c" stroke="#3c3c3e" stroke-width="2"/>
-  <g stroke="#4a4a4c" stroke-width="3"><line x1="296" y1="208" x2="356" y2="202"/><line x1="292" y1="220" x2="362" y2="214"/><line x1="290" y1="232" x2="368" y2="226"/></g>
-  <circle cx="330" cy="262" r="20" fill="#3a3a3c" stroke="#6a6a6c" stroke-width="3"/>
-  <!-- garfo -->
-  <path d="M440 96 L472 268" stroke="url(#IDcromo)" stroke-width="14" stroke-linecap="round"/>
-  <path d="M458 190 L472 268" stroke="#1d1d1f" stroke-width="18" stroke-linecap="round"/>
-  <!-- paralamas -->
-  <path d="M404 222 Q 470 176 540 218" stroke="#1d1d1f" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <!-- rabeta, banco, tanque -->
-  <path d="M96 128 L176 136 L182 160 L120 158 Z" fill="#1e1e20"/>
-  <rect x="88" y="126" width="18" height="10" rx="3" fill="#e3342f"/>
-  <path d="M166 138 C 206 124, 262 120, 312 126 L 306 152 C 256 154, 206 158, 170 162 Z" fill="#121212"/>
-  <path d="M300 126 C 330 92, 420 84, 458 108 L 446 160 C 404 174, 334 174, 302 164 Z" fill="url(#IDtanque)"/>
-  <path d="M318 150 C 350 136, 400 132, 446 140 L 443 154 C 400 150, 352 156, 322 166 Z" fill="url(#IDfaixa)"/>
-  <path d="M320 118 C 350 100, 410 96, 440 108" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M214 170 L292 166 L286 196 L230 200 Z" fill="#1a1a1c"/>
-  <!-- guidão, retrovisor, painel, farol -->
-  <path d="M416 70 L456 84" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
-  <path d="M410 66 L422 72" stroke="#111" stroke-width="12" stroke-linecap="round"/>
-  <path d="M432 76 L426 40 L446 34" stroke="#2a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <rect x="436" y="82" width="26" height="16" rx="5" fill="#1a1a1a"/>
-  <path d="M466 92 C 500 92, 506 140, 470 146 Z" fill="#1a1a1c"/>
-  <ellipse cx="484" cy="118" rx="12" ry="20" fill="url(#IDfarol)"/>
-</svg>
-</template>
-
 <!-- 01 gancho: sonho da moto própria -->
 <section class="cena" id="c01">
   <div class="fundo escuro"></div>
@@ -145,9 +82,9 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="left:-40px;top:120px"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
     <div class="desf ico" style="right:-46px;top:640px"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><circle cx="16.5" cy="15.5" r="3.5"/></svg></div>
-    <div class="sombra" style="left:70px;width:400px;top:470px" id="c01-sombra"></div>
-    <div class="moto" id="c01-moto" style="top:200px"></div>
-    <div class="titulo" style="top:560px">
+    <div class="sombra" style="left:40px;width:460px;top:600px" id="c01-sombra"></div>
+    <img class="moto" id="c01-moto" src="assets/moto-34.png" style="left:-10px;width:560px;top:110px">
+    <div class="titulo" style="top:690px">
       <div class="fino" data-palavras>já pensou em realizar o sonho da</div>
       <div class="forte" data-palavras><span class="chave">moto própria</span></div>
     </div>
@@ -192,11 +129,11 @@
   <div class="fundo escuro"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
-    <div class="sombra" style="left:60px;width:420px;top:520px" id="c04-sombra"></div>
-    <div class="moto" id="c04-moto" style="top:250px"></div>
-    <div class="chip" id="c04-chip1" style="left:40px;top:200px"><b>150</b> cilindradas</div>
-    <div class="chip" id="c04-chip2" style="left:330px;top:160px">Shineray</div>
-    <div class="titulo" style="top:600px">
+    <div class="sombra" style="left:-10px;width:580px;top:595px" id="c04-sombra"></div>
+    <img class="moto" id="c04-moto" src="assets/moto-lado.png" style="left:-40px;width:640px;top:215px">
+    <div class="chip" id="c04-chip1" style="left:20px;top:150px"><b>150</b> cilindradas</div>
+    <div class="chip" id="c04-chip2" style="left:360px;top:120px">Shineray</div>
+    <div class="titulo" style="top:650px">
       <div class="fino" data-palavras>a moto que trabalha com você</div>
       <div class="forte" data-palavras><span class="chave">Shineray JEF 150</span></div>
     </div>
@@ -210,12 +147,13 @@
     <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
     <div class="desf ico" style="left:-44px;top:160px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
     <div class="desf ico" style="right:-44px;top:660px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></div>
-    <div class="vidro" id="c05-card" style="left:130px;width:280px;top:240px;padding:26px 20px 22px">
+    <div class="foto" id="c05-foto" style="left:50px;width:400px;top:170px;height:250px"><img src="assets/close-tanque.jpg"></div>
+    <div class="vidro" id="c05-card" style="left:230px;width:270px;top:300px;padding:24px 20px 20px">
       <div class="ico" style="position:relative;margin:0 auto 14px;width:72px;height:72px;border-radius:22px"><svg viewBox="0 0 24 24" style="width:38px;height:38px"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
       <div class="rotulo">caução</div>
       <div class="valor">R$ <span id="c05-num">0</span></div>
     </div>
-    <div class="titulo" style="top:520px">
+    <div class="titulo" style="top:580px">
       <div class="fino" data-palavras>sem dar nenhum real</div>
       <div class="forte" data-palavras>de <span class="chave">caução</span></div>
     </div>
@@ -273,7 +211,7 @@
       <div style="display:flex;justify-content:space-between" class="rotulo"><span>plano</span><span id="c08-mes">36 meses</span></div>
       <div style="position:relative;margin-top:62px;height:12px;border-radius:6px;background:rgba(255,255,255,.12)">
         <div id="c08-barra" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;background:linear-gradient(90deg,#F3A900,#FFE15A);box-shadow:0 0 18px rgba(255,200,0,.6)"></div>
-        <div id="c08-moto" style="position:absolute;top:-74px;left:0;width:120px;margin-left:-60px"></div>
+        <img id="c08-moto" src="assets/moto-lado.png" style="position:absolute;top:-70px;left:0;width:110px;margin-left:-55px">
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:16px;font:600 15px Inter;opacity:.6"><span>mês 1</span><span>mês 36</span></div>
     </div>
@@ -290,9 +228,8 @@
   <div class="fundo amarelo"></div>
   <div class="safe"><div class="camera">
     <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
-    <div class="sombra" style="left:80px;width:380px;top:470px;opacity:.5" id="c09-sombra"></div>
-    <div class="moto" id="c09-moto" style="top:220px"></div>
-    <div class="ico preto" id="c09-chave" style="left:400px;top:150px"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
+    <div class="foto" id="c09-foto" style="left:50px;width:440px;top:150px;height:360px"><img src="assets/close-painel.jpg" style="object-position:40% 50%"></div>
+    <div class="ico preto" id="c09-chave" style="left:400px;top:110px"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
     <div class="titulo escuro-txt" style="top:560px">
       <div class="fino" data-palavras>e no fim</div>
       <div class="forte" data-palavras style="font-size:66px">a moto é sua</div>
@@ -338,14 +275,6 @@ function spring(t, z = 0.8, w = 9) {
 }
 const brl = (v) => v.toFixed(2).replace('.', ',');
 
-// ---------- motos (ilustração provisória), IDs de SVG únicos por cena ----------
-const TPL = document.getElementById('tpl-moto').innerHTML;
-['c01-moto', 'c04-moto', 'c08-moto', 'c09-moto'].forEach((id) => {
-  document.getElementById(id).innerHTML = TPL.replace(/ID(\w+)/g, `${id}-$1`);
-});
-function girarRodas(id, ang) {
-  document.querySelectorAll(`#${id} .roda`).forEach((g) => g.setAttribute('transform', `rotate(${ang} ${g.dataset.cx} ${g.dataset.cy})`));
-}
 
 // ---------- linha do tempo ----------
 const T = 0.6;
@@ -403,9 +332,9 @@ const RENDER = {
     cam(el, lt, dur, 360);
     const s = outCubic(prog(lt, 0, 1.4));
     const m = el.querySelector('#c01-moto');
-    m.style.transform = `translateX(${lerp(-120, 0, s)}px)`;
-    el.querySelector('#c01-sombra').style.transform = `translateX(${lerp(-120, 0, s)}px)`;
-    girarRodas('c01-moto', -lerp(0, 260, s) - lt * 20);
+    m.style.transform = `translateX(${lerp(90, 0, s)}px) scale(${lerp(1.08, 1, s) + lt * 0.01})`;
+    m.style.opacity = clamp(lt / 0.25);
+    el.querySelector('#c01-sombra').style.transform = `translateX(${lerp(90, 0, s)}px)`;
     palavras(el, lt, 0.25);
   },
   c02(el, lt, dur) {
@@ -429,8 +358,8 @@ const RENDER = {
     entrada(el, lt);
     camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 400, forca: 0.35 });
     const s = outCubic(prog(lt, 0, 1.2));
-    el.querySelector('#c04-moto').style.transform = `scale(${lerp(0.9, 1.05, s)})`;
-    girarRodas('c04-moto', -lt * 30);
+    el.querySelector('#c04-moto').style.transform = `translateX(${lerp(-160, 0, s) + lt * 8}px)`;
+    el.querySelector('#c04-sombra').style.transform = `translateX(${lerp(-160, 0, s) + lt * 8}px)`;
     pop(el.querySelector('#c04-chip1'), lt, 0.9, 'translateZ(110px)');
     pop(el.querySelector('#c04-chip2'), lt, 1.1, 'translateZ(110px)');
     palavras(el, lt, 0.35);
@@ -438,7 +367,8 @@ const RENDER = {
   c05(el, lt, dur) {
     entrada(el, lt);
     cam(el, lt, dur);
-    pop(el.querySelector('#c05-card'), lt, 0.2, `rotateY(${lerp(10, -6, lt / dur)}deg)`);
+    pop(el.querySelector('#c05-foto'), lt, 0.1, `rotateY(${lerp(16, 8, lt / dur)}deg) rotateZ(-4deg)`);
+    pop(el.querySelector('#c05-card'), lt, 0.45, `translateZ(110px) rotateY(${lerp(-10, -4, lt / dur)}deg)`);
     palavras(el, lt, 0.35);
   },
   c06(el, lt, dur) {
@@ -464,7 +394,6 @@ const RENDER = {
     const k = inOut(prog(lt, 0.4, 2.3));
     el.querySelector('#c08-barra').style.width = `${k * 100}%`;
     el.querySelector('#c08-moto').style.left = `${k * 100}%`;
-    girarRodas('c08-moto', -k * 900);
     el.querySelector('#c08-mes').textContent = `mês ${Math.max(1, Math.round(36 * k))}`;
     const c = spring(lt - 2.2, 0.6, 10);
     el.querySelector('#c08-chave').style.opacity = clamp(c * 2);
@@ -474,10 +403,7 @@ const RENDER = {
   c09(el, lt, dur) {
     entradaCirculo(el, lt, '30%');
     camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 380, forca: 0.3 });
-    const s = outCubic(prog(lt, 0, 1.3));
-    el.querySelector('#c09-moto').style.transform = `translateX(${lerp(140, 0, s)}px)`;
-    el.querySelector('#c09-sombra').style.transform = `translateX(${lerp(140, 0, s)}px)`;
-    girarRodas('c09-moto', -lerp(0, 260, s));
+    pop(el.querySelector('#c09-foto'), lt, 0.15, `rotateY(${lerp(-14, -6, lt / dur)}deg) rotateX(6deg)`);
     const c = spring(lt - 0.9, 0.65, 9);
     el.querySelector('#c09-chave').style.opacity = clamp(c * 2);
     el.querySelector('#c09-chave').style.transform = `translateZ(110px) scale(${c}) rotate(${(1 - c) * -30 + Math.sin(lt * 2) * 4}deg)`;
