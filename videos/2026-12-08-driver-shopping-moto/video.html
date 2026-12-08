@@ -1,0 +1,511 @@
+<!doctype html>
+<!--
+  Driver Shopping — aluguel de moto (Shineray JEF 150), 9:16, ~29 s.
+  Estilo: referências da Driver Shopping (fundo preto com brilho amarelo, ícones 3D amarelos,
+  cards de vidro, telas amarelas nos momentos de marca, DS pequeno no topo).
+  PENDENTE: foto real da moto (a moto aqui é ilustração provisória), período dos valores
+  (por dia?), WhatsApp/@ do CTA.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --marca:#FFCB05;
+    --marca2:#F8B107;
+    --escuro:#070707;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .fundo.escuro{background:radial-gradient(48% 34% at 50% 40%, rgba(255,190,0,.30), rgba(255,190,0,.06) 60%, transparent 78%),var(--escuro)}
+  .fundo.amarelo{background:radial-gradient(70% 50% at 50% 42%, #FFE04A, transparent 75%),linear-gradient(#FFC400,#F4B400)}
+  .safe{position:absolute;inset:0;transform:translateY(40px) scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
+  .camera{position:absolute;inset:0;transform-style:preserve-3d}
+
+  .topo{position:absolute;left:50%;top:26px;width:62px;margin-left:-31px;z-index:5}
+  .topo img{width:100%;display:block;mix-blend-mode:lighten}
+  .topo.pilula{background:#0a0a0a;border-radius:14px;padding:5px 7px;width:70px;margin-left:-35px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .topo.pilula img{mix-blend-mode:normal}
+
+  .titulo{position:absolute;left:-20px;right:-20px;text-align:center;letter-spacing:-.035em;line-height:1.08}
+  .titulo .p{display:inline-block;white-space:pre}
+  .fino{font-weight:500;font-size:30px;letter-spacing:-.02em}
+  .forte{font-weight:800;font-size:50px}
+  .chave{color:var(--marca)}
+  .escuro-txt{color:#111}
+
+  .ico{position:absolute;width:104px;height:104px;border-radius:30px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#FFE15A 0%,#FFCB05 45%,#F3A900 100%);
+    box-shadow:inset 0 3px 2px rgba(255,255,255,.55),inset 0 -6px 10px rgba(160,90,0,.35),0 18px 40px rgba(255,185,0,.35),0 6px 14px rgba(0,0,0,.4)}
+  .ico svg{width:52px;height:52px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ico.preto{background:linear-gradient(160deg,#2a2a2a,#0b0b0b);box-shadow:inset 0 2px 1px rgba(255,255,255,.18),0 22px 44px rgba(120,70,0,.45)}
+  .ico.preto svg{stroke:var(--marca)}
+  .ico.cinza{background:linear-gradient(160deg,#2b2b2b,#141414);box-shadow:inset 0 2px 1px rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.5)}
+  .ico.cinza svg{stroke:#ff5a4f}
+  .desf{position:absolute;filter:blur(7px);opacity:.85}
+
+  .vidro{position:absolute;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.45);text-align:center}
+  .rotulo{font:600 17px Inter;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+  .valor{font:800 64px "Inter Display";letter-spacing:-.04em;color:var(--marca)}
+  .valor small{font-size:30px;letter-spacing:-.02em}
+
+  .appicon{position:absolute;width:150px;height:150px;border-radius:40px;background:linear-gradient(160deg,#1d1d1d,#020202);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.18),0 30px 60px rgba(120,70,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .appicon img{width:118%;margin-left:-2%}
+
+  .moto{position:absolute;width:520px;left:10px}
+  .sombra{position:absolute;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+  .chip{position:absolute;padding:10px 18px;border-radius:30px;font:700 20px Inter;letter-spacing:-.01em;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+  .chip b{color:var(--marca)}
+  .botao{position:absolute;display:flex;align-items:center;justify-content:center;gap:12px;height:84px;border-radius:44px;
+    background:linear-gradient(160deg,#FFE15A,#FFCB05 50%,#F3A900);color:#111;font:800 28px Inter;letter-spacing:-.02em;
+    box-shadow:inset 0 3px 2px rgba(255,255,255,.5),0 20px 44px rgba(255,185,0,.35)}
+  .contato{position:absolute;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:24px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- moto provisória (ilustração genérica, sai quando chegar a foto real) -->
+<template id="tpl-moto">
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="IDtanque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".35" stop-color="#1d1d20"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+    <linearGradient id="IDcromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
+    <linearGradient id="IDfaixa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE15A"/><stop offset="1" stop-color="#F3A900"/></linearGradient>
+    <radialGradient id="IDfarol"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffe680"/><stop offset="1" stop-color="#c79a00"/></radialGradient>
+  </defs>
+  <g class="roda" data-cx="132" data-cy="268">
+    <circle cx="132" cy="268" r="84" fill="#0d0d0d" stroke="#262626" stroke-width="3"/>
+    <circle cx="132" cy="268" r="62" fill="none" stroke="#1e1e1e" stroke-width="10"/>
+    <circle cx="132" cy="268" r="66" fill="none" stroke="url(#IDfaixa)" stroke-width="2.5"/>
+    <g stroke="#3a3a3a" stroke-width="9" stroke-linecap="round">
+      <line x1="132" y1="268" x2="132" y2="210"/><line x1="132" y1="268" x2="187" y2="250"/><line x1="132" y1="268" x2="166" y2="315"/><line x1="132" y1="268" x2="98" y2="315"/><line x1="132" y1="268" x2="77" y2="250"/>
+    </g>
+    <circle cx="132" cy="268" r="22" fill="#5a5a5a" stroke="#888" stroke-width="2"/>
+  </g>
+  <g class="roda" data-cx="472" data-cy="268">
+    <circle cx="472" cy="268" r="84" fill="#0d0d0d" stroke="#262626" stroke-width="3"/>
+    <circle cx="472" cy="268" r="62" fill="none" stroke="#1e1e1e" stroke-width="10"/>
+    <circle cx="472" cy="268" r="66" fill="none" stroke="url(#IDfaixa)" stroke-width="2.5"/>
+    <g stroke="#3a3a3a" stroke-width="9" stroke-linecap="round">
+      <line x1="472" y1="268" x2="472" y2="210"/><line x1="472" y1="268" x2="527" y2="250"/><line x1="472" y1="268" x2="506" y2="315"/><line x1="472" y1="268" x2="438" y2="315"/><line x1="472" y1="268" x2="417" y2="250"/>
+    </g>
+    <circle cx="472" cy="268" r="34" fill="none" stroke="#7a7a7a" stroke-width="4"/>
+    <circle cx="472" cy="268" r="16" fill="#5a5a5a" stroke="#888" stroke-width="2"/>
+  </g>
+  <!-- balança e amortecedor -->
+  <path d="M132 268 L300 238" stroke="#2c2c2e" stroke-width="16" stroke-linecap="round"/>
+  <path d="M212 168 L250 248" stroke="url(#IDfaixa)" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M212 168 L250 248" stroke="#222" stroke-width="3"/>
+  <!-- escapamento -->
+  <path d="M352 292 C 320 300, 260 296, 222 272" stroke="url(#IDcromo)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="96" y="226" width="140" height="30" rx="15" transform="rotate(-14 166 241)" fill="url(#IDcromo)"/>
+  <rect x="96" y="226" width="140" height="30" rx="15" transform="rotate(-14 166 241)" fill="none" stroke="#666" stroke-width="1"/>
+  <!-- quadro -->
+  <path d="M448 104 L360 196 L300 238 M448 104 L300 150 L232 160" stroke="#1a1a1c" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- motor -->
+  <path d="M276 196 L366 186 L392 236 L372 290 L300 294 L268 258 Z" fill="#2a2a2c" stroke="#3c3c3e" stroke-width="2"/>
+  <g stroke="#4a4a4c" stroke-width="3"><line x1="296" y1="208" x2="356" y2="202"/><line x1="292" y1="220" x2="362" y2="214"/><line x1="290" y1="232" x2="368" y2="226"/></g>
+  <circle cx="330" cy="262" r="20" fill="#3a3a3c" stroke="#6a6a6c" stroke-width="3"/>
+  <!-- garfo -->
+  <path d="M440 96 L472 268" stroke="url(#IDcromo)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M458 190 L472 268" stroke="#1d1d1f" stroke-width="18" stroke-linecap="round"/>
+  <!-- paralamas -->
+  <path d="M404 222 Q 470 176 540 218" stroke="#1d1d1f" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- rabeta, banco, tanque -->
+  <path d="M96 128 L176 136 L182 160 L120 158 Z" fill="#1e1e20"/>
+  <rect x="88" y="126" width="18" height="10" rx="3" fill="#e3342f"/>
+  <path d="M166 138 C 206 124, 262 120, 312 126 L 306 152 C 256 154, 206 158, 170 162 Z" fill="#121212"/>
+  <path d="M300 126 C 330 92, 420 84, 458 108 L 446 160 C 404 174, 334 174, 302 164 Z" fill="url(#IDtanque)"/>
+  <path d="M318 150 C 350 136, 400 132, 446 140 L 443 154 C 400 150, 352 156, 322 166 Z" fill="url(#IDfaixa)"/>
+  <path d="M320 118 C 350 100, 410 96, 440 108" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M214 170 L292 166 L286 196 L230 200 Z" fill="#1a1a1c"/>
+  <!-- guidão, retrovisor, painel, farol -->
+  <path d="M416 70 L456 84" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 66 L422 72" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+  <path d="M432 76 L426 40 L446 34" stroke="#2a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="436" y="82" width="26" height="16" rx="5" fill="#1a1a1a"/>
+  <path d="M466 92 C 500 92, 506 140, 470 146 Z" fill="#1a1a1c"/>
+  <ellipse cx="484" cy="118" rx="12" ry="20" fill="url(#IDfarol)"/>
+</svg>
+</template>
+
+<!-- 01 gancho: sonho da moto própria -->
+<section class="cena" id="c01">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="desf ico" style="left:-40px;top:120px"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+    <div class="desf ico" style="right:-46px;top:640px"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><circle cx="16.5" cy="15.5" r="3.5"/></svg></div>
+    <div class="sombra" style="left:70px;width:400px;top:470px" id="c01-sombra"></div>
+    <div class="moto" id="c01-moto" style="top:200px"></div>
+    <div class="titulo" style="top:560px">
+      <div class="fino" data-palavras>já pensou em realizar o sonho da</div>
+      <div class="forte" data-palavras><span class="chave">moto própria</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 02 sem entradas mirabolantes -->
+<section class="cena" id="c02">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="desf ico" style="right:-40px;top:150px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+    <div class="desf ico" style="left:-50px;top:620px"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg></div>
+    <div class="vidro" id="c02-card" style="left:120px;width:300px;top:250px;padding:30px 20px 26px">
+      <div class="rotulo">entrada</div>
+      <div class="valor" style="color:#fff;opacity:.35">R$ <span style="letter-spacing:.05em">•••••</span></div>
+    </div>
+    <div class="ico cinza" id="c02-x" style="left:372px;top:208px;width:84px;height:84px;border-radius:24px"><svg viewBox="0 0 24 24" style="width:42px;height:42px"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+    <div class="titulo" style="top:500px">
+      <div class="fino" data-palavras>sem dar</div>
+      <div class="forte" data-palavras><span class="chave">entradas</span></div>
+      <div class="forte" data-palavras><span class="chave">mirabolantes?</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 03 virada: Driver Shopping (tela amarela) -->
+<section class="cena" id="c03">
+  <div class="fundo amarelo"></div>
+  <div class="safe"><div class="camera">
+    <div class="appicon" id="c03-icone" style="left:195px;top:250px"><img src="assets/ds-marca.png"></div>
+    <div class="titulo escuro-txt" style="top:450px">
+      <div class="fino" data-palavras>na Driver Shopping</div>
+      <div class="forte" data-palavras>você aluga</div>
+      <div class="forte" data-palavras>sua moto</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 04 a moto -->
+<section class="cena" id="c04">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="sombra" style="left:60px;width:420px;top:520px" id="c04-sombra"></div>
+    <div class="moto" id="c04-moto" style="top:250px"></div>
+    <div class="chip" id="c04-chip1" style="left:40px;top:200px"><b>150</b> cilindradas</div>
+    <div class="chip" id="c04-chip2" style="left:330px;top:160px">Shineray</div>
+    <div class="titulo" style="top:600px">
+      <div class="fino" data-palavras>a moto que trabalha com você</div>
+      <div class="forte" data-palavras><span class="chave">Shineray JEF 150</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 05 caução zero -->
+<section class="cena" id="c05">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="desf ico" style="left:-44px;top:160px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+    <div class="desf ico" style="right:-44px;top:660px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></div>
+    <div class="vidro" id="c05-card" style="left:130px;width:280px;top:240px;padding:26px 20px 22px">
+      <div class="ico" style="position:relative;margin:0 auto 14px;width:72px;height:72px;border-radius:22px"><svg viewBox="0 0 24 24" style="width:38px;height:38px"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div class="rotulo">caução</div>
+      <div class="valor">R$ <span id="c05-num">0</span></div>
+    </div>
+    <div class="titulo" style="top:520px">
+      <div class="fino" data-palavras>sem dar nenhum real</div>
+      <div class="forte" data-palavras>de <span class="chave">caução</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 06 primeiros 20 dias -->
+<section class="cena" id="c06">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="desf ico" style="right:-46px;top:150px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="desf ico" style="left:-46px;top:650px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+    <div class="vidro" id="c06-card" style="left:100px;width:340px;top:220px;padding:26px 20px 24px">
+      <div class="ico" style="position:relative;margin:0 auto 14px;width:72px;height:72px;border-radius:22px"><svg viewBox="0 0 24 24" style="width:38px;height:38px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div class="rotulo">dias 1 a <span id="c06-dias">20</span></div>
+      <div class="valor">R$ <span id="c06-num">82,50</span></div>
+    </div>
+    <div class="titulo" style="top:540px">
+      <div class="fino" data-palavras>nos 20 primeiros dias, só</div>
+      <div class="forte" data-palavras><span class="chave">R$ 82,50</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 07 depois, 55 -->
+<section class="cena" id="c07">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="desf ico" style="left:-46px;top:170px"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+    <div class="desf ico" style="right:-46px;top:640px"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="vidro" id="c07-antes" style="left:70px;width:190px;top:250px;padding:18px 10px;opacity:.75">
+      <div class="rotulo" style="font-size:14px">até o dia 20</div>
+      <div class="valor" style="font-size:34px;color:#fff;opacity:.55">R$ 82,50</div>
+    </div>
+    <div class="ico" id="c07-seta" style="left:240px;top:330px;width:60px;height:60px;border-radius:18px"><svg viewBox="0 0 24 24" style="width:32px;height:32px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="vidro" id="c07-depois" style="left:280px;width:210px;top:225px;padding:24px 10px">
+      <div class="rotulo" style="font-size:14px">a partir do dia 21</div>
+      <div class="valor" style="font-size:46px">R$ 55,00</div>
+    </div>
+    <div class="titulo" style="top:520px">
+      <div class="fino" data-palavras>depois dos 20 dias, apenas</div>
+      <div class="forte" data-palavras><span class="chave">R$ 55,00</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 08 plano de 36 meses -->
+<section class="cena" id="c08">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo"><img src="assets/ds-marca-transp.png"></div>
+    <div class="vidro" style="left:40px;width:460px;top:250px;height:200px;padding:26px 30px;text-align:left">
+      <div style="display:flex;justify-content:space-between" class="rotulo"><span>plano</span><span id="c08-mes">36 meses</span></div>
+      <div style="position:relative;margin-top:62px;height:12px;border-radius:6px;background:rgba(255,255,255,.12)">
+        <div id="c08-barra" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;background:linear-gradient(90deg,#F3A900,#FFE15A);box-shadow:0 0 18px rgba(255,200,0,.6)"></div>
+        <div id="c08-moto" style="position:absolute;top:-74px;left:0;width:120px;margin-left:-60px"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;font:600 15px Inter;opacity:.6"><span>mês 1</span><span>mês 36</span></div>
+    </div>
+    <div class="ico" id="c08-chave" style="left:440px;top:170px;width:84px;height:84px;border-radius:24px"><svg viewBox="0 0 24 24" style="width:44px;height:44px"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
+    <div class="titulo" style="top:530px">
+      <div class="fino" data-palavras>no final do plano de</div>
+      <div class="forte" data-palavras><span class="chave">36 meses</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 09 a moto é sua (tela amarela) -->
+<section class="cena" id="c09">
+  <div class="fundo amarelo"></div>
+  <div class="safe"><div class="camera">
+    <div data-fixo class="topo pilula"><img src="assets/ds-marca.png"></div>
+    <div class="sombra" style="left:80px;width:380px;top:470px;opacity:.5" id="c09-sombra"></div>
+    <div class="moto" id="c09-moto" style="top:220px"></div>
+    <div class="ico preto" id="c09-chave" style="left:400px;top:150px"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
+    <div class="titulo escuro-txt" style="top:560px">
+      <div class="fino" data-palavras>e no fim</div>
+      <div class="forte" data-palavras style="font-size:66px">a moto é sua</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 10 CTA -->
+<section class="cena" id="c10">
+  <div class="fundo escuro"></div>
+  <div class="safe"><div class="camera">
+    <div class="appicon" id="c10-icone" style="left:207px;top:110px;width:126px;height:126px;border-radius:34px"><img src="assets/ds-marca.png"></div>
+    <img src="assets/ds-nome-transp.png" id="c10-nome" style="position:absolute;left:60px;width:420px;top:262px;mix-blend-mode:lighten">
+    <div class="titulo" style="top:340px">
+      <div class="fino" data-palavras>garanta a sua agora</div>
+      <div class="forte" data-palavras>chama no <span class="chave">whatsapp</span></div>
+    </div>
+    <div class="botao" id="c10-botao" style="left:60px;right:60px;top:500px">
+      <svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#111"/></svg>
+      Chamar no WhatsApp
+    </div>
+    <div class="contato" id="c10-contato" style="left:60px;right:60px;top:606px">
+      <div class="ico" style="position:relative;width:60px;height:60px;border-radius:18px;flex:none"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></div>
+      <div><div style="font:700 15px Inter;opacity:.65;letter-spacing:.08em">DRIVER SHOPPING</div>
+        <div style="font:800 32px Inter;letter-spacing:-.02em">(00) 00000-0000</div></div>
+    </div>
+  </div></div>
+</section>
+
+</div>
+<script src="assets/camera.js"></script>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const brl = (v) => v.toFixed(2).replace('.', ',');
+
+// ---------- motos (ilustração provisória), IDs de SVG únicos por cena ----------
+const TPL = document.getElementById('tpl-moto').innerHTML;
+['c01-moto', 'c04-moto', 'c08-moto', 'c09-moto'].forEach((id) => {
+  document.getElementById(id).innerHTML = TPL.replace(/ID(\w+)/g, `${id}-$1`);
+});
+function girarRodas(id, ang) {
+  document.querySelectorAll(`#${id} .roda`).forEach((g) => g.setAttribute('transform', `rotate(${ang} ${g.dataset.cx} ${g.dataset.cy})`));
+}
+
+// ---------- linha do tempo ----------
+const T = 0.6;
+const DUR = [3.0, 2.8, 2.9, 3.1, 2.8, 3.1, 3.0, 3.0, 2.9, 3.4];
+window.SCENES = [];
+let acc = 0;
+DUR.forEach((d, i) => {
+  const start = i === 0 ? 0 : acc - T;
+  acc = (i === 0 ? 0 : acc) + d;
+  window.SCENES.push({ id: 'c' + String(i + 1).padStart(2, '0'), start, end: acc, key: acc - (i === DUR.length - 1 ? 0.1 : T + 0.08) });
+});
+window.VIDEO = { duration: acc, width: 540, height: 960 };
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    const cls = n.nodeType === 3 ? '' : n.className;
+    n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p ${cls}">${w}</span>`));
+  });
+  el.innerHTML = partes.join(' ');
+});
+function palavras(cena, lt, t0, passo = 0.07) {
+  cena.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
+    p.style.opacity = x;
+    p.style.filter = `blur(${(1 - x) * 9}px)`;
+    p.style.transform = `translateY(${(1 - x) * 22}px)`;
+  });
+}
+function pop(el, lt, t0, extra = '') {
+  const s = spring(lt - t0, 0.75, 9);
+  el.style.opacity = clamp(s * 1.6);
+  el.style.transform = `${extra} translateY(${(1 - s) * 40}px) scale(${lerp(0.6, 1, s)})`;
+  return s;
+}
+// entrada: zoom + desfoque por cima da cena anterior (a anterior segue visível embaixo)
+function entrada(el, lt) {
+  const e = outCubic(prog(lt, 0, T));
+  el.style.opacity = clamp(lt / (T * 0.6));
+  el.style.transform = e < 1 ? `scale(${lerp(1.12, 1, e)})` : 'none';
+  el.style.filter = e < 1 ? `blur(${(1 - e) * 12}px)` : 'none';
+}
+// entrada da tela amarela: círculo crescendo do centro
+function entradaCirculo(el, lt, y = '42%') {
+  const e = inOut(prog(lt, 0, T));
+  el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none';
+  el.style.clipPath = e < 1 ? `circle(${lerp(0, 125, e)}% at 50% ${y})` : 'none';
+}
+const cam = (el, lt, dur, py = 420) => camera(el.querySelector('.camera'), 'calma', lt / dur, { py });
+
+const RENDER = {
+  c01(el, lt, dur) {
+    el.style.opacity = 1;
+    cam(el, lt, dur, 360);
+    const s = outCubic(prog(lt, 0, 1.4));
+    const m = el.querySelector('#c01-moto');
+    m.style.transform = `translateX(${lerp(-120, 0, s)}px)`;
+    el.querySelector('#c01-sombra').style.transform = `translateX(${lerp(-120, 0, s)}px)`;
+    girarRodas('c01-moto', -lerp(0, 260, s) - lt * 20);
+    palavras(el, lt, 0.25);
+  },
+  c02(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur);
+    const c = pop(el.querySelector('#c02-card'), lt, 0.2, 'rotateY(-12deg) rotateX(6deg)');
+    const x = spring(lt - 0.9, 0.6, 10);
+    el.querySelector('#c02-x').style.opacity = clamp(x * 2);
+    el.querySelector('#c02-x').style.transform = `translateZ(110px) scale(${x}) rotate(${(1 - x) * -40}deg)`;
+    palavras(el, lt, 0.35);
+  },
+  c03(el, lt, dur) {
+    entradaCirculo(el, lt, '35%');
+    cam(el, lt, dur, 380);
+    const s = spring(lt - 0.2, 0.7, 8);
+    el.querySelector('#c03-icone').style.transform = `scale(${lerp(0.3, 1, s)}) rotate(${(1 - s) * -12}deg)`;
+    el.querySelector('#c03-icone').style.opacity = clamp(s * 2);
+    palavras(el, lt, 0.5);
+  },
+  c04(el, lt, dur) {
+    entrada(el, lt);
+    camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 400, forca: 0.35 });
+    const s = outCubic(prog(lt, 0, 1.2));
+    el.querySelector('#c04-moto').style.transform = `scale(${lerp(0.9, 1.05, s)})`;
+    girarRodas('c04-moto', -lt * 30);
+    pop(el.querySelector('#c04-chip1'), lt, 0.9, 'translateZ(110px)');
+    pop(el.querySelector('#c04-chip2'), lt, 1.1, 'translateZ(110px)');
+    palavras(el, lt, 0.35);
+  },
+  c05(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur);
+    pop(el.querySelector('#c05-card'), lt, 0.2, `rotateY(${lerp(10, -6, lt / dur)}deg)`);
+    palavras(el, lt, 0.35);
+  },
+  c06(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur);
+    pop(el.querySelector('#c06-card'), lt, 0.2, `rotateY(${lerp(-8, 6, lt / dur)}deg)`);
+    const k = outCubic(prog(lt, 0.5, 1.8));
+    el.querySelector('#c06-num').textContent = brl(82.5 * k);
+    el.querySelector('#c06-dias').textContent = Math.max(1, Math.round(20 * k));
+    palavras(el, lt, 0.35);
+  },
+  c07(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur);
+    pop(el.querySelector('#c07-antes'), lt, 0.15, 'rotateY(14deg)');
+    pop(el.querySelector('#c07-seta'), lt, 0.6, 'translateZ(110px)');
+    pop(el.querySelector('#c07-depois'), lt, 0.85, 'translateZ(60px) rotateY(-10deg)');
+    palavras(el, lt, 0.35);
+  },
+  c08(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur);
+    const k = inOut(prog(lt, 0.4, 2.3));
+    el.querySelector('#c08-barra').style.width = `${k * 100}%`;
+    el.querySelector('#c08-moto').style.left = `${k * 100}%`;
+    girarRodas('c08-moto', -k * 900);
+    el.querySelector('#c08-mes').textContent = `mês ${Math.max(1, Math.round(36 * k))}`;
+    const c = spring(lt - 2.2, 0.6, 10);
+    el.querySelector('#c08-chave').style.opacity = clamp(c * 2);
+    el.querySelector('#c08-chave').style.transform = `translateZ(110px) scale(${c}) rotate(${(1 - c) * 30}deg)`;
+    palavras(el, lt, 0.35);
+  },
+  c09(el, lt, dur) {
+    entradaCirculo(el, lt, '30%');
+    camera(el.querySelector('.camera'), 'aproximar', lt / dur, { py: 380, forca: 0.3 });
+    const s = outCubic(prog(lt, 0, 1.3));
+    el.querySelector('#c09-moto').style.transform = `translateX(${lerp(140, 0, s)}px)`;
+    el.querySelector('#c09-sombra').style.transform = `translateX(${lerp(140, 0, s)}px)`;
+    girarRodas('c09-moto', -lerp(0, 260, s));
+    const c = spring(lt - 0.9, 0.65, 9);
+    el.querySelector('#c09-chave').style.opacity = clamp(c * 2);
+    el.querySelector('#c09-chave').style.transform = `translateZ(110px) scale(${c}) rotate(${(1 - c) * -30 + Math.sin(lt * 2) * 4}deg)`;
+    palavras(el, lt, 0.4, 0.1);
+  },
+  c10(el, lt, dur) {
+    entrada(el, lt);
+    cam(el, lt, dur, 380);
+    pop(el.querySelector('#c10-icone'), lt, 0.15);
+    const n = outCubic(prog(lt, 0.45, 1.1));
+    el.querySelector('#c10-nome').style.opacity = n;
+    el.querySelector('#c10-nome').style.clipPath = `inset(0 ${(1 - n) * 100}% 0 0)`;
+    palavras(el, lt, 0.6);
+    pop(el.querySelector('#c10-botao'), lt, 1.2);
+    pop(el.querySelector('#c10-contato'), lt, 1.45);
+  },
+};
+
+window.setTime = function (t) {
+  SCENES.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = i + 1;
+    if (vis) RENDER[s.id](el, t - s.start, s.end - s.start);
+  });
+};
+window.setTime(0);
+</script>
+</body>
+</html>
