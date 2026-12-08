@@ -294,6 +294,7 @@ const gravaHTML = `<span style="display:flex;align-items:center;gap:7px;height:2
 
 // =================================================================== legendas
 // sintaxe: palavra@tempo  (*destaque  !destaque+oval  #destaque+caixa)  >saída antecipada
+const LEG_PASSO = .06;
 const LEG_Y = 688, LEG_MAX = 440, LEG_LH = 32;   // centro, largura máxima e entrelinha (máx. 2 linhas)
 const G = [
   [0, 3.62, [['fino', 'Muita@0 gente@.36 tem@.58'], ['big', '*dúvidas@.82'], ['small', 'sobre@1.40 como@1.62 criar@1.98 um@2.28 motion@2.44 no@2.76 Claude@2.98']]],
@@ -382,7 +383,9 @@ function montarLegendas() {
         sp.textContent = w.txt;
         ln.appendChild(sp);
         if (k < lw.length - 1) ln.appendChild(document.createTextNode(' '));
-        g.words.push({ el: sp, t: w.t, sai: null, ln });
+        // como no Muse: o bloco inteiro aparece em cascata rápida (1 palavra a cada 0,06 s) quando a frase começa,
+        // sem esperar cada palavra ser falada
+        g.words.push({ el: sp, t: g.a + g.words.length * LEG_PASSO, sai: null, ln });
       });
     });
     GRUPOS.push(g);
@@ -413,13 +416,15 @@ function legendas(t) {
     }
     g.words.forEach((w) => {
       // entrada (Muse): cada palavra surge no lugar, sai do desfoque e sobe um pouquinho
-      const e = outCubic(prog(t, w.t, w.t + .16));
+      // medido no Muse: nitidez em ~0,22 s; o bloco nasce meio cinza (~45%) e escurece até o preto em ~1,1 s
+      const e = outCubic(prog(t, w.t, w.t + .22));
+      const tom = lerp(.45, 1, inOut(prog(t, g.a, g.a + 1.1)));
       const dx = desl.get(w.ln) || 0;
       const s = w.sai ? prog(t, w.sai, w.sai + .22) : 0;
-      w.el.style.opacity = e * (1 - s) * (1 - saiG * saiG);
-      const bl = (1 - e) * 5 + s * 8;
+      w.el.style.opacity = e * tom * (1 - s) * (1 - saiG * saiG);
+      const bl = (1 - e) * 7 + s * 8;
       w.el.style.filter = bl > .2 ? `blur(${bl}px)` : 'none';
-      w.el.style.transform = `translate(${dx - s * 30}px,${(1 - e) * 5}px)`;
+      w.el.style.transform = `translate(${dx - s * 30}px,${(1 - e) * 4}px)`;
     });
     g.decos.forEach((d) => {
       const s = saiG;

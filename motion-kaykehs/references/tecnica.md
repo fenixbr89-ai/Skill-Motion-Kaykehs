@@ -80,7 +80,9 @@ O caminho mais simples é gerar um HTML por versão (substituindo os valores) e 
 - **Estilo padrão = legenda do Muse** (o Kayke pediu "igual o vídeo do Muse"):
   - Fonte e tamanho: Inter Display Bold (OFL), ~60 px a 1080 de largura, entrelinha ~1,07 e espaçamento -0,02em. Todas as linhas com o mesmo tamanho e peso.
   - Cores: texto #0D101F e palavras de destaque só na cor da marca. **Sem oval, rabisco ou caixa.**
-  - Entrada: cada palavra surge no lugar já definido (o bloco é diagramado antes), saindo do desfoque (~5 px) e subindo ~5 px em 0,16 s.
+  - **Tempo (o que dá a sensação de rapidez):** o bloco inteiro aparece em **cascata rápida** assim que a frase começa a ser falada, **1 palavra a cada ~0,06 s**. As palavras **não esperam ser faladas**: no Muse, "Agora o Muse, o novo agente de IA da Meta, faz por você!" aparece inteira em ~0,6 s, enquanto a voz leva 4 s.
+  - Entrada de cada palavra: surge no lugar já definido (o bloco é diagramado antes), saindo do desfoque (~7 px a 540 de largura) e subindo ~4 px. Fica nítida em ~0,22 s.
+  - Tom: o bloco nasce meio cinza (~45% de opacidade) e escurece até a cor final em ~1,1 s.
   - Saída: o bloco inteiro desliza para a esquerda acelerando, com borrão de movimento só na horizontal (`feGaussianBlur stdDeviation="x 0"`), em ~0,3 s. O bloco seguinte entra logo depois.
   - Implementação de referência: `montarLegendas()` em `videos/2026-12-08-motion-no-claude-igual/video.html`.
 - Posição: parte de baixo da área segura (acima dos 420 px da base).
