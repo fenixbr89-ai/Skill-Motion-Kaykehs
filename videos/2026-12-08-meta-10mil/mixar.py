@@ -5,9 +5,10 @@ VID, OUT = sys.argv[1], sys.argv[2]
 NARR = 'narracao-v2.wav'
 # (segundo, arquivo, volume dB, duração máx.)
 EF = [
-    *[(t, 'ui01.mp3', -14, 0.2) for t in (0.62, 0.78, 0.95, 1.1, 1.24)],  # digitando a SKILL.md
+    (0.22, 'notif_soft.mp3', -12, 1.0),     # barra aparece (notificação)
+    *[(t, 'ui01.mp3', -14, 0.2) for t in (0.85, 0.97, 1.09, 1.21, 1.33)],  # digitando a SKILL.md
     (1.40, 'confirm_dry.mp3', -12, 1.2),    # selo "skill criada"
-    (1.50, 'swipe.mp3', -14, 1.0),          # janela vira círculo
+    (1.60, 'swipe.mp3', -14, 1.0),          # janela vira círculo
     (2.85, 'open01.mp3', -12, 1.0),         # perfil abre
     (2.60, 'riser.wav', -14, 2.8),          # seguidores subindo
     (6.60, 'close02.mp3', -10, 1.0),        # "não tanto assim"
