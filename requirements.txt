@@ -1,0 +1,7 @@
+# Ferramentas Python do fluxo de motion (pip install -r requirements.txt)
+numpy
+pillow
+opencv-python-headless   # medir e inspecionar quadros
+scipy                    # interpolação e ajuste de curvas
+yt-dlp                   # baixar referências (motion-kaykehs/scripts/baixar_referencia.sh)
+# openai-whisper         # transcrição (motion-kaykehs/scripts/transcrever.py); traz o PyTorch, ~2 GB

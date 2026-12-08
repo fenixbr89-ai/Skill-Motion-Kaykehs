@@ -46,12 +46,12 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 ## Copiar o movimento de uma referência (skill `reanimate`)
 
-Quando mandarem um vídeo, gif, Lottie ou site e pedirem **"faz igual a esse movimento"**, "mesmo ritmo", "mesma animação": usar a skill `reanimate` (`.claude/skills/reanimate/`) para medir e conferir o movimento, dentro do fluxo desta skill.
+Quando mandarem um vídeo, gif, Lottie ou site e pedirem **"faz igual a esse movimento"**, "mesmo ritmo", "mesma animação": seguir `references/metodo-replica.md` (assistir → medir → recriar → comparar → refinar, em blocos de 5 ou 10 s, meta de 90–95% de fidelidade com evidência). A skill `watch` lê o vídeo e a skill `reanimate` (`.claude/skills/reanimate/`) mede e compara o movimento.
 
 - **Sempre no nível motion-faithful:** copiar tempo, curva (easing), ordem, stagger e direção. Conteúdo, cores, fontes e fotos são do cliente (regras 2, 3 e 4). Pixel-faithful só na série de marcas (`references/tipos/serie-marcas.md`).
 - **Pegar a referência:** link do YouTube, Instagram, TikTok ou X → `bash scripts/baixar_referencia.sh <url> <nome> [--inicio 0:12 --fim 0:18]` (yt-dlp, salva em `.reanimate/<nome>/`). Só para estudo; nunca entra no vídeo.
 - **Antes dos keyframes:** extrair os frames da referência (`frames.ts`, ou `capture.ts` para site), montar a prancha (`sheet.ts filmstrip`) e escrever o `spec.md` com uma linha por movimento. A aprovação dos keyframes continua obrigatória (regra 1).
-- **Depois do render:** extrair os frames do `.mp4` final com `frames.ts` no mesmo fps e recorte da referência, depois rodar `compare.ts` e `sheet.ts compare`. Ajustar e renderizar de novo até o tempo bater (±0,08 s). Se algum movimento da referência violar as regras 5 a 9 (tremer, slam, corte de 1 s), avisar e propor a versão suave em vez de copiar.
+- **Depois do render:** extrair os frames do `.mp4` final com `frames.ts` no mesmo fps e recorte da referência, depois rodar `compare.ts` e `sheet.ts compare`. Ajustar e renderizar de novo até o tempo bater (±0,08 s). Se algum movimento da referência violar as regras 5 a 9 (tremer, slam, corte de 1 s), avisar e perguntar: réplica fiel ou versão suave.
 - Arquivos de trabalho ficam em `.reanimate/<nome>/` (fora do git).
 
 ## Outras ferramentas instaladas
@@ -69,6 +69,7 @@ Quando mandarem um vídeo, gif, Lottie ou site e pedirem **"faz igual a esse mov
 - `references/fluxo.md`: briefing, aprovação, narração e áudio, ajustes.
 - `references/tecnica.md`: como montar a página, render, variações em lote, legendas, bugs conhecidos.
 - `references/checklist.md`: conferência antes de entregar.
+- `references/metodo-replica.md`: método completo de réplica de uma referência (fichas de movimento, blocos, validação a 0,25×, arquivamento no acervo).
 - `references/exemplos.md`: **memória** dos vídeos aprovados (Mercado Pago e a referência de ritmo do Spotify Wrapped) e do que o Kayke já pediu ou rejeitou. Ler antes de começar um vídeo novo.
 
 ## Assets e scripts
