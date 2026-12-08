@@ -36,7 +36,7 @@ EFEITOS = [
     (8.88, 'swipe.mp3', 1.25, 0.40, 0.49),       # clique em Novo projeto → tela do projeto
     (10.45, 'ui02.mp3', 0.0, 0.40, 0.63),        # primeiro arquivo cai na área
     (15.62, 'notif21.mp3', 0.0, 0.20, 0.63),     # começa a gravar
-    (33.8, 'select_dry.mp3', 0.0, 0.75, 2.24),    # roteiro copiado
+    (33.8, 'msg_soft.mp3', 0.0, 0.90, 0.5),       # roteiro copiado
     (34.55, 'swipe.mp3', 2.45, 0.40, 0.49),      # abre a IA de áudio
     (42.3, 'ui02.mp3', 0.0, 0.40, 0.63),         # narracao.mp3 enviada
     (62.15, 'twinkle.mp3', 0.0, 2.0, 1.12),       # Pronto
