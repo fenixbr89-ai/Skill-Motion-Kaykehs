@@ -49,9 +49,17 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 Quando mandarem um vídeo, gif, Lottie ou site e pedirem **"faz igual a esse movimento"**, "mesmo ritmo", "mesma animação": usar a skill `reanimate` (`.claude/skills/reanimate/`) para medir e conferir o movimento, dentro do fluxo desta skill.
 
 - **Sempre no nível motion-faithful:** copiar tempo, curva (easing), ordem, stagger e direção. Conteúdo, cores, fontes e fotos são do cliente (regras 2, 3 e 4). Pixel-faithful só na série de marcas (`references/tipos/serie-marcas.md`).
+- **Pegar a referência:** link do YouTube, Instagram, TikTok ou X → `bash scripts/baixar_referencia.sh <url> <nome> [--inicio 0:12 --fim 0:18]` (yt-dlp, salva em `.reanimate/<nome>/`). Só para estudo; nunca entra no vídeo.
 - **Antes dos keyframes:** extrair os frames da referência (`frames.ts`, ou `capture.ts` para site), montar a prancha (`sheet.ts filmstrip`) e escrever o `spec.md` com uma linha por movimento. A aprovação dos keyframes continua obrigatória (regra 1).
 - **Depois do render:** extrair os frames do `.mp4` final com `frames.ts` no mesmo fps e recorte da referência, depois rodar `compare.ts` e `sheet.ts compare`. Ajustar e renderizar de novo até o tempo bater (±0,08 s). Se algum movimento da referência violar as regras 5 a 9 (tremer, slam, corte de 1 s), avisar e propor a versão suave em vez de copiar.
 - Arquivos de trabalho ficam em `.reanimate/<nome>/` (fora do git).
+
+## Outras ferramentas instaladas
+
+- **Skill `motionmaxxing`** (`.claude/skills/motionmaxxing/`): outra skill de motion, **só quando pedirem pelo nome**. Ela tem regras próprias (16:9, sem fade, ElevenLabs) que não substituem as daqui. Desta skill, dá para usar a qualquer momento:
+  - `python3 .claude/skills/motionmaxxing/scripts/look.py video.mp4 --out look --expect <s>` depois do render: prancha do filme e checagem de tela vazia (G2) e de final parado demais (G3), como conferência extra ao lado de `checar_saltos.py`. O limite de 1,4 s do G3 é dela; aqui vale o ritmo do cliente.
+  - `.claude/skills/motionmaxxing/references/motion.md` e `transitions.md`: durações e curvas medidas em filmes profissionais, para calibrar `references/movimento.md`.
+- **Whisper** (`scripts/transcrever.py narracao.mp3`): tempo de cada palavra da narração → `.words.json`, `.frases.json` e `.srt`. Usar para legenda palavra por palavra e para cortar cena na palavra exata; `detectar_pausas.py` continua sendo o padrão para as pausas. Requer `pip install openai-whisper`; o modelo é baixado na primeira vez.
 
 ## Referências
 
