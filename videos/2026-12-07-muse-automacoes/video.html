@@ -406,6 +406,7 @@ window.setTime = function (t) {
     palavras(tit, t, FALA[i] - 0.15);
     if (SUP[i] != null) { some(tit, inOut(prog(t, SUP[i] - 0.3, SUP[i]))); palavras(leve, t, SUP[i]); }
     const card = p.querySelector('.card'); pop(card, l, 0.3, 40);
+    card.style.transform += ` translateY(${Math.sin(t * 1.5 + i) * 3}px)`;
     card.querySelectorAll('.it').forEach((it, ii) => { const x = outCubic(prog(l, 0.65 + ii * 0.25, 1.0 + ii * 0.25)); it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 14}px)`; });
     const jl = p.querySelector('.jolly'); const jw = p.querySelector('.jwin'); pop(jw, l, 0.45, 50, .75, 9);
     jw.style.transform += ` translateY(${Math.sin(t * 2) * 3}px)`;
