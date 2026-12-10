@@ -76,9 +76,25 @@ O caminho mais simples é gerar um HTML por versão (substituindo os valores) e 
 ## Legendas (só quando pedirem)
 
 - Texto com tempos: `[{ "texto": "eu crio", "ini": 0.12, "fim": 0.48 }, ...]` (da transcrição da narração ou digitado pela pessoa).
-- Mostrar 2 linhas no máximo; a palavra falada no momento ganha a cor da marca; sem caixa atrás.
-- Posição: parte de baixo da área segura (acima dos 420 px da base).
+- Blocos de **até 2 linhas**, centralizados em x=540, linhas equilibradas; um bloco por frase (quebra em `.` `?` `:`; frase longa vira mais de um bloco). Palavra-chave só muda de **cor** (azul da marca); sem caixa atrás.
+- Posição: parte de baixo da área segura (acima dos 420 px da base). O conteúdo da cena some antes da faixa da legenda (máscara), para a legenda nunca ficar em cima de elementos.
 - Tudo calculado em `setTime(t)` como o resto.
+
+### Entrada padrão (estilo Muse): o bloco inteiro entra de uma vez, em cascata
+
+Não revelar palavra por palavra no tempo da fala. Quando o bloco começa (início da primeira palavra), **todas as palavras entram numa cascata rápida da esquerda para a direita**: cada uma começa 0,07 s depois da anterior, vai de transparente e desfocada (9 px) até nítida em ~0,24 s, sem subir nem mexer de lugar. O bloco inteiro fica legível em menos de 1 s.
+
+```js
+// bl.a = início do bloco; bl.ws = palavras do bloco (na ordem)
+bl.ws.forEach((w, i) => {
+  const x = t - (bl.a + i * 0.07);
+  const po = easeOut(x / 0.14), pb = easeOut(x / 0.24);
+  w.el.style.opacity = x < 0 ? 0 : po;
+  w.el.style.filter = pb < 1 ? `blur(${9 * (1 - pb)}px)` : 'none';
+});
+```
+
+Saída: nos últimos 0,3 s do bloco ele desliza para a esquerda (~700 px) com desfoque **horizontal** (filtro SVG `feGaussianBlur stdDeviation="12 0"`) e some, enquanto o próximo bloco entra com a mesma cascata.
 
 ## Bugs conhecidos
 
