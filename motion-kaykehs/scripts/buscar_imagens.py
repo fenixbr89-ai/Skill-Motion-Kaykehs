@@ -28,7 +28,7 @@ UA = "motion-video-tool/1.0 (image search for video production)"
 LICENCAS_COMMONS = ("cc0", "public domain", "pd", "cc by", "cc-by")
 
 
-def pegar(url, tentativas=3):
+def pegar(url, tentativas=5):
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -36,7 +36,7 @@ def pegar(url, tentativas=3):
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < tentativas - 1:  # Wikimedia/Openverse limitam por IP
-                espera = 20 * (i + 1)
+                espera = 30 * (i + 1)
                 print(f"  limite de requisições, esperando {espera} s...")
                 time.sleep(espera)
                 continue
