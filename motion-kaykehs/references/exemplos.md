@@ -2,6 +2,13 @@
 
 Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guarda o ritmo de referência e o que já foi pedido ou rejeitado.
 
+**Os vídeos da pasta `videos/` são o exemplo a seguir** (pedido do Kayke, 2026-12-10). Antes de montar um vídeo novo, abrir a `prancha.jpg` e o `video.html` do Mercado Pago (`videos/2026-12-04-mercado-pago/`) e copiar o jeito de fazer, não o conteúdo:
+
+- objetos do mundo real são **imagens reais recortadas** (PNG com fundo transparente, ex.: `assets/maquininha.png`, `assets/cartao-inclinado.png`) com `drop-shadow` suave, nunca desenho em CSS;
+- fundo limpo: cor da marca em degradê, branco ou escuro com brilho da marca;
+- celular 3D com a interface do app em código, cards brancos flutuando à frente;
+- poucos elementos por cena, título curto em cima, um assunto por vez.
+
 ## Referência de ritmo: Spotify Wrapped
 
 - Arquivo: `videos/referencias/spotify-wrapped-2026-9x16.mp4` (24,4 s, 1080×1920).
