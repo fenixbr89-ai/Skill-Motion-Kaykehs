@@ -221,20 +221,19 @@ const P = {};
 function sai(el, t, a, b) { const k = eInOut(prog(t, a, b)); el.style.opacity = 1 - k; el.style.filter = `blur(${k * 14}px)`; }
 function s1(t, T) {
   chinelo3d($('#s1-v'), T);
-  animaTexto(P['s1-t'], t, [0.25, 0.55], 'blur');
-  animaTexto(P['s1-t2'], t, [1.2], 'sobe');
-  sai($('#s1-t'), t, 2.15, 2.6); sai($('#s1-t2'), t, 2.15, 2.6);
+  animaTexto(P['s1-t'], t, [0.85, 1.25], 'blur');
+  animaTexto(P['s1-t2'], t, [1.95], 'sobe');
+  sai($('#s1-t'), t, 2.5, 2.9); sai($('#s1-t2'), t, 2.5, 2.9);
 }
 const FAIXAS = ['#2BB3E6', '#E2408A', '#1E3FC8', '#E0504A', '#2BB3E6'];
 const faixas = FAIXAS.map((c, i) => { const d = document.createElement('div'); d.className = 'abs'; d.style.cssText += `left:${i * 108}px;top:-20px;width:109px;height:1000px;background:${c}`; $('#s2-faixas').appendChild(d); return d; });
 function s2(t, T) {
   chinelo3d($('#s2-v'), T);
   faixas.forEach((d, i) => {
-    const k = eOutExpo(prog(t, 0.05 + i * 0.07, 0.75 + i * 0.07));
+    const k = eOutExpo(prog(t, 0.0 + i * 0.05, 0.5 + i * 0.05));
     d.style.transform = `translateY(${(i % 2 ? 1 : -1) * (1 - k) * 960 + Math.sin(t * 2 + i) * 6}px)`;
   });
-  animaTexto(P['s2-t'], t, [0.45, 0.55, 0.75, 0.85], 'sobe');
-  sai($('#s2-t'), t, 2.0, 2.4);
+  animaTexto(P['s2-t'], t, [0.1, 0.2, 0.32, 0.42], 'sobe');
 }
 for (let i = 0; i < 8; i++) {
   const d = document.createElement('div'); d.className = 'fileira ' + (i % 2 ? 'vazada' : 'cheia');
@@ -261,11 +260,11 @@ function s4(t) {
   animaTexto(P['s4-t'], t, [1.0, 1.06, 1.12, 1.25, 1.37, 1.5], 'blur');
 }
 function s5(t) {
-  const vt = Math.max(0, t) * 0.70;          // corte (1,5 s do vídeo) cai na batida          // 3,8 s de vídeo (dois trechos limpos, corte em 1,5 s)
+  const vt = Math.max(0, t) * 0.92;          // corte (1,5 s do vídeo) cai na batida          // 3,8 s de vídeo (dois trechos limpos, corte em 1,5 s)
   busca($('#s5-v'), vt);
   $('#s5-quadro').style.transform = `scale(${1.02 + 0.08 * eSine(clamp(t / 4.8))})`;
   $('#s5-quadro').style.filter = `blur(${((1 - clamp(Math.abs(vt - 1.5) / 0.14)) * 7).toFixed(2)}px)`;
-  animaTexto(P['s5-t'], t, [0.3, 0.75, 0.82], 'blur');
+  animaTexto(P['s5-t'], t, [0.75, 1.15, 1.22], 'blur');
 }
 // leque: de trás pra frente; o último é o principal, na frente e reto
 const LEQUE = [['m-farm-d', -40], ['m-telha-e', 40], ['m-rosa-e', -20], ['m-cafe-d', 20], ['m-logo-d', 0]];
@@ -279,7 +278,7 @@ function s6(t) {
     const a = ang * abre + Math.sin(t * 1.3 + i) * (ang ? 1.5 : 0.8);
     s6c[i].style.transform = `translate(-50%,-50%) translateY(${cy}px) rotate(${a}deg) scale(${ang ? 0.92 : 1})`;
   });
-  animaTexto(P['s6-t'], t, [0.2, 0.3, 0.55, 0.65, 0.75], 'sobe');
+  animaTexto(P['s6-t'], t, [0.8, 0.9, 1.05, 1.15, 1.25], 'sobe');
 }
 const FILA = ['amarelo-e', 'rosa-d', 'telha-e', 'logo-d', 'cafe-e', 'farm-d', 'amarelo-d', 'rosa-e', 'telha-d', 'logo-e', 'cafe-d', 'farm-e'];
 const fila = FILA.map((n) => {
@@ -289,7 +288,7 @@ const fila = FILA.map((n) => {
 });
 function s7(t) {
   const ESP = 150, N = fila.length;
-  const pos = 1.2 + t * 2.2 + 2.4 * eInCubic(prog(t, 2.2, 3.2));   // esteira passando da direita pra esquerda
+  const pos = 1.2 + t * 2.2 + 2.4 * eInCubic(prog(t, 1.13, 2.13));   // esteira passando da direita pra esquerda
   fila.forEach((d, i) => {
     let x = (i - pos) * ESP;
     const L = N * ESP; x = ((x % L) + L) % L - L / 2;
@@ -298,17 +297,17 @@ function s7(t) {
     d.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${-r * 260 + (1 - ent) * -600}px) rotateY(${clamp(x / 420, -1, 1) * -48}deg) rotate(${-8 + (i % 2) * 16}deg)`;
     d.style.opacity = clamp((1 - r) * 3) * clamp(ent * 2);
   });
-  animaTexto(P['s7-t'], t, [0.25, 0.33, 0.41, 0.6], 'blur');
+  animaTexto(P['s7-t'], t, [0.75, 0.83, 0.91, 1.1], 'blur');
 }
 function s8(t) {
   busca($('#s8-v'), t);
   $('#s8-v').style.transform = `scale(${1.02 + 0.07 * eSine(clamp(t / 5.6))})`;
-  animaTexto(P['s8-t'], t, [0.4, 0.5, 0.8, 0.9, 1.4, 1.47, 1.54, 1.61], 'lado');
+  animaTexto(P['s8-t'], t, [0.8, 0.9, 1.15, 1.25, 2.4, 2.47, 2.54, 2.61], 'lado');
 }
 function s9(t) {
   const kc = spring(t - 0.1, 0.78, 7);
   $('#s9-ch').style.transform = `translate(-50%,-50%) translateY(${(1 - kc) * 420 + Math.sin(t * 2) * 8}px) rotate(${lerp(30, -10, kc) + Math.sin(t * 1.4) * 3}deg) scale(${1 + 0.05 * eSine(prog(t, 0, 2.6))})`;
-  animaTexto(P['s9-t'], t, [0.3, 0.55, 0.65], 'blur');
+  animaTexto(P['s9-t'], t, [0.85, 1.05, 1.15], 'blur');
   $('#s9-tinta').style.opacity = 0;
 }
 function s10(t) {
@@ -320,24 +319,24 @@ function s10(t) {
   const kl = prog(t, 1.3, 2.2), x = lerp(-40, 120, eInOut(kl));
   $('#s10-luz').style.background = kl > 0 && kl < 1
     ? `linear-gradient(105deg, rgba(255,255,255,0) ${x - 18}%, rgba(255,255,255,.95) ${x}%, rgba(255,255,255,0) ${x + 18}%)` : 'none';
-  animaTexto(P['s10-t'], t, [1.5, 1.6, 1.7], 'sobe');
+  animaTexto(P['s10-t'], t, [2.0, 2.1, 2.2], 'sobe');
 }
 
 // ---------- linha do tempo ----------
 const SC = [
   { id: 's1', a: 0, f: s1 },
-  { id: 's2', a: 2.12, f: s2, tr: 'junto', d: 1.05 },                    // mesmo chinelo; as faixas cobrem o fundo
-  { id: 's3', a: 4.26, f: s3, tr: 'circulo', d: 0.65, cx: 270, cy: 470 }, // o azul nasce de trás do chinelo
-  { id: 's4', a: 6.94, f: s4, tr: 'mergulho', d: 0.6, cx: 270, cy: 470 },// câmera mergulha na sola
-  { id: 's5', a: 9.09, f: s5, tr: 'circulo', d: 0.65, cx: 270, cy: 600 },// o vídeo abre a partir do chinelo
-  { id: 's6', a: 13.37, f: s6, tr: 'lateral', d: 0.45 },
-  { id: 's7', a: 15.52, f: s7, tr: 'cortina', d: 0.65 },
-  { id: 's8', a: 18.73, f: s8, tr: 'lateral', d: 0.45 },                  // a esteira acelera pra esquerda e puxa a cena
-  { id: 's9', a: 23.56, f: s9, tr: 'bola', d: 0.85, cx: 330, cy: 820 },  // bolinha verde nasce no chinelo do pé
-  { id: 's10', a: 26.24, f: s10, tr: 'mergulho', d: 0.7, cx: 215, cy: 650 },// câmera entra na sola branca, que vira o fundo
+  { id: 's2', a: 2.45, f: s2, tr: 'junto', d: 1.05 },                    // mesmo chinelo; as faixas cobrem o fundo
+  { id: 's3', a: 3.25, f: s3, tr: 'circulo', d: 0.65, cx: 270, cy: 470 }, // o azul nasce de trás do chinelo
+  { id: 's4', a: 5.53, f: s4, tr: 'mergulho', d: 0.6, cx: 270, cy: 470 },// câmera mergulha na sola
+  { id: 's5', a: 8.92, f: s5, tr: 'circulo', d: 0.65, cx: 270, cy: 600 },// o vídeo abre a partir do chinelo
+  { id: 's6', a: 11.28, f: s6, tr: 'lateral', d: 0.45 },
+  { id: 's7', a: 13.52, f: s7, tr: 'cortina', d: 0.65 },
+  { id: 's8', a: 15.65, f: s8, tr: 'lateral', d: 0.45 },                  // a esteira acelera pra esquerda e puxa a cena
+  { id: 's9', a: 19.42, f: s9, tr: 'bola', d: 0.85, cx: 330, cy: 820 },  // bolinha verde nasce no chinelo do pé
+  { id: 's10', a: 21.23, f: s10, tr: 'mergulho', d: 0.7, cx: 215, cy: 650 },// câmera entra na sola branca, que vira o fundo
 ];
-SC.forEach((s, i) => { s.el = $('#' + s.id); s.b = i < SC.length - 1 ? SC[i + 1].a + SC[i + 1].d : 30.01; });
-window.VIDEO = { duration: 30, width: 540, height: 960 };
+SC.forEach((s, i) => { s.el = $('#' + s.id); s.b = i < SC.length - 1 ? SC[i + 1].a + SC[i + 1].d : 26.01; });
+window.VIDEO = { duration: 26, width: 540, height: 960 };
 window.SCENES = SC.map((s) => ({ id: s.id, start: s.a, end: s.b }));
 
 window.setTime = function (T) {
