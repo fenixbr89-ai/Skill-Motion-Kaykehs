@@ -132,7 +132,7 @@
       <div class="titulo branco" style="top:150px;font-size:46px">
         <div data-palavras>numa compra só</div>
       </div>
-      <div id="c07-num" style="position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff;font:900 124px Inter;letter-spacing:-.05em;
+      <div id="c07-num" style="position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff;font:900 100px Inter;letter-spacing:-.05em;
         font-variant-numeric:tabular-nums;text-shadow:0 18px 40px rgba(0,30,90,.25)">R$ 45,60</div>
       <div class="tag" style="left:62px;top:530px">12 itens</div>
       <div class="tag" style="left:192px;top:530px">3 mercados</div>
@@ -213,27 +213,31 @@ const ICONE = (cor, tam) => `<svg width="${tam}" height="${tam}" viewBox="0 0 24
   <path d="M3 12.2V4.5A1.5 1.5 0 014.5 3h7.7a1.5 1.5 0 011 .44l7.4 7.4a1.5 1.5 0 010 2.12l-7.7 7.7a1.5 1.5 0 01-2.12 0l-7.4-7.4A1.5 1.5 0 013 12.2z"/><circle cx="8" cy="8" r="1.6" fill="${cor}"/></svg>`;
 document.querySelector('.ico-mini').innerHTML = ICONE('#fff', 20);
 
-// ---------- linha do tempo ----------
+// ---------- linha do tempo (encaixada na narração: assets/narracao.wav, 22,16 s) ----------
+// falas (detectar_pausas.py): 0,21 o mesmo produto | 1,64 três preços diferentes | 3,51 com esse app você escaneou |
+// 5,32 comparou | 6,55 e ele te mostra | 7,64 o mais barato tá aqui | 9,75 quarenta e cinco e sessenta de economia |
+// 12,62 numa compra só | 14,22 e ainda é o mais perto de você | 16,30 e já fica salvo nos favoritos |
+// 18,62 quer aprender a fazer Motion igual esse | 20,79 me segue que eu te ensino (termina 21,78)
 const T = 0.5;   // sobreposição das transições
-const B = { c03: 3.0, c05: 7.6, c06: 9.9, c07: 12.1, c08: 14.2, c09: 18.4, c10: 20.9 };
-const DUR = 25.0;
+const B = { c03: 3.16, c05: 6.35, c06: 9.03, c07: 12.14, c08: 14.0, c09: 16.05, c10: 18.4 };
+const DUR = 22.6;   // termina 0,8 s depois da última fala
 const CENAS = [
   { id: 'c01', s: 0, e: B.c03 }, { id: 'c03', s: B.c03 - T, e: B.c05 },
   { id: 'c05', s: B.c05 - T, e: B.c06 }, { id: 'c06', s: B.c06 - T, e: B.c07 }, { id: 'c07', s: B.c07 - T, e: B.c08 },
   { id: 'c08', s: B.c08 - T, e: B.c09 }, { id: 'c09', s: B.c09 - T, e: B.c10 }, { id: 'c10', s: B.c10 - T, e: DUR },
 ];
 window.SCENES = [
-  { id: 'c01', start: 0, end: B.c03, key: 2.0 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 4.6 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 6.9, nome: 'c03b' },
-  { id: 'c05', start: B.c05 - T, end: B.c06, key: 9.3 },
-  { id: 'c06', start: B.c06 - T, end: B.c07, key: 11.45 },
-  { id: 'c07', start: B.c07 - T, end: B.c08, key: 13.6 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 15.8 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 17.6, nome: 'c08b' },
-  { id: 'c09', start: B.c09 - T, end: B.c10, key: 20.3 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 22.3 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 24.6, nome: 'c10b' },
+  { id: 'c01', start: 0, end: B.c03, key: 2.5 },
+  { id: 'c03', start: B.c03 - T, end: B.c05, key: 4.2 },
+  { id: 'c03', start: B.c03 - T, end: B.c05, key: 5.8, nome: 'c03b' },
+  { id: 'c05', start: B.c05 - T, end: B.c06, key: 8.45 },
+  { id: 'c06', start: B.c06 - T, end: B.c07, key: 11.6 },
+  { id: 'c07', start: B.c07 - T, end: B.c08, key: 13.4 },
+  { id: 'c08', start: B.c08 - T, end: B.c09, key: 14.9 },
+  { id: 'c08', start: B.c08 - T, end: B.c09, key: 15.5, nome: 'c08b' },
+  { id: 'c09', start: B.c09 - T, end: B.c10, key: 17.75 },
+  { id: 'c10', start: B.c10 - T, end: DUR, key: 20.0 },
+  { id: 'c10', start: B.c10 - T, end: DUR, key: 22.3, nome: 'c10b' },
 ];
 window.VIDEO = { duration: DUR, width: 540, height: 960 };
 
@@ -378,66 +382,67 @@ cel9.tela.innerHTML = `
 
 // ---------- cenas ----------
 const R = {
-  c01(el, lt, dur) {
-    camera(el.querySelector('.camera'), lerp(1, 1.06, lt / dur), 270, 470);
-    palavras($('#c01-t'), lt, 0.05, 0.075);
+  // g(x): segundo x do vídeo convertido para o tempo local da cena
+  c01(el, lt, dur, g) {
+    camera(el.querySelector('.camera'), lerp(1, 1.06, lt / dur) + 0.04 * Math.sin(Math.PI * prog(lt, g(1.64), g(2.1))), 270, 470);
+    const ls = $('#c01-t').querySelectorAll('[data-palavras]');
+    palavras(ls[0], lt, g(0.15), 0.08);
+    palavras(ls[1], lt, g(1.6), 0.09);
     const cf = $('#c01-cafe');
-    const cs = spring(lt - 0.15, 0.75, 9);
+    const cs = spring(lt - 0.1, 0.75, 9);
     cf.style.opacity = clamp(cs * 3);
-    cf.style.transform = `translateY(${(1 - cs) * 40 + Math.sin(lt * 2) * 4}px) scale(${lerp(.85, 1, cs) * (1 + 0.04 * Math.sin(Math.PI * prog(lt, 1.6, 2.0)))})`;
-    for (let i = 0; i < 3; i++) {
+    cf.style.transform = `translateY(${(1 - cs) * 40 + Math.sin(lt * 2) * 4}px) scale(${lerp(.85, 1, cs)})`;
+    for (let i = 0; i < 3; i++) {   // as 3 etiquetas entram no "três preços diferentes"
       const c = $('#c01-p' + i);
-      const s = spring(lt - (0.6 + i * 0.25), 0.72, 11);
+      const s = spring(lt - g(1.7 + i * 0.25), 0.72, 11);
       c.style.opacity = clamp(s * 3);
       c.style.transform = `translateY(${(1 - s) * 34 + Math.sin(lt * 1.6 + i * 1.3) * 5}px) scale(${lerp(.8, 1, s)})`;
     }
-    // saída: chicote para a esquerda junto com a entrada da c03 (mesmo fundo)
     chicote(el, -inOut(prog(lt, dur - T, dur)));
   },
-  c03(el, lt, dur) {
+  c03(el, lt, dur, g) {
     chicote(el, 1 - inOut(prog(lt, 0, T)) - inOut(prog(lt, dur - T, dur)));
-    const tB = 2.85;   // "comparou"
+    const tA = g(4.45), tB = g(5.32);   // "escaneou," / "comparou"
     camera(el.querySelector('.camera'), lerp(1, 1.05, lt / dur) + 0.04 * Math.sin(Math.PI * prog(lt, tB, tB + 0.5)), 270, 520);
-    palavras($('#c03-a'), lt, 0.45, 0.07);
+    palavras($('#c03-a'), lt, tA, 0.07);
     palavras($('#c03-b'), lt, tB, 0.07);
-    // celular sobe reto, no centro
-    const s = spring(lt - 0.15, 0.82, 8);
+    const s = spring(lt - 0.1, 0.82, 8);
     const recua = inOut(prog(lt, tB + 0.1, tB + 0.7));
     cel3.pose({ x: 0, y: lerp(760, 70, s) + Math.sin(lt * 2) * 3 - recua * 20, z: -recua * 60, rx: 0, ry: 0, rz: 0 });
-    // leitura do código
-    const lz = prog(lt, 1.0, 2.2);
-    $('#c03-laser').style.top = `${310 + Math.abs(Math.sin(lz * Math.PI * 2)) * 150}px`;
-    $('#c03-laser').style.opacity = lt < 2.2 ? clamp((lt - 0.8) * 4) : 0;
-    $('#c03-flash').style.opacity = 0.8 * (1 - prog(lt, 2.2, 2.55)) * (lt > 2.2 ? 1 : 0);
-    const ld = spring(lt - 2.25, 0.6, 13);
-    $('#c03-lido').style.opacity = clamp(ld * 3) * (1 - prog(lt, 2.6, 2.8));
+    // leitura do código: o laser passa e lê no "escaneou"
+    const lz = prog(lt, 0.7, tA + 0.1);
+    $('#c03-laser').style.top = `${310 + Math.abs(Math.sin(lz * Math.PI * 1.5)) * 150}px`;
+    $('#c03-laser').style.opacity = lt < tA + 0.1 ? clamp((lt - 0.5) * 4) : 0;
+    $('#c03-flash').style.opacity = 0.8 * (1 - prog(lt, tA + 0.1, tA + 0.45)) * (lt > tA + 0.1 ? 1 : 0);
+    const ld = spring(lt - (tA + 0.12), 0.6, 13);
+    $('#c03-lido').style.opacity = clamp(ld * 3) * (1 - prog(lt, tA + 0.5, tA + 0.65));
     $('#c03-lido').style.transform = `translateX(-50%) scale(${lerp(.6, 1, ld)})`;
-    const fl = outExpo(prog(lt, 2.55, 3.1));
+    const fl = outExpo(prog(lt, tA + 0.45, tA + 0.9));
     $('#c03-folha').style.transform = `translateY(${(1 - fl) * 310}px)`;
-    // os 3 preços pulam para fora da tela (no "comparou")
+    // os 3 preços pulam para fora da tela no "comparou"
     document.querySelectorAll('.c03-card').forEach((c, i) => {
-      const k = spring(lt - (tB + 0.15 + i * 0.12), 0.72, 10);
+      const k = spring(lt - (tB + 0.1 + i * 0.1), 0.72, 11);
       const y0 = (480 + 70 + (600 + i * 62 - 422) * 0.62) - (520 + i * 92 + 39);
       c.style.opacity = clamp(k * 4);
-      c.style.transform = `translate3d(0,${(1 - k) * y0 + Math.sin(lt * 1.6 + i) * 3 * prog(lt, tB + 1, tB + 1.4)}px,${k * 40}px) scale(${lerp(.62, 1, k)})`;
+      c.style.transform = `translate3d(0,${(1 - k) * y0}px,${k * 40}px) scale(${lerp(.62, 1, k)})`;
     });
-    $('#c03-linhas').style.opacity = 1 - prog(lt, tB + 0.15, tB + 0.3);
+    $('#c03-linhas').style.opacity = 1 - prog(lt, tB + 0.1, tB + 0.25);
   },
-  c05(el, lt, dur) {
+  c05(el, lt, dur, g) {
     chicote(el, 1 - inOut(prog(lt, 0, T)));
-    const tV = 1.45;
+    const tT = g(7.64), tV = g(8.3);   // "o mais barato tá aqui" / destaque verde no "tá aqui"
     camera(el.querySelector('.camera'), lerp(1, 1.03, lt / dur) + 0.05 * inOut(prog(lt, tV, tV + 0.5)), 390, 520);
-    palavras(el.querySelector('.titulo'), lt, 0.3, 0.08);
-    pop($('#c05-card'), lt, 0.2, 0.8, 10, 50);
+    palavras(el.querySelector('.titulo'), lt, tT, 0.08);
+    pop($('#c05-card'), lt, 0.15, 0.8, 10, 50);
     document.querySelectorAll('.c05-barra').forEach((b, i) => {
-      const s = spring(lt - (0.55 + i * 0.15), 0.7, 10);
+      const s = spring(lt - (0.5 + i * 0.2), 0.7, 10);
       b.style.transform = `scaleY(${Math.max(0, s)})`;
       const verde = i === 2 ? inOut(prog(lt, tV, tV + 0.3)) : 0;
       b.style.background = i === 2 && verde > 0 ? `linear-gradient(180deg,#22C55E,#16A34A)` : '#D9DEE5';
       b.style.opacity = i === 2 ? 1 : lerp(1, .55, inOut(prog(lt, tV, tV + 0.3)));
     });
     document.querySelectorAll('.c05-v').forEach((v, i) => {
-      const s = outCubic(prog(lt, 0.8 + i * 0.15, 1.2 + i * 0.15));
+      const s = outCubic(prog(lt, 0.8 + i * 0.2, 1.2 + i * 0.2));
       v.style.opacity = s * (i === 2 ? 1 : lerp(1, .5, prog(lt, tV, tV + 0.3)));
       v.style.transform = `translateY(${(1 - s) * 14}px) scale(${i === 2 ? 1 + 0.25 * spring(lt - tV, .6, 12) : 1})`;
       if (i === 2) v.style.color = lt > tV ? 'var(--verde-escuro)' : '';
@@ -446,85 +451,82 @@ const R = {
     $('#c05-badge').style.opacity = clamp(bd * 3);
     $('#c05-badge').style.transform = `translateY(${(1 - bd) * 16}px) scale(${lerp(.5, 1, bd)})`;
   },
-  c06(el, lt, dur) {
-    // entrada conectada: o card sobe e cresce por cima da cena anterior
+  c06(el, lt, dur, g) {
     const e = inOut(prog(lt, 0, T));
     el.style.opacity = clamp(e * 2.5);
     camera(el.querySelector('.camera'), lerp(1, 1.04, lt / dur), 270, 500);
     const card = $('#c06-card');
     card.style.transform = `translateY(${(1 - e) * 240}px) scale(${lerp(.85, 1, e)})`;
-    palavras(el.querySelector('.titulo'), lt, 0.35, 0.08);
+    palavras(el.querySelector('.titulo'), lt, g(9.75), 0.1);
     el.querySelectorAll('.it').forEach((it, i) => {
-      const x = outCubic(prog(lt, 0.4 + i * 0.12, 0.8 + i * 0.12));
+      const x = outCubic(prog(lt, 0.35 + i * 0.12, 0.75 + i * 0.12));
       it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 18}px)`;
     });
-    $('#c06-risco').style.transform = `scaleX(${inOut(prog(lt, 1.0, 1.3))})`;
-    const c = inOut(prog(lt, 1.15, 2.0));
+    const t0 = g(10.2);   // o total cai durante "quarenta e cinco e sessenta"
+    $('#c06-risco').style.transform = `scaleX(${inOut(prog(lt, t0, t0 + 0.3))})`;
+    const c = inOut(prog(lt, t0 + 0.15, t0 + 1.2));
     const tot = $('#c06-total');
     tot.textContent = reais(lerp(187.90, 142.30, c));
     tot.style.color = c >= 1 ? 'var(--marca-escura)' : '';
-    tot.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * prog(lt, 1.95, 2.3))})`;
-    const ch = spring(lt - 2.0, 0.6, 12);
+    tot.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * prog(lt, t0 + 1.15, t0 + 1.5))})`;
+    const ch = spring(lt - (t0 + 1.25), 0.6, 12);
     $('#c06-chip').style.opacity = clamp(ch * 3);
     $('#c06-chip').style.transform = `scale(${lerp(.4, 1, ch)})`;
   },
-  c07(el, lt, dur) {
-    // entra como círculo verde saindo do total
+  c07(el, lt, dur, g) {
     const e = inOut(prog(lt, 0, T + 0.1));
     el.style.clipPath = e < 1 ? `circle(${lerp(0, 120, e)}% at 62% 54%)` : 'none';
-    // saída: mergulho (zoom rápido) para a c08
     const sai = inOut(prog(lt, dur - T, dur));
-    const punch = 0.06 * Math.sin(Math.PI * prog(lt, 1.35, 1.75));
+    const punch = 0.06 * Math.sin(Math.PI * prog(lt, g(13.2), g(13.6)));
     camera(el.querySelector('.camera'), lerp(1, 1.04, lt / dur) + punch + sai * 0.5, 270, 400);
     el.querySelector('.safe').style.filter = sai > 0 ? `blur(${sai * 10}px)` : 'none';
-    palavras(el.querySelector('.titulo'), lt, 0.35, 0.08);
+    palavras(el.querySelector('.titulo'), lt, g(12.6), 0.09);
     const n = $('#c07-num');
-    const c = outCubic(prog(lt, 0.45, 1.4));
+    const c = outCubic(prog(lt, 0.3, g(13.25)));
     n.textContent = reais(lerp(0, 45.60, c));
-    const ns = spring(lt - 0.4, 0.7, 10);
+    const ns = spring(lt - 0.25, 0.7, 10);
     n.style.opacity = clamp(ns * 3);
     n.style.transform = `scale(${lerp(.6, 1, ns)})`;
     el.querySelectorAll('.tag').forEach((tg, i) => {
-      const s = spring(lt - (1.5 + i * 0.15), .7, 11);
+      const s = spring(lt - (g(13.25) + i * 0.12), .7, 11);
       tg.style.opacity = clamp(s * 3);
       tg.style.transform = `translateY(${(1 - s) * 26 + Math.sin(lt * 1.6 + i * 1.7) * 4}px) scale(${lerp(.8, 1, s)})`;
     });
   },
-  c08(el, lt, dur) {
+  c08(el, lt, dur, g) {
     const e = inOut(prog(lt, 0, T));
     el.style.opacity = e;
     el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
-    const tZ = 2.75;   // zoom no mercado mais perto
-    const z = inOut(prog(lt, tZ, tZ + 0.7));
-    camera(el.querySelector('.camera'), lerp(1.15, 1, e) * lerp(1, 1.03, lt / dur) * lerp(1, 1.22, z), lerp(270, PIN.x, z), lerp(470, PIN.y, z));
+    const tZ = g(14.95);   // zoom no mercado mais perto ("...de você")
+    const z = inOut(prog(lt, tZ, tZ + 0.55));
+    camera(el.querySelector('.camera'), lerp(1.15, 1, e) * lerp(1, 1.22, z), lerp(270, PIN.x, z), lerp(470, PIN.y, z));
     const t = $('#c08-t');
-    palavras(t, lt, 0.4, 0.07);
-    t.style.opacity = 1 - z;   // o zoom tira o título de quadro; ele sai suave
-    const s = spring(lt - 0.1, 0.82, 8);
+    palavras(t, lt, g(14.2), 0.06);
+    t.style.opacity = 1 - z;
+    const s = spring(lt - 0.05, 0.82, 9);
     cel8.pose({ x: 0, y: lerp(760, Y8, s) + Math.sin(lt * 2) * 3, z: 0, rx: 0, ry: 0, rz: 0 });
     document.querySelectorAll('.c08-pin').forEach((p, i) => {
-      const k = spring(lt - (0.8 + i * 0.2), 0.55, 12);
+      const k = spring(lt - (0.55 + i * 0.13), 0.55, 12);
       p.style.opacity = clamp(k * 3);
-      p.style.transform = `translateY(${(1 - k) * -30}px) scale(${lerp(.3, 1, k) * (i === 3 ? 1 + 0.2 * Math.sin(Math.PI * prog(lt, tZ + 0.4, tZ + 0.8)) : 1)})`;
+      p.style.transform = `translateY(${(1 - k) * -30}px) scale(${lerp(.3, 1, k) * (i === 3 ? 1 + 0.2 * Math.sin(Math.PI * prog(lt, tZ + 0.3, tZ + 0.65)) : 1)})`;
     });
-    const r = inOut(prog(lt, 1.6, 2.5));
+    const r = inOut(prog(lt, 1.0, tZ));
     rotas8.forEach((rt) => (rt.style.strokeDashoffset = len8 * (1 - r)));
-    $('#c08-folha').style.transform = `translateY(${(1 - outExpo(prog(lt, tZ + 0.5, tZ + 1.0))) * 190}px)`;
+    $('#c08-folha').style.transform = `translateY(${(1 - outExpo(prog(lt, tZ + 0.3, tZ + 0.75))) * 190}px)`;
     const pc = $('#c08-perto');
-    const ps = spring(lt - (tZ + 0.7), 0.7, 10);
+    const ps = spring(lt - (tZ + 0.45), 0.7, 11);
     pc.style.opacity = clamp(ps * 3);
     pc.style.transform = `translate3d(0,${(1 - ps) * 40}px,60px) scale(${lerp(.8, 1, ps) / 1.22})`;
     pc.style.transformOrigin = '0 50%';
   },
-  c09(el, lt, dur) {
-    // círculo abre a partir do pin verde da c08
+  c09(el, lt, dur, g) {
     const e = inOut(prog(lt, 0, T + 0.1));
     const cx = 50 + (PIN.x - 270) * 0.74 / 5.4, cy = (400 + (PIN.y - 400) * 0.74) / 9.6;
     el.style.clipPath = e < 1 ? `circle(${lerp(0, 120, e)}% at ${cx}% ${cy}%)` : 'none';
     camera(el.querySelector('.camera'), lerp(1.1, 1, e) * lerp(1, 1.04, lt / dur), 270, 480);
-    palavras(el.querySelector('.titulo'), lt, 0.35, 0.08);
+    palavras(el.querySelector('.titulo'), lt, g(16.3), 0.09);
     cel9.pose({ x: 0, y: 50 + Math.sin(lt * 2) * 3, z: 0, rx: 0, ry: 0, rz: 0 });
-    const tq = 1.2;   // toque no coração
+    const tq = g(17.2);   // toque no coração ("...favoritos")
     const ap = Math.sin(Math.PI * prog(lt, tq - 0.12, tq + 0.12));
     $('#c09-cor').style.transform = `scale(${1 - ap * 0.12})`;
     const h = spring(lt - tq, 0.5, 14);
@@ -534,22 +536,22 @@ const R = {
     const rp = prog(lt, tq, tq + 0.5);
     $('#c09-toque').style.opacity = lt > tq ? 1 - rp : 0;
     $('#c09-toque').style.transform = `scale(${1 + rp * 0.9})`;
-    const a = outExpo(prog(lt, tq + 0.2, tq + 0.7));
+    const a = outExpo(prog(lt, tq + 0.15, tq + 0.6));
     $('#c09-aviso').style.opacity = a;
     $('#c09-aviso').style.transform = `translateY(${(1 - a) * -80}px)`;
     const fv = $('#c09-fav');
-    const fs = spring(lt - (tq + 0.45), 0.72, 10);
+    const fs = spring(lt - (tq + 0.35), 0.72, 10);
     fv.style.opacity = clamp(fs * 3);
     fv.style.transform = `translate3d(0,${(1 - fs) * 50 + Math.sin(lt * 2.2) * 3}px,80px) scale(${lerp(.75, 1, fs)})`;
   },
-  c10(el, lt, dur) {
+  c10(el, lt, dur, g) {
     const e = inOut(prog(lt, 0, T));
     el.style.opacity = e;
     el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
     camera(el.querySelector('.camera'), lerp(1.1, 1, e) * lerp(1, 1.04, lt / dur), 270, 420);
-    palavras($('#c10-t1'), lt, 0.5, 0.07);
-    sair($('#c10-t1'), lt, 2.15);            // no máximo 2 linhas: a frase 1 sai, a 2 entra
-    palavras($('#c10-t2'), lt, 2.4, 0.08);
+    palavras($('#c10-t1'), lt, g(18.6), 0.08);
+    sair($('#c10-t1'), lt, g(20.4));        // no máximo 2 linhas: a frase 1 sai, a 2 entra
+    palavras($('#c10-t2'), lt, g(20.75), 0.08);
   },
 };
 
@@ -560,7 +562,7 @@ window.setTime = function (t) {
     const vis = t >= c.s && (t < c.e || (i === CENAS.length - 1 && t <= c.e));
     el.style.display = vis ? 'block' : 'none';
     el.style.zIndex = i + 1;
-    if (vis) R[c.id](el, t - c.s, c.e - c.s);
+    if (vis) R[c.id](el, t - c.s, c.e - c.s, (x) => x - c.s);
   });
 };
 setTime(0);
