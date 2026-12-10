@@ -69,9 +69,9 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
 
-### Estilo Marcos Levi (corrigido em 2026-12-10)
+### Estilo Marcos Levi (para o PRÓXIMO vídeo, decidido em 2026-12-10)
 
-O Kayke quer **só o estilo** dos vídeos do Marcos Levi, não o cenário dele:
+O comparador de preços **não** usa esse estilo: o Kayke decidiu deixá-lo para o próximo vídeo, e o comparador voltou à versão de antes (commit a8df83d). Um exemplo pronto do estilo está no commit bfb3125 (`videos/2026-12-10-comparador-precos/video.html`). O Kayke quer **só o estilo** dos vídeos do Marcos Levi, não o cenário dele:
 
 - **Nada de monitor nem tela de computador**, e **nada de app ocupando a tela inteira**. Duas tentativas foram canceladas: o app na tela inteira, e o app dentro de um monitor numa mesa. Os elementos ficam soltos sobre o fundo da marca (no comparador: fundo do Muse, quase branco com brilhos azuis).
 - **Gancho direto:** o resultado aparece desde o primeiro frame.
