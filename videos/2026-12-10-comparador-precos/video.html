@@ -60,13 +60,11 @@
 
   <!-- 2: escaneou, comparou -->
   <section class="cena" id="c02">
-    <div class="fundo" style="overflow:hidden"><img id="c02-foto" src="assets/prateleira.jpg" style="position:absolute;left:-40px;top:-20px;height:1000px;width:auto;filter:blur(7px) saturate(1.05)"></div>
-    <div class="fundo" style="background:linear-gradient(rgba(6,20,12,.62),rgba(6,20,12,.15) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.25))"></div>
+    <div class="fundo marca"></div>
     <div class="safe"><div class="camera">
-      <div class="titulo" style="top:120px;font-size:64px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)">
-        <div data-palavras id="c02-a">escaneou,</div><div data-palavras id="c02-b"><span class="chave" style="color:#3BE38A">comparou</span></div>
+      <div class="titulo" style="top:120px;font-size:64px;color:#fff">
+        <div data-palavras id="c02-a">escaneou,</div><div data-palavras id="c02-b"><span class="chave" style="color:var(--tinta)">comparou</span></div>
       </div>
-      <div id="c02-pacote" style="position:absolute;left:-75px;top:350px;transform-origin:50% 100%"></div>
       <div id="c02-palco" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
     </div></div>
   </section>
@@ -212,16 +210,15 @@ const c01cards = MERCADOS.map((m, i) => {
 });
 
 // ---------- cena 2: prateleira, pacote, mão com celular ----------
-$('#c02-pacote').innerHTML = `<div style="transform:scale(1.7);transform-origin:0 0">${pacote()}</div>`;
 // tela do celular real: câmera do app lendo o código
-const cel2 = criarCelular($('#c02-palco'), { escala: 0.68 });
+const cel2 = criarCelular($('#c02-palco'), { escala: 0.74 });
 cel2.tela.innerHTML = `
   <div class="app" style="background:#111;color:#fff">
-    <img src="assets/cafe-terra-original.jpg" style="position:absolute;left:-190px;top:-120px;width:760px;filter:blur(.5px)">
+    <img src="assets/cafe-terra-original.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
     <div class="card" style="position:absolute;left:44px;top:320px;width:280px;padding:16px 18px;border-radius:12px">
       <div style="height:90px">${codigoBarras(7)}</div>
       <div style="text-align:center;font:600 14px Inter;color:#111;letter-spacing:.18em;margin-top:6px">7 891234 567895</div></div>
-    <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.1) 25%,rgba(0,0,0,.1) 70%,rgba(0,0,0,.4))"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.05) 20%,rgba(0,0,0,.05) 75%,rgba(0,0,0,.25))"></div>
     <div id="c02-mira" style="position:absolute;left:30px;right:30px;top:300px;height:190px"></div>
     <div id="c02-laser" style="position:absolute;left:40px;right:40px;top:305px;height:3px;border-radius:2px;background:#FF3B30;box-shadow:0 0 12px #FF3B30"></div>
     <div style="position:absolute;left:0;right:0;top:66px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px Inter">
@@ -239,7 +236,7 @@ $('#c02-mira').innerHTML = [[0, 0, 'left', 'top'], [1, 0, 'right', 'top'], [0, 1
   `<div class="canto" style="position:absolute;${h}:0;${v}:0;width:44px;height:44px;border-${h}:6px solid #fff;border-${v}:6px solid #fff;border-${v}-${h}-radius:14px"></div>`).join('');
 const chip2 = document.createElement('div');
 chip2.className = 'card';
-chip2.style.cssText += 'left:-5px;top:720px;padding:14px 18px;display:flex;align-items:center;gap:10px;font:800 21px Inter;letter-spacing:-.02em';
+chip2.style.cssText += 'left:5px;top:530px;padding:14px 18px;display:flex;align-items:center;gap:10px;font:800 21px Inter;letter-spacing:-.02em';
 chip2.innerHTML = `<div style="width:30px;height:30px;border-radius:50%;background:var(--marca);color:#fff;display:flex;align-items:center;justify-content:center;font:900 18px Inter">✓</div>Código lido`;
 $('#c02-palco').appendChild(chip2);
 
@@ -425,8 +422,7 @@ const RENDER = {
     // celular sobe com a mão e "mira" no pacote
     const s = spring(lt - 0.2, 0.82, 7);
     const mira = inOut(prog(lt, 1.0, 2.2));
-    cel2.pose({ x: lerp(170, 125, mira), y: lerp(760, 175, s) + Math.sin(lt * 3.1) * 3, z: 40, rx: 6, ry: lerp(-30, -20, mira), rz: lerp(-12, -6, s) });
-    $('#c02-foto').style.transform = `translateX(${-lt * 6}px)`;
+    cel2.pose({ x: 0, y: lerp(760, 150, s) + Math.sin(lt * 3.1) * 3, z: 40, rx: 6, ry: lerp(-14, 8, mira) + lt * 1.5, rz: lerp(-6, -1.5, s) });
     // laser varre e para; mira fica verde no "lido"
     const lido = prog(lt, 2.4, 2.55);
     const varre = Math.sin(clamp((lt - 0.9) / 1.5) * Math.PI * 1.5);
@@ -442,7 +438,6 @@ const RENDER = {
     $('#c02-achou').style.opacity = outCubic(prog(lt, 3.8, 4.0));
     $('#c02-status').textContent = lt > 3.8 ? 'menor preço: R$ 15,99' : 'comparando mercados…';
     // pacote balança de leve; chip "código lido" salta à frente
-    $('#c02-pacote').style.transform = `rotate(${Math.sin(lt * 1.7) * 0.8}deg)`;
     const k = spring(lt - 2.45, 0.78, 10);
     chip2.style.opacity = clamp(k * 1.6);
     chip2.style.transform = `translateZ(${110 + 50 * (1 - k)}px) translateY(${(1 - k) * 40 + Math.sin(lt * 2.2) * 4 * prog(lt, 3, 3.4)}px) scale(${lerp(.7, 1, k)})`;
