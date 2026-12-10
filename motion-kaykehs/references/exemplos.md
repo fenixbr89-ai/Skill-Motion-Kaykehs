@@ -33,7 +33,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 9. "Empréstimos de até 35 mil reais": contagem até 35.000.
 10. "Seu dinheiro, na palma da mão": composição cartão + app (ele **gostou**).
 11. "Seu dinheiro, do seu jeito": só o oval, menor. Logo e frase se fundem numa bolinha azul que vira a tela final.
-12. Convite final em fundo azul: "Quer aprender a fazer motion igual esse no Claude? Me segue que eu vou te ensinar."
+12. Convite final em fundo azul: "Quer aprender a fazer motion igual esse no Claude? Me segue que eu te ensino"
 
 **O que ele pediu (vale para os próximos):**
 
@@ -60,7 +60,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Depois ele também rejeitou o produto solto ao lado do celular e a foto de prateleira de fundo. Ficou: **fundo liso da marca** (verde), **celular centralizado**, e a imagem da câmera **ocupando a tela inteira do celular** (`object-fit: cover`, sem faixa sobrando).
 - **Vídeo curto demais com 6 cenas.** Ele pediu mais cenas (~1 acontecimento a cada 2 s, como Mercado Pago, Spotify e Nubank) e o padrão do Muse: fundo claro com brilhos suaves, títulos no centro com no máximo 2 linhas, palavra por palavra, cards brancos, transições chicote / círculo / mergulho. Pode criar frases-ponte para ligar as cenas.
 - **Rejeitou a cena de apresentação do app** (ícone + nome "baratô" + "aí eu criei um app"). Não fazer cena de logo do app fictício no meio.
-- **Final: só texto, fundo preto, sem card de perfil e sem logo.** Ele pediu "Quer aprender a fazer Motion igual esse? / Me segue que eu vou te ensinar." (duas frases que se substituem, no padrão Muse).
+- **Final: só texto, fundo preto, sem card de perfil e sem logo.** Ele pediu "Quer aprender a fazer Motion igual esse? / Me segue que eu te ensino" (duas frases que se substituem, no padrão Muse).
 
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
