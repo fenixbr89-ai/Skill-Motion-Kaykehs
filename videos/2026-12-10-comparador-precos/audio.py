@@ -17,11 +17,12 @@ EFEITOS = [
     (1.80, 'clique-a.wav', 0.11, 0.6),  # preço do Empório
     (2.02, 'clique-b.wav', 0.10, 0.6),  # preço do Central
     (2.24, 'clique-c.wav', 0.22, 0.6),  # preço do Vila
-    (3.20, 'swoosh.wav', 0.08, 0.55),   # mergulho para a câmera
+    (3.20, 'swoosh.wav', 0.08, 0.55),   # mergulho para o round 1
     (4.57, 'brilho.wav', 0.12, 0.55),   # "Código lido"
     (5.32, 'clique-d.wav', 0.11, 0.6),  # Vila fica verde na lista
-    (8.30, 'pop.wav', 0.05, 0.6),       # selo "mais barato"
-    (11.45, 'grave.wav', 0.21, 0.6),    # total cai para R$ 142,30
+    (8.30, 'pop.wav', 0.05, 0.6),       # selo "mais barato" (1º ponto no placar)
+    (11.45, 'grave.wav', 0.21, 0.6),    # total cai para R$ 142,30 (2º ponto no placar)
+    (14.95, 'pop.wav', 0.05, 0.5),      # 3º ponto no placar (Vila 3 × 0)
     (17.20, 'toque.wav', 0.06, 0.7),    # toque no coração
 ]
 # Música de fundo baixinha (a mesma trilha feita do zero para o vídeo do Muse), abaixando quando a voz fala.
