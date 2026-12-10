@@ -81,3 +81,7 @@ O comparador de preços **não** usa esse estilo: o Kayke decidiu deixá-lo para
 - **Virada no final** (no comparador: o mais barato "ainda é o mais perto"), depois o **CTA** só em texto.
 - Continuam valendo: no máximo 2 linhas por título; cada palavra entra saindo do blur; cerca de 1 acontecimento a cada 2 s; cada cena começa 0,05 s depois do fim da frase; transições ligadas ou laterais; imagens reais; cores exatas.
 - Som: os "Ui sounds" do Spotify, baixos, só nas ações principais (inclusive cada ponto no placar), mais a música de fundo baixinha que abaixa quando a voz fala.
+
+### Comparador de preços: CANCELADO (2026-12-10)
+
+O Kayke cancelou o comparador de preços (`videos/2026-12-10-comparador-precos/`); ele não será terminado nem renderizado. **Regra: não criar mais vídeos de apps fictícios.**
