@@ -15,7 +15,7 @@ mix_l = np.zeros(N)
 mix_r = np.zeros(N)
 lado = np.zeros(N)    # para o "pumping" (sidechain)
 rng = np.random.default_rng(42)
-FIM = 25.8            # entra a logo: bateria para, acorde soa
+FIM = 26.0            # entra a logo: bateria para, acorde soa
 
 def nota(m):
     return 440.0 * 2 ** ((m - 69) / 12)
