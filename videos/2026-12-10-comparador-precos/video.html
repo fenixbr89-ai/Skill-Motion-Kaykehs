@@ -290,27 +290,12 @@ $('#c04-recibo').innerHTML = `
 // ---------- cena 5: mapa ----------
 const cel5 = criarCelular($('#c05-palco'), { escala: 0.82 });
 (function mapa() {
-  const r = mulberry32(5);
-  let quarteiroes = '';
-  for (let y = 40; y < 822; y += 92) for (let x = -10; x < 368; x += 84) {
-    if (x > 190 && x < 300 && y > 560 && y < 760) continue;  // parque
-    const dx = (r() - .5) * 8;
-    quarteiroes += `<rect x="${x + 8 + dx}" y="${y + 8}" width="${68 + r() * 6}" height="${74 + r() * 6}" rx="6" fill="#E8EAE6"/>`;
-    for (let k = 0; k < 3; k++) quarteiroes += `<rect x="${x + 14 + r() * 40 + dx}" y="${y + 14 + r() * 44}" width="${12 + r() * 14}" height="${10 + r() * 14}" rx="2" fill="#DADDD8"/>`;
-  }
   cel5.tela.innerHTML = `
   <div class="app" style="background:#F7F7F4">
+    <img src="assets/mapa.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <svg width="368" height="822" viewBox="0 0 368 822" style="position:absolute;inset:0">
-      ${quarteiroes}
-      <rect x="200" y="566" width="104" height="190" rx="18" fill="#C9E7C1"/>
-      <path d="M-20 300 C 80 270, 160 330, 400 250" stroke="#fff" stroke-width="22" fill="none"/>
-      <path d="M-20 300 C 80 270, 160 330, 400 250" stroke="#F3D58A" stroke-width="14" fill="none"/>
-      <path d="M150 -20 C 170 200, 120 480, 160 860" stroke="#fff" stroke-width="18" fill="none"/>
-      <ellipse cx="60" cy="700" rx="70" ry="44" fill="#BFDDF2"/>
       <path id="c05-rota-b" d="M110 600 C 130 540, 200 560, 228 470" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
       <path id="c05-rota" d="M110 600 C 130 540, 200 560, 228 470" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <text x="320" y="240" font-family="Inter" font-weight="700" font-size="12" fill="#9a8f6a" transform="rotate(-12 320 240)">Av. Brasil</text>
-      <text x="166" y="140" font-family="Inter" font-weight="700" font-size="12" fill="#9aa0a6" transform="rotate(84 166 140)">R. das Flores</text>
     </svg>
     <div style="position:absolute;left:12px;right:12px;top:60px;height:52px;border-radius:26px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;padding:0 16px;font:600 15px Inter;color:#374151">
       <div class="logo-app" style="width:28px;height:28px">${iconeTag('#fff', 16)}</div>Café Terra 340g · perto de você</div>
