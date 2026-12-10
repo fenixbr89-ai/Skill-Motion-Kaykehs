@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Junta o vídeo mudo, a narração e os efeitos sonoros (os mesmos do Muse, poucos, só nos momentos principais).
+"""Junta o vídeo mudo, a narração e os efeitos sonoros (os do vídeo do Spotify, poucos e baixos, só nos momentos principais).
 Uso: python3 audio.py <video-mudo.mp4> <saida.mp4>"""
 import subprocess
 import sys
@@ -10,26 +10,28 @@ mudo, saida = sys.argv[1:3]
 DURACAO = 22.6
 NARRACAO = AQUI / 'assets/narracao.wav'
 
-# (segundo do vídeo, arquivo em assets/sfx, quanto usar em s, volume)
+# Sons da pasta "Ui sounds" (os mesmos do vídeo do Spotify, recortados de videos/2026-12-03-spotify/audio/efeitos-v3.wav).
+# (segundo do vídeo em que o som deve bater, arquivo em assets/sfx, pico do som dentro do arquivo, volume)
 EFEITOS = [
-    (1.70, 'abrir.mp3', 0.5, 0.45),     # as 3 etiquetas de preço aparecem
-    (2.66, 'swipe.mp3', 1.0, 0.30),     # chicote para o celular
-    (4.55, 'feito.mp3', 1.2, 0.30),     # "Código lido"
-    (5.42, 'mensagem.mp3', 1.2, 0.40),  # os 3 preços pulam da tela
-    (8.45, 'gratis.mp3', 1.6, 0.40),    # selo "mais barato"
-    (11.45, 'pedido.mp3', 1.6, 0.50),   # total cai para R$ 142,30
-    (17.20, 'seguir.mp3', 0.3, 0.60),   # toque no coração (favoritos)
-    (17.90, 'escuro.mp3', 1.6, 0.45),   # entra a tela escura
+    (0.62, 'pancada.wav', 0.26, 1.0),   # as barras viram o pacote ("pop")
+    (1.80, 'clique-a.wav', 0.11, 0.9),  # preço do Empório
+    (2.02, 'clique-b.wav', 0.10, 0.9),  # preço do Central
+    (2.24, 'clique-c.wav', 0.22, 0.9),  # preço do Vila
+    (2.70, 'swoosh.wav', 0.08, 0.8),    # mergulho para o celular
+    (4.57, 'brilho.wav', 0.12, 0.8),    # "Código lido"
+    (5.45, 'clique-d.wav', 0.11, 0.9),  # os 3 preços pulam da tela
+    (8.47, 'pop.wav', 0.05, 0.9),       # selo "mais barato"
+    (11.45, 'grave.wav', 0.21, 0.9),    # total cai para R$ 142,30
+    (17.22, 'toque.wav', 0.06, 1.0),    # toque no coração
 ]
 
 args = ['ffmpeg', '-y', '-v', 'error', '-i', mudo, '-i', str(NARRACAO)]
 for _, arq, _, _ in EFEITOS:
     args += ['-i', str(AQUI / 'assets/sfx' / arq)]
 f = ['[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=%s[n]' % DURACAO]
-for i, (t, _, dur, vol) in enumerate(EFEITOS):
-    d = int(t * 1000)
-    f.append(f'[{i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{dur},'
-             f'afade=t=out:st={max(0, dur - 0.25)}:d=0.25,volume={vol},adelay={d}|{d}[e{i}]')
+for i, (t, _, pico, vol) in enumerate(EFEITOS):
+    d = int(max(0, t - pico) * 1000)
+    f.append(f'[{i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={d}|{d}[e{i}]')
 ent = '[n]' + ''.join(f'[e{i}]' for i in range(len(EFEITOS)))
 f.append(f'{ent}amix=inputs={len(EFEITOS) + 1}:normalize=0:duration=first,atrim=0:{DURACAO},'
          'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]')

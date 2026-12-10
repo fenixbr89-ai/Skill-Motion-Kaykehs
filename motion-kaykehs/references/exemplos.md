@@ -61,6 +61,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - **Vídeo curto demais com 6 cenas.** Ele pediu mais cenas (~1 acontecimento a cada 2 s, como Mercado Pago, Spotify e Nubank) e o padrão do Muse: fundo claro com brilhos suaves, títulos no centro com no máximo 2 linhas, palavra por palavra, cards brancos, transições chicote / círculo / mergulho. Pode criar frases-ponte para ligar as cenas.
 - **Rejeitou a cena de apresentação do app** (ícone + nome "baratô" + "aí eu criei um app"). Não fazer cena de logo do app fictício no meio.
 - **Final: só texto, fundo preto, sem card de perfil e sem logo.** Ele pediu "Quer aprender a fazer Motion igual esse? / Me segue que eu te ensino" (duas frases que se substituem, no padrão Muse).
+- **Efeitos sonoros do Muse: não gostou** neste vídeo. Trocados pelos sons da pasta "Ui sounds" do vídeo do Spotify (recortados de `videos/2026-12-03-spotify/audio/efeitos-v3.wav`): cliques curtos, pop, swoosh e pancada grave, baixos, cada um batendo no pico da animação (`audio.py` alinha pelo pico do som).
+- **Primeira cena "pacote + etiquetas em volta": não gostou.** Nova abertura no jeito Spotify/Mercado Pago: linha azul abre, barras do código de barras sobem do centro para fora e se juntam virando o pacote ("pop"); no "3 preços diferentes" o pacote vira 3 iguais lado a lado, cada um com o card do preço embaixo; sai mergulhando para o celular.
 
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
