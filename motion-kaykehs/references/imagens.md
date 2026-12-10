@@ -7,12 +7,14 @@ Pedido do Kayke (2026-12-10): **"não quero que você faça desenhos, procure na
 | Imagem real (do cliente ou buscada) | Código (HTML/CSS) |
 | --- | --- |
 | Produto, embalagem, comida, objeto | Interface do app: telas, listas, botões, cards, chips, textos |
-| Mão, pessoa, rosto | Celular 3D (`assets/celular-3d.js`) |
+| Pessoa, rosto (só se pedirem) | Celular 3D (`assets/celular-3d.js`) |
 | Loja, prateleira, fachada, ambiente | Fundos lisos ou em degradê da cor da marca |
 | Mapa (recorte real de OpenStreetMap) | Rota, pinos e etiquetas de preço por cima do mapa |
 | Paisagem, cidade, textura real | Ícones de interface (coração, seta, check) |
 
 Na dúvida: se é uma coisa do mundo real, é imagem.
+
+**Mãos: não usar** (nem foto real, nem desenho). Para mostrar "escanear", "tocar" ou "segurar", use o celular 3D sozinho, com a ação acontecendo na tela.
 
 ## Onde buscar
 

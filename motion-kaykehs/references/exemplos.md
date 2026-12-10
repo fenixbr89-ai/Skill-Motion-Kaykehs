@@ -56,6 +56,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 ## Regra pedida em 2026-12-10 (comparador de preços)
 
 - **"Não quero que você faça desenhos, procure na internet imagens."** Na primeira versão do comparador de preços (`videos/2026-12-10-comparador-precos/`), o pacote de café, a mão, a prateleira e o mapa foram desenhados em CSS/SVG, e ele rejeitou. Daqui em diante: produto, mão, pessoa, lugar e mapa são **sempre imagens reais** (do cliente ou buscadas, com créditos). Em código, só a interface do app.
+- **Mãos: nem foto real, nem desenho.** Na cena "escaneou, comparou" ele rejeitou a foto real de uma mão segurando o celular ("não quero imagem de mãos real"). Ficou aprovado para mostrar o gesto: o **celular 3D sozinho** (`assets/celular-3d.js`) com a câmera do app na tela, ao lado do produto real recortado, sobre a foto do ambiente desfocada.
 
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
