@@ -46,6 +46,10 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Brilho do cartão aparecendo de repente na troca de cena: deixar o brilho fora do cartão na cena seguinte.
 - Tela parada enquanto a voz fala: manter um movimento leve de câmera no tempo real.
 
+## Regra pedida em 2026-12-10 (comparador de preços)
+
+- **"Não quero que você faça desenhos, procure na internet imagens."** Na primeira versão do comparador de preços (`videos/2026-12-10-comparador-precos/`), o pacote de café, a mão, a prateleira e o mapa foram desenhados em CSS/SVG, e ele rejeitou. Daqui em diante: produto, mão, pessoa, lugar e mapa são **sempre imagens reais** (do cliente ou buscadas, com créditos). Em código, só a interface do app.
+
 ## Outras versões do mesmo vídeo (comparação sem skill)
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.

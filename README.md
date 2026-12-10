@@ -22,11 +22,13 @@ motion-kaykehs/
 │   ├── camera.md            catálogo de efeitos de câmera (calma e intensa)
 │   ├── fluxo.md             briefing → keyframes → aprovação → render → narração
 │   ├── tecnica.md           contrato setTime(t), render, variações, legendas, bugs conhecidos
+│   ├── imagens.md           buscar imagens na internet, nunca desenhar
 │   ├── checklist.md         conferência antes de entregar
 │   └── tipos/               app-3d, negocio-local, curso, qualquer-negocio
 ├── scripts/
 │   ├── render.mjs           HTML → MP4 (60→30 fps com motion blur, partes em paralelo)
 │   ├── keyframes.mjs        uma imagem por cena + aviso de área segura
+│   ├── buscar_imagens.py    imagens de licença livre (Openverse, Wikimedia) + prancha + créditos
 │   ├── prancha.py           prancha numerada
 │   ├── detectar_pausas.py   pausas da narração → início das cenas
 │   └── checar_saltos.py     saltos e trechos congelados

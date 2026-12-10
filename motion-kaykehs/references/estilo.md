@@ -58,4 +58,5 @@ Vale para todos os tipos de vídeo. O arquivo do tipo (`tipos/`) acrescenta o qu
 - Logo oficial do WhatsApp: usar ícone genérico de balão.
 - Marca, logo, layout ou textos de outras empresas, ou ficar parecido demais com a referência.
 - Recursos do produto que o cliente não confirmou.
+- **Desenhar** produto, embalagem, mão, pessoa, comida, objeto, prateleira, loja ou mapa em CSS/SVG. Buscar a imagem (`imagens.md`).
 - Cara de "vídeo gerado": todo elemento entrando com o mesmo fade + subida, todas as cenas entrando do mesmo jeito, título que continua deslizando depois de assentar.

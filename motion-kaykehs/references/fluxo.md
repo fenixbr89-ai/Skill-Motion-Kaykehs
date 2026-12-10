@@ -10,6 +10,7 @@ Pergunte tudo que faltar **de uma vez** (múltipla escolha quando der):
 - Formato: 9:16 (padrão), 16:9 ou 1:1; duração aproximada; se vai ter narração.
 - Estilo: ofereça as opções do tipo (`tipos/`). Ex.: "Motion App 3D" (celular 3D, cards saindo da tela), "Premium local" (ícones 3D, cards de vidro), outro.
 - Câmera: calma (padrão) ou **muito efeito de câmera** (`camera.md`).
+- Imagens: o que o cliente não mandar, **buscar na internet** (`imagens.md`) e mostrar as escolhidas junto com os keyframes. Nunca desenhar produto, objeto, pessoa ou lugar.
 - O que **não** está confirmado: liste e avise antes de usar.
 
 ## 2. Roteiro e narração

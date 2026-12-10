@@ -12,7 +12,7 @@ Confirme o formato com a pessoa antes de começar.
 
 1. Abertura: título da aula em 2 linhas + número do módulo (pequeno, minúsculas).
 2. "O que você vai aprender": 3 tópicos em cascata (cards de vidro).
-3. Blocos de conteúdo: cada ideia numa cena, com um elemento visual (diagrama simples, passo a passo numerado, antes/depois, print da ferramenta desenhado do zero ou real).
+3. Blocos de conteúdo: cada ideia numa cena, com um elemento visual (diagrama simples, passo a passo numerado, antes/depois, print real da ferramenta ou imagem buscada na internet).
 4. Resumo: os 3 pontos voltando em lista.
 5. Encerramento: próximo passo / próxima aula / CTA do curso.
 

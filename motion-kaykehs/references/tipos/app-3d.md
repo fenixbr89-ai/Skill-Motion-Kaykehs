@@ -4,14 +4,14 @@ Ofereça como opção sempre que o produto for um app ou plataforma.
 
 ## Coletar
 
-Nome, logo em alta, cores, prints do app (só inspiração para desenhar do zero), recursos reais, fotos reais (ex.: dono como motorista), links das lojas.
+Nome, logo em alta, cores, prints do app (inspiração para a interface), recursos reais, fotos reais (ex.: dono como motorista), links das lojas.
 
 ## Visual
 
 - Cara de anúncio de app de marca grande, sem copiar ninguém.
 - **Celular 3D realista** (`assets/celular-3d.js`): iPhone 390×844 com moldura de titânio em gradiente, bezel preto, ilha dinâmica, status 9:41, home bar, botões laterais, reflexo diagonal, 12 camadas de espessura (translateZ), sombra elíptica desfocada no chão.
 - Perspectiva variada entre cenas: rotateX 6–12°, rotateY ±16–28°, rotateZ ±3–8°. Grande, sangrando pra fora da tela embaixo.
-- **Interface desenhada do zero**, bem acabada: mapa claro com quarteirões e prédios, ruas irregulares, avenidas com contorno, parque, lago, nomes de ruas locais; rota preta com contorno branco; carrinhos vistos de cima; painéis inferiores brancos com cantos 26 px; cards de motorista com foto real, placa e nota; notificações estilo iOS.
+- **Interface do app feita em código**, bem acabada (só a interface: telas, botões, listas, cards). Tudo que é coisa do mundo real dentro ou fora da tela vem de **imagem buscada** (`references/imagens.md`): foto do produto, da loja, da pessoa, **mapa real** (recorte de OpenStreetMap com crédito) com rota preta e contorno branco por cima; carrinhos vistos de cima; painéis inferiores brancos com cantos 26 px; cards de motorista com foto real, placa e nota; notificações estilo iOS.
 - Definir a cor do texto dentro da tela do app (senão herda branco em cena escura).
 - **Cards flutuantes** brancos com sombra forte, translateZ ~110 px extra, sempre à frente.
 

@@ -9,6 +9,7 @@
 - [ ] Logo pequeno no canto superior esquerdo (se houver logo). Sem assinatura do criador nem marca d'água.
 - [ ] Cards sempre à frente do celular/objeto, nunca cortados.
 - [ ] Sem linhas no fundo, anéis, raios, rabiscos, slam ou tremida.
+- [ ] Nenhum produto, objeto, mão, pessoa, lugar ou mapa desenhado em CSS/SVG: só fotos do cliente ou imagens buscadas, com créditos em `creditos.md`.
 - [ ] Cores da marca do cliente (nenhuma cor "padrão" da skill).
 - [ ] Sem caixa/marca-texto atrás do texto, a menos que tenham pedido.
 - [ ] Câmera no modo combinado (calma ou muito efeito) e nunca parada.
