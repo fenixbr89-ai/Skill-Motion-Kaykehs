@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Havaianas: todo mundo usa (projeto não oficial)</title>
+<style>
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-latin-500-normal.woff2'); font-weight: 500; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-latin-600-normal.woff2'); font-weight: 600; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-latin-700-normal.woff2'); font-weight: 700; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-latin-800-normal.woff2'); font-weight: 800; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-latin-900-normal.woff2'); font-weight: 900; }
+/* paleta do vídeo de referência */
+:root { --branco: #F3F1EC; --ciano: #2BB3E6; --bege: #EFE6D8; --amarelo: #FFC12E; --azul: #1E3FC8; --rosa: #E2408A; --coral: #E0504A; --grafite: #1E1E22; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 540px; height: 960px; background: #000; overflow: hidden; }
+body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }
+#palco { position: absolute; inset: 0; overflow: hidden; }
+.cena { position: absolute; inset: 0; overflow: hidden; display: none; }
+.abs { position: absolute; }
+video.abs { inset: 0; width: 540px; height: 960px; object-fit: cover; }
+.txt { position: absolute; left: 0; right: 0; text-align: center; z-index: 5; }
+.txt.esq { left: 40px; right: 70px; text-align: left; }
+.txt .l { display: block; white-space: nowrap; }
+.txt .p { display: inline-block; }
+.peq { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.med { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.gde { font-size: 72px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.0; }
+.gig { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+#selo { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 7px; padding: 7px 15px 7px 12px; border-radius: 40px;
+  background: rgba(20, 20, 26, .86); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .08em;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); white-space: nowrap; }
+#selo svg { width: 15px; height: 15px; }
+.prod { filter: drop-shadow(0 26px 24px rgba(0,0,0,.22)); }
+.ch3dw { position: absolute; inset: 0; z-index: 3; filter: drop-shadow(0 30px 26px rgba(0,0,0,.20)); }
+.ch3d { clip-path: inset(0 0 22% 0); }
+.fileira { position: absolute; left: -500px; white-space: nowrap; font-size: 136px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.cheia { color: #fff; }
+.vazada { color: transparent; -webkit-text-stroke: 2.5px rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 1 · "Sabe aquele" atrás do chinelo 3D -->
+  <div class="cena" id="s1">
+    <div class="abs" style="inset:0;background:radial-gradient(90% 60% at 50% 55%, #FFFFFF, var(--branco))"></div>
+    <div class="txt" id="s1-t" style="top:250px;color:var(--azul);z-index:1">
+      <span class="l gig">Sabe</span>
+      <span class="l gig">aquele</span>
+    </div>
+    <div class="ch3dw"><video class="abs ch3d" id="s1-v" src="assets/chinelo-amarelo-3d.webm" muted playsinline preload="auto"></video></div>
+    <div class="txt" id="s1-t2" style="top:700px;color:var(--azul)">
+      <span class="l med">chinelo</span>
+    </div>
+  </div>
+
+  <!-- 2 · faixas de cor descem atrás do chinelo -->
+  <div class="cena" id="s2">
+    <div class="abs" style="inset:0;background:#1E3FC8"></div>
+    <div class="abs" id="s2-faixas" style="inset:0"></div>
+    <div class="txt" id="s2-t" style="top:150px;color:#fff;z-index:4">
+      <span class="l med">que combina</span>
+      <span class="l med">com tudo?</span>
+    </div>
+    <div class="ch3dw"><video class="abs ch3d" id="s2-v" src="assets/chinelo-amarelo-3d.webm" muted playsinline preload="auto"></video></div>
+  </div>
+
+  <!-- 3 · LEVE -->
+  <div class="cena" id="s3">
+    <div class="abs" style="inset:0;background:var(--ciano)"></div>
+    <div class="abs" id="s3-fileiras" style="inset:0;z-index:1"></div>
+    <div class="ch3dw"><video class="abs ch3d" id="s3-v" src="assets/chinelo-amarelo-3d.webm" muted playsinline preload="auto"></video></div>
+    <div class="txt" id="s3-t" style="top:708px;color:#fff;text-shadow:0 2px 14px rgba(0,60,110,.35)">
+      <span class="l peq">leve como estar descalço</span>
+    </div>
+  </div>
+
+  <!-- 4 · mergulho na textura do solado -->
+  <div class="cena" id="s4">
+    <div class="abs" style="inset:0;background:radial-gradient(90% 60% at 50% 60%, #F6EFE4, var(--bege))"></div>
+    <div class="abs" id="s4-cam" style="inset:0;transform-origin:0 0">
+      <img class="abs prod" id="s4-ch" src="assets/m-rosa-hd.png" style="left:270px;top:600px;height:500px">
+    </div>
+    <div class="txt esq" id="s4-t" style="top:150px;color:var(--rosa)">
+      <span class="l peq" style="color:#7A6E62">o solado que</span>
+      <span class="l gde">todo mundo</span>
+      <span class="l gde">reconhece</span>
+    </div>
+  </div>
+
+  <!-- 5 · Macia (vídeo gerado) -->
+  <div class="cena" id="s5">
+    <div class="abs" id="s5-quadro" style="inset:0;transform-origin:270px 700px">
+      <video class="abs" id="s5-v" src="assets/macia-rosa.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <div class="abs" id="s5-flash" style="inset:0;background:#fff;opacity:0"></div>
+    <div class="txt esq" id="s5-t" style="top:170px;color:#fff">
+      <span class="l gde">Macia</span>
+      <span class="l peq" style="font-weight:600">e confortável</span>
+    </div>
+  </div>
+
+  <!-- 6 · uma cor pra cada dia -->
+  <div class="cena" id="s6">
+    <div class="abs" id="s6-fundos" style="inset:0"></div>
+    <div class="abs" id="s6-chs" style="inset:0"></div>
+    <div class="txt" id="s6-t" style="top:150px;color:#fff">
+      <span class="l med">uma cor</span>
+      <span class="l med">pra cada dia</span>
+    </div>
+  </div>
+
+  <!-- 7 · esteira 3D de modelos -->
+  <div class="cena" id="s7">
+    <div class="abs" style="inset:0;background:radial-gradient(90% 60% at 50% 62%, #FFFFFF, var(--branco))"></div>
+    <div class="abs" id="s7-palco" style="left:0;top:0;width:540px;height:960px;perspective:900px">
+      <div class="abs" id="s7-fila" style="left:270px;top:590px;width:0;height:0;transform-style:preserve-3d"></div>
+    </div>
+    <div class="txt" id="s7-t" style="top:150px;color:var(--azul)">
+      <span class="l med">uma pra cada</span>
+      <span class="l gde" style="color:var(--coral)">estilo</span>
+    </div>
+  </div>
+
+  <!-- 8 · da praia pra rua (vídeo gerado) -->
+  <div class="cena" id="s8">
+    <video class="abs" id="s8-v" src="assets/cena3-praia-rua.mp4" muted playsinline preload="auto"></video>
+    <div class="txt esq" id="s8-t" style="top:170px;color:var(--azul)">
+      <span class="l gde">da praia</span>
+      <span class="l gde">pra rua</span>
+      <span class="l peq" style="margin-top:10px;font-weight:600">sem trocar de chinelo</span>
+    </div>
+  </div>
+
+  <!-- 9 · original do Brasil -->
+  <div class="cena" id="s9">
+    <div class="abs" style="inset:0;background:radial-gradient(90% 60% at 50% 60%, #19B35A, #0A8A3E)"></div>
+    <img class="abs prod" id="s9-ch" src="assets/m-branco.png" style="left:270px;top:620px;width:430px">
+    <div class="txt" id="s9-t" style="top:170px;color:#fff">
+      <span class="l gde">original</span>
+      <span class="l gde" style="color:#FFDF00">do Brasil</span>
+    </div>
+  </div>
+
+  <!-- 10 · logo -->
+  <div class="cena" id="s10">
+    <div class="abs" style="inset:0;background:radial-gradient(80% 50% at 50% 46%, #FFFFFF 0%, var(--branco) 100%)"></div>
+    <div class="abs" id="s10-logo" style="left:270px;top:440px;width:400px;height:79.7px;margin:-39.85px 0 0 -200px">
+      <img src="assets/logo.png" style="width:100%;height:100%;display:block">
+      <div id="s10-luz" class="abs" style="inset:0;-webkit-mask:url(assets/logo.png) center/100% 100% no-repeat"></div>
+    </div>
+    <div class="txt" id="s10-t" style="top:500px;color:var(--grafite)">
+      <span class="l" style="font-size:34px;font-weight:700;letter-spacing:-0.01em">Todo mundo usa.</span>
+    </div>
+  </div>
+
+  <div id="selo">
+    <svg viewBox="0 0 24 24"><path fill="#FFC12E" d="M12 1.5c.6 4.9 2.6 8 9 10.5-6.4 2.5-8.4 5.6-9 10.5-.6-4.9-2.6-8-9-10.5 6.4-2.5 8.4-5.6 9-10.5z"/></svg>
+    100% COM IA
+  </div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const eOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const eInCubic = (x) => x * x * x;
+const eInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const $ = (s) => document.querySelector(s);
+
+let pendentes = [];
+function busca(v, t) {
+  t = clamp(t, 0, (v.duration || 4) - 0.05);
+  if (Math.abs(v.currentTime - t) > 0.0005) {
+    pendentes.push(new Promise((r) => v.addEventListener('seeked', r, { once: true })));
+    v.currentTime = t;
+  }
+}
+function prepTexto(id) {
+  const el = $(id);
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w));
+        else { const s = document.createElement('span'); s.className = 'p'; s.textContent = w; frag.appendChild(s); }
+      });
+      node.replaceChild(frag, n);
+    } else if (n.nodeType === 1 && !n.classList.contains('p')) walk(n);
+  });
+  el.querySelectorAll('.l').forEach(walk);
+  return [...el.querySelectorAll('.p')];
+}
+function animaTexto(pal, t, starts, modo = 'blur') {
+  pal.forEach((p, i) => {
+    const k = prog(t, starts[i], starts[i] + 0.5), e = eOutExpo(k);
+    if (modo === 'sobe') p.style.transform = `translateY(${(1 - e) * 26}px)`;
+    else if (modo === 'blur') p.style.transform = `scale(${1.16 - .16 * e})`;
+    else p.style.transform = `translateX(${(1 - e) * 34}px)`;
+    p.style.filter = `blur(${(1 - e) * 14}px)`;
+    p.style.opacity = clamp(k * 2.4);
+  });
+}
+const serie = (n, t0, d) => Array.from({ length: n }, (_, i) => t0 + i * d);
+
+// chinelo 3D (vídeo com fundo removido): o mesmo giro contínuo nas cenas 1 a 3
+function chinelo3d(v, T, extra = '') {
+  busca(v, T * 0.95);
+  const k = spring(T - 0.05, 0.74, 6.5);
+  v.style.transform = `translateY(${lerp(-760, 10, k) + Math.sin(T * 2.1) * 8}px) ${extra}`;
+}
+
+const P = {};
+['s1-t', 's1-t2', 's2-t', 's3-t', 's4-t', 's5-t', 's6-t', 's7-t', 's8-t', 's9-t', 's10-t'].forEach((s) => (P[s] = prepTexto('#' + s)));
+
+function s1(t, T) {
+  chinelo3d($('#s1-v'), T);
+  animaTexto(P['s1-t'], t, [0.25, 0.55], 'blur');
+  animaTexto(P['s1-t2'], t, [1.2], 'sobe');
+}
+const FAIXAS = ['#2BB3E6', '#E2408A', '#1E3FC8', '#E0504A', '#2BB3E6'];
+const faixas = FAIXAS.map((c, i) => { const d = document.createElement('div'); d.className = 'abs'; d.style.cssText += `left:${i * 108}px;top:0;width:109px;height:960px;background:${c}`; $('#s2-faixas').appendChild(d); return d; });
+function s2(t, T) {
+  chinelo3d($('#s2-v'), T);
+  faixas.forEach((d, i) => {
+    const k = eOutExpo(prog(t, 0.05 + i * 0.07, 0.75 + i * 0.07));
+    d.style.transform = `translateY(${(i % 2 ? 1 : -1) * (1 - k) * 960 + Math.sin(t * 2 + i) * 6}px)`;
+  });
+  animaTexto(P['s2-t'], t, [0.45, 0.55, 0.75, 0.85], 'sobe');
+}
+for (let i = 0; i < 8; i++) {
+  const d = document.createElement('div'); d.className = 'fileira ' + (i % 2 ? 'vazada' : 'cheia');
+  d.textContent = 'LEVE LEVE LEVE LEVE LEVE LEVE'; d.style.top = (i * 124 - 30) + 'px';
+  $('#s3-fileiras').appendChild(d);
+}
+const fileiras = [...document.querySelectorAll('.fileira')];
+function s3(t, T) {
+  chinelo3d($('#s3-v'), T, `scale(${1 + 0.06 * eSine(prog(t, 0, 2.6))})`);
+  fileiras.forEach((f, i) => {
+    const ent = eOutExpo(prog(t, 0.1 + i * 0.04, 0.8 + i * 0.04));
+    f.style.transform = `translateX(${(i % 2 ? 1 : -1) * (t * 50 + (1 - ent) * 300) + (i % 2 ? -140 : 0)}px)`;
+    f.style.opacity = ent;
+  });
+  animaTexto(P['s3-t'], t, serie(4, 0.7, 0.07), 'sobe');
+}
+// mergulho: começa colado na textura da sola e abre até o chinelo inteiro
+function s4(t) {
+  const k = eInOut(prog(t, 0, 1.7));
+  const z = lerp(4.2, 1, k), px = 270, py = 690;
+  $('#s4-cam').style.transform = `translate(${px}px,${py}px) scale(${z}) translate(${-px}px,${-py}px)`;
+  $('#s4-ch').style.transform = `translate(-50%,-50%) rotate(${lerp(0, 12, k) + Math.sin(t * 1.5) * 2}deg)`;
+  $('#s4-ch').style.filter = `drop-shadow(0 26px 24px rgba(0,0,0,${(0.22 * k).toFixed(2)})) blur(${(1 - eOutCubic(prog(t, 0, 0.6))) * 4}px)`;
+  animaTexto(P['s4-t'], t, [1.0, 1.06, 1.12, 1.25, 1.37, 1.5], 'blur');
+}
+function s5(t) {
+  const vt = Math.max(0, t) * 0.92;          // 3,8 s de vídeo (dois trechos limpos, corte em 1,5 s)
+  busca($('#s5-v'), vt);
+  $('#s5-quadro').style.transform = `scale(${1.02 + 0.06 * eSine(clamp(t / 4.4))})`;
+  $('#s5-flash').style.opacity = ((1 - clamp(Math.abs(vt - 1.5) / 0.12)) * 0.5).toFixed(3);
+  animaTexto(P['s5-t'], t, [0.3, 0.75, 0.82], 'blur');
+}
+const CORES = [['m-rosa-e', '#2BB3E6'], ['m-amarelo-d', '#1E3FC8'], ['m-logo-d', '#E0504A'], ['m-cafe-e', '#E2408A'], ['m-farm-d', '#2BB3E6']];
+const s6f = CORES.map(([, c]) => { const d = document.createElement('div'); d.className = 'abs'; d.style.cssText += `inset:0;background:${c}`; $('#s6-fundos').appendChild(d); return d; });
+const s6c = CORES.map(([n]) => { const d = document.createElement('img'); d.className = 'abs prod'; d.src = `assets/${n}.png`; d.style.cssText += 'left:270px;top:600px;height:440px'; $('#s6-chs').appendChild(d); return d; });
+function s6(t) {
+  const PASSO = 0.44;
+  CORES.forEach((_, i) => {
+    const t0 = i * PASSO;
+    const kb = i === 0 ? 1 : eInOut(prog(t, t0 - 0.16, t0 + 0.12));
+    s6f[i].style.clipPath = `inset(${((1 - kb) * 100).toFixed(2)}% 0 0 0)`;
+    s6f[i].style.display = i === 0 || t >= t0 - 0.16 ? 'block' : 'none';
+    const ke = i === 0 ? spring(t + 0.4, 0.8, 9) : spring(t - t0, 0.7, 11);
+    const sai = i < CORES.length - 1 ? eInCubic(prog(t, t0 + PASSO - 0.08, t0 + PASSO + 0.06)) : 0;
+    s6c[i].style.display = (i === 0 || t >= t0) && sai < 1 ? 'block' : 'none';
+    const rot = (i % 2 ? 12 : -12) + Math.sin(t * 2) * 3;
+    s6c[i].style.transform = `translate(-50%,-50%) scale(${(0.6 + 0.4 * ke) * (1 - 0.5 * sai)}) rotate(${rot}deg) translateY(${sai * -40}px)`;
+    s6c[i].style.opacity = 1 - sai;
+  });
+  animaTexto(P['s6-t'], t, [0.2, 0.3, 0.55, 0.65, 0.75], 'sobe');
+}
+const FILA = ['amarelo-e', 'rosa-d', 'telha-e', 'logo-d', 'cafe-e', 'farm-d', 'amarelo-d', 'rosa-e', 'telha-d', 'logo-e', 'cafe-d', 'farm-e'];
+const fila = FILA.map((n) => {
+  const d = document.createElement('img'); d.src = `assets/m-${n}.png`; d.className = 'abs';
+  d.style.cssText += 'left:0;top:0;height:300px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))';
+  $('#s7-fila').appendChild(d); return d;
+});
+function s7(t) {
+  const ESP = 150, N = fila.length;
+  const pos = 1.2 + t * 2.2 + 2.4 * eInCubic(prog(t, 2.2, 3.2));   // esteira passando da direita pra esquerda
+  fila.forEach((d, i) => {
+    let x = (i - pos) * ESP;
+    const L = N * ESP; x = ((x % L) + L) % L - L / 2;
+    const r = clamp(Math.abs(x) / 420);
+    const ent = spring(t - 0.05, 0.85, 8);
+    d.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${-r * 260 + (1 - ent) * -600}px) rotateY(${clamp(x / 420, -1, 1) * -48}deg) rotate(${-8 + (i % 2) * 16}deg)`;
+    d.style.opacity = clamp((1 - r) * 3) * clamp(ent * 2);
+  });
+  animaTexto(P['s7-t'], t, [0.25, 0.33, 0.41, 0.6], 'blur');
+}
+function s8(t) {
+  busca($('#s8-v'), t);
+  animaTexto(P['s8-t'], t, [0.4, 0.5, 0.8, 0.9, 1.4, 1.47, 1.54, 1.61], 'lado');
+}
+function s9(t) {
+  const kc = spring(t - 0.1, 0.78, 7);
+  $('#s9-ch').style.transform = `translate(-50%,-50%) translateY(${(1 - kc) * 420 + Math.sin(t * 2) * 8}px) rotate(${lerp(30, -10, kc) + Math.sin(t * 1.4) * 3}deg) scale(${1 + 0.05 * eSine(prog(t, 0, 2.6))})`;
+  animaTexto(P['s9-t'], t, [0.3, 0.55, 0.65], 'blur');
+}
+function s10(t) {
+  const k = spring(t - 0.15, 0.82, 6.5);
+  $('#s10-logo').style.transform = `scale(${lerp(0.35, 1, k) + 0.06 * eSine(prog(t, 0.6, 4.4))})`;
+  $('#s10-logo').style.opacity = clamp((t - 0.1) * 4);
+  $('#s10-logo').style.filter = `blur(${(1 - eOutCubic(prog(t, 0.1, 0.7))) * 10}px)`;
+  const kl = prog(t, 1.1, 2.0), x = lerp(-40, 120, eInOut(kl));
+  $('#s10-luz').style.background = kl > 0 && kl < 1
+    ? `linear-gradient(105deg, rgba(255,255,255,0) ${x - 18}%, rgba(255,255,255,.95) ${x}%, rgba(255,255,255,0) ${x + 18}%)` : 'none';
+  animaTexto(P['s10-t'], t, [1.35, 1.45, 1.55], 'sobe');
+}
+
+// ---------- linha do tempo ----------
+const SC = [
+  { id: 's1', a: 0, f: s1 },
+  { id: 's2', a: 2.2, f: s2, tr: 'circulo', d: 0.6, cx: 270, cy: 560 },
+  { id: 's3', a: 4.4, f: s3, tr: 'lateral', d: 0.45 },
+  { id: 's4', a: 6.8, f: s4, tr: 'zoom', d: 0.55 },
+  { id: 's5', a: 9.2, f: s5, tr: 'zoom', d: 0.55 },
+  { id: 's6', a: 13.4, f: s6, tr: 'lateral', d: 0.45 },
+  { id: 's7', a: 15.8, f: s7, tr: 'circulo', d: 0.6, cx: 270, cy: 590 },
+  { id: 's8', a: 18.6, f: s8, tr: 'zoom', d: 0.55 },
+  { id: 's9', a: 23.6, f: s9, tr: 'circulo', d: 0.6, cx: 270, cy: 620 },
+  { id: 's10', a: 25.8, f: s10, tr: 'circulo', d: 0.6, cx: 270, cy: 440 },
+];
+SC.forEach((s, i) => { s.el = $('#' + s.id); s.b = i < SC.length - 1 ? SC[i + 1].a + SC[i + 1].d : 30.01; });
+window.VIDEO = { duration: 30, width: 540, height: 960 };
+window.SCENES = SC.map((s) => ({ id: s.id, start: s.a, end: s.b }));
+
+window.setTime = function (T) {
+  pendentes = [];
+  SC.forEach((s, i) => {
+    const e = s.el;
+    e.style.transform = ''; e.style.filter = ''; e.style.clipPath = ''; e.style.opacity = '';
+    if (T < s.a || T >= s.b) { e.style.display = 'none'; return; }
+    e.style.display = 'block'; e.style.zIndex = i + 1;
+    s.f(T - s.a, T);
+  });
+  SC.forEach((s, i) => {
+    if (!s.tr || T < s.a || T >= s.a + s.d) return;
+    const k = prog(T, s.a, s.a + s.d), prev = SC[i - 1].el, cur = s.el;
+    if (s.tr === 'circulo') cur.style.clipPath = `circle(${(eInOut(k) * 1150).toFixed(1)}px at ${s.cx}px ${s.cy}px)`;
+    else if (s.tr === 'lateral') {
+      const e = eInOut(k), b = Math.sin(Math.PI * k) * 16;
+      prev.style.transform = `translateX(${-e * 540}px)`; prev.style.filter = `blur(${b}px)`;
+      cur.style.transform = `translateX(${(1 - e) * 540}px)`; cur.style.filter = `blur(${b}px)`;
+    } else if (s.tr === 'zoom') {
+      prev.style.transform = `scale(${1 + 0.6 * eInCubic(k)})`; prev.style.filter = `blur(${eInCubic(k) * 18}px)`;
+      cur.style.opacity = eOutCubic(clamp(k * 1.6)); cur.style.transform = `scale(${0.72 + 0.28 * eOutCubic(k)})`;
+      cur.style.filter = `blur(${(1 - eOutCubic(k)) * 16}px)`;
+    }
+  });
+  return Promise.all(pendentes);
+};
+window.pronto = Promise.all([...document.querySelectorAll('video')].map((v) =>
+  v.readyState >= 2 ? null : new Promise((r) => v.addEventListener('loadeddata', r, { once: true }))));
+window.setTime(0);
+</script>
+</body>
+</html>

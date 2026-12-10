@@ -50,6 +50,7 @@ async function openPage(browser, url, scale) {
   page.on('pageerror', (e) => console.error('erro na página:', e.message));
   await page.goto(url, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.evaluate(() => window.pronto); // vídeos <video> carregados
   const { v, ok } = await page.evaluate(() => ({ v: window.VIDEO, ok: typeof window.setTime === 'function' }));
   if (!v || !ok) throw new Error('a página precisa de window.VIDEO e window.setTime(t)');
   await page.setViewportSize({ width: v.width, height: v.height });
@@ -72,7 +73,7 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
   for (let i = 0; i < n; i++) {
     const t = t0 + i / rate;
     // espera 2 quadros de pintura: sem isso o Chrome às vezes grava cenas 3D pintadas pela metade
-    await page.evaluate((tt) => { window.setTime(tt); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
+    await page.evaluate(async (tt) => { await window.setTime(tt); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
     const buf = await page.screenshot({ type: 'jpeg', quality: o.quality });
     if (!ff.p.stdin.write(buf)) await new Promise((r) => ff.p.stdin.once('drain', r));
     if (i % (rate * 2) === 0) {
