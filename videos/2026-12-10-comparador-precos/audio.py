@@ -25,15 +25,22 @@ EFEITOS = [
     (17.22, 'toque.wav', 0.06, 1.0),    # toque no coração
 ]
 
-args = ['ffmpeg', '-y', '-v', 'error', '-i', mudo, '-i', str(NARRACAO)]
+# Música de fundo baixinha (a trilha feita do zero para o vídeo do Muse), abaixando quando a voz fala.
+MUSICA = AQUI / 'assets/musica.wav'
+MUSICA_DB = -16
+
+args = ['ffmpeg', '-y', '-v', 'error', '-i', mudo, '-i', str(NARRACAO), '-i', str(MUSICA)]
 for _, arq, _, _ in EFEITOS:
     args += ['-i', str(AQUI / 'assets/sfx' / arq)]
-f = ['[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=%s[n]' % DURACAO]
+f = ['[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=%s,asplit=2[n][nsc]' % DURACAO,
+     f'[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{DURACAO},volume={MUSICA_DB}dB,'
+     f'afade=t=in:d=0.4,afade=t=out:st={DURACAO - 1.2}:d=1.2[m0]',
+     '[m0][nsc]sidechaincompress=threshold=0.05:ratio=2:attack=60:release=500[m]']
 for i, (t, _, pico, vol) in enumerate(EFEITOS):
     d = int(max(0, t - pico) * 1000)
-    f.append(f'[{i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={d}|{d}[e{i}]')
-ent = '[n]' + ''.join(f'[e{i}]' for i in range(len(EFEITOS)))
-f.append(f'{ent}amix=inputs={len(EFEITOS) + 1}:normalize=0:duration=first,atrim=0:{DURACAO},'
+    f.append(f'[{i + 3}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={d}|{d}[e{i}]')
+ent = '[n][m]' + ''.join(f'[e{i}]' for i in range(len(EFEITOS)))
+f.append(f'{ent}amix=inputs={len(EFEITOS) + 2}:normalize=0:duration=first,atrim=0:{DURACAO},'
          'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]')
 args += ['-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy',
          '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', saida]
