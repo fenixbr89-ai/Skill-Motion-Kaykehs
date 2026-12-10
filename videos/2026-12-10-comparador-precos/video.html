@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Comparador de preços de mercado (app fictício "baratô"), 1080x1920, 25 s.
-  Padrão Muse: fundo claro com brilhos suaves, títulos centrados (no máximo 2 linhas), palavra por palavra,
-  cards brancos com sombra, câmera viva (zoom, punch, chicote), final escuro com o card do perfil.
+  Comparador de preços de mercado (app fictício), 1080x1920, 22,6 s, encaixado na narração (assets/narracao.wav).
+  Estilo "app na tela inteira": o app É a tela, o texto faz parte dele. Visual do Muse: fundo quase branco,
+  azul #0A66E4, cartões brancos, verde só no mais barato. Câmera sempre viva (zoom 1 → 1,09, inclinação leve).
   Viewport 540x960 renderizado com escala 2. Contrato: window.VIDEO, window.SCENES, window.setTime(t).
   Mercados, produto e preços são fictícios.
 -->
@@ -10,35 +10,30 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root{ --marca:#0A66E4; --marca-escura:#0151DE; --marca-clara:#3D9BFF; --verde:#16A34A; --verde-escuro:#15803D; --tinta:#0E1220; --cinza:#6B7280; --claro:#F5F5F5; }
+  :root{ --marca:#0A66E4; --marca-escura:#0151DE; --marca-clara:#3D9BFF; --verde:#16A34A; --verde-escuro:#15803D;
+         --tinta:#0E1220; --cinza:#6B7280; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:540px;height:960px;overflow:hidden;background:#F5F5F5}
   body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
   #palco{position:absolute;inset:0;overflow:hidden}
   .cena{position:absolute;inset:0;display:none;overflow:hidden}
-  .fundo{position:absolute;inset:0}
-  .fundo.claro{background:radial-gradient(55% 32% at 85% 12%, rgba(10,102,228,.12), transparent 70%),
-                          radial-gradient(50% 30% at 10% 92%, rgba(10,102,228,.10), transparent 70%),#F5F5F5}
-  .fundo.marca{background:radial-gradient(70% 50% at 50% 55%, #2E86FF, transparent 75%),var(--marca)}
+  .mundo{position:absolute;inset:0;transform-origin:0 0}
+  .fundo{position:absolute;inset:-30px}
+  .fundo.claro{background:radial-gradient(55% 32% at 85% 12%, rgba(10,102,228,.10), transparent 70%),
+                          radial-gradient(50% 30% at 10% 92%, rgba(10,102,228,.08), transparent 70%),#F5F5F5}
+  .fundo.azul{background:radial-gradient(70% 50% at 50% 55%, #2E86FF, transparent 75%),var(--marca)}
   .fundo.escuro{background:#000}
-  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;perspective:1500px}
-  .camera{position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d}
+  .tela{position:absolute;inset:0}                 /* camada do app em tamanho real (fotos, mapa) */
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%}
   .titulo{position:absolute;left:-20px;right:-20px;text-align:center;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.035em}
   .titulo .p{display:inline-block;white-space:pre}
-  .g{color:var(--marca)}
+  .az{color:var(--marca)}
   .branco{color:#fff}
   .card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 18px 44px rgba(16,24,60,.14),0 2px 6px rgba(16,24,60,.06);
     font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
-  .preco{position:absolute;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 14px 30px rgba(16,24,60,.14);font-family:Inter;white-space:nowrap}
-  .preco .r{font:600 15px Inter;color:var(--cinza);display:flex;align-items:center;gap:7px}
-  .preco .v{font:800 26px Inter;letter-spacing:-.02em}
-  .ponto{width:11px;height:11px;border-radius:50%;flex:none}
-  .appico{width:112px;height:112px;border-radius:30px;background:linear-gradient(160deg,#2E9BFF,#0A6CE8 60%,#0151DE);display:grid;place-items:center;
-    box-shadow:0 18px 40px rgba(10,102,228,.35),inset 0 2px 0 rgba(255,255,255,.35)}
-  .wordmark{font:700 88px "Inter Display";letter-spacing:-.045em;color:var(--tinta);line-height:1}
+  .ponto{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
   .tag{position:absolute;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
     color:#fff;font:700 20px Inter;letter-spacing:-.01em;white-space:nowrap}
-  .app{position:absolute;inset:0;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif}
   .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font:700 14px Inter;padding:7px 12px;white-space:nowrap}
   .linha-ui{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF0F2}
   .avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 18px Inter;flex:none}
@@ -47,69 +42,84 @@
 <body>
 <div id="palco">
 
-  <!-- 01 gancho: o mesmo produto, 3 preços diferentes -->
-  <section class="cena" id="c01">
+  <!-- 1. o mesmo produto, 3 preços diferentes (abertura: o código vira o produto, 1 vira 3) -->
+  <section class="cena" id="s1"><div class="mundo">
     <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" id="c01-t" style="top:110px">
+    <div class="safe">
+      <div class="titulo" id="s1-t" style="top:130px">
         <div data-palavras>o mesmo produto,</div>
-        <div data-palavras><span class="g">3 preços</span> diferentes</div>
+        <div data-palavras><span class="az">3 preços</span> diferentes</div>
       </div>
-      <!-- abertura no estilo Spotify ("código vira logo"): as barras do código sobem e viram o produto -->
-      <div id="c01-linha" style="position:absolute;left:110px;width:320px;top:479px;height:3px;border-radius:2px;background:var(--marca)"></div>
-      <div id="c01-barras" style="position:absolute;left:110px;width:320px;top:400px;height:160px"></div>
-      <img class="c01-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
-      <img class="c01-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
-      <img class="c01-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
-      <div class="card c01-preco" style="left:30px;top:610px;width:150px;padding:12px 0;text-align:center"><div style="font:600 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:#8B5CF6"></i>Empório</div><div style="font:800 26px Inter;letter-spacing:-.02em">R$ 21,90</div></div>
-      <div class="card c01-preco" style="left:195px;top:610px;width:150px;padding:12px 0;text-align:center"><div style="font:600 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:#3B82F6"></i>Central</div><div style="font:800 26px Inter;letter-spacing:-.02em">R$ 18,49</div></div>
-      <div class="card c01-preco" style="left:360px;top:610px;width:150px;padding:12px 0;text-align:center"><div style="font:600 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:#F97316"></i>Vila</div><div style="font:800 26px Inter;letter-spacing:-.02em">R$ 15,99</div></div>
-    </div></div>
-  </section>
+      <div id="s1-linha" style="position:absolute;left:110px;width:320px;top:479px;height:3px;border-radius:2px;background:var(--marca)"></div>
+      <div id="s1-barras" style="position:absolute;left:110px;width:320px;top:400px;height:160px"></div>
+      <img class="s1-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
+      <img class="s1-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
+      <img class="s1-cafe" src="assets/cafe-terra.png" style="position:absolute;left:177px;top:300px;height:360px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
+      <div id="s1-precos"></div>
+    </div>
+  </div></section>
 
-  <!-- 03 escaneou, comparou -->
-  <section class="cena" id="c03">
-    <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" style="top:96px">
-        <div data-palavras id="c03-a">escaneou,</div>
-        <div data-palavras id="c03-b"><span class="g">comparou</span></div>
+  <!-- 2. escaneou, comparou: a câmera do app na tela inteira -->
+  <section class="cena" id="s2"><div class="mundo">
+    <div class="fundo escuro"></div>
+    <div class="tela">
+      <img src="assets/cafe-terra-original.jpg" style="position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;object-position:50% 40%">
+      <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.35) 24%,rgba(0,0,0,0) 45%,rgba(0,0,0,.25))"></div>
+      <div id="s2-cod" style="position:absolute;left:185px;top:560px;width:170px;height:84px;border-radius:10px;background:#fff;padding:9px 10px 22px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+        <div id="s2-barras" style="position:relative;height:100%;overflow:hidden"></div>
+        <div style="position:absolute;left:0;right:0;bottom:5px;text-align:center;font:600 10px Inter;letter-spacing:.2em">7 896045 103219</div></div>
+      <div id="s2-mira"></div>
+      <div id="s2-laser" style="position:absolute;left:172px;width:196px;top:552px;height:3px;border-radius:2px;background:var(--marca-clara);box-shadow:0 0 14px 3px rgba(61,155,255,.8)"></div>
+      <div id="s2-flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+      <div id="s2-lido" class="chip" style="position:absolute;left:50%;top:668px;transform:translateX(-50%);background:var(--marca);color:#fff;font-size:15px;padding:8px 14px">✓ Código lido</div>
+      <!-- folha de resultados: sobe no "escaneou" e vira o fundo da próxima cena -->
+      <div id="s2-folha" style="position:absolute;left:0;right:0;top:500px;height:960px;border-radius:28px 28px 0 0;background:#F5F5F5;box-shadow:0 -8px 30px rgba(0,0,0,.25)">
+        <div id="s2-folha-in" style="position:absolute;left:66px;right:90px;top:18px">
+          <div style="width:40px;height:5px;border-radius:3px;background:#D9DEE5;margin:0 auto 12px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:800 18px Inter">Café Terra 340g</div>
+            <div class="chip" style="background:#EAF2FF;color:var(--marca-escura);font-size:13px">3 preços</div></div>
+          <div id="s2-linhas"></div>
+        </div>
       </div>
-      <div id="c03-palco" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
-      <div id="c03-cards"></div>
-    </div></div>
-  </section>
+    </div>
+    <div class="safe">
+      <div class="titulo branco" style="top:130px;text-shadow:0 2px 18px rgba(0,0,0,.45)">
+        <div data-palavras id="s2-a">escaneou,</div>
+        <div data-palavras id="s2-b"><span style="color:var(--marca-clara)">comparou</span></div>
+      </div>
+    </div>
+  </div></section>
 
-  <!-- 05 o mais barato tá aqui -->
-  <section class="cena" id="c05">
+  <!-- 3. o mais barato tá aqui -->
+  <section class="cena" id="s3"><div class="mundo">
     <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" style="top:110px">
+    <div class="safe">
+      <div class="titulo" style="top:130px">
         <div data-palavras>o mais barato</div>
-        <div data-palavras><span class="g">tá aqui</span></div>
+        <div data-palavras><span class="az">tá aqui</span></div>
       </div>
-      <div class="card" id="c05-card" style="left:40px;top:280px;width:460px;height:450px;overflow:hidden">
+      <div class="card" id="s3-card" style="left:40px;top:290px;width:460px;height:450px;overflow:hidden">
         <div style="display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid #EEF0F2">
-          <div style="width:52px;height:52px;border-radius:14px;background:#F1F3F1;display:grid;place-items:center;overflow:hidden">
+          <div style="width:52px;height:52px;border-radius:14px;background:#F1F3F6;display:grid;place-items:center;overflow:hidden">
             <img src="assets/cafe-terra.png" style="height:46px"></div>
           <div><div style="font:800 22px Inter;letter-spacing:-.02em">Café Terra 340g</div>
             <div style="font:600 15px Inter;color:var(--cinza)">3 mercados perto de você</div></div>
         </div>
-        <div id="c05-cols" style="position:absolute;left:24px;right:24px;top:100px;bottom:20px;display:flex;justify-content:space-around"></div>
+        <div id="s3-cols" style="position:absolute;left:24px;right:24px;top:100px;bottom:20px;display:flex;justify-content:space-around"></div>
       </div>
-    </div></div>
-  </section>
+    </div>
+  </div></section>
 
-  <!-- 06 R$ 45,60 de economia -->
-  <section class="cena" id="c06">
+  <!-- 4. R$ 45,60 de economia (o total cai) -->
+  <section class="cena" id="s4"><div class="mundo">
     <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" style="top:110px;font-size:44px">
-        <div data-palavras><span class="g">R$ 45,60</span> de economia</div>
+    <div class="safe">
+      <div class="titulo" style="top:130px;font-size:44px">
+        <div data-palavras><span class="az">R$ 45,60</span> de economia</div>
       </div>
-      <div class="card" id="c06-card" style="left:60px;top:240px;width:420px;padding:22px 24px">
+      <div class="card" id="s4-card" style="left:60px;top:260px;width:420px;padding:22px 24px">
         <div style="display:flex;align-items:center;gap:10px">
-          <div style="width:34px;height:34px;border-radius:10px;background:var(--marca);display:grid;place-items:center" class="ico-mini"></div>
+          <div id="s4-ico" style="width:34px;height:34px;border-radius:10px;background:var(--marca);display:grid;place-items:center"></div>
           <div style="font:800 22px Inter;letter-spacing:-.02em">Sua compra</div>
           <div style="margin-left:auto;font:600 15px Inter;color:var(--cinza)">12 itens</div></div>
         <div style="margin-top:10px">
@@ -121,82 +131,95 @@
         <div style="margin-top:8px;padding-top:16px;border-top:2px dashed #E5E7EB;display:flex;align-items:flex-end;justify-content:space-between">
           <div><div style="font:700 16px Inter;color:var(--cinza)">Total</div>
             <div style="position:relative;display:inline-block;font:700 20px Inter;color:#9CA3AF;margin-top:2px">R$ 187,90
-              <div id="c06-risco" style="position:absolute;left:-3px;right:-3px;top:54%;height:3px;border-radius:2px;background:#E11D48;transform-origin:0 50%"></div></div></div>
-          <div id="c06-total" style="font:900 46px Inter;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums">R$ 187,90</div>
+              <div id="s4-risco" style="position:absolute;left:-3px;right:-3px;top:54%;height:3px;border-radius:2px;background:#E11D48;transform-origin:0 50%"></div></div></div>
+          <div id="s4-total" style="font:900 46px Inter;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums">R$ 187,90</div>
         </div>
       </div>
-      <div id="c06-chip" style="position:absolute;left:300px;top:200px;padding:12px 20px;border-radius:20px;background:var(--marca);color:#fff;
+      <div id="s4-chip" style="position:absolute;left:300px;top:220px;padding:12px 20px;border-radius:20px;background:var(--marca);color:#fff;
         font:800 30px Inter;letter-spacing:-.03em;box-shadow:0 16px 34px rgba(10,102,228,.4)">− R$ 45,60</div>
-    </div></div>
-  </section>
+    </div>
+  </div></section>
 
-  <!-- 07 numa compra só -->
-  <section class="cena" id="c07">
-    <div class="fundo marca"></div>
-    <div class="safe"><div class="camera">
+  <!-- 5. numa compra só (o chip azul virou o fundo) -->
+  <section class="cena" id="s5"><div class="mundo">
+    <div class="fundo azul"></div>
+    <div class="safe">
       <div class="titulo branco" style="top:150px;font-size:46px">
         <div data-palavras>numa compra só</div>
       </div>
-      <div id="c07-num" style="position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff;font:900 92px Inter;letter-spacing:-.05em;
+      <div id="s5-num" style="position:absolute;left:40px;right:40px;top:340px;text-align:center;color:#fff;font:900 84px Inter;letter-spacing:-.05em;
         font-variant-numeric:tabular-nums;text-shadow:0 18px 40px rgba(0,30,90,.25)">R$ 45,60</div>
       <div class="tag" style="left:62px;top:530px">12 itens</div>
       <div class="tag" style="left:192px;top:530px">3 mercados</div>
       <div class="tag" style="left:356px;top:530px">1 app</div>
-    </div></div>
-  </section>
+    </div>
+  </div></section>
 
-  <!-- 08 e ainda é o mais perto de você -->
-  <section class="cena" id="c08">
+  <!-- 6. e ainda é o mais perto de você: o mapa na tela inteira -->
+  <section class="cena" id="s6"><div class="mundo">
     <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" id="c08-t" style="top:96px;font-size:44px">
+    <div class="tela" id="s6-mapa">
+      <img src="assets/mapa.jpg" style="position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover">
+      <svg width="540" height="960" viewBox="0 0 540 960" style="position:absolute;inset:0">
+        <path id="s6-rota-b" d="M170 510 C 190 450, 300 470, 335 408" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path id="s6-rota" d="M170 510 C 190 450, 300 470, 335 408" stroke="#0A66E4" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div id="s6-pins"></div>
+    </div>
+    <div class="tela" style="background:linear-gradient(#F5F5F5 0,rgba(245,245,245,.92) 170px,rgba(245,245,245,0) 300px)"></div>
+    <div class="safe">
+      <div class="titulo" style="top:130px;font-size:44px">
         <div data-palavras>e ainda é o mais perto</div>
-        <div data-palavras><span class="g">de você</span></div>
+        <div data-palavras><span class="az">de você</span></div>
       </div>
-      <div id="c08-palco" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
-      <div class="card" id="c08-perto" style="left:8px;top:640px;padding:16px 20px;display:flex;align-items:center;gap:12px">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--marca);display:grid;place-items:center">
-          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#0A66E4"/></svg></div>
-        <div><div style="font:900 30px Inter;letter-spacing:-.03em;line-height:1">450 m</div><div style="font:600 15px Inter;color:var(--cinza);margin-top:3px">da sua casa</div></div>
+      <div class="card" id="s6-card" style="left:30px;top:650px;width:480px;padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="background:#F97316;border-radius:50%;width:46px;height:46px">M</div>
+          <div><div style="font:800 21px Inter">Mercado Vila</div><div style="font:600 15px Inter;color:#6b7280">450 m · 6 min a pé</div></div>
+          <div style="margin-left:auto;font:900 24px Inter;color:var(--verde-escuro)">R$ 15,99</div></div>
+        <div style="margin-top:14px;height:48px;border-radius:24px;background:var(--marca);color:#fff;display:grid;place-items:center;font:800 18px Inter">Como chegar</div>
       </div>
-    </div></div>
-  </section>
+    </div>
+  </div></section>
 
-  <!-- 09 favoritos -->
-  <section class="cena" id="c09">
+  <!-- 7. e já fica salvo nos favoritos: página do produto -->
+  <section class="cena" id="s7"><div class="mundo">
     <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo" style="top:96px;font-size:44px">
+    <div class="safe">
+      <div class="titulo" style="top:130px;font-size:44px">
         <div data-palavras>e já fica salvo</div>
-        <div data-palavras>nos <span class="g">favoritos</span></div>
+        <div data-palavras>nos <span class="az">favoritos</span></div>
       </div>
-      <div id="c09-palco" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
-      <div class="card" id="c09-fav" style="left:268px;top:650px;width:250px;padding:14px 16px;display:flex;align-items:center;gap:12px">
-        <div style="width:50px;height:50px;border-radius:14px;background:#F1F3F1;display:grid;place-items:center;overflow:hidden"><img src="assets/cafe-terra.png" style="height:44px"></div>
-        <div><div style="font:700 14px Inter;color:#EF4444;display:flex;align-items:center;gap:5px">♥ Favoritos</div>
-          <div style="font:800 17px Inter">Café Terra</div><div style="font:700 15px Inter;color:var(--verde-escuro)">R$ 15,99</div></div>
-      </div>
-    </div></div>
-  </section>
+      <img id="s7-cafe" src="assets/cafe-terra.png" style="position:absolute;left:170px;top:258px;height:390px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))">
+      <div id="s7-cor" style="position:absolute;left:418px;top:270px;width:66px;height:66px;border-radius:50%;background:#fff;box-shadow:0 8px 20px rgba(16,24,60,.14);display:grid;place-items:center">
+        <svg id="s7-vazio" style="position:absolute" width="32" height="32" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.1 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.5 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" fill="none" stroke="#9CA3AF" stroke-width="2"/></svg>
+        <svg id="s7-cheio" style="position:absolute;opacity:0" width="32" height="32" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.1 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.5 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" fill="#EF4444"/></svg>
+        <div id="s7-toque" style="position:absolute;width:66px;height:66px;border-radius:50%;border:3px solid rgba(239,68,68,.6);opacity:0"></div></div>
+      <div class="card" id="s7-info" style="left:30px;top:660px;width:480px;padding:16px 20px;display:flex;align-items:center;gap:12px">
+        <div class="avatar" style="background:#F97316;border-radius:50%;width:46px;height:46px">M</div>
+        <div><div style="font:800 20px Inter">Café Terra 340g</div><div style="font:600 15px Inter;color:var(--cinza)">Mercado Vila · 450 m</div></div>
+        <div style="margin-left:auto;font:900 24px Inter;color:var(--verde-escuro)">R$ 15,99</div></div>
+      <div id="s7-aviso" style="position:absolute;left:120px;width:300px;top:766px;height:54px;border-radius:27px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:700 17px Inter;opacity:0">
+        <span style="color:#EF4444;font-size:20px">♥</span>Salvo nos favoritos</div>
+    </div>
+  </div></section>
 
-  <!-- 10 CTA (escuro) -->
-  <section class="cena" id="c10">
+  <!-- 8. convite final (escuro) -->
+  <section class="cena" id="s8"><div class="mundo">
     <div class="fundo escuro"></div>
-    <div class="safe"><div class="camera">
-      <div class="titulo branco" id="c10-t1" style="top:330px;font-size:48px">
+    <div class="safe">
+      <div class="titulo branco" id="s8-t1" style="top:330px;font-size:48px">
         <div data-palavras>Quer aprender a fazer</div>
         <div data-palavras><span style="color:var(--marca-clara)">Motion</span> igual esse?</div>
       </div>
-      <div class="titulo branco" id="c10-t2" style="top:330px;font-size:48px">
+      <div class="titulo branco" id="s8-t2" style="top:330px;font-size:48px">
         <div data-palavras>Me segue que eu</div>
         <div data-palavras>te <span style="color:var(--marca-clara)">ensino</span></div>
       </div>
-    </div></div>
-  </section>
+    </div>
+  </div></section>
 
 </div>
 
-<script src="assets/celular-3d.js"></script>
 <script>
 // ---------- curvas ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -212,53 +235,54 @@ function spring(t, z = 0.8, w = 9) {
 }
 const $ = (s) => document.querySelector(s);
 const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
-
-// ícone do app: etiqueta de preço
-const ICONE = (cor, tam) => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2.3" stroke-linejoin="round">
-  <path d="M3 12.2V4.5A1.5 1.5 0 014.5 3h7.7a1.5 1.5 0 011 .44l7.4 7.4a1.5 1.5 0 010 2.12l-7.7 7.7a1.5 1.5 0 01-2.12 0l-7.4-7.4A1.5 1.5 0 013 12.2z"/><circle cx="8" cy="8" r="1.6" fill="${cor}"/></svg>`;
-document.querySelector('.ico-mini').innerHTML = ICONE('#fff', 20);
-(function () {   // barras do código de barras da abertura
-  let h = '', x = 0, seed = 11;
-  while (x < 314) {
+function codigo(n, alvo, seed) {   // barras de código de barras com semente fixa (sem random)
+  let h = '', x = 0;
+  while (x < n) {
     seed = (seed * 9301 + 49297) % 233280;
-    const w = 3 + Math.floor((seed / 233280) * 7);
-    h += `<i class="c01-b" style="position:absolute;left:${x}px;top:0;bottom:0;width:${w}px;border-radius:2px;background:var(--tinta);transform-origin:50% 50%"></i>`;
-    x += w + 4 + (seed % 4);
+    const w = 2 + Math.floor((seed / 233280) * 6);
+    h += `<i class="${alvo}" style="position:absolute;left:${x}px;top:0;bottom:0;width:${w}px;border-radius:1px;background:var(--tinta);transform-origin:50% 50%"></i>`;
+    x += w + 3 + (seed % 4);
   }
-  $('#c01-barras').innerHTML = h;
-})();
+  return h;
+}
 
-// ---------- linha do tempo (encaixada na narração: assets/narracao.wav, 22,16 s) ----------
-// falas (detectar_pausas.py): 0,21 o mesmo produto | 1,64 três preços diferentes | 3,51 com esse app você escaneou |
-// 5,32 comparou | 6,55 e ele te mostra | 7,64 o mais barato tá aqui | 9,75 quarenta e cinco e sessenta de economia |
-// 12,62 numa compra só | 14,22 e ainda é o mais perto de você | 16,30 e já fica salvo nos favoritos |
-// 18,62 quer aprender a fazer Motion igual esse | 20,79 me segue que eu te ensino (termina 21,78)
-const T = 0.5;   // sobreposição das transições
-const B = { c03: 3.16, c05: 6.35, c06: 9.03, c07: 12.14, c08: 14.0, c09: 16.05, c10: 18.4 };
+// ---------- linha do tempo: cada cena começa 0,05 s depois que a frase anterior termina ----------
+// falas (detectar_pausas.py sobre assets/narracao.wav):
+// 0,21–1,35 o mesmo produto | 1,64–3,11 três preços diferentes | 3,51–5,13 com esse app você escaneou | 5,32–6,00 comparou
+// 6,55–7,35 e ele te mostra | 7,64–8,97 o mais barato tá aqui | 9,75–12,09 quarenta e cinco e sessenta de economia
+// 12,62–13,53 numa compra só | 14,22–15,57 e ainda é o mais perto de você | 16,30–17,96 e já fica salvo nos favoritos
+// 18,62–20,30 quer aprender a fazer Motion igual esse | 20,79–21,78 me segue que eu te ensino
+const B = { s2: 3.16, s3: 6.05, s4: 9.02, s5: 12.14, s6: 13.58, s7: 15.62, s8: 18.01 };
 const DUR = 22.6;   // termina 0,8 s depois da última fala
+const T = 0.4;      // duração das transições
+// e = até quando a cena fica na tela (a próxima entra por cima durante a transição)
 const CENAS = [
-  { id: 'c01', s: 0, e: B.c03 }, { id: 'c03', s: B.c03 - T, e: B.c05 },
-  { id: 'c05', s: B.c05 - T, e: B.c06 }, { id: 'c06', s: B.c06 - T, e: B.c07 }, { id: 'c07', s: B.c07 - T, e: B.c08 },
-  { id: 'c08', s: B.c08 - T, e: B.c09 }, { id: 'c09', s: B.c09 - T, e: B.c10 }, { id: 'c10', s: B.c10 - T, e: DUR },
+  { id: 's1', s: 0, e: B.s2 + T },
+  { id: 's2', s: B.s2, e: B.s3 },          // a folha cresce e vira o fundo da s3 (corte limpo)
+  { id: 's3', s: B.s3, e: B.s4 + T },      // chicote lateral
+  { id: 's4', s: B.s4, e: B.s5 + 0.5 },    // o chip azul vira o fundo da s5
+  { id: 's5', s: B.s5, e: B.s6 + T },      // mergulho
+  { id: 's6', s: B.s6, e: B.s7 + 0.5 },    // círculo abre do pin verde
+  { id: 's7', s: B.s7, e: B.s8 + 0.5 },    // círculo escuro abre do coração
+  { id: 's8', s: B.s8, e: DUR },
 ];
 window.SCENES = [
-  { id: 'c01', start: 0, end: B.c03, key: 0.4, nome: 'c01a' },
-  { id: 'c01', start: 0, end: B.c03, key: 1.3, nome: 'c01b' },
-  { id: 'c01', start: 0, end: B.c03, key: 2.55 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 4.2 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 5.8, nome: 'c03b' },
-  { id: 'c05', start: B.c05 - T, end: B.c06, key: 8.45 },
-  { id: 'c06', start: B.c06 - T, end: B.c07, key: 11.6 },
-  { id: 'c07', start: B.c07 - T, end: B.c08, key: 13.4 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 14.9 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 15.5, nome: 'c08b' },
-  { id: 'c09', start: B.c09 - T, end: B.c10, key: 17.75 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 20.0 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 22.3, nome: 'c10b' },
+  { id: 's1', start: 0, end: B.s2, key: 0.0, nome: 's1-inicio' },
+  { id: 's1', start: 0, end: B.s2, key: 1.2, nome: 's1-pacote' },
+  { id: 's1', start: 0, end: B.s2, key: 2.8, nome: 's1-precos' },
+  { id: 's2', start: B.s2, end: B.s3, key: 4.3, nome: 's2-lendo' },
+  { id: 's2', start: B.s2, end: B.s3, key: 5.55, nome: 's2-comparou' },
+  { id: 's3', start: B.s3, end: B.s4, key: 8.7, nome: 's3' },
+  { id: 's4', start: B.s4, end: B.s5, key: 11.9, nome: 's4' },
+  { id: 's5', start: B.s5, end: B.s6, key: 13.35, nome: 's5' },
+  { id: 's6', start: B.s6, end: B.s7, key: 15.45, nome: 's6' },
+  { id: 's7', start: B.s7, end: B.s8, key: 17.8, nome: 's7' },
+  { id: 's8', start: B.s8, end: DUR, key: 20.2, nome: 's8a' },
+  { id: 's8', start: B.s8, end: DUR, key: 22.4, nome: 's8b' },
 ];
 window.VIDEO = { duration: DUR, width: 540, height: 960 };
 
-// ---------- texto palavra por palavra (padrão Muse) ----------
+// ---------- texto palavra por palavra ----------
 document.querySelectorAll('[data-palavras]').forEach((el) => {
   const partes = [];
   el.childNodes.forEach((n) => {
@@ -267,24 +291,28 @@ document.querySelectorAll('[data-palavras]').forEach((el) => {
   });
   el.innerHTML = partes.join(' ');
 });
-function palavras(raiz, lt, t0, passo = 0.07) {
+// a palavra surge do desfoque e sobe poucos px, fica nítida e firme
+function palavras(raiz, lt, t0, passo = 0.08) {
   raiz.querySelectorAll('.p').forEach((p, i) => {
-    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.55));
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.5));
     p.style.opacity = x;
     p.style.filter = x < 1 ? `blur(${(1 - x) * 8}px)` : 'none';
-    p.style.transform = `translateY(${(1 - x) * 22}px)`;
+    p.style.transform = `translateY(${(1 - x) * 6}px)`;
   });
 }
-// saída do bloco de texto: desliza para a esquerda com desfoque (0,3 s)
-function sair(el, lt, t0, d = 0.3) {
+function sair(el, lt, t0, d = 0.3) {   // o bloco de texto sai deslizando para a esquerda com desfoque
   const x = inOut(prog(lt, t0, t0 + d));
   el.style.transform = `translateX(${-x * 90}px)`;
   el.style.filter = x > 0 ? `blur(${x * 10}px)` : 'none';
   el.style.opacity = 1 - x;
 }
-// câmera: zoom em torno de (px,py), sem rotação
-function camera(el, s, px = 270, py = 420) {
-  el.style.transform = `translate(${px}px,${py}px) scale(${s}) translate(${-px}px,${-py}px)`;
+// câmera viva: zoom 1 → 1,09 durante a cena + inclinação leve, nunca parada. Extras: deslocamento lateral e escala.
+function camera(el, lt, dur, o = {}) {
+  const { tx = 0, s = 1, ox = 270, oy = 400 } = o;
+  const z = lerp(1, 1.09, clamp(lt / dur)) * s;
+  const r = 0.35 * Math.sin(lt * 0.7 + (o.fase || 0));
+  el.querySelector('.mundo').style.transform =
+    `translate(${tx + ox}px,${oy}px) rotate(${r}deg) scale(${z}) translate(${-ox}px,${-oy}px)`;
 }
 const pop = (el, lt, t0, z = 0.72, w = 11, dy = 30) => {
   const s = spring(lt - t0, z, w);
@@ -292,307 +320,237 @@ const pop = (el, lt, t0, z = 0.72, w = 11, dy = 30) => {
   el.style.transform = `translateY(${(1 - s) * dy}px) scale(${lerp(.85, 1, s)})`;
   return s;
 };
-// chicote horizontal (o fundo é o mesmo dos dois lados, então só o conteúdo desfoca)
-function chicote(el, x) {   // x: -1..1 (0 = no lugar)
-  const b = Math.abs(x) > 0.001 ? `blur(${Math.sin(Math.min(1, Math.abs(x)) * Math.PI) * 7}px)` : 'none';
-  el.querySelector('.safe').style.transform = `translateX(${x * 543}px) scale(.74)`;
-  el.querySelector('.safe').style.filter = b;
-  el.querySelector('.fundo').style.transform = `translateX(${x * 543}px)`;
-}
 
-// ---------- celulares ----------
-const MERCADOS = [
-  { nome: 'Empório Lago', cor: '#8B5CF6', p: 21.90, km: '3,2 km' },
-  { nome: 'Super Central', cor: '#3B82F6', p: 18.49, km: '1,8 km' },
-  { nome: 'Mercado Vila', cor: '#F97316', p: 15.99, km: '450 m' },
+// ---------- montagem ----------
+const MERC = [
+  { nome: 'Empório Lago', curto: 'Empório', cor: '#8B5CF6', p: 21.90, km: '3,2 km' },
+  { nome: 'Super Central', curto: 'Central', cor: '#3B82F6', p: 18.49, km: '1,8 km' },
+  { nome: 'Mercado Vila', curto: 'Vila', cor: '#F97316', p: 15.99, km: '450 m' },
 ];
-const cel3 = criarCelular($('#c03-palco'), { escala: 0.62 });
-const barras = (() => { let h = '', x = 0, seed = 7; while (x < 190) { seed = (seed * 9301 + 49297) % 233280; const w = 2 + Math.floor((seed / 233280) * 4); h += `<i style="position:absolute;left:${x}px;top:0;bottom:0;width:${w}px;background:#111"></i>`; x += w + 2 + (seed % 3); } return h; })();
-cel3.tela.innerHTML = `
-  <div class="app" style="background:#000">
-    <img src="assets/cafe-terra-original.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
-    <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 68%,rgba(0,0,0,.35))"></div>
-    <div style="position:absolute;left:0;right:0;top:66px;text-align:center;color:#fff;font:700 17px Inter">Aponte para o código</div>
-    <div style="position:absolute;left:83px;top:330px;width:220px;height:112px;border-radius:12px;background:#fff;padding:12px 12px 26px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
-      <div style="position:relative;height:100%;overflow:hidden">${barras}</div>
-      <div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 12px Inter;letter-spacing:.2em">7 896045 103219</div></div>
-    ${[[60, 300, 'top', 'left'], [306, 300, 'top', 'right'], [60, 452, 'bottom', 'left'], [306, 452, 'bottom', 'right']].map(([x, y, v, h]) =>
-      `<div style="position:absolute;left:${x}px;top:${y}px;width:22px;height:22px;border-${v}:4px solid #fff;border-${h}:4px solid #fff;border-${v}-${h}-radius:10px"></div>`).join('')}
-    <div id="c03-laser" style="position:absolute;left:66px;right:66px;top:310px;height:3px;border-radius:2px;background:var(--marca-clara);box-shadow:0 0 14px 3px rgba(61,155,255,.8)"></div>
-    <div id="c03-flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
-    <div id="c03-lido" class="chip" style="position:absolute;left:50%;top:494px;transform:translateX(-50%);background:var(--marca);color:#fff;font-size:16px;padding:9px 16px">✓ Código lido</div>
-    <div id="c03-folha" style="position:absolute;left:0;right:0;bottom:0;height:300px;border-radius:30px 30px 0 0;background:#fff;padding:22px 22px 0;box-shadow:0 -8px 30px rgba(0,0,0,.18)">
-      <div style="width:40px;height:5px;border-radius:3px;background:#E5E7EB;margin:0 auto 14px"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:800 20px Inter">Café Terra 340g</div>
-        <div class="chip" style="background:#EAF2FF;color:var(--marca-escura)">3 preços</div></div>
-      <div id="c03-linhas">${MERCADOS.map((m) => `<div class="linha-ui"><div class="avatar" style="background:${m.cor}">${m.nome[0]}</div>
-        <div style="flex:1;font:700 17px Inter">${m.nome}</div><div style="font:800 18px Inter">${reais(m.p)}</div></div>`).join('')}</div>
-    </div>
-  </div>`;
-$('#c03-cards').innerHTML = MERCADOS.map((m, i) => `<div class="card c03-card" style="left:70px;top:${520 + i * 92}px;width:400px;height:78px;padding:0 20px;display:flex;align-items:center;gap:14px;${i === 2 ? 'box-shadow:0 0 0 3px #16A34A,0 22px 44px rgba(22,163,74,.3)' : ''}">
-  <div class="avatar" style="background:${m.cor};width:46px;height:46px">${m.nome[0]}</div>
-  <div style="flex:1"><div style="font:800 20px Inter">${m.nome}</div><div style="font:600 14px Inter;color:var(--cinza)">${m.km}</div></div>
-  <div style="font:900 28px Inter;letter-spacing:-.03em;${i === 2 ? 'color:var(--verde-escuro)' : ''}">${reais(m.p)}</div></div>`).join('');
-
-// colunas da c05
-$('#c05-cols').innerHTML = MERCADOS.map((m, i) => `<div style="position:relative;width:120px;height:100%">
-  <div class="c05-barra" style="position:absolute;left:18px;right:18px;bottom:60px;height:${Math.round(m.p * 11)}px;border-radius:18px;background:#D9DEE5;transform-origin:50% 100%"></div>
-  <div class="c05-v" style="position:absolute;left:-10px;right:-10px;bottom:${Math.round(m.p * 11) + 72}px;text-align:center;font:800 22px Inter;letter-spacing:-.02em">${reais(m.p)}</div>
-  <div style="position:absolute;left:-10px;right:-10px;bottom:14px;text-align:center;font:700 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:${m.cor}"></i>${m.nome.split(' ')[1]}</div>
-  ${i === 2 ? `<div id="c05-badge" class="chip" style="position:absolute;left:50%;bottom:${Math.round(m.p * 11) + 110}px;margin-left:-58px;background:var(--verde);color:#fff;font-size:15px;box-shadow:0 10px 20px rgba(22,163,74,.35)">✓ mais barato</div>` : ''}
+const ICONE = (cor, tam) => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2.3" stroke-linejoin="round">
+  <path d="M3 12.2V4.5A1.5 1.5 0 014.5 3h7.7a1.5 1.5 0 011 .44l7.4 7.4a1.5 1.5 0 010 2.12l-7.7 7.7a1.5 1.5 0 01-2.12 0l-7.4-7.4A1.5 1.5 0 013 12.2z"/><circle cx="8" cy="8" r="1.6" fill="${cor}"/></svg>`;
+$('#s4-ico').innerHTML = ICONE('#fff', 20);
+$('#s1-barras').innerHTML = codigo(314, 's1-b', 11);
+$('#s2-barras').innerHTML = codigo(150, 's2-b', 7);
+$('#s1-precos').innerHTML = MERC.map((m, i) => `<div class="card s1-preco" style="left:${30 + i * 165}px;top:610px;width:150px;padding:12px 0;text-align:center">
+  <div style="font:600 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:${m.cor}"></i>${m.curto}</div>
+  <div style="font:800 26px Inter;letter-spacing:-.02em">${reais(m.p)}</div></div>`).join('');
+// mira da câmera
+$('#s2-mira').innerHTML = [[165, 545, 'top', 'left'], [353, 545, 'top', 'right'], [165, 637, 'bottom', 'left'], [353, 637, 'bottom', 'right']].map(([x, y, v, h]) =>
+  `<div style="position:absolute;left:${x}px;top:${y}px;width:22px;height:22px;border-${v}:4px solid #fff;border-${h}:4px solid #fff;border-${v}-${h}-radius:10px"></div>`).join('');
+$('#s2-linhas').innerHTML = MERC.map((m, i) => `<div class="linha-ui s2-linha" style="${i === 2 ? 'border-bottom:0' : ''}">
+  <div class="avatar" style="background:${m.cor};width:36px;height:36px">${m.nome[0]}</div>
+  <div style="flex:1;font:700 16px Inter">${m.nome}</div><div class="s2-v" style="font:800 18px Inter">${reais(m.p)}</div></div>`).join('');
+$('#s3-cols').innerHTML = MERC.map((m, i) => `<div style="position:relative;width:120px;height:100%">
+  <div class="s3-barra" style="position:absolute;left:18px;right:18px;bottom:60px;height:${Math.round(m.p * 11)}px;border-radius:18px;background:#D9DEE5;transform-origin:50% 100%"></div>
+  <div class="s3-v" style="position:absolute;left:-10px;right:-10px;bottom:${Math.round(m.p * 11) + 72}px;text-align:center;font:800 22px Inter;letter-spacing:-.02em">${reais(m.p)}</div>
+  <div style="position:absolute;left:-10px;right:-10px;bottom:14px;text-align:center;font:700 15px Inter;color:var(--cinza);display:flex;justify-content:center;align-items:center;gap:6px"><i class="ponto" style="background:${m.cor}"></i>${m.curto}</div>
+  ${i === 2 ? `<div id="s3-badge" class="chip" style="position:absolute;left:50%;bottom:${Math.round(m.p * 11) + 110}px;margin-left:-58px;background:var(--verde);color:#fff;font-size:15px;box-shadow:0 10px 20px rgba(22,163,74,.35)">✓ mais barato</div>` : ''}
 </div>`).join('');
-
-// mapa da c08
-const cel8 = criarCelular($('#c08-palco'), { escala: 0.66 });
-cel8.tela.innerHTML = `
-  <div class="app" style="background:#F7F7F4">
-    <img src="assets/mapa.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-    <svg width="386" height="840" viewBox="0 0 386 840" style="position:absolute;inset:0">
-      <path id="c08-rota-b" d="M110 620 C 130 560, 210 580, 238 480" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/>
-      <path id="c08-rota" d="M110 620 C 130 560, 210 580, 238 480" stroke="#0A66E4" stroke-width="7" fill="none" stroke-linecap="round"/>
-    </svg>
-    <div style="position:absolute;left:12px;right:12px;top:60px;height:52px;border-radius:26px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;padding:0 16px;font:600 15px Inter;color:#374151">
-      <div style="width:28px;height:28px;border-radius:9px;background:var(--marca);display:grid;place-items:center">${ICONE('#fff', 16)}</div>Café Terra 340g · perto de você</div>
-    <div id="c08-pins"></div>
-    <div id="c08-folha" style="position:absolute;left:12px;right:12px;bottom:12px;height:150px;border-radius:26px;background:#fff;box-shadow:0 -6px 30px rgba(0,0,0,.1);padding:20px">
-      <div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="background:#F97316;border-radius:50%;width:44px;height:44px">M</div>
-        <div><div style="font:800 19px Inter">Mercado Vila</div><div style="font:600 14px Inter;color:#6b7280">450 m · 6 min a pé</div></div>
-        <div style="margin-left:auto;font:900 22px Inter;color:var(--verde-escuro)">R$ 15,99</div></div>
-      <div style="margin-top:16px;height:46px;border-radius:23px;background:var(--marca);color:#fff;display:flex;align-items:center;justify-content:center;font:800 17px Inter">Como chegar</div></div>
-  </div>`;
+// pins do mapa (coordenadas da tela)
 const PINS = [
-  { x: 110, y: 620, html: `<div style="width:46px;height:46px;border-radius:50%;background:#111;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="#fff"/></svg></div><div class="chip" style="position:absolute;left:50%;top:50px;transform:translateX(-50%);background:#111;color:#fff">Você</div>` },
-  { x: 92, y: 330, html: `<div class="chip" style="background:#fff;color:#111;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.18)">R$ 18,49</div>` },
-  { x: 300, y: 180, html: `<div class="chip" style="background:#fff;color:#111;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.18)">R$ 21,90</div>` },
-  { x: 238, y: 480, html: `<div class="chip" style="background:var(--verde);color:#fff;font-size:17px;padding:9px 14px;box-shadow:0 8px 18px rgba(0,0,0,.25)">R$ 15,99</div>` },
+  { x: 170, y: 510, html: `<div style="width:44px;height:44px;border-radius:50%;background:#111;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="#fff"/></svg></div><div class="chip" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);background:#111;color:#fff;font-size:13px">Você</div>` },
+  { x: 150, y: 320, html: `<div class="chip" style="background:#fff;color:#111;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.18)">R$ 18,49</div>` },
+  { x: 372, y: 345, html: `<div class="chip" style="background:#fff;color:#111;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.18)">R$ 21,90</div>` },
+  { x: 335, y: 400, html: `<div class="chip" style="background:var(--verde);color:#fff;font-size:17px;padding:9px 14px;box-shadow:0 8px 18px rgba(0,0,0,.25)">R$ 15,99</div>` },
 ];
-$('#c08-pins').innerHTML = PINS.map((p) => `<div style="position:absolute;left:${p.x}px;top:${p.y}px;width:0;height:0">
-  <div class="c08-pin" style="position:absolute;left:0;top:0"><div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%)">${p.html}</div></div></div>`).join('');
-const rotas8 = [$('#c08-rota-b'), $('#c08-rota')];
-const len8 = rotas8[0].getTotalLength();
-rotas8.forEach((r) => (r.style.strokeDasharray = len8));
-// posição do pin verde no palco (para o zoom e o círculo da próxima cena)
-const Y8 = 50, PIN = { x: 270 + (238 + 2 - 195) * 0.66, y: 480 + Y8 + (480 + 2 - 422) * 0.66 };
+$('#s6-pins').innerHTML = PINS.map((p) => `<div style="position:absolute;left:${p.x}px;top:${p.y}px;width:0;height:0">
+  <div class="s6-pin" style="position:absolute;left:0;top:0"><div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%)">${p.html}</div></div></div>`).join('');
+const rotas6 = [$('#s6-rota-b'), $('#s6-rota')];
+const len6 = rotas6[0].getTotalLength();
+rotas6.forEach((r) => (r.style.strokeDasharray = len6));
+const VILA = { x: 335, y: 400 };
 
-// produto da c09
-const cel9 = criarCelular($('#c09-palco'), { escala: 0.62 });
-cel9.tela.innerHTML = `
-  <div class="app" style="background:#fff">
-    <div style="position:absolute;left:0;right:0;top:0;height:420px;background:radial-gradient(60% 60% at 50% 55%,#fff,#EEF2EE)">
-      <img src="assets/cafe-terra.png" style="position:absolute;left:50%;top:82px;height:310px;transform:translateX(-50%);filter:drop-shadow(0 18px 20px rgba(0,0,0,.2))"></div>
-    <div id="c09-cor" style="position:absolute;right:18px;top:70px;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:grid;place-items:center">
-      <svg id="c09-vazio" style="position:absolute" width="28" height="28" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.1 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.5 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" fill="none" stroke="#9CA3AF" stroke-width="2"/></svg>
-      <svg id="c09-cheio" style="position:absolute;opacity:0" width="28" height="28" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.1 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.5 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" fill="#EF4444"/></svg>
-      <div id="c09-toque" style="position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid rgba(239,68,68,.6);opacity:0"></div></div>
-    <div style="position:absolute;left:22px;right:22px;top:446px">
-      <div style="font:800 26px Inter;letter-spacing:-.02em">Café Terra 340g</div>
-      <div style="font:600 16px Inter;color:var(--cinza);margin-top:4px">Torra média · grãos moídos</div>
-      <div style="margin-top:22px;padding:16px;border-radius:20px;background:#EAF2FF;display:flex;align-items:center;gap:12px">
-        <div class="avatar" style="background:#F97316;border-radius:50%">M</div>
-        <div><div style="font:800 17px Inter">Mercado Vila</div><div style="font:600 14px Inter;color:var(--cinza)">450 m · mais barato</div></div>
-        <div style="margin-left:auto;font:900 24px Inter;color:var(--verde-escuro)">R$ 15,99</div></div>
-      <div style="margin-top:16px;height:52px;border-radius:26px;background:var(--marca);color:#fff;display:grid;place-items:center;font:800 18px Inter">Adicionar à lista</div>
-    </div>
-    <div id="c09-aviso" style="position:absolute;left:14px;right:14px;top:58px;height:60px;border-radius:20px;background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;font:700 16px Inter;opacity:0">
-      <span style="color:#EF4444;font-size:20px">♥</span>Salvo nos favoritos</div>
-  </div>`;
-
-// ---------- cenas ----------
+// ---------- cenas (lt = tempo local; g(x) converte o segundo x do vídeo para o tempo local) ----------
 const R = {
-  // g(x): segundo x do vídeo convertido para o tempo local da cena
-  c01(el, lt, dur, g) {
-    // saída: mergulho (zoom para dentro do produto do meio) enquanto a c03 aparece
-    const sai = inOut(prog(lt, dur - T, dur));
-    camera(el.querySelector('.camera'), lerp(1, 1.05, lt / dur) + 0.05 * Math.sin(Math.PI * prog(lt, g(1.55), g(1.95))) + sai * 0.6, 270, 455);
+  s1(el, lt, dur, g) {
+    // saída: a câmera mergulha no pacote do meio
+    const sai = inOut(prog(lt, g(B.s2), g(B.s2 + T)));
+    camera(el, lt, g(B.s2), { s: 1 + 0.05 * Math.sin(Math.PI * prog(lt, g(1.6), g(2.0))) + sai * 0.8, oy: 455 });
     el.querySelector('.safe').style.filter = sai > 0 ? `blur(${sai * 10}px)` : 'none';
-    const ls = $('#c01-t').querySelectorAll('[data-palavras]');
+    const ls = $('#s1-t').querySelectorAll('[data-palavras]');
     palavras(ls[0], lt, g(0.2), 0.08);
     palavras(ls[1], lt, g(1.6), 0.09);
-    // 1) linha azul abre, as barras sobem do centro para fora
-    $('#c01-linha').style.transform = `scaleX(${outExpo(prog(lt, 0, 0.25))})`;
-    const junta = inOut(prog(lt, 0.5, 0.72));   // 2) as barras se juntam no centro e viram o pacote
-    $('#c01-linha').style.opacity = 1 - junta;
-    const bs = document.querySelectorAll('.c01-b');
-    bs.forEach((b, i) => {
+    // 1) linha azul aberta e barras do código subindo do centro para fora (já em movimento no 1º quadro)
+    const t = lt + 0.25;
+    $('#s1-linha').style.transform = `scaleX(${outExpo(prog(t, 0, 0.3))})`;
+    const junta = inOut(prog(lt, 0.45, 0.68));   // 2) as barras se juntam e viram o pacote
+    $('#s1-linha').style.opacity = 1 - junta;
+    document.querySelectorAll('.s1-b').forEach((b) => {
       const cx = parseFloat(b.style.left) - 157;
-      const d = Math.abs(cx) / 157;
-      const up = spring(lt - (0.06 + d * 0.22), 0.6, 14);
+      const up = spring(t - (0.04 + (Math.abs(cx) / 157) * 0.22), 0.6, 14);
       b.style.transform = `translateX(${-cx * junta}px) scaleY(${Math.max(0, up) * (1 - junta * 0.4)})`;
       b.style.opacity = 1 - junta;
     });
-    // 3) o pacote dá um "pop" e depois vira 3 iguais, um para cada mercado
-    const pk = spring(lt - 0.62, 0.62, 12);
-    const sep = spring(lt - g(1.55), 0.78, 9);
+    // 3) "pop" do pacote; no "três preços diferentes" ele vira 3 iguais
+    const pk = spring(lt - 0.58, 0.62, 12);
+    const sep = spring(lt - g(1.6), 0.78, 9);
     const cxs = [105, 270, 435];
-    document.querySelectorAll('.c01-cafe').forEach((c, i) => {
-      const dx = (cxs[i] - 270) * sep, dy = (455 - 480) * sep;
+    document.querySelectorAll('.s1-cafe').forEach((c, i) => {
       const sc = lerp(.3, 1, pk) * lerp(1, 0.694, sep);
       c.style.opacity = i === 1 ? clamp(pk * 3) : clamp(sep * 4);
-      c.style.transform = `translate(${dx}px,${dy + Math.sin(lt * 2 + i) * 3}px) scale(${sc})`;
+      c.style.transform = `translate(${(cxs[i] - 270) * sep}px,${-25 * sep + Math.sin(lt * 2 + i) * 3}px) scale(${sc})`;
       c.style.zIndex = i === 1 ? 2 : 1;
     });
     // 4) cada um ganha o seu preço
-    document.querySelectorAll('.c01-preco').forEach((c, i) => {
+    document.querySelectorAll('.s1-preco').forEach((c, i) => {
       const s = spring(lt - g(1.8 + i * 0.22), 0.65, 12);
       c.style.opacity = clamp(s * 3);
       c.style.transform = `translateY(${(1 - s) * 40}px) scale(${lerp(.6, 1, s)})`;
     });
   },
-  c03(el, lt, dur, g) {
+  s2(el, lt, dur, g) {
+    // entra mergulhando (vem de perto, desfocada) e termina com a folha virando a tela da s3
     const en = inOut(prog(lt, 0, T));
-    el.style.opacity = en;
+    el.style.opacity = clamp(en * 2);
     el.style.filter = en < 1 ? `blur(${(1 - en) * 10}px)` : 'none';
-    chicote(el, -inOut(prog(lt, dur - T, dur)));
-    const tA = g(4.45), tB = g(5.32);   // "escaneou," / "comparou"
-    camera(el.querySelector('.camera'), lerp(1.15, 1, en) * (lerp(1, 1.05, lt / dur) + 0.04 * Math.sin(Math.PI * prog(lt, tB, tB + 0.5))), 270, 520);
-    palavras($('#c03-a'), lt, tA, 0.07);
-    palavras($('#c03-b'), lt, tB, 0.07);
-    const s = spring(lt - 0.1, 0.82, 8);
-    const recua = inOut(prog(lt, tB + 0.1, tB + 0.7));
-    cel3.pose({ x: 0, y: lerp(760, 70, s) + Math.sin(lt * 2) * 3 - recua * 20, z: -recua * 60, rx: 0, ry: 0, rz: 0 });
-    // leitura do código: o laser passa e lê no "escaneou"
-    const lz = prog(lt, 0.7, tA + 0.1);
-    $('#c03-laser').style.top = `${310 + Math.abs(Math.sin(lz * Math.PI * 1.5)) * 150}px`;
-    $('#c03-laser').style.opacity = lt < tA + 0.1 ? clamp((lt - 0.5) * 4) : 0;
-    $('#c03-flash').style.opacity = 0.8 * (1 - prog(lt, tA + 0.1, tA + 0.45)) * (lt > tA + 0.1 ? 1 : 0);
+    camera(el, lt, dur, { s: lerp(1.25, 1, en), oy: 560, fase: 1 });
+    const tA = g(4.45), tB = g(5.32);
+    palavras($('#s2-a'), lt, tA, 0.07);
+    palavras($('#s2-b'), lt, tB, 0.07);
+    // o laser passa pela mira e lê o código no "escaneou"
+    const lz = prog(lt, 0.3, tA + 0.1);
+    $('#s2-laser').style.top = `${552 + Math.abs(Math.sin(lz * Math.PI * 2)) * 90}px`;
+    $('#s2-laser').style.opacity = lt < tA + 0.1 ? clamp((lt - 0.2) * 4) : 0;
+    $('#s2-flash').style.opacity = 0.7 * (1 - prog(lt, tA + 0.1, tA + 0.4)) * (lt > tA + 0.1 ? 1 : 0);
     const ld = spring(lt - (tA + 0.12), 0.6, 13);
-    $('#c03-lido').style.opacity = clamp(ld * 3) * (1 - prog(lt, tA + 0.5, tA + 0.65));
-    $('#c03-lido').style.transform = `translateX(-50%) scale(${lerp(.6, 1, ld)})`;
-    const fl = outExpo(prog(lt, tA + 0.45, tA + 0.9));
-    $('#c03-folha').style.transform = `translateY(${(1 - fl) * 310}px)`;
-    // os 3 preços pulam para fora da tela no "comparou"
-    document.querySelectorAll('.c03-card').forEach((c, i) => {
-      const k = spring(lt - (tB + 0.1 + i * 0.1), 0.72, 11);
-      const y0 = (480 + 70 + (600 + i * 62 - 422) * 0.62) - (520 + i * 92 + 39);
-      c.style.opacity = clamp(k * 4);
-      c.style.transform = `translate3d(0,${(1 - k) * y0}px,${k * 40}px) scale(${lerp(.62, 1, k)})`;
+    $('#s2-lido').style.opacity = clamp(ld * 3) * (1 - prog(lt, tA + 0.45, tA + 0.6));
+    $('#s2-lido').style.transform = `translateX(-50%) scale(${lerp(.6, 1, ld)})`;
+    // a folha com os 3 preços sobe; no "comparou" o Vila fica verde; no fim ela cresce e vira a próxima tela
+    const fl = outExpo(prog(lt, tA + 0.4, tA + 0.85));
+    const cresce = inOut(prog(lt, dur - 0.3, dur));
+    const fo = $('#s2-folha');
+    fo.style.transform = `translateY(${(1 - fl) * 470 - cresce * 530}px)`;
+    fo.style.display = fl > 0 ? 'block' : 'none';
+    fo.style.borderRadius = `${28 * (1 - cresce)}px ${28 * (1 - cresce)}px 0 0`;
+    $('#s2-folha-in').style.opacity = 1 - prog(lt, dur - 0.3, dur - 0.1);
+    document.querySelectorAll('.s2-linha').forEach((l, i) => {
+      const s = outCubic(prog(lt, tA + 0.55 + i * 0.1, tA + 0.9 + i * 0.1));
+      l.style.opacity = s; l.style.transform = `translateY(${(1 - s) * 14}px)`;
+      const v = i === 2 ? inOut(prog(lt, tB, tB + 0.2)) : 0;
+      l.style.background = v > 0 ? `rgba(22,163,74,${0.12 * v})` : 'transparent';
+      l.style.borderRadius = '14px';
+      l.querySelector('.s2-v').style.color = v > 0.5 ? 'var(--verde-escuro)' : '';
+      l.querySelector('.s2-v').style.transform = `scale(${1 + 0.2 * Math.sin(Math.PI * v)})`;
     });
-    $('#c03-linhas').style.opacity = 1 - prog(lt, tB + 0.1, tB + 0.25);
   },
-  c05(el, lt, dur, g) {
-    chicote(el, 1 - inOut(prog(lt, 0, T)));
-    const tT = g(7.64), tV = g(8.3);   // "o mais barato tá aqui" / destaque verde no "tá aqui"
-    camera(el.querySelector('.camera'), lerp(1, 1.03, lt / dur) + 0.05 * inOut(prog(lt, tV, tV + 0.5)), 390, 520);
+  s3(el, lt, dur, g) {
+    const sai = inOut(prog(lt, g(B.s4), g(B.s4 + T)));   // chicote lateral para a s4
+    camera(el, lt, g(B.s4), { tx: -sai * 543, oy: 520, fase: 2 });
+    el.querySelector('.safe').style.filter = sai > 0.001 ? `blur(${Math.sin(sai * Math.PI) * 7}px)` : 'none';
+    const tT = g(7.64), tV = g(8.3);
     palavras(el.querySelector('.titulo'), lt, tT, 0.08);
-    pop($('#c05-card'), lt, 0.15, 0.8, 10, 50);
-    document.querySelectorAll('.c05-barra').forEach((b, i) => {
-      const s = spring(lt - (0.5 + i * 0.2), 0.7, 10);
+    pop($('#s3-card'), lt, 0.05, 0.8, 10, 40);
+    document.querySelectorAll('.s3-barra').forEach((b, i) => {
+      const s = spring(lt - (0.35 + i * 0.25), 0.7, 10);
       b.style.transform = `scaleY(${Math.max(0, s)})`;
       const verde = i === 2 ? inOut(prog(lt, tV, tV + 0.3)) : 0;
-      b.style.background = i === 2 && verde > 0 ? `linear-gradient(180deg,#22C55E,#16A34A)` : '#D9DEE5';
+      b.style.background = i === 2 && verde > 0 ? 'linear-gradient(180deg,#22C55E,#16A34A)' : '#D9DEE5';
       b.style.opacity = i === 2 ? 1 : lerp(1, .55, inOut(prog(lt, tV, tV + 0.3)));
     });
-    document.querySelectorAll('.c05-v').forEach((v, i) => {
-      const s = outCubic(prog(lt, 0.8 + i * 0.2, 1.2 + i * 0.2));
+    document.querySelectorAll('.s3-v').forEach((v, i) => {
+      const s = outCubic(prog(lt, 0.6 + i * 0.25, 1.0 + i * 0.25));
       v.style.opacity = s * (i === 2 ? 1 : lerp(1, .5, prog(lt, tV, tV + 0.3)));
       v.style.transform = `translateY(${(1 - s) * 14}px) scale(${i === 2 ? 1 + 0.25 * spring(lt - tV, .6, 12) : 1})`;
       if (i === 2) v.style.color = lt > tV ? 'var(--verde-escuro)' : '';
     });
     const bd = spring(lt - (tV + 0.15), 0.6, 12);
-    $('#c05-badge').style.opacity = clamp(bd * 3);
-    $('#c05-badge').style.transform = `translateY(${(1 - bd) * 16}px) scale(${lerp(.5, 1, bd)})`;
+    $('#s3-badge').style.opacity = clamp(bd * 3);
+    $('#s3-badge').style.transform = `translateY(${(1 - bd) * 16}px) scale(${lerp(.5, 1, bd)})`;
   },
-  c06(el, lt, dur, g) {
-    const e = inOut(prog(lt, 0, T));
-    el.style.opacity = clamp(e * 2.5);
-    camera(el.querySelector('.camera'), lerp(1, 1.04, lt / dur), 270, 500);
-    const card = $('#c06-card');
-    card.style.transform = `translateY(${(1 - e) * 240}px) scale(${lerp(.85, 1, e)})`;
+  s4(el, lt, dur, g) {
+    const en = inOut(prog(lt, 0, T));   // entra pela direita (chicote)
+    camera(el, lt, g(B.s5), { tx: (1 - en) * 543, oy: 500, fase: 3 });
+    el.querySelector('.safe').style.filter = en < 0.999 ? `blur(${Math.sin(en * Math.PI) * 7}px)` : 'none';
     palavras(el.querySelector('.titulo'), lt, g(9.75), 0.1);
+    pop($('#s4-card'), lt, 0.15, 0.8, 10, 40);
     el.querySelectorAll('.it').forEach((it, i) => {
       const x = outCubic(prog(lt, 0.35 + i * 0.12, 0.75 + i * 0.12));
       it.style.opacity = x; it.style.transform = `translateX(${(1 - x) * 18}px)`;
     });
     const t0 = g(10.2);   // o total cai durante "quarenta e cinco e sessenta"
-    $('#c06-risco').style.transform = `scaleX(${inOut(prog(lt, t0, t0 + 0.3))})`;
+    $('#s4-risco').style.transform = `scaleX(${inOut(prog(lt, t0, t0 + 0.3))})`;
     const c = inOut(prog(lt, t0 + 0.15, t0 + 1.2));
-    const tot = $('#c06-total');
+    const tot = $('#s4-total');
     tot.textContent = reais(lerp(187.90, 142.30, c));
     tot.style.color = c >= 1 ? 'var(--marca-escura)' : '';
     tot.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * prog(lt, t0 + 1.15, t0 + 1.5))})`;
     const ch = spring(lt - (t0 + 1.25), 0.6, 12);
-    $('#c06-chip').style.opacity = clamp(ch * 3);
-    $('#c06-chip').style.transform = `scale(${lerp(.4, 1, ch)})`;
+    $('#s4-chip').style.opacity = clamp(ch * 3);
+    $('#s4-chip').style.transform = `scale(${lerp(.4, 1, ch)})`;
   },
-  c07(el, lt, dur, g) {
-    const e = inOut(prog(lt, 0, T + 0.1));
-    el.style.clipPath = e < 1 ? `circle(${lerp(0, 120, e)}% at 62% 54%)` : 'none';
-    const sai = inOut(prog(lt, dur - T, dur));
-    const punch = 0.06 * Math.sin(Math.PI * prog(lt, g(13.2), g(13.6)));
-    camera(el.querySelector('.camera'), lerp(1, 1.04, lt / dur) + punch + sai * 0.5, 270, 400);
-    el.querySelector('.safe').style.filter = sai > 0 ? `blur(${sai * 10}px)` : 'none';
+  s5(el, lt, dur, g) {
+    // o chip azul "− R$ 45,60" cresce e vira o fundo
+    const e = inOut(prog(lt, 0, 0.5));
+    el.style.clipPath = e < 1 ? `circle(${lerp(3, 120, e)}% at 67% 28%)` : 'none';
+    const sai = inOut(prog(lt, g(B.s6), g(B.s6 + T)));   // mergulho no número
+    const punch = 0.06 * Math.sin(Math.PI * prog(lt, g(13.15), g(13.5)));
+    camera(el, lt, g(B.s6), { s: 1 + punch + sai * 0.9, oy: 400, fase: 4 });
+    el.querySelector('.safe').style.filter = sai > 0 ? `blur(${sai * 12}px)` : 'none';
     palavras(el.querySelector('.titulo'), lt, g(12.6), 0.09);
-    const n = $('#c07-num');
-    const c = outCubic(prog(lt, 0.3, g(13.25)));
-    n.textContent = reais(lerp(0, 45.60, c));
-    const ns = spring(lt - 0.25, 0.7, 10);
+    const n = $('#s5-num');
+    n.textContent = reais(lerp(0, 45.60, outCubic(prog(lt, 0.25, g(13.15)))));
+    const ns = spring(lt - 0.2, 0.7, 10);
     n.style.opacity = clamp(ns * 3);
     n.style.transform = `scale(${lerp(.6, 1, ns)})`;
     el.querySelectorAll('.tag').forEach((tg, i) => {
-      const s = spring(lt - (g(13.25) + i * 0.12), .7, 11);
+      const s = spring(lt - (g(13.15) + i * 0.1), .7, 11);
       tg.style.opacity = clamp(s * 3);
       tg.style.transform = `translateY(${(1 - s) * 26 + Math.sin(lt * 1.6 + i * 1.7) * 4}px) scale(${lerp(.8, 1, s)})`;
     });
   },
-  c08(el, lt, dur, g) {
-    const e = inOut(prog(lt, 0, T));
-    el.style.opacity = e;
-    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
-    const tZ = g(14.95);   // zoom no mercado mais perto ("...de você")
-    const z = inOut(prog(lt, tZ, tZ + 0.55));
-    camera(el.querySelector('.camera'), lerp(1.15, 1, e) * lerp(1, 1.22, z), lerp(270, PIN.x, z), lerp(470, PIN.y, z));
-    const t = $('#c08-t');
-    palavras(t, lt, g(14.2), 0.06);
-    t.style.opacity = 1 - z;
-    const s = spring(lt - 0.05, 0.82, 9);
-    cel8.pose({ x: 0, y: lerp(760, Y8, s) + Math.sin(lt * 2) * 3, z: 0, rx: 0, ry: 0, rz: 0 });
-    document.querySelectorAll('.c08-pin').forEach((p, i) => {
-      const k = spring(lt - (0.55 + i * 0.13), 0.55, 12);
+  s6(el, lt, dur, g) {
+    // chega mergulhando (continua o zoom da s5), depois a câmera aproxima do mercado mais perto
+    const en = inOut(prog(lt, 0, T));
+    el.style.opacity = clamp(en * 2);
+    el.style.filter = en < 1 ? `blur(${(1 - en) * 10}px)` : 'none';
+    camera(el, lt, g(B.s7), { s: lerp(1.3, 1, en), oy: 450, fase: 5 });
+    const tZ = g(14.9);
+    const z = inOut(prog(lt, tZ, tZ + 0.6));
+    const mp = $('#s6-mapa');
+    mp.style.transformOrigin = `${VILA.x}px ${VILA.y}px`;
+    mp.style.transform = `scale(${lerp(1, 1.15, z)})`;
+    palavras(el.querySelector('.titulo'), lt, g(14.2), 0.06);
+    document.querySelectorAll('.s6-pin').forEach((p, i) => {
+      const k = spring(lt - (0.3 + i * 0.13), 0.55, 12);
       p.style.opacity = clamp(k * 3);
       p.style.transform = `translateY(${(1 - k) * -30}px) scale(${lerp(.3, 1, k) * (i === 3 ? 1 + 0.2 * Math.sin(Math.PI * prog(lt, tZ + 0.3, tZ + 0.65)) : 1)})`;
     });
-    const r = inOut(prog(lt, 1.0, tZ));
-    rotas8.forEach((rt) => (rt.style.strokeDashoffset = len8 * (1 - r)));
-    $('#c08-folha').style.transform = `translateY(${(1 - outExpo(prog(lt, tZ + 0.3, tZ + 0.75))) * 190}px)`;
-    const pc = $('#c08-perto');
-    const ps = spring(lt - (tZ + 0.45), 0.7, 11);
-    pc.style.opacity = clamp(ps * 3);
-    pc.style.transform = `translate3d(0,${(1 - ps) * 40}px,60px) scale(${lerp(.8, 1, ps) / 1.22})`;
-    pc.style.transformOrigin = '0 50%';
+    const r = inOut(prog(lt, 0.8, tZ));
+    rotas6.forEach((rt) => (rt.style.strokeDashoffset = len6 * (1 - r)));
+    pop($('#s6-card'), lt, tZ + 0.35, 0.75, 11, 60);
   },
-  c09(el, lt, dur, g) {
-    const e = inOut(prog(lt, 0, T + 0.1));
-    const cx = 50 + (PIN.x - 270) * 0.74 / 5.4, cy = (400 + (PIN.y - 400) * 0.74) / 9.6;
-    el.style.clipPath = e < 1 ? `circle(${lerp(0, 120, e)}% at ${cx}% ${cy}%)` : 'none';
-    camera(el.querySelector('.camera'), lerp(1.1, 1, e) * lerp(1, 1.04, lt / dur), 270, 480);
+  s7(el, lt, dur, g) {
+    // abre em círculo a partir do pin verde do mapa
+    const e = inOut(prog(lt, 0, 0.5));
+    el.style.clipPath = e < 1 ? `circle(${lerp(2, 120, e)}% at ${(VILA.x / 5.4).toFixed(1)}% ${(VILA.y / 9.6).toFixed(1)}%)` : 'none';
+    camera(el, lt, g(B.s8), { oy: 460, fase: 6 });
     palavras(el.querySelector('.titulo'), lt, g(16.3), 0.09);
-    cel9.pose({ x: 0, y: 50 + Math.sin(lt * 2) * 3, z: 0, rx: 0, ry: 0, rz: 0 });
+    const cs = spring(lt - 0.1, 0.75, 9);
+    $('#s7-cafe').style.transform = `translateY(${(1 - cs) * 30 + Math.sin(lt * 2) * 3}px) scale(${lerp(.9, 1, cs)})`;
+    pop($('#s7-info'), lt, 0.35, 0.8, 10, 40);
     const tq = g(17.2);   // toque no coração ("...favoritos")
     const ap = Math.sin(Math.PI * prog(lt, tq - 0.12, tq + 0.12));
-    $('#c09-cor').style.transform = `scale(${1 - ap * 0.12})`;
+    $('#s7-cor').style.transform = `scale(${1 - ap * 0.12})`;
     const h = spring(lt - tq, 0.5, 14);
-    $('#c09-cheio').style.opacity = lt > tq ? 1 : 0;
-    $('#c09-cheio').style.transform = `scale(${lt > tq ? lerp(.3, 1, h) : .3})`;
-    $('#c09-vazio').style.opacity = lt > tq ? 0 : 1;
+    $('#s7-cheio').style.opacity = lt > tq ? 1 : 0;
+    $('#s7-cheio').style.transform = `scale(${lt > tq ? lerp(.3, 1, h) : .3})`;
+    $('#s7-vazio').style.opacity = lt > tq ? 0 : 1;
     const rp = prog(lt, tq, tq + 0.5);
-    $('#c09-toque').style.opacity = lt > tq ? 1 - rp : 0;
-    $('#c09-toque').style.transform = `scale(${1 + rp * 0.9})`;
-    const a = outExpo(prog(lt, tq + 0.15, tq + 0.6));
-    $('#c09-aviso').style.opacity = a;
-    $('#c09-aviso').style.transform = `translateY(${(1 - a) * -80}px)`;
-    const fv = $('#c09-fav');
-    const fs = spring(lt - (tq + 0.35), 0.72, 10);
-    fv.style.opacity = clamp(fs * 3);
-    fv.style.transform = `translate3d(0,${(1 - fs) * 50 + Math.sin(lt * 2.2) * 3}px,80px) scale(${lerp(.75, 1, fs)})`;
+    $('#s7-toque').style.opacity = lt > tq ? 1 - rp : 0;
+    $('#s7-toque').style.transform = `scale(${1 + rp * 0.9})`;
+    const a = spring(lt - (tq + 0.2), 0.7, 12);
+    $('#s7-aviso').style.opacity = clamp(a * 3);
+    $('#s7-aviso').style.transform = `translateY(${(1 - a) * 30}px) scale(${lerp(.8, 1, a)})`;
   },
-  c10(el, lt, dur, g) {
-    const e = inOut(prog(lt, 0, T));
-    el.style.opacity = e;
-    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
-    camera(el.querySelector('.camera'), lerp(1.1, 1, e) * lerp(1, 1.04, lt / dur), 270, 420);
-    palavras($('#c10-t1'), lt, g(18.6), 0.08);
-    sair($('#c10-t1'), lt, g(20.4));        // no máximo 2 linhas: a frase 1 sai, a 2 entra
-    palavras($('#c10-t2'), lt, g(20.75), 0.08);
+  s8(el, lt, dur, g) {
+    // abre em círculo escuro a partir do coração
+    const e = inOut(prog(lt, 0, 0.5));
+    el.style.clipPath = e < 1 ? `circle(${lerp(2, 120, e)}% at 77% 31%)` : 'none';
+    camera(el, lt, dur, { oy: 420, fase: 7 });
+    palavras($('#s8-t1'), lt, g(18.6), 0.08);
+    sair($('#s8-t1'), lt, g(20.45));       // no máximo 2 linhas: a frase 1 sai, a 2 entra
+    palavras($('#s8-t2'), lt, g(20.78), 0.08);
   },
 };
 

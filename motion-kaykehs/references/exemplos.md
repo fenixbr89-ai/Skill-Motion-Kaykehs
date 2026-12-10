@@ -68,3 +68,15 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+### Estilo "app na tela inteira" (Marcos Levi), pedido em 2026-12-10
+
+O Kayke mudou o roteiro do comparador para o estilo dos vídeos do Marcos Levi. Regras:
+
+- **O app ocupa a tela inteira** e o texto fica dentro do app. Nada de celular pequeno no meio de um fundo.
+- O resultado aparece desde o primeiro frame; o gancho é curiosidade, não propaganda.
+- No máximo 2 linhas de texto. Cada palavra entra saindo do blur e subindo alguns px. Sem caixa ou marca-texto atrás.
+- Cerca de 1 acontecimento a cada 2 s; cenas de 2 a 3,5 s; cada cena começa 0,05 s depois do fim da frase anterior da narração.
+- Câmera sempre andando: zoom 1 → 1,09 com uma leve inclinação (0,35°). Sem tremor e a cena inteira nunca sobe.
+- Transições ligadas entre si ou laterais. Exemplos: a folha do app cresce e vira o fundo da cena seguinte; a câmera mergulha; um círculo abre a partir de um chip ou pin; um chicote lateral. Nunca a cena subindo, nunca um crossfade simples.
+- Som: os "Ui sounds" do Spotify, baixos (0,55–0,7), só nas ações principais, mais a música de fundo baixinha (−16 dB, abaixando quando a voz fala). Nenhum som quando uma logo some no fim.
