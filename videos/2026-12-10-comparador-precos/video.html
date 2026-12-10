@@ -62,20 +62,6 @@
     </div></div>
   </section>
 
-  <!-- 02 apresentação do app -->
-  <section class="cena" id="c02">
-    <div class="fundo claro"></div>
-    <div class="safe"><div class="camera">
-      <div id="c02-logo" style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:22px;transform-origin:270px 56px">
-        <div class="appico" id="c02-ico"></div><div class="wordmark">baratô</div>
-      </div>
-      <div class="titulo" id="c02-t" style="top:470px;font-size:42px">
-        <div data-palavras>aí eu criei um app</div>
-        <div data-palavras>que <span class="g">compara</span> pra você</div>
-      </div>
-    </div></div>
-  </section>
-
   <!-- 03 escaneou, comparou -->
   <section class="cena" id="c03">
     <div class="fundo claro"></div>
@@ -192,24 +178,13 @@
   <section class="cena" id="c10">
     <div class="fundo escuro"></div>
     <div class="safe"><div class="camera">
-      <div class="titulo branco" id="c10-t1" style="top:150px;font-size:42px">
-        <div data-palavras>Quer ver qual app eu</div>
-        <div data-palavras>faço no <span style="color:var(--marca-clara)">próximo?</span></div>
+      <div class="titulo branco" id="c10-t1" style="top:330px;font-size:48px">
+        <div data-palavras>Quer aprender a fazer</div>
+        <div data-palavras><span style="color:var(--marca-clara)">motions</span> igual esse?</div>
       </div>
-      <div class="titulo branco" id="c10-t2" style="top:170px;font-size:56px">
-        <div data-palavras><span style="color:var(--marca-clara)">Me segue</span></div>
-      </div>
-      <div id="c10-perfil" style="position:absolute;left:70px;top:330px;width:400px;padding:18px 20px;border-radius:24px;background:#14171F;border:1px solid rgba(255,255,255,.1);
-        display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
-        <img src="assets/kayke-avatar.jpg" style="width:62px;height:62px;border-radius:50%;object-fit:cover">
-        <div style="flex:1"><div style="font:800 22px Inter;color:#fff">@kayke.hs</div><div style="font:500 15px Inter;color:#9CA3AF">vídeos com IA</div></div>
-        <div id="c10-seguir" style="position:relative;width:118px;height:42px;border-radius:12px;background:var(--marca);color:#fff;font:800 18px Inter">
-          <span id="c10-s1" style="position:absolute;inset:0;display:grid;place-items:center">Seguir</span>
-          <span id="c10-s2" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0">Seguindo</span></div>
-      </div>
-      <div id="c10-app" style="position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center;align-items:center;gap:16px">
-        <div class="appico" style="width:78px;height:78px;border-radius:22px" id="c10-ico"></div>
-        <div style="font:700 56px 'Inter Display';letter-spacing:-.045em;color:#fff">baratô</div>
+      <div class="titulo branco" id="c10-t2" style="top:330px;font-size:48px">
+        <div data-palavras>Me segue que eu</div>
+        <div data-palavras>vou te <span style="color:var(--marca-clara)">ensinar.</span></div>
       </div>
     </div></div>
   </section>
@@ -236,32 +211,29 @@ const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
 // ícone do app: etiqueta de preço
 const ICONE = (cor, tam) => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2.3" stroke-linejoin="round">
   <path d="M3 12.2V4.5A1.5 1.5 0 014.5 3h7.7a1.5 1.5 0 011 .44l7.4 7.4a1.5 1.5 0 010 2.12l-7.7 7.7a1.5 1.5 0 01-2.12 0l-7.4-7.4A1.5 1.5 0 013 12.2z"/><circle cx="8" cy="8" r="1.6" fill="${cor}"/></svg>`;
-$('#c02-ico').innerHTML = ICONE('#fff', 60);
-$('#c10-ico').innerHTML = ICONE('#fff', 42);
 document.querySelector('.ico-mini').innerHTML = ICONE('#fff', 20);
 
 // ---------- linha do tempo ----------
 const T = 0.5;   // sobreposição das transições
-const B = { c02: 2.4, c03: 4.4, c05: 8.8, c06: 11.0, c07: 13.2, c08: 15.3, c09: 19.7, c10: 22.0 };
+const B = { c03: 3.0, c05: 7.6, c06: 9.9, c07: 12.1, c08: 14.2, c09: 18.4, c10: 20.9 };
 const DUR = 25.0;
 const CENAS = [
-  { id: 'c01', s: 0, e: B.c02 }, { id: 'c02', s: B.c02 - T, e: B.c03 }, { id: 'c03', s: B.c03 - T, e: B.c05 },
+  { id: 'c01', s: 0, e: B.c03 }, { id: 'c03', s: B.c03 - T, e: B.c05 },
   { id: 'c05', s: B.c05 - T, e: B.c06 }, { id: 'c06', s: B.c06 - T, e: B.c07 }, { id: 'c07', s: B.c07 - T, e: B.c08 },
   { id: 'c08', s: B.c08 - T, e: B.c09 }, { id: 'c09', s: B.c09 - T, e: B.c10 }, { id: 'c10', s: B.c10 - T, e: DUR },
 ];
 window.SCENES = [
-  { id: 'c01', start: 0, end: B.c02, key: 1.8 },
-  { id: 'c02', start: B.c02 - T, end: B.c03, key: 3.8 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 6.0 },
-  { id: 'c03', start: B.c03 - T, end: B.c05, key: 8.1, nome: 'c03b' },
-  { id: 'c05', start: B.c05 - T, end: B.c06, key: 10.5 },
-  { id: 'c06', start: B.c06 - T, end: B.c07, key: 12.55 },
-  { id: 'c07', start: B.c07 - T, end: B.c08, key: 14.9 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 16.9 },
-  { id: 'c08', start: B.c08 - T, end: B.c09, key: 19.3, nome: 'c08b' },
-  { id: 'c09', start: B.c09 - T, end: B.c10, key: 21.6 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 23.2 },
-  { id: 'c10', start: B.c10 - T, end: DUR, key: 24.8, nome: 'c10b' },
+  { id: 'c01', start: 0, end: B.c03, key: 2.0 },
+  { id: 'c03', start: B.c03 - T, end: B.c05, key: 4.6 },
+  { id: 'c03', start: B.c03 - T, end: B.c05, key: 6.9, nome: 'c03b' },
+  { id: 'c05', start: B.c05 - T, end: B.c06, key: 9.3 },
+  { id: 'c06', start: B.c06 - T, end: B.c07, key: 11.45 },
+  { id: 'c07', start: B.c07 - T, end: B.c08, key: 13.6 },
+  { id: 'c08', start: B.c08 - T, end: B.c09, key: 15.8 },
+  { id: 'c08', start: B.c08 - T, end: B.c09, key: 17.6, nome: 'c08b' },
+  { id: 'c09', start: B.c09 - T, end: B.c10, key: 20.3 },
+  { id: 'c10', start: B.c10 - T, end: DUR, key: 22.3 },
+  { id: 'c10', start: B.c10 - T, end: DUR, key: 24.6, nome: 'c10b' },
 ];
 window.VIDEO = { duration: DUR, width: 540, height: 960 };
 
@@ -408,43 +380,23 @@ cel9.tela.innerHTML = `
 const R = {
   c01(el, lt, dur) {
     camera(el.querySelector('.camera'), lerp(1, 1.06, lt / dur), 270, 470);
-    const t = $('#c01-t');
-    palavras(t, lt, 0.05, 0.075);
+    palavras($('#c01-t'), lt, 0.05, 0.075);
     const cf = $('#c01-cafe');
     const cs = spring(lt - 0.15, 0.75, 9);
-    // saída conectada: tudo converge para o centro e vira o ícone do app na c02
-    const sai = inOut(prog(lt, dur - 0.6, dur));
-    cf.style.opacity = clamp(cs * 3) * (1 - sai);
-    cf.style.transform = `translateY(${(1 - cs) * 40 + Math.sin(lt * 2) * 4}px) scale(${lerp(.85, 1, cs) * lerp(1, .35, sai)})`;
+    cf.style.opacity = clamp(cs * 3);
+    cf.style.transform = `translateY(${(1 - cs) * 40 + Math.sin(lt * 2) * 4}px) scale(${lerp(.85, 1, cs) * (1 + 0.04 * Math.sin(Math.PI * prog(lt, 1.6, 2.0)))})`;
     for (let i = 0; i < 3; i++) {
       const c = $('#c01-p' + i);
       const s = spring(lt - (0.6 + i * 0.25), 0.72, 11);
-      const cx = parseFloat(c.style.left) + 80, cy = parseFloat(c.style.top) + 35;
-      const dx = (270 - cx) * sai, dy = (500 - cy) * sai;
-      c.style.opacity = clamp(s * 3) * (1 - sai);
-      c.style.transform = `translate(${dx}px,${(1 - s) * 34 + Math.sin(lt * 1.6 + i * 1.3) * 5 + dy}px) scale(${lerp(.8, 1, s) * lerp(1, .4, sai)})`;
+      c.style.opacity = clamp(s * 3);
+      c.style.transform = `translateY(${(1 - s) * 34 + Math.sin(lt * 1.6 + i * 1.3) * 5}px) scale(${lerp(.8, 1, s)})`;
     }
-    sair(t, lt, dur - 0.5);
-  },
-  c02(el, lt, dur) {
-    // entra por cima: zoom atravessando com desfoque
-    const e = inOut(prog(lt, 0, T));
-    el.style.opacity = e;
-    el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
-    camera(el.querySelector('.camera'), lerp(1.18, 1, e) * lerp(1, 1.04, lt / dur), 270, 420);
-    const lg = spring(lt - 0.25, 0.7, 10);
-    const sobe = inOut(prog(lt, 0.95, 1.6));
-    const logo = $('#c02-logo');
-    logo.style.opacity = clamp(lg * 2);
-    logo.style.transform = `translateY(${lerp(110, 0, sobe)}px) scale(${lerp(.5, 1, lg) * lerp(1.2, 1, sobe)})`;
-    logo.style.filter = lg < 1 ? `blur(${(1 - clamp(lg)) * 8}px)` : 'none';
-    palavras($('#c02-t'), lt, 1.15, 0.07);
-    // saída: chicote para a esquerda junto com a entrada da c03
+    // saída: chicote para a esquerda junto com a entrada da c03 (mesmo fundo)
     chicote(el, -inOut(prog(lt, dur - T, dur)));
   },
   c03(el, lt, dur) {
     chicote(el, 1 - inOut(prog(lt, 0, T)) - inOut(prog(lt, dur - T, dur)));
-    const tB = 6.75 - (B.c03 - T);   // "comparou"
+    const tB = 2.85;   // "comparou"
     camera(el.querySelector('.camera'), lerp(1, 1.05, lt / dur) + 0.04 * Math.sin(Math.PI * prog(lt, tB, tB + 0.5)), 270, 520);
     palavras($('#c03-a'), lt, 0.45, 0.07);
     palavras($('#c03-b'), lt, tB, 0.07);
@@ -595,22 +547,9 @@ const R = {
     el.style.opacity = e;
     el.style.filter = e < 1 ? `blur(${(1 - e) * 10}px)` : 'none';
     camera(el.querySelector('.camera'), lerp(1.1, 1, e) * lerp(1, 1.04, lt / dur), 270, 420);
-    const c = B.c10 - T;
-    palavras($('#c10-t1'), lt, 22.0 - c, 0.07);
-    sair($('#c10-t1'), lt, 23.55 - c);            // no máximo 2 linhas: a frase 1 sai, "Me segue" entra
-    palavras($('#c10-t2'), lt, 23.8 - c, 0.09);
-    const pf = $('#c10-perfil'); const ps = spring(lt - (22.6 - c), .75, 10);
-    pf.style.opacity = clamp(ps * 3); pf.style.transform = `translateY(${(1 - ps) * 40}px) scale(${lerp(.9, 1, ps)})`;
-    const ap = $('#c10-app'); const as = spring(lt - (22.95 - c), .75, 10);
-    ap.style.opacity = clamp(as * 3) * 0.95; ap.style.transform = `translateY(${(1 - as) * 30 + Math.sin(lt * 1.8) * 3}px) scale(${lerp(.85, 1, as)})`;
-    // toque no botão: "Seguir" (verde) vira "Seguindo" (cinza)
-    const tq = 24.2 - c;
-    const aperta = Math.sin(Math.PI * prog(lt, tq - 0.12, tq + 0.12));
-    const vira = inOut(prog(lt, tq, tq + 0.25));
-    const sg = $('#c10-seguir');
-    sg.style.transform = `scale(${1 - aperta * 0.07})`;
-    sg.style.background = `rgb(${Math.round(lerp(22, 42, vira))},${Math.round(lerp(179, 47, vira))},${Math.round(lerp(100, 58, vira))})`;
-    $('#c10-s1').style.opacity = 1 - vira; $('#c10-s2').style.opacity = vira;
+    palavras($('#c10-t1'), lt, 0.5, 0.07);
+    sair($('#c10-t1'), lt, 2.15);            // no máximo 2 linhas: a frase 1 sai, a 2 entra
+    palavras($('#c10-t2'), lt, 2.4, 0.08);
   },
 };
 
