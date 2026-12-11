@@ -219,6 +219,7 @@ window.setTime = (t) => {
   if (azulOn) {
     const t0 = t < T.g4 + 0.3 ? T.g3 : T.g9;
     J.wipeCirculo($('azul'), t, { t0, dur: 0.32 });
+    $('azul').style.transform = `scale(${1 + 0.07 * J.prog(t, t0, t0 + 2.6) + 0.05 * J.prog(t, T.cred, T.fe + 0.3)})`; // câmera sempre andando (sem anéis)
     if (t >= T.g4 - 0.05 && t < T.g9) { // sai encolhendo no centro
       const p = J.ease.inCubic(J.prog(t, T.g4 - 0.05, T.g4 + 0.25));
       $('azul').style.clipPath = `circle(${(120 * (1 - p)).toFixed(2)}% at 50% 50%)`;
@@ -255,7 +256,7 @@ window.setTime = (t) => {
   vive($('g5'), t, T.g5, T.g6 - 0.05, { de: { y: 60 }, blur: 16, extra: (tt) => {
     const p = J.ease.inOutQuint(J.prog(tt, T.g5, T.g5 + 0.7));
     const z = J.ease.inOutQuint(J.prog(tt, T.vaza, T.vaza + 0.35));
-    return J.estado({ rx: J.lerp(48, 0, p), ry: J.lerp(-16, 0, p), s: J.lerp(0.9, 1, p) * J.lerp(1, 1.22, z) * (1 + 0.03 * J.prog(tt, T.vaza + 0.35, T.g6)), x: J.lerp(0, 50, z), y: J.lerp(0, -10, z) });
+    return J.estado({ rx: J.lerp(48, 0, p), ry: J.lerp(-16, 0, p), s: J.lerp(0.9, 1, p) * (1 + 0.05 * J.prog(tt, T.g5 + 0.7, T.vaza)) * J.lerp(1, 1.22, z) * (1 + 0.03 * J.prog(tt, T.vaza + 0.35, T.g6)), x: J.lerp(0, 50, z), y: J.lerp(0, -10, z) });
   } });
   J.barras(barras, t, { t0: T.g5 + 0.2, passo: 0.08, alturas: alt });
   barras[1].style.background = J.misturaCor('#A9C8FF', '#FF4D4F', J.prog(t, T.vaza, T.vaza + 0.2));
