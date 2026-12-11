@@ -9,6 +9,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - O Kayke pediu: **todos os vídeos do Instagram dele neste estilo**, mais dinâmicos, mais rápidos e com acabamento melhor.
 - O Kayke rejeitou: o aviso "o app não existe" em vídeo de app fictício (não usar mais).
 - O Kayke rejeitou: simular o monitor filmado ("não é pra simular monitor"). O que se copia é a dinâmica.
+- O Kayke rejeitou: o app inteiro em tela cheia com barra de status, abas e relógio ("tá parecendo que é um app dentro do meu celular"). Certo: uma peça da interface por vez (cartão, bolha, contador, chave), grande e centralizada num fundo vazio, com dados reais, e a câmera passando de uma peça para outra. Exemplo aprovado para comparar: videos/2026-12-11-agente-barbearia/.
 
 ## Referência de ritmo: Spotify Wrapped
 

@@ -630,7 +630,7 @@
       .j-contador{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
       .j-col{display:inline-block;height:1.15em;overflow:hidden;line-height:1.15em;vertical-align:bottom}
       .j-fita{display:flex;flex-direction:column}
-      .j-fita span{height:1.15em;line-height:1.15em}
+      .j-fita span{height:1.15em;line-height:1.15em;text-align:center}
       .j-fech{position:absolute;inset:0;font-family:Poppins,sans-serif}
       .j-fech .j-f-titulo,.j-fech .j-f-titulo2{position:absolute;left:0;right:0;top:372px;text-align:center;font-weight:600;font-size:46px;letter-spacing:-.02em}
       .j-fech .j-f-card{position:absolute;left:50%;top:452px;width:400px;margin-left:-200px;height:76px;border-radius:20px;background:#fff;
