@@ -1,7 +1,7 @@
 0.30  | Menu UI, Notification 01 | 0.7
 3.00  | Access Denied 02 | 0.55 | 0.9
 4.60  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
-6.45  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
+6.95  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
 12.75 | UI, Swipe 02 | 0.5 | 0.6 | 0.15
 14.30 | SFX- Ui06 | 0.8
 17.47 | Neutral, Dry, Bright | 0.8 | 0.5

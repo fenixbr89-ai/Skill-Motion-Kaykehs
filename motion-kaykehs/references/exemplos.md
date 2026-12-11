@@ -104,3 +104,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - O Kayke corrigiu a direção: não é 2 s fixo por cena, é o ritmo das referências (varia, média ~2 s, fechamento 3 a 5 s). O problema eram cenas longas paradas (saldo 5 s, rosca 4 s, meta 4 s).
 - Mantida a narração gravada (ela não forçava as paradas). 16 cenas: saldo cai em 2 s com a cascata; calendário de novembro com os dias passando e o 15 vermelho ("e ainda faltam 15 dias"); rosca de perto enchendo em 2 s e depois a câmera recua pras categorias; aviso de 80% e zoom na barra que para antes do limite ("R$ 50,00 antes do limite"); pílula "Sobrou" contando até R$ 320,00; meta conta 51% → 61% sem parar.
 - Conferido com medida de movimento quadro a quadro (tela parada no meio do vídeo: no máximo ~1 s, fora contadores em andamento).
+
+### Sobra+, sétima rodada (2026-12-11): entrada de "Pra onde foi o dinheiro?"
+- Ponto solto no meio da tela entre o calendário e a frase (o 15 encolhendo): tirado; o calendário sai limpo e a frase entra limpa.
+- Desfoque das palavras era pesado e lento (névoa): agora leve e rápido como no Gustavo, 0,1 s por palavra, 5 px.
+- A frase fica legível ~1,5 s antes de cobrir; o círculo azul sobe de baixo (nascendo no centro virava um ponto em cima da frase). Feito com um div redondo: clip-path com centro fora da tela apagava o fundo no Chrome.

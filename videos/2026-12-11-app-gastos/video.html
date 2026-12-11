@@ -138,6 +138,7 @@
   </div>
 </div>
   <!-- 3 e 9. tela azul com o logo -->
+  <div id="subida" style="position:absolute;border-radius:50%;background:var(--az);visibility:hidden"></div>
   <div id="azul" style="position:absolute;inset:0;background:var(--az);visibility:hidden">
     <div class="luz" id="logoLuz" style="left:60px;top:270px"></div>
     <div id="logo" style="position:absolute;left:0;right:0;top:440px"><div class="logo"><i>+</i>sobra+</div></div>
@@ -196,7 +197,7 @@ J.preparaPalavras($('g2b'))[1].classList.add('az'); // "dinheiro?" em azul
 const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION', cor: '#2F7BFF', corTexto: '#0F1115', corSobre: '#FFFFFF', direct: 'se quer aprender a fazer motion igual esse' });
 
 /* ---------- tempo: encaixado nas frases da narração ---------- */
-const T = { cal: 2.3, g2: 4.6, g3: 6.25, g4: 8.0, cats: 10.4, g5: 12.75, vaza: 14.25, g6: 15.9, g7: 17.85, zoom7: 18.65, g8: 19.9, meta: 20.55, g9: 23.2, fe: 25.9 } // fe: o logo troca assim que a frase termina;
+const T = { cal: 2.3, g2: 4.6, g3: 6.75, g4: 8.3, cats: 10.4, g5: 12.75, vaza: 14.25, g6: 15.9, g7: 17.85, zoom7: 18.65, g8: 19.9, meta: 20.55, g9: 23.2, fe: 25.9 } // fe: o logo troca assim que a frase termina;
 
 /* ---------- cenas: entram e saem no lugar; a câmera passeia em 3D devagar (sem chicote, sem tremida) ---------- */
 function cena(el, t, a, b, extra = null) {
@@ -220,7 +221,6 @@ const suave = (t, t0, d = 0.32) => J.ease.outCubic(J.prog(t, t0, t0 + d)); // en
 let MEDINDO = false;
 const PONTES = [
   { t: T.cal, de: () => notifs[2], para: () => dias[14].parentNode.parentNode, corDe: '#FFFFFF', corPara: '#FFFFFF' },
-  { t: T.g2, de: () => dias[14], corDe: '#FF4D4F', corPara: '#0F1115', fim: { w: 18, h: 18, r: 9, cx: 270, cy: 480 } },
   { t: T.g5, de: () => catEls[1], para: () => barras[1], corDe: '#FFFFFF', corPara: '#A9C8FF' },
   { t: T.g6, de: () => barras[1], para: () => $('card6'), corDe: '#FF4D4F', corPara: '#FFFFFF' },
   { t: T.g7, de: () => $('card6'), para: () => $('card7'), corDe: '#FFFFFF', corPara: '#FFFFFF' },
@@ -263,6 +263,12 @@ function pontes(t) {
   }
 }
 
+// círculo azul que sobe de baixo (div redondo; clip-path aqui apagava o fundo no Chrome)
+function subida(t, p) {
+  const el = $('subida'), r = 1150 * p;
+  el.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
+  el.style.left = 270 - r + 'px'; el.style.top = 1000 - r + 'px'; el.style.width = el.style.height = 2 * r + 'px';
+}
 window.VIDEO = { duration: 31.0, width: 540, height: 960 };
 window.setTime = (t) => {
   if (!MEDINDO && !PONTES[1].A) medePontes();
@@ -294,12 +300,13 @@ window.setTime = (t) => {
 
   // 2. "Pra onde foi o dinheiro?": cada palavra parada no lugar, saindo do desfoque, no ritmo da fala
   if (cena($('g2'), t, T.g2, T.g3 + 0.35, deriva(T.g2, T.g3, 0.06))) {
-    J.palavrasBlur($('g2a'), t, { t0: 4.8, passo: 0.17 });
-    J.palavrasBlur($('g2b'), t, { t0: 5.38, passo: 0.2 });
+    J.palavrasBlur($('g2a'), t, { t0: 4.75, passo: 0.15, dur: 0.1, blur: 5 }); // desfoque leve e rápido, como no Gustavo
+    J.palavrasBlur($('g2b'), t, { t0: 5.25, passo: 0.17, dur: 0.1, blur: 5 });
   }
 
   // 3. círculo azul cobre a tela; logo nasce de luz (sem anéis). Na saída o azul encolhe até virar o anel da rosca.
   //    9. o círculo azul nasce do ✓ da meta e cobre a tela; logo + frase saindo do desfoque.
+  subida(t, 0);
   const azulOn = (t >= T.g3 && t < T.g4 + 0.65) || (t >= T.g9 && t < T.fe + 0.4);
   const az = $('azul');
   az.style.display = azulOn ? 'block' : 'none';
@@ -317,7 +324,7 @@ window.setTime = (t) => {
       const furo = J.ease.inOutCubic(J.prog(t, T.g4 + 0.1, T.g4 + 0.4)) * ROSCA.rin / sc;
       if (furo > 0.5) { const m = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, transparent ${furo.toFixed(1)}px, #000 ${(furo + 0.8).toFixed(1)}px)`; az.style.webkitMaskImage = az.style.maskImage = m; }
       az.style.opacity = 1 - J.prog(t, T.g4 + 0.35, T.g4 + 0.62);
-    } else if (ida) J.wipeCirculo(az, t, { t0, dur: 0.32 });
+    } else if (ida) { const p = J.ease.inCubic(J.prog(t, t0, t0 + 0.4)); az.style.clipPath = 'none'; az.style.visibility = p >= 1 ? 'visible' : 'hidden'; subida(t, p); } // sobe de baixo: nada de ponto nascendo no meio da frase
     else { const [cx, cy] = loc(OK.cx, OK.cy); J.wipeCirculo(az, t, { t0, dur: 0.42, cx: cx + 'px', cy: cy + 'px' }); }
     J.nasceLuz($('logoLuz'), $('logo'), t, { t0: t0 + 0.22 });
     if (ida) $('logo').style.opacity = 1 - J.prog(t, T.g4 - 0.35, T.g4 - 0.1);
@@ -435,9 +442,9 @@ window.setTime = (t) => {
 window.SCENES = [
   { id: '01-saldo', start: 0, end: 2.3, key: 2.0 },
   { id: '02-dia15', start: 2.3, end: 4.6, key: 3.6 },
-  { id: '03-pra-onde', start: 4.6, end: 6.25, key: 5.9 },
-  { id: '04-sobra-mais', start: 6.25, end: 8.0, key: 7.4 },
-  { id: '05-rosca', start: 8.0, end: 10.4, key: 10.3 },
+  { id: '03-pra-onde', start: 4.6, end: 6.75, key: 6.4 },
+  { id: '04-sobra-mais', start: 6.75, end: 8.3, key: 7.8 },
+  { id: '05-rosca', start: 8.3, end: 10.4, key: 10.3 },
   { id: '06-categorias', start: 10.4, end: 12.75, key: 12.5 },
   { id: '07-grafico', start: 12.75, end: 14.25, key: 14.1 },
   { id: '08-vazando', start: 14.25, end: 15.9, key: 15.6 },
