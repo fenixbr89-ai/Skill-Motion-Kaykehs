@@ -1,0 +1,9 @@
+# segundo tipo volume  (8 sons, só nos momentos principais; a narração fica por cima)
+0.45  notificacao  0.7    # começam a chegar os gastos
+3.00  encaixe      1.0    # saldo para em R$ 212,37 ("Dia 15", tremida)
+6.75  whoosh       0.8    # círculo azul cobre a tela
+14.45 whoosh       0.7    # zoom no Delivery
+17.85 notificacao  0.9    # aviso dos 80%
+22.85 sucesso      0.8    # ✓ da meta
+28.40 whoosh       0.6    # volta o fundo claro para o fechamento
+30.25 clique       0.9    # Seguir -> Seguindo
