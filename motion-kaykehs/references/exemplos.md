@@ -64,3 +64,9 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 `videos/2026-12-11-agente-barbearia/` e `pautas/2026-12-11-agente-barbearia.md`. O Kayke não gostou do vídeo nem do texto da narração. Motivos que ele marcou: escuro e sem graça, não parece o Jean, tema fraco, ritmo ruim. Para a próxima: tema mais forte, fundo claro e colorido, efeitos de impacto, e narração de comercial persuasivo (gancho + frases curtas vendendo), não a leitura das telas.
 
+## Sobra+, comercial narrado (2026-12-11)
+
+`videos/2026-12-11-app-gastos/` e `pautas/2026-12-11-app-gastos.md`. Fundo claro, azul do Kayke, logos reais dos apps (assets/logos), narração gravada por ele (voz feminina).
+- **Aprovado e salvo como modelo:** a cena 12 (logo "sobra+" no azul com "o dinheiro que fica") → `assets/cena-logo.html`.
+- **Rejeitado:** anéis/círculos girando em volta do logo. Tirados do vídeo e da skill.
+

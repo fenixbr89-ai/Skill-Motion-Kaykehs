@@ -27,7 +27,6 @@
   .logo{display:flex;align-items:center;gap:14px;font:800 64px Poppins;letter-spacing:-.04em;color:#fff}
   .logo i{width:74px;height:74px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 54px Poppins;color:var(--az);font-style:normal;line-height:1}
   #logo{display:flex;justify-content:center}
-  .anel{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:50%}
   .cat{height:72px;border-radius:20px;display:flex;align-items:center;gap:14px;padding:0 20px;margin-top:12px}
   .cat .bol{width:14px;height:14px;border-radius:50%}
   .cat .n{flex:1;font:600 18px Inter}.cat .v{font:700 19px Inter}
@@ -63,8 +62,6 @@
   <!-- 3 e 9. tela azul com o logo -->
   <div id="azul" style="position:absolute;inset:0;background:var(--az);visibility:hidden">
     <div class="luz" id="logoLuz" style="left:60px;top:270px"></div>
-    <div class="anel" id="an1" style="left:70px;top:280px;width:400px;height:400px"></div>
-    <div class="anel" id="an2" style="left:20px;top:230px;width:500px;height:500px;opacity:.5"></div>
     <div id="logo" style="position:absolute;left:0;right:0;top:440px"><div class="logo"><i>+</i>sobra+</div></div>
     <div id="frase" style="position:absolute;left:0;right:0;top:545px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95">o dinheiro que fica</div>
     <div id="credito" style="position:absolute;left:0;right:0;top:455px;text-align:center;font:600 30px Poppins;color:#fff"></div>
@@ -216,7 +213,7 @@ window.setTime = (t) => {
     if (t < 6.0) ecoG2.forEach((c) => (c.style.opacity = 0));
   }
 
-  // 3. círculo azul cobre a tela; logo nasce de luz; anéis giram. 9. volta o logo com a frase. 10. crédito.
+  // 3. círculo azul cobre a tela; logo nasce de luz (sem anéis: o Kayke não gosta). 9. volta o logo com a frase. 10. crédito.
   const azulOn = (t >= T.g3 && t < T.g4 + 0.3) || (t >= T.g9 && t < T.fe + 0.4);
   $('azul').style.display = azulOn ? 'block' : 'none';
   if (azulOn) {
@@ -229,7 +226,6 @@ window.setTime = (t) => {
     const logoOn = t < T.cred;
     $('logo').style.display = $('logoLuz').style.display = logoOn ? '' : 'none';
     if (logoOn) J.nasceLuz($('logoLuz'), $('logo'), t, { t0: t0 + 0.22 });
-    [['an1', 0.22], ['an2', 0.3]].forEach(([id, d], i) => J.aplica($(id), J.estado({ s: J.lerp(0.6, 1, J.ease.outCubic(J.prog(t, t0 + d, t0 + d + 0.6))) * (1 + 0.03 * Math.sin(t * 2 + i)), rz: t * 12, o: J.prog(t, t0 + d, t0 + d + 0.3) * (t > T.cred - 0.2 ? 1 - J.prog(t, T.cred - 0.2, T.cred) : 1) * (i ? 0.5 : 1) })));
     const fr = t >= T.g9 && t < T.cred;
     $('frase').style.display = fr ? '' : 'none';
     if (fr) J.letrasBlur($('frase'), t, { t0: 24.85 });

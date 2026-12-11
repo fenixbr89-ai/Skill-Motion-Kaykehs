@@ -6,6 +6,8 @@ Fonte: 5 vídeos de referência do @eujeanlino, estudados em câmera lenta (10 q
 
 **Não simular monitor.** Os vídeos do Jean são gravados com o celular filmando a tela, mas o Kayke pediu para não reproduzir isso. O que se copia é a dinâmica: mais rápido, mais fluido, melhor acabamento.
 
+**Sem anéis ou círculos girando em volta do logo** (o Kayke não gosta, 2026-12-11), mesmo que o Jean use "anéis e órbita no logo". Cena de logo padrão: `assets/cena-logo.html`.
+
 **Não mostrar "um celular".** Nada de barra de status, relógio do sistema, abas ou a tela inteira do app (o Kayke disse que fica "parecendo um app dentro do meu celular"). O Jean mostra uma peça da interface por vez, grande, no centro de um fundo vazio: o gráfico, a pílula, o cadeado, a bolha. "App em tela cheia" quer dizer a peça ocupando o quadro, não o celular inteiro. A interface continua real e densa nos dados de cada peça.
 
 Tempos medidos em quadros a 30 fps, prontos para o pipeline da skill (HTML como função de `t`, `scripts/render.mjs`).

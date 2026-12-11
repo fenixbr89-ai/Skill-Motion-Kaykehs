@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  CENA DE LOGO (aprovada pelo Kayke em 2026-12-11, cena 12 do Sobra+: videos/2026-12-11-app-gastos/).
+  A cor da marca cobre a tela num círculo que nasce do centro; o logo (ícone branco + nome) nasce de um
+  brilho com mola; o logo sobe um pouco e a frase entra letra por letra com blur. Câmera sempre derivando.
+  SEM anéis ou círculos em volta do logo (o Kayke não gosta).
+
+  Para usar: copie o bloco <div id="cenaLogo"> e a função cenaLogo(t, t0) para o vídeo, ou troque MARCA abaixo.
+  Prévia/render: node scripts/render.mjs assets/cena-logo.html --out cena-logo.mp4
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="efeitos-jean.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#F3F4F7;font-family:Inter,sans-serif}
+  #cenaLogo{position:absolute;inset:0;visibility:hidden}
+  #cenaLogo .luz{position:absolute;left:60px;top:270px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);opacity:0}
+  #cenaLogo .logo{position:absolute;left:0;right:0;top:440px;display:flex;justify-content:center}
+  #cenaLogo .logo div{display:flex;align-items:center;gap:14px;font:800 64px Poppins;letter-spacing:-.04em;color:#fff}
+  #cenaLogo .logo i{width:74px;height:74px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 54px Poppins;font-style:normal;line-height:1}
+  #cenaLogo .frase{position:absolute;left:0;right:0;top:545px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95}
+</style>
+</head>
+<body>
+<div id="cenaLogo">
+  <div class="luz"></div>
+  <div class="logo"><div><i></i><span></span></div></div>
+  <div class="frase"></div>
+</div>
+<script>
+J.css('fontes');
+// ---- troque aqui ----
+const MARCA = { cor: '#2F7BFF', simbolo: '+', nome: 'sobra+', frase: 'o dinheiro que fica' };
+// tempos a partir de t0: wipe 0-0,32 s; logo nasce 0,22 s; sobe e a frase entra em 1,1 s (ajuste FRASE à fala)
+const FRASE = 1.1;
+
+const c = document.getElementById('cenaLogo');
+c.style.background = MARCA.cor;
+c.querySelector('.logo i').textContent = MARCA.simbolo; c.querySelector('.logo i').style.color = MARCA.cor;
+c.querySelector('.logo span').textContent = MARCA.nome;
+c.querySelector('.frase').textContent = MARCA.frase;
+
+function cenaLogo(t, t0) {
+  J.wipeCirculo(c, t, { t0, dur: 0.32 });
+  const logo = c.querySelector('.logo');
+  J.nasceLuz(c.querySelector('.luz'), logo, t, { t0: t0 + 0.22 });
+  const e = J.entra(t, { t0: t0 + 0.22, de: { s: 0.4 }, blur: 18 });
+  J.aplica(logo, J.soma(e, J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, t0 + FRASE - 0.25, t0 + FRASE + 0.1)), s: 1 + 0.04 * J.prog(t, t0, t0 + 3) })));
+  J.letrasBlur(c.querySelector('.frase'), t, { t0: t0 + FRASE });
+}
+
+window.VIDEO = { duration: 3.2, width: 540, height: 960 };
+window.SCENES = [{ id: 'logo', start: 0, end: 3.2, key: 2.6 }];
+window.setTime = (t) => cenaLogo(t, 0.1);
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+</body>
+</html>
