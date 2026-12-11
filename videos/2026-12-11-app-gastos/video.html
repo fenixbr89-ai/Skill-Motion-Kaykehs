@@ -50,8 +50,16 @@
     <div style="text-align:center"><div class="rot">Saldo disponível</div>
       <div class="big" id="saldo" style="margin-top:10px;font-size:68px"></div>
       </div>
-    <div style="position:absolute;left:0;right:0;top:118px;text-align:center"><div id="dia15" class="pil" style="height:44px;font-size:18px;padding:0 18px"><span style="color:#fff">Dia 15</span></div></div>
     <div id="notifs" style="margin-top:78px"></div>
+  </div>
+
+  <!-- 1b. calendário: os dias passam e no dia 15 o dinheiro acabou -->
+  <div class="g" id="gcal" style="left:50px;top:250px;width:440px">
+    <div class="card" style="padding:24px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:800 30px Poppins;letter-spacing:-.02em">Novembro</div><div class="rot">Saldo <span id="calSaldo" style="font:700 15px Inter;color:#0F1115"></span></div></div>
+      <div id="dias" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px"></div>
+      <div id="calFalta" style="margin-top:16px;font:700 19px Inter;text-align:center"></div>
+    </div>
   </div>
 
   <!-- 2. "Pra onde foi o dinheiro?" -->
@@ -109,13 +117,15 @@
       <div style="flex:1;line-height:1.3"><div style="display:flex;justify-content:space-between;font:600 13px Inter" class="sub"><span>SOBRA+</span><span>agora</span></div>
         <div style="font:700 19px Inter;margin-top:2px">Você já usou 80% do limite de delivery</div>
         <div style="font:500 15px Inter;margin-top:3px" class="sub">R$ 200,00 de R$ 250,00 · faltam 9 dias</div>
-        <div style="height:8px;border-radius:4px;background:#E6E8EE;margin-top:12px;overflow:hidden"><div id="b80" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--az),var(--verm))"></div></div></div>
+        <div style="position:relative;margin-top:12px"><div style="height:8px;border-radius:4px;background:#E6E8EE;overflow:hidden"><div id="b80" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--az),var(--verm))"></div></div>
+          <div id="lim7" style="position:absolute;right:0;top:-5px;width:3px;height:18px;border-radius:2px;background:#0F1115;opacity:0"></div>
+          <div id="livre" style="text-align:right;font:700 14px Inter;margin-top:6px;color:#0F1115"></div></div></div>
     </div>
   </div>
 
   <!-- 8. sobra vai para a meta -->
   <div class="g" id="g8" style="left:40px;top:220px;width:460px">
-    <div style="text-align:center;margin-bottom:22px"><span class="pil" id="sobrou" style="background:var(--az);color:#fff">Sobrou em novembro: R$ 320,00</span></div>
+    <div style="text-align:center;margin-bottom:22px"><span class="pil" id="sobrou" style="background:var(--az);color:#fff">Sobrou em novembro: <span id="sobrouV"></span></span></div>
     <div class="card" id="meta" style="padding:26px;display:flex;align-items:center;gap:22px">
       <div style="position:relative;width:130px;height:130px;flex:none">
         <svg width="130" height="130" style="transform:rotate(-90deg)"><circle cx="65" cy="65" r="54" fill="none" stroke="#E6E8EE" stroke-width="14"/>
@@ -176,6 +186,9 @@ const valBarras = barrasDados.map((d, i) => { const e = mk($('graf'), `<div clas
 const linhasGraf = [...document.querySelectorAll('#graf .gl')];
 $('fantasmaBarra').style.left = 20 + 116 + 'px'; $('fantasmaBarra').style.height = (412.6 / 1.38) * 0.62 + 'px';
 $('tag38').style.left = 116 - 20 + 'px'; $('tag38').style.top = 470 - 60 - alt[1] - 92 + 'px';
+const dias = Array.from({ length: 30 }, (_, i) => mk($('dias'), `<div style="height:44px;border-radius:12px;background:#F1F3F7;display:flex;align-items:center;justify-content:center;font:600 16px Inter;color:#0F1115">${i + 1}</div>`));
+J.criaContador($('calSaldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
+J.criaContador($('sobrouV'), { digitos: 3, casas: 2, prefixo: 'R$&nbsp;' });
 J.criaContador($('limite'), { digitos: 3, prefixo: 'R$&nbsp;' });
 J.criaContador($('pct'), { digitos: 2 });
 J.criaContador($('guardado'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
@@ -183,7 +196,7 @@ J.preparaPalavras($('g2b'))[1].classList.add('az'); // "dinheiro?" em azul
 const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION', cor: '#2F7BFF', corTexto: '#0F1115', corSobre: '#FFFFFF', direct: 'se quer aprender a fazer motion igual esse' });
 
 /* ---------- tempo: encaixado nas frases da narração ---------- */
-const T = { g2: 4.6, g3: 6.75, g4: 9.0, g5: 12.75, vaza: 14.45, g6: 16.05, g7: 17.85, g8: 19.9, meta: 21.2, g9: 23.5, fe: 25.9 } // fe: o logo troca assim que a frase termina;
+const T = { cal: 2.3, g2: 4.6, g3: 6.25, g4: 8.0, cats: 10.4, g5: 12.75, vaza: 14.25, g6: 15.9, g7: 17.85, zoom7: 18.65, g8: 19.9, meta: 20.55, g9: 23.2, fe: 25.9 } // fe: o logo troca assim que a frase termina;
 
 /* ---------- cenas: entram e saem no lugar; a câmera passeia em 3D devagar (sem chicote, sem tremida) ---------- */
 function cena(el, t, a, b, extra = null) {
@@ -206,7 +219,8 @@ const suave = (t, t0, d = 0.32) => J.ease.outCubic(J.prog(t, t0, t0 + d)); // en
    de canto e de cor; antes disso a peça de origem se apaga dentro dela, depois a de destino aparece. */
 let MEDINDO = false;
 const PONTES = [
-  { t: T.g2, de: () => $('dia15'), corDe: '#FF4D4F', corPara: '#0F1115', fim: { w: 18, h: 18, r: 9, cx: 270, cy: 480 } },
+  { t: T.cal, de: () => notifs[2], para: () => dias[14].parentNode.parentNode, corDe: '#FFFFFF', corPara: '#FFFFFF' },
+  { t: T.g2, de: () => dias[14], corDe: '#FF4D4F', corPara: '#0F1115', fim: { w: 18, h: 18, r: 9, cx: 270, cy: 480 } },
   { t: T.g5, de: () => catEls[1], para: () => barras[1], corDe: '#FFFFFF', corPara: '#A9C8FF' },
   { t: T.g6, de: () => barras[1], para: () => $('card6'), corDe: '#FF4D4F', corPara: '#FFFFFF' },
   { t: T.g7, de: () => $('card6'), para: () => $('card7'), corDe: '#FFFFFF', corPara: '#FFFFFF' },
@@ -251,20 +265,32 @@ function pontes(t) {
 
 window.VIDEO = { duration: 31.0, width: 540, height: 960 };
 window.setTime = (t) => {
-  if (!MEDINDO && !PONTES[0].A) medePontes();
+  if (!MEDINDO && !PONTES[1].A) medePontes();
   // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15". ZERO tremida.
-  cena($('g1'), t, 0, T.g2, deriva(0, T.g2, 0.04));
-  // o saldo conta até quase a passagem (não trava em 212,37): termina em 3,95 s, a passagem começa em 4,2 s
-  J.contador($('saldo'), t, { t0: 0.35, dur: 3.6, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
-  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 3.4, 3.9));
+  cena($('g1'), t, 0, T.cal, deriva(0, T.cal, 0.05));
+  // o saldo cai rápido e chega em 212,37 bem na hora da troca (não fica parado)
+  J.contador($('saldo'), t, { t0: 0.2, dur: 1.85, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
+  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 1.75, 2.05));
   // cascata rápida, como a central de notificações do iPhone: as 5 descem juntas de cima,
   // uma empurrando a outra, 70 ms entre cada uma (nenhuma espera a outra terminar, nenhuma aparece do nada)
   notifs.forEach((n, i) => J.aplica(n, J.comRastro((tt) => {
-    const t0 = 0.4 + i * 0.07, p = J.ease.outCubic(J.prog(tt, t0, t0 + 0.65));
+    const t0 = 0.25 + i * 0.07, p = J.ease.outCubic(J.prog(tt, t0, t0 + 0.65));
     return J.estado({ y: -(140 + i * 82) * (1 - p), o: J.prog(tt, t0, t0 + 0.16), s: J.lerp(0.96, 1, p) });
   }, t)));
-  $('dia15').style.background = '#FF4D4F';
-  J.aplica($('dia15'), J.estado({ s: J.lerp(0.6, 1, suave(t, 2.9, 0.3)), o: J.prog(t, 2.9, 3.05) }));
+
+  // 1b. calendário: os dias vão passando rápido; o 15 fica vermelho; o saldo do mês aparece zerado de vez
+  if (cena($('gcal'), t, T.cal - 0.05, T.g2, deriva(T.cal, T.g2, 0.07))) {
+    { const c = dias[14].parentNode.parentNode; c.style.opacity = 1; c.style.filter = 'none'; c.style.visibility = 'visible'; }
+    dias.forEach((d, i) => {
+      const td = T.cal + 0.3 + i * 0.045, p = J.prog(t, td, td + 0.12);
+      if (i < 14) { d.style.background = J.misturaCor('#F1F3F7', '#D6E5FF', p); d.style.color = J.misturaCor('#0F1115', '#2F7BFF', p); }
+      else if (i === 14) { const q = suave(t, 3.0, 0.3); d.style.background = J.misturaCor('#F1F3F7', '#FF4D4F', q); d.style.color = J.misturaCor('#0F1115', '#FFFFFF', q); J.aplica(d, J.estado({ s: J.lerp(1, 1.18, q) })); }
+      else d.style.opacity = 1 - 0.55 * J.prog(t, 3.0, 3.3);
+    });
+    J.contador($('calSaldo'), t, { t0: T.cal + 0.3, dur: 0.75, de: 3185.73, ate: 212.37, ease: J.ease.outCubic });
+    $('calSaldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 3.0, 3.3));
+    J.textoBlur($('calFalta'), 'e ainda faltam 15 dias', t, { t0: 3.45 });
+  }
 
   // 2. "Pra onde foi o dinheiro?": cada palavra parada no lugar, saindo do desfoque, no ritmo da fala
   if (cena($('g2'), t, T.g2, T.g3 + 0.35, deriva(T.g2, T.g3, 0.06))) {
@@ -297,24 +323,26 @@ window.setTime = (t) => {
     if (ida) $('logo').style.opacity = 1 - J.prog(t, T.g4 - 0.35, T.g4 - 0.1);
     const fr = !ida;
     $('frase').style.display = fr ? '' : 'none';
-    if (fr) J.palavrasBlur($('frase'), t, { t0: 24.85, passo: 0.17 });
-    if (!ida) J.aplica($('logo'), J.soma(J.entra(t, { t0: T.g9 + 0.3, de: { s: 0.4 }, blur: 18 }), J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, 24.6, 24.95)) })));
+    if (fr) J.palavrasBlur($('frase'), t, { t0: 24.6, passo: 0.17 });
+    if (!ida) J.aplica($('logo'), J.soma(J.entra(t, { t0: T.g9 + 0.3, de: { s: 0.4 }, blur: 18 }), J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, 24.35, 24.7)) })));
   }
 
   // 4. a rosca nasce do anel azul; as fichas caem nas categorias; total conta (dentro do miolo branco)
-  if (cena($('g4'), t, T.g4 - 0.05, T.g5, deriva(T.g4, T.g5, 0.04))) {
-    catEls.forEach((e, i) => { const p = suave(t, T.g4 + 0.2 + i * 0.07, 0.4); J.aplica(e, J.estado({ o: p, blur: 10 * (1 - p) })); });
+  // a) rosca sozinha, de perto, enchendo e contando em 2 s; b) a câmera recua e desce: as categorias entram em cascata e as fichas caem nelas
+  const cam4 = (tt) => { const k = J.ease.inOutCubic(J.prog(tt, T.cats, T.cats + 0.55)); return J.estado({ s: J.lerp(1.3, 1, k) * (1 + 0.03 * J.prog(tt, T.cats + 0.55, T.g5)), y: J.lerp(240, 0, k) }); };
+  if (cena($('g4'), t, T.g4 - 0.05, T.g5, cam4)) {
+    catEls.forEach((e, i) => { const p = suave(t, T.cats + 0.2 + i * 0.07, 0.4); J.aplica(e, J.estado({ o: p, blur: 10 * (1 - p) })); });
     fichas.forEach((f, i) => {
-      const a = T.g4 + 0.5 + i * 0.45, k = fichaAlvo[i];
+      const a = T.cats + 0.55 + i * 0.36, k = fichaAlvo[i];
       const ty = 300 + 8 + 12 + k * 84 + 14;
       J.aplica(f, J.comRastro((tt) => { const q = J.ease.inOutCubic(J.prog(tt, a, a + 0.45)); return J.estado({ x: J.lerp(-170 + i * 110, 140, q), y: J.lerp(-110, ty, q), s: J.lerp(1, 0.4, q), o: J.prog(tt, a - 0.1, a) * (1 - J.prog(tt, a + 0.38, a + 0.45)) }); }, t));
       const pulso = Math.sin(J.prog(t, a + 0.4, a + 0.7) * Math.PI);
       catEls[k].style.boxShadow = `0 18px 50px rgba(20,30,60,.10), 0 0 0 ${3 * pulso}px rgba(47,123,255,${0.6 * pulso})`;
       J.contador(catEls[k].querySelector('.v span'), t, { t0: a + 0.4, dur: 0.6, de: 0, ate: cats[k][1] });
     });
-    const pr = J.ease.inOutCubic(J.prog(t, T.g4 + 0.3, T.g4 + 2.6));
+    const pr = J.ease.inOutCubic(J.prog(t, T.g4 + 0.3, T.g4 + 2.05));
     fatias.forEach((f) => { const vis = J.clamp((pr * 100 - f.ini) / f.tam) * f.tam; f.el.style.strokeDasharray = `${vis} ${100 - vis}`; f.el.style.strokeDashoffset = -f.ini; });
-    J.contador($('total'), t, { t0: T.g4 + 0.3, dur: 2.3, de: 0, ate: tot, ease: J.ease.inOutCubic });
+    J.contador($('total'), t, { t0: T.g4 + 0.3, dur: 1.75, de: 0, ate: tot, ease: J.ease.inOutCubic });
   }
 
   // 5. o card do Delivery vira a barra do Delivery; o resto do gráfico se monta em volta dela;
@@ -365,26 +393,30 @@ window.setTime = (t) => {
   }
 
   // 7. o card do limite vira o aviso; anel vermelho pinga; barra vai a 80%
-  if (cena($('g7'), t, T.g7 - 0.05, T.g8, deriva(T.g7 + 0.4, T.g8, 0.05))) {
+  const cam7 = (tt) => { const k = J.ease.inOutCubic(J.prog(tt, T.zoom7, T.zoom7 + 0.5)); return J.estado({ s: J.lerp(1, 1.45, k) * (1 + 0.04 * J.prog(tt, T.zoom7 + 0.5, T.g8)), x: J.lerp(0, -150, k), y: J.lerp(0, -40, k) }); };
+  if (cena($('g7'), t, T.g7 - 0.05, T.g8, cam7)) {
+    $('lim7').style.opacity = J.prog(t, T.zoom7 + 0.2, T.zoom7 + 0.4);
+    J.textoBlur($('livre'), 'R$ 50,00 antes do limite', t, { t0: T.zoom7 + 0.35 });
     $('card7').style.opacity = 1; $('card7').style.filter = 'none'; $('card7').style.visibility = 'visible';
     J.ping($('ping'), t, { t0: T.g7 + 0.35, periodo: 0.7, escala: 1.35 });
-    $('b80').style.width = 80 * J.ease.outCubic(J.prog(t, T.g7 + 0.35, T.g7 + 1.0)) + '%';
+    $('b80').style.width = 80 * J.ease.outCubic(J.prog(t, T.g7 + 0.3, T.g7 + 0.85)) + '%';
   }
 
   // 8. o aviso vira a pílula "Sobrou"; ela voa para o anel da meta; 51% -> 61% e R$ 1.520 -> 1.840
   if (cena($('g8'), t, T.g8 - 0.05, T.g9 + 0.45, deriva(T.g8, T.g9 + 0.45, 0.09))) {
+    J.contador($('sobrouV'), t, { t0: T.g8 + 0.15, dur: 0.6, de: 0, ate: 320, ease: J.ease.outCubic });
     { const p = suave(t, T.g8 + 0.2, 0.4); J.aplica($('meta'), J.estado({ o: p, blur: 10 * (1 - p) })); }
     J.aplica($('sobrou'), J.comRastro((tt) => {
       const v = J.ease.inCubic(J.prog(tt, T.meta - 0.1, T.meta + 0.3));
       return J.estado({ x: J.lerp(0, -130, v), y: J.lerp(0, 150, v), s: J.lerp(1, 0.25, v), o: 1 - J.prog(tt, T.meta + 0.2, T.meta + 0.3) });
     }, t));
-    const pm = J.ease.outCubic(J.prog(t, T.meta + 0.3, T.meta + 1.0));
+    const pm = J.ease.inOutSine(J.prog(t, T.meta + 0.3, T.meta + 1.9));
     const pct = J.lerp(50.7, 61.3, pm);
     $('anelMeta').style.strokeDasharray = `${pct * J.ease.outCubic(J.prog(t, T.g8 + 0.2, T.g8 + 0.9))} 100`;
-    J.contador($('pct'), t, { t0: T.meta + 0.3, dur: 0.7, de: 51, ate: 61 });
-    J.contador($('guardado'), t, { t0: T.meta + 0.3, dur: 0.7, de: 1520, ate: 1840 });
-    J.aplica($('ok'), J.estado({ s: J.lerp(0.5, 1, suave(t, T.meta + 1.0, 0.3)), o: J.prog(t, T.meta + 1.0, T.meta + 1.1) }));
-    J.textoBlur($('falta'), 'Faltam R$ 1.160,00', t, { t0: T.meta + 1.4 }); // algo novo antes do azul (nada parado 2 s)
+    J.contador($('pct'), t, { t0: T.meta + 0.3, dur: 1.6, de: 51, ate: 61, ease: J.ease.inOutSine });
+    J.contador($('guardado'), t, { t0: T.meta + 0.3, dur: 1.6, de: 1520, ate: 1840, ease: J.ease.inOutSine });
+    J.aplica($('ok'), J.estado({ s: J.lerp(0.5, 1, suave(t, T.meta + 1.95, 0.3)), o: J.prog(t, T.meta + 1.95, T.meta + 2.05) }));
+    J.textoBlur($('falta'), 'Faltam R$ 1.160,00', t, { t0: T.meta + 2.15 }); // algo novo antes do azul (nada parado 2 s)
   }
 
   pontes(t);
@@ -401,20 +433,22 @@ window.setTime = (t) => {
 };
 // quadros do storyboard: um por frase / acontecimento
 window.SCENES = [
-  { id: '01-saldo', start: 0, end: 2.4, key: 1.9 },
-  { id: '02-dia15', start: 2.4, end: 4.6, key: 3.95 },
-  { id: '03-pra-onde', start: 4.6, end: 6.75, key: 6.5 },
-  { id: '04-sobra-mais', start: 6.75, end: 9.0, key: 8.4 },
-  { id: '05-categorias', start: 9.0, end: 12.75, key: 12.3 },
-  { id: '06-grafico', start: 12.75, end: 14.45, key: 13.6 },
-  { id: '07-vazando', start: 14.45, end: 16.05, key: 15.7 },
-  { id: '08-limite', start: 16.05, end: 17.85, key: 17.7 },
-  { id: '09-aviso', start: 17.85, end: 19.9, key: 19.3 },
-  { id: '10-sobrou', start: 19.9, end: 21.2, key: 20.9 },
-  { id: '11-meta', start: 21.2, end: 23.5, key: 23.2 },
-  { id: '12-logo', start: 23.5, end: 25.9, key: 25.8 },
-  { id: '13-seguindo', start: 25.9, end: 28.7, key: 28.4 },
-  { id: '14-comente', start: 28.7, end: 31.0, key: 30.8 },
+  { id: '01-saldo', start: 0, end: 2.3, key: 2.0 },
+  { id: '02-dia15', start: 2.3, end: 4.6, key: 3.6 },
+  { id: '03-pra-onde', start: 4.6, end: 6.25, key: 5.9 },
+  { id: '04-sobra-mais', start: 6.25, end: 8.0, key: 7.4 },
+  { id: '05-rosca', start: 8.0, end: 10.4, key: 10.3 },
+  { id: '06-categorias', start: 10.4, end: 12.75, key: 12.5 },
+  { id: '07-grafico', start: 12.75, end: 14.25, key: 14.1 },
+  { id: '08-vazando', start: 14.25, end: 15.9, key: 15.6 },
+  { id: '09-limite', start: 15.9, end: 17.85, key: 17.7 },
+  { id: '10-aviso', start: 17.85, end: 18.65, key: 18.5 },
+  { id: '11-antes-do-limite', start: 18.65, end: 19.9, key: 19.7 },
+  { id: '12-sobrou', start: 19.9, end: 20.55, key: 20.5 },
+  { id: '13-meta', start: 20.55, end: 23.2, key: 23.0 },
+  { id: '14-logo', start: 23.2, end: 25.9, key: 25.6 },
+  { id: '15-seguindo', start: 25.9, end: 28.7, key: 28.4 },
+  { id: '16-comente', start: 28.7, end: 31.0, key: 30.8 },
 ];
 document.fonts.ready.then(() => { medePontes(); window.setTime(0); });
 </script>

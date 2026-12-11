@@ -1,12 +1,11 @@
-# sons do Kayke (motion-kaykehs/assets/sons): "segundo | nome | volume | duração | adianto"
-0.45  | Menu UI, Notification 01 | 0.7
-2.90  | Access Denied 02 | 0.55 | 0.9
+0.30  | Menu UI, Notification 01 | 0.7
+3.00  | Access Denied 02 | 0.55 | 0.9
 4.60  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
-7.00  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
+6.45  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
 12.75 | UI, Swipe 02 | 0.5 | 0.6 | 0.15
-14.45 | SFX- Ui06 | 0.8
+14.30 | SFX- Ui06 | 0.8
 17.47 | Neutral, Dry, Bright | 0.8 | 0.5
-18.20 | Confirm, Round, Soft | 0.7 | 0.9
-22.20 | Happy Twinkle, Short | 0.6 | 1.2
-23.70 | Glassy, Blurry Tones 07 | 0.7
+18.15 | Confirm, Round, Soft | 0.7 | 0.9
+22.50 | Happy Twinkle, Short | 0.6 | 1.2
+23.20 | Glassy, Blurry Tones 07 | 0.7
 27.75 | Select, Notification 21 | 0.9
