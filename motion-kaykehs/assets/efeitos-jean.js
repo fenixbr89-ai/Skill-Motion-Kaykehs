@@ -244,7 +244,8 @@
 
   // ---------- 9. contador com dígitos rolando (odômetro) ----------
   // el recebe colunas de dígitos. fmt: {casas, prefixo, sufixo, milhar:'.', decimal:','}
-  J.criaContador = (el, { digitos = 2, casas = 0, prefixo = '', sufixo = '', milhar = '.', decimal = ',' } = {}) => {
+  // fixo: true -> dígito da frente que zera fica invisível mas guarda o lugar (o número nunca pula nem recentraliza)
+  J.criaContador = (el, { digitos = 2, casas = 0, prefixo = '', sufixo = '', milhar = '.', decimal = ',', fixo = false } = {}) => {
     el.innerHTML = ''; el.classList.add('j-contador');
     const add = (html, cls) => { const s = document.createElement('span'); s.className = cls; s.innerHTML = html; el.appendChild(s); return s; };
     if (prefixo) add(prefixo, 'j-fixo');
@@ -261,7 +262,7 @@
       cols.push({ col, fita, pos });
     }
     if (sufixo) add(sufixo, 'j-fixo');
-    el._cont = { cols, digitos };
+    el._cont = { cols, digitos, fixo };
     return el;
   };
   J.contador = (el, t, { t0 = 0, dur = 0.6, de = 0, ate = 100, ease = J.ease.outCubic, rolar = true } = {}) => {
@@ -289,15 +290,15 @@
         if (rola) d += J.clamp(resto - falta);
       }
       const vazio = pos >= 1 && val < p && i < c.digitos - 1; // sem zeros à esquerda
-      col.style.display = vazio ? 'none' : '';
+      if (c.fixo) col.style.visibility = vazio ? 'hidden' : ''; else col.style.display = vazio ? 'none' : '';
       fita.style.transform = `translateY(${-(d / 11) * 100}%)`;
       fita.style.filter = 'none'; // sem blur nos dígitos
     });
     // separador de milhar antes do primeiro dígito visível some junto (evita "R$ .212,37")
     let viuCol = false, viuVisivel = false;
     for (const ch of el.children) {
-      if (ch.classList.contains('j-col')) { viuCol = true; if (ch.style.display !== 'none') viuVisivel = true; }
-      else if (viuCol) ch.style.display = viuVisivel ? '' : 'none';
+      if (ch.classList.contains('j-col')) { viuCol = true; if (ch.style.display !== 'none' && ch.style.visibility !== 'hidden') viuVisivel = true; }
+      else if (viuCol) { if (c.fixo) ch.style.visibility = viuVisivel ? '' : 'hidden'; else ch.style.display = viuVisivel ? '' : 'none'; }
     }
     return val;
   };

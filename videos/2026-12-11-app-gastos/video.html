@@ -138,11 +138,11 @@
   </div>
 </div>
   <!-- 3 e 9. tela azul com o logo -->
-  <div id="subida" style="position:absolute;border-radius:50%;background:#000;visibility:hidden"></div>
-  <div id="azul" style="position:absolute;inset:0;background:#000;visibility:hidden">
+  <div id="subida" style="position:absolute;border-radius:50%;background:var(--az);visibility:hidden"></div>
+  <div id="azul" style="position:absolute;inset:0;background:var(--az);visibility:hidden">
     <div class="luz" id="logoLuz" style="left:60px;top:270px"></div>
-    <div id="logo" style="position:absolute;left:0;right:0;top:372px;flex-direction:column;align-items:center;gap:28px"><img src="../../motion-kaykehs/assets/marca-sobra/sobra-simbolo-branco.svg" style="height:138px;display:block"><img src="../../motion-kaykehs/assets/marca-sobra/sobra-nome-branco.svg" style="height:42px;display:block"></div>
-    <div id="frase" style="position:absolute;left:0;right:0;top:628px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95">o dinheiro que fica</div>
+    <div id="logo" style="position:absolute;left:0;right:0;top:440px"><div class="logo"><i>+</i>sobra+</div></div>
+    <div id="frase" style="position:absolute;left:0;right:0;top:545px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95">o dinheiro que fica</div>
   </div>
 
   <!-- forma que viaja entre as cenas: uma peça vira a próxima (troca de forma) -->
@@ -156,7 +156,7 @@ const $ = (id) => document.getElementById(id);
 const mk = (pai, html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; pai.appendChild(e); return e; };
 
 /* ---------- montagem ---------- */
-J.criaContador($('saldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
+J.criaContador($('saldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;', fixo: true }); // fixo: não pula ao passar de R$ 1.000
 // logos reais: motion-kaykehs/assets/logos (Simple Icons, CC0)
 const LOGO = (m) => `../../motion-kaykehs/assets/logos/app-${m}.svg`;
 const gastos = [['iFood', 'Delivery · 12:41', '47,90', 'ifood'], ['Uber', 'Transporte · 08:12', '23,40', 'uber'], ['Pix enviado', 'Rafael Souza · ontem', '150,00', 'pix'],
@@ -197,7 +197,7 @@ J.preparaPalavras($('g2b'))[1].classList.add('az'); // "dinheiro?" em azul
 const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION', cor: '#2F7BFF', corTexto: '#0F1115', corSobre: '#FFFFFF', direct: 'se quer aprender a fazer motion igual esse' });
 
 /* ---------- tempo: encaixado nas frases da narração ---------- */
-const T = { cal: 2.3, g2: 4.6, g3: 6.75, g4: 8.3, cats: 10.4, g5: 12.75, vaza: 14.25, g6: 15.9, g7: 17.85, zoom7: 18.65, g8: 19.9, meta: 20.55, g9: 23.2, fe: 25.9, cta: 26.55 } // fe: o logo troca assim que a frase termina;
+const T = { cal: 1.85, g2: 4.6, g3: 6.75, g4: 8.3, cats: 10.4, g5: 12.75, vaza: 14.25, g6: 15.9, g7: 17.85, zoom7: 18.65, g8: 19.9, meta: 20.55, g9: 23.2, fe: 25.9 } // fe: o logo troca assim que a frase termina;
 
 /* ---------- cenas: entram e saem no lugar; a câmera passeia em 3D devagar (sem chicote, sem tremida) ---------- */
 function cena(el, t, a, b, extra = null) {
@@ -264,19 +264,20 @@ function pontes(t) {
 }
 
 // círculo azul que sobe de baixo (div redondo; clip-path aqui apagava o fundo no Chrome)
+const q30 = (t) => Math.ceil(t * 30 - 1e-6) / 30; // tempo preso ao quadro: borda nítida, sem contorno claro
 function subida(t, p) {
   const el = $('subida'), r = 1150 * p;
   el.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
   el.style.left = 270 - r + 'px'; el.style.top = 1000 - r + 'px'; el.style.width = el.style.height = 2 * r + 'px';
 }
-window.VIDEO = { duration: 31.6, width: 540, height: 960 };
+window.VIDEO = { duration: 31.0, width: 540, height: 960 };
 window.setTime = (t) => {
   if (!MEDINDO && !PONTES[1].A) medePontes();
   // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15". ZERO tremida.
-  cena($('g1'), t, 0, T.cal, deriva(0, T.cal, 0.05));
+  cena($('g1'), t, 0, T.cal, (tt) => J.estado({ s: 1 + 0.1 * J.ease.inOutSine(J.prog(tt, 0.3, T.cal)), y: 40 * J.ease.inOutSine(J.prog(tt, 0.3, T.cal)) })); // câmera vai chegando no saldo
   // o saldo cai rápido e chega em 212,37 bem na hora da troca (não fica parado)
-  J.contador($('saldo'), t, { t0: 0.2, dur: 1.85, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
-  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 1.75, 2.05));
+  J.contador($('saldo'), t, { t0: 0.2, dur: 1.45, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
+  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 1.4, 1.65));
   // cascata rápida, como a central de notificações do iPhone: as 5 descem juntas de cima,
   // uma empurrando a outra, 70 ms entre cada uma (nenhuma espera a outra terminar, nenhuma aparece do nada)
   notifs.forEach((n, i) => J.aplica(n, J.comRastro((tt) => {
@@ -315,20 +316,19 @@ window.setTime = (t) => {
     const sc = 1 + (ida ? 0.12 * J.prog(t, t0, T.g4 - 0.3) : 0.07 * J.prog(t, t0, t0 + 2.6) + 0.03 * J.prog(t, t0 + 2.6, T.fe + 0.3));
     az.style.transform = `scale(${sc})`;
     const loc = (x, y) => [270 + (x - 270) / sc, 480 + (y - 480) / sc]; // tela -> coordenada do azul escalado
-    az.style.opacity = 1; az.style.webkitMaskImage = az.style.maskImage = 'none'; az.style.background = '#000';
+    az.style.opacity = 1; az.style.webkitMaskImage = az.style.maskImage = 'none';
     if (ida && t >= T.g4 - 0.3) {
       const [cx, cy] = loc(ROSCA.cx, ROSCA.cy);
-      const k = J.ease.inOutCubic(J.prog(t, T.g4 - 0.3, T.g4 + 0.2));
-      az.style.background = J.misturaCor('#000000', '#2F7BFF', J.ease.inOutCubic(J.prog(t, T.g4 - 0.2, T.g4 + 0.15))); // o preto vira o azul da rosca
+      const k = J.ease.inOutCubic(J.prog(q30(t), T.g4 - 0.3, T.g4 + 0.2)); // preso ao quadro: borda sem contorno claro
       az.style.clipPath = `circle(${J.lerp(1150, ROSCA.r / sc, k).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       az.style.visibility = 'visible';
       const furo = J.ease.inOutCubic(J.prog(t, T.g4 + 0.1, T.g4 + 0.35)), rin = ROSCA.rin / sc; // miolo some por transparência (abrir de um ponto parecia um pontinho)
       if (furo > 0) { const m = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, rgba(0,0,0,${(1 - furo).toFixed(3)}) ${rin.toFixed(1)}px, #000 ${(rin + 0.8).toFixed(1)}px)`; az.style.webkitMaskImage = az.style.maskImage = m; }
       az.style.opacity = 1 - J.prog(t, T.g4 + 0.35, T.g4 + 0.62);
-    } else if (ida) { const p = J.ease.inCubic(J.prog(t, t0, t0 + 0.4)); az.style.clipPath = 'none'; az.style.visibility = p >= 1 ? 'visible' : 'hidden'; subida(t, p); } // sobe de baixo: nada de ponto nascendo no meio da frase
-    else { const [cx, cy] = loc(OK.cx, OK.cy); J.wipeCirculo(az, t, { t0, dur: 0.42, cx: cx + 'px', cy: cy + 'px' }); }
+    } else if (ida) { const p = J.ease.inCubic(J.prog(q30(t), t0, t0 + 0.4)); az.style.clipPath = 'none'; az.style.visibility = p >= 1 ? 'visible' : 'hidden'; subida(t, p); } // sobe de baixo: nada de ponto nascendo no meio da frase
+    else { const [cx, cy] = loc(OK.cx, OK.cy); J.wipeCirculo(az, q30(t), { t0, dur: 0.42, cx: cx + 'px', cy: cy + 'px' }); }
     J.nasceLuz($('logoLuz'), $('logo'), t, { t0: t0 + 0.22 });
-    if (ida) $('logo').style.opacity = 1 - J.prog(t, T.g4 - 0.22, T.g4 - 0.05);
+    if (ida) $('logo').style.opacity = 1 - J.prog(t, T.g4 - 0.35, T.g4 - 0.1);
     const fr = !ida;
     $('frase').style.display = fr ? '' : 'none';
     if (fr) J.palavrasBlur($('frase'), t, { t0: 24.6, passo: 0.17 });
@@ -432,18 +432,17 @@ window.setTime = (t) => {
   // 11. fechamento: fundo claro volta num círculo e entra o padrão (Kayke.hs, foto, MOTION)
   $('FEfundo').style.display = t >= T.fe ? 'block' : 'none';
   if (t >= T.fe) { // o fundo claro sobe de baixo num círculo (nascendo no centro ele parecia um anel em volta do logo)
-    const p = J.ease.inCubic(J.prog(t, T.fe, T.fe + 0.36));
+    const p = J.ease.inCubic(J.prog(q30(t), T.fe, T.fe + 0.36));
     $('FEfundo').style.clipPath = `circle(${(p * 1150).toFixed(1)}px at 270px 1000px)`;
     $('FEfundo').style.visibility = p > 0 ? 'visible' : 'hidden';
   }
   $('FE').style.display = t >= T.fe ? 'block' : 'none';
-  // fala do fechamento gravada (narracao-cta.wav começa em T.cta): "Me segue" / "e comenta" / "MOTION" / "se quer aprender..."
-  if (t >= T.fe) J.fechamento(fech, t, T.fe + 0.3, { card: 0.3, curIn: 0.45, clique: 0.85, sai1: 1.2, comente: 1.45, pilula: 0.45, direct: 1.25 });
+  if (t >= T.fe) J.fechamento(fech, t, T.fe + 0.3);
 };
 // quadros do storyboard: um por frase / acontecimento
 window.SCENES = [
-  { id: '01-saldo', start: 0, end: 2.3, key: 2.0 },
-  { id: '02-dia15', start: 2.3, end: 4.6, key: 3.6 },
+  { id: '01-saldo', start: 0, end: 1.85, key: 1.7 },
+  { id: '02-dia15', start: 1.85, end: 4.6, key: 3.6 },
   { id: '03-pra-onde', start: 4.6, end: 6.75, key: 6.4 },
   { id: '04-sobra-mais', start: 6.75, end: 8.3, key: 7.8 },
   { id: '05-rosca', start: 8.3, end: 10.4, key: 10.3 },
@@ -456,10 +455,12 @@ window.SCENES = [
   { id: '12-sobrou', start: 19.9, end: 20.55, key: 20.5 },
   { id: '13-meta', start: 20.55, end: 23.2, key: 23.0 },
   { id: '14-logo', start: 23.2, end: 25.9, key: 25.6 },
-  { id: '15-seguindo', start: 25.9, end: 27.6, key: 27.3 },
-  { id: '16-comente', start: 27.6, end: 31.6, key: 31.4 },
+  { id: '15-seguindo', start: 25.9, end: 28.7, key: 28.4 },
+  { id: '16-comente', start: 28.7, end: 31.0, key: 30.8 },
 ];
-document.fonts.ready.then(() => { medePontes(); window.setTime(0); });
+document.fonts.ready.then(() => {
+  medePontes(); window.setTime(0);
+});
 </script>
 </body>
 </html>

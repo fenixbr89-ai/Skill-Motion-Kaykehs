@@ -114,3 +114,9 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Marca nova em preto e branco (`assets/marca-sobra/`: símbolo S+ e nome, recortados e vetorizados). Cena do logo agora é fundo preto com a marca branca; o preto vira o azul da rosca enquanto encolhe.
 - Fala gravada do fechamento ("Me segue e comenta MOTION, se quer aprender a fazer motion igual a esse"): `J.fechamento` ganhou tempos opcionais pra encaixar na fala (Me siga, clique, Comente, pílula e linha de baixo caem nas palavras).
 - Miolo da rosca: abria de um ponto (pontinho no meio); agora some por transparência.
+
+### Sobra+, nona rodada (2026-12-11): volta da logo antiga + primeira cena + qualidade
+- Kayke não quis a marca preta e branca no vídeo: voltou a logo antiga de fundo azul (a marca nova fica só em `assets/marca-sobra`). A fala feminina do fechamento saiu: só vale a voz da narração do Kayke.
+- Saldo pulava ao passar de R$ 1.000: `J.criaContador(..., { fixo: true })` guarda o lugar do dígito que zera (nada pula nem recentraliza).
+- Primeira cena: corta em 1,85 s (assim que o saldo chega em R$ 212,37) com a câmera chegando no saldo; nada de número contando sozinho.
+- Círculos de passagem com contorno claro na borda: o render mistura 2 subquadros e o raio mudava entre eles. Tempo do círculo preso ao quadro de 30 fps (`q30`), igual ao contador.

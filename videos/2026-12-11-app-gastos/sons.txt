@@ -8,4 +8,4 @@
 18.15 | Confirm, Round, Soft | 0.7 | 0.9
 22.50 | Happy Twinkle, Short | 0.6 | 1.2
 23.20 | Glassy, Blurry Tones 07 | 0.7
-27.05 | Select, Notification 21 | 0.9
+27.75 | Select, Notification 21 | 0.9
