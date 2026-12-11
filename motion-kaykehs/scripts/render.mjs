@@ -5,6 +5,8 @@
 // Uso:
 //   node render.mjs video.html --out video.mp4 [--parts 2] [--start 0] [--end 12]
 //                              [--fps 30] [--sub 2] [--scale 2] [--quality 92] [--crf 18] [--hash intensa]
+//   --bitrate 15M: partes sem perda e uma codificação final em 2 passadas a 15 Mbps (Instagram:
+//                  com 1-2 Mbps o texto e os cartões ficam pixelados depois que o Instagram recomprime)
 //   --hash: texto passado depois de # na URL (ex.: modo de câmera do base-cenas.html)
 //
 // A página precisa definir:
@@ -22,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 function args() {
   const a = process.argv.slice(2);
   // png: 1 = quadro capturado sem perda (letra e borda nítidas); 0 = jpeg (mais rápido, borra o texto)
-  const o = { parts: 1, fps: 30, sub: 2, scale: 2, quality: 92, crf: 12, png: 1 };
+  const o = { parts: 1, fps: 30, sub: 2, scale: 2, quality: 92, crf: 12, png: 1, bitrate: '15M' };
   for (let i = 0; i < a.length; i++) {
     if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
     else o.html = a[i];
@@ -32,6 +34,7 @@ function args() {
     process.exit(1);
   }
   for (const k of ['parts', 'fps', 'sub', 'scale', 'quality', 'crf', 'png']) o[k] = Number(o[k]);
+  if (o.bitrate === '0') o.bitrate = ''; // --bitrate 0: modo antigo (crf direto em cada parte)
   return o;
 }
 
@@ -65,7 +68,8 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
   const ff = run(
     'ffmpeg',
     ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', o.png ? 'png' : 'mjpeg', '-i', '-',
-     '-vf', `${vf},format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', String(o.crf), '-profile:v', 'high', '-x264-params', 'aq-mode=3',
+     '-vf', `${vf},format=yuv420p`, ...(o.bitrate ? ['-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0'] // sem perda; comprime uma vez só no fim
+       : ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', String(o.crf), '-profile:v', 'high', '-x264-params', 'aq-mode=3']),
      '-movflags', '+faststart', outFile],
     { stdin: true },
   );
@@ -111,13 +115,20 @@ for (let k = 0; k < o.parts; k++) {
 await Promise.all(jobs);
 await browser.close();
 
-if (files.length === 1) {
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', files[0], '-c', 'copy', o.out]).done;
-} else {
-  const list = join(tmp, 'lista.txt');
-  writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'));
+const list = join(tmp, 'lista.txt');
+writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'));
+if (!o.bitrate) {
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy',
     '-movflags', '+faststart', o.out]).done;
+} else {
+  // 2 passadas com bitrate alto: o x264 gasta os bits mesmo nas telas lisas (sem pixel no texto)
+  const max = String(parseFloat(o.bitrate) * 1.33) + 'M', buf = String(parseFloat(o.bitrate) * 2) + 'M';
+  const enc = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+    '-b:v', String(o.bitrate), '-maxrate', max, '-bufsize', buf, '-x264-params', 'aq-mode=3'];
+  const inp = ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list];
+  const log = join(tmp, 'x264');
+  await run('ffmpeg', [...inp, ...enc, '-pass', '1', '-passlogfile', log, '-an', '-f', 'mp4', '/dev/null']).done;
+  await run('ffmpeg', [...inp, ...enc, '-pass', '2', '-passlogfile', log, '-movflags', '+faststart', o.out]).done;
 }
 rmSync(tmp, { recursive: true, force: true });
 console.log(`pronto: ${o.out}  (${(end - start).toFixed(2)}s, ${v.width * o.scale}x${v.height * o.scale}, ${o.fps} fps)`);

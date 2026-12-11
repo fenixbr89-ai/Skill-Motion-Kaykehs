@@ -9,8 +9,7 @@
 0.39  | Select, Notification 21 | 0.35
 0.46  | Select, Notification 21 | 0.35
 0.53  | Select, Notification 21 | 0.35
-# 3. "Pra onde foi o dinheiro?": swoosh curto quando a primeira palavra entra (4,75)
-4.75  | UI, Swipe 02 | 0.55 | 1.0
+# 3. "Pra onde foi o dinheiro?" (4,6 a 6,75): SEM efeito, só a narração (o Kayke pediu para tirar o swoosh)
 # 4. logo: whoosh grave quando o círculo azul começa a subir (6,75) + ding quando o logo fica nítido (7,30)
 6.75  | Glassy, Blurry Tones 07 | 0.7 |      |      | -7
 7.30  | UI Confirm Tone, Bright 02 | 0.7 | 1.4

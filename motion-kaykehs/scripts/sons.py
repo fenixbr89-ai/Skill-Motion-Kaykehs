@@ -112,27 +112,27 @@ def arquivo(nome, dur=None, tom=0.0):
     if len(achados) != 1:
         raise SystemExit(f'som "{nome}": achei {len(achados)} arquivos {achados[:5]}'
                          + ('' if achados else ' (rodou scripts/baixar_sons.py?)'))
+    # estéreo e mudança de tom pelo resampler soxr (limpo); antes era mono e interpolação linear,
+    # que deixava o som abafado e com chiado
+    af = f'asetrate={SR}*{2 ** (tom / 12):.6f},aresample={SR}:resampler=soxr:precision=28' if tom else f'aresample={SR}:resampler=soxr'
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(PASTA_SONS, achados[0]),
-                          '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    x = np.frombuffer(raw, np.float32).astype(np.float64)
+                          '-af', af, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64).reshape(-1, 2)
     pk = np.abs(x).max()
     if pk <= 0:
         return x
     x = x / pk
-    if tom:  # tom em semitons (negativo = mais grave e mais longo), como girar o disco mais devagar
-        r = 2 ** (tom / 12)
-        x = np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x)
-    x = x[max(0, np.argmax(np.abs(x) > 0.1) - int(0.005 * SR)):]  # corta o silêncio do começo
+    x = x[max(0, np.argmax(np.abs(x).max(1) > 0.1) - int(0.005 * SR)):]  # corta o silêncio do começo
     # iguala pelo volume que se ouve (trecho de 50 ms mais forte), não pelo pico: som com um clique
     # no começo e o corpo baixo ficava quase mudo (o Kayke ouviu o vídeo "sem efeito")
     w = int(0.05 * SR)
     if len(x) > w:
-        rms = np.sqrt(np.convolve(x * x, np.ones(w) / w, 'valid')).max()
+        rms = np.sqrt(np.convolve((x * x).mean(1), np.ones(w) / w, 'valid')).max()
         x = x * (0.35 / max(rms, 1e-4))
     if dur:
         x = x[:int(dur * SR)].copy()
         f = min(len(x), int(0.06 * SR))
-        x[len(x) - f:] *= np.linspace(1, 0, f)
+        x[len(x) - f:] *= np.linspace(1, 0, f)[:, None]
     return x
 
 
@@ -145,7 +145,7 @@ def main():
     ap.add_argument('saida')
     ap.add_argument('--duracao', type=float, required=True)
     o = ap.parse_args()
-    mix = np.zeros(int((o.duracao + 1) * SR))
+    mix = np.zeros((int((o.duracao + 1) * SR), 2))
     for linha in open(o.lista, encoding='utf-8'):
         linha = linha.split('#')[0].strip()
         if not linha:
@@ -158,19 +158,28 @@ def main():
         else:
             p = linha.split()
             t, tipo, vol = float(p[0]), p[1], float(p[2]) if len(p) > 2 else 1.0
-            s = TIPOS[tipo]()
+            s = np.repeat(TIPOS[tipo]()[:, None], 2, axis=1)
             if tipo == 'whoosh':
                 t -= 0.2  # o pico do whoosh cai no corte
         k = max(0, int(t * SR))
         mix[k:k + len(s)] += s[: len(mix) - k] * vol
     mix = mix[: int(o.duracao * SR)]
-    mix = np.tanh(mix * 1.2) * 0.8  # ganho fixo e limitador suave: todos os sons no mesmo nível, sem estourar
-    est = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, axis=1)
-    with wave.open(o.saida, 'wb') as w:
-        w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(est.tobytes())
+    # ganho fixo, sem saturação (o tanh de antes distorcia os sons mais fortes); se algum pico
+    # passar de 0,95, só o trecho dele abaixa, com subida e descida suaves de 30 ms
+    mix = mix * 0.96
+    pk = np.abs(mix).max(1)
+    g = np.minimum(1, 0.95 / np.maximum(pk, 1e-9))
+    w = int(0.03 * SR)
+    from numpy.lib.stride_tricks import sliding_window_view
+    g = sliding_window_view(np.pad(g, w, constant_values=1), 2 * w + 1).min(1)  # abre antes e fecha depois do pico
+    g = np.convolve(np.pad(g, w, mode='edge'), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), 'valid')
+    mix = mix * g[:, None]
+    est = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
+    with wave.open(o.saida, 'wb') as wv:
+        wv.setnchannels(2)
+        wv.setsampwidth(2)
+        wv.setframerate(SR)
+        wv.writeframes(est.tobytes())
     print(f'sons: {o.saida}')
 
 
