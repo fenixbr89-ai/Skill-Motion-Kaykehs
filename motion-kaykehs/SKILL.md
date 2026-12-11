@@ -65,6 +65,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `assets/logos/`: logos **reais** de apps e lojas (iFood, Uber, Spotify, Shopee, Pix), em símbolo e em ícone de app (`app-<marca>.svg`). Quando um vídeo mostrar um app ou loja de verdade, usar sempre o logo real, nunca uma letra num quadrado. Para outra marca, buscar no Simple Icons (o README da pasta explica).
 - `assets/cena-logo.html` (prévia: `assets/cena-logo.png`): **cena de logo aprovada pelo Kayke** (cena 12 do Sobra+). A cor da marca cobre a tela num círculo do centro, o logo nasce de um brilho, sobe e a frase entra letra por letra. Usar como padrão para a cena da marca. **Sem anéis ou círculos em volta do logo.**
 - `assets/cursor-mao.png`: o cursor de mãozinha do Kayke (fundo transparente). **Sempre** que um vídeo tiver cursor ou clique, usar essa mão (`<div class="j-mao">` depois de `J.css`), nunca uma bolinha ou a seta do sistema.
+- `assets/sons/`: os efeitos sonoros do Kayke (pasta dele no Drive). **Sempre** usar estes sons. Os arquivos não vão para o GitHub (licença Epidemic Sound); `lista.json` guarda os ids e `python3 scripts/baixar_sons.py` baixa de novo. Mixar com `scripts/sons.py` (linha `segundo | nome | volume | duração | adianto`).
 - `assets/demo-jean.html`: todos esses efeitos funcionando, recriados das referências. Copie as cenas e adapte.
 - `assets/fontes/`: Poppins e Playfair Display itálico (fontes do estilo, licença OFL).
 - `assets/camera.js`: os efeitos de câmera prontos (`camera(el, 'orbita', x)`).

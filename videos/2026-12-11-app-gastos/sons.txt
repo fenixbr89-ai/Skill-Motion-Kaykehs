@@ -1,9 +1,13 @@
-# segundo tipo volume  (8 sons, só nos momentos principais; a narração fica por cima)
-0.45  notificacao  0.7    # começam a chegar os gastos
-3.00  encaixe      1.0    # saldo para em R$ 212,37 ("Dia 15", tremida)
-6.75  whoosh       0.8    # círculo azul cobre a tela
-14.45 whoosh       0.7    # zoom no Delivery
-17.85 notificacao  0.9    # aviso dos 80%
-22.85 sucesso      0.8    # ✓ da meta
-28.40 whoosh       0.6    # volta o fundo claro para o fechamento
-30.25 clique       0.9    # Seguir -> Seguindo
+# sons do Kayke (motion-kaykehs/assets/sons): "segundo | nome | volume | duração | adianto"
+0.45  | Menu UI, Notification 01 | 0.7
+1.97  | Menu UI, Notification 01 | 0.6
+2.75  | Access Denied 02 | 0.55 | 0.9
+4.60  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
+7.00  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
+12.75 | UI, Swipe 02 | 0.5 | 0.6 | 0.15
+14.45 | SFX- Ui06 | 0.8
+17.47 | Neutral, Dry, Bright | 0.8 | 0.5
+18.20 | Confirm, Round, Soft | 0.7 | 0.9
+22.85 | Happy Twinkle, Short | 0.6 | 1.2
+23.70 | Glassy, Blurry Tones 07 | 0.7
+28.45 | Select, Notification 21 | 0.9

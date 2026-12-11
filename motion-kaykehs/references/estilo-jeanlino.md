@@ -71,14 +71,19 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 - Fundo claro (branco ou lilás muito claro, `#EEEDF5`) ou escuro (`#0E0E10` com vinheta). Cor da marca só nos destaques.
 - Cards com sombra suave e grande (`0 20px 60px rgba(0,0,0,.12)`) e cantos de 24 a 32 px.
 
+## Câmera entre cenas (pedido do Kayke: "a próxima cena é só a câmera indo pro lado")
+
+Nada de cena sumindo e outra aparecendo no mesmo lugar. Cada cena mora numa casa de um mundo grande (casas de 620 x 1040) e no corte a câmera dá um chicote de 0,5 s (inOutQuint) até a casa seguinte, alternando lado e cima, com rastro na direção do movimento e um leve recuo (escala 0,94) no meio. As duas cenas aparecem durante o chicote. Atrás de uma tela cheia (círculo azul) a câmera pula sem ser vista e assenta com um zoom de 1,12 para 1. Implementação pronta: `cam()` e `cena()` em `videos/2026-12-11-app-gastos/video.html`.
+
 ## Som (sincroniza o motion)
 - Música eletrônica ou pop de 125 a 130 BPM. Cada transição cai na batida: a 128 BPM, uma batida dura 14 quadros.
 - Whoosh em cada whip, clique em cada toque ou botão, "tick" curto no contador e na digitação.
-- Sons prontos e sem direitos: `scripts/sons.py lista.txt sons.wav --duracao N` (whoosh, notificacao, pop, sucesso, encaixe, clique, tick). Lista de exemplo: `videos/2026-12-11-agente-barbearia/sons.txt`. O Kayke prefere poucos: cerca de 8, só nos momentos principais.
+- Usar SEMPRE os sons do Kayke em `assets/sons/` (48 arquivos da pasta dele no Drive; não ficam no GitHub por causa da licença Epidemic Sound: baixar com `python3 scripts/baixar_sons.py`). Linha da lista: `segundo | pedaço do nome | volume | duração | adianto`. Exemplo pronto: `videos/2026-12-11-app-gastos/sons.txt`. Boas escolhas: "Menu UI, Notification 01" (notificação), "UI, Swipe 02" (chicote de câmera, adianto 0.15), "Access Denied 02" (impacto ruim), "UI Confirm Tone, Bright 02" (logo), "Neutral, Dry, Bright" (chave/toggle), "Happy Twinkle, Short" (meta batida), "Select, Notification 21" (clique no Seguir), "SFX- Ui01..10" (toques curtos).
+- `scripts/sons.py lista.txt sons.wav --duracao N` também tem sons sintetizados (whoosh, notificacao, pop, sucesso, encaixe, clique, tick) só para quando faltar arquivo. O Kayke prefere poucos: cerca de 8 a 12, só nos momentos principais. Mixar por baixo da narração a 0,35.
 - Narração (só no Formato 2): uma frase por cena, voz de IA (TTS do Gemini).
 
 ## Regras do Kayke que continuam valendo
-- Ninguém aparece no vídeo, exceto a foto do Kayke no card do fechamento (pedido dele em 2026-12-11); formato 9:16; crédito "feito com o Claude" na tela.
+- Ninguém aparece no vídeo, exceto a foto do Kayke no card do fechamento (pedido dele em 2026-12-11); formato 9:16. Sem crédito "feito com o Claude" na tela (o Kayke tirou em 2026-12-11).
 - A palavra-chave muda conforme o tema.
 - Aviso de releitura independente quando for marca real. App fictício **não** leva aviso de que o app não existe (pedido do Kayke em 2026-12-11).
 - Não inventar resultados.
@@ -97,7 +102,7 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 2. Legenda: sem travessão, sem o emoji de rosto corado, uma linha em branco entre os blocos, hashtags no final, convite para seguir diferente a cada vídeo e nenhum ganho de seguidores inventado.
 3. O vídeo, em 9:16.
 
-Conferir antes de entregar: gancho nos 3 primeiros segundos, número grande na tela, crédito "feito com o Claude", "Seguir" virando "Seguindo", CTA com a palavra-chave, e ninguém aparecendo.
+Conferir antes de entregar: gancho nos 3 primeiros segundos, número grande na tela, câmera indo pro lado / pra cima entre as cenas, "Seguir" virando "Seguindo", CTA com a palavra-chave, e ninguém aparecendo.
 
 Público: homens de 18 a 34 anos, no Brasil, que querem aprender motion com o Claude ou contratar motion para a empresa.
 

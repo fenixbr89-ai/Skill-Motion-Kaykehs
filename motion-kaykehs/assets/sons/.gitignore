@@ -1,0 +1,4 @@
+# arquivos de som do Kayke (Epidemic Sound e outros): licença não permite redistribuir; ficam só na máquina.
+# Baixar com: python3 motion-kaykehs/scripts/baixar_sons.py
+*.mp3
+*.wav

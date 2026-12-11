@@ -70,3 +70,12 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - **Aprovado e salvo como modelo:** a cena 12 (logo "sobra+" no azul com "o dinheiro que fica") → `assets/cena-logo.html`.
 - **Rejeitado:** anéis/círculos girando em volta do logo. Tirados do vídeo e da skill.
 
+
+### Sobra+, segunda rodada (2026-12-11): o que o Kayke corrigiu
+- Contador rolando rápido com blur virou "um quadrado desfocado, muito feio". O J.contador agora não borra e troca seco quando a coluna gira rápido demais.
+- "Pra onde foi o dinheiro?" digitado palavra por palavra com fantasmas descendo: "muito feio, muito horrível". Agora a frase entra letra a letra com blur (J.letrasBlur) e um marca-texto azul claro passa embaixo de "o dinheiro?". Não usar J.fantasma em pergunta.
+- Texto dentro de rosca/anel não pode encostar no anel: fica inteiro dentro do miolo branco, com folga.
+- Gráfico tem que ser todo animado: título letra a letra, grade se desenhando, barras uma a uma com o valor contando em cima, e nada parado até o próximo acontecimento.
+- Sem crédito "feito 100% com o Claude" no final.
+- O vídeo não estava dinâmico: faltava a câmera indo pro lado / pra cima entre as cenas (ver "Câmera entre cenas" no estilo-jeanlino.md).
+- Sons: usar os arquivos dele em assets/sons.

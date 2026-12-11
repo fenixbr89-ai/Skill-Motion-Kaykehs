@@ -4,11 +4,20 @@
 Uso:
   python3 sons.py lista.txt saida.wav --duracao 27.75
 lista.txt: uma linha por som, "segundo tipo [volume]". Ex.: "2.50 notificacao 0.8".
-Tipos: whoosh, notificacao, pop, sucesso, encaixe, clique, tick.
+Tipos sintetizados: whoosh, notificacao, pop, sucesso, encaixe, clique, tick.
+
+Sons do Kayke (pasta assets/sons, baixar antes com scripts/baixar_sons.py):
+  "segundo | pedaço do nome | volume | duração | adianto"
+  Ex.: "4.55 | UI, Swipe 02 | 0.8 | 0.7 | 0.15"
+  O nome é procurado por pedaço (sem diferenciar maiúscula) e tem que achar um só arquivo.
+  O silêncio do começo do arquivo é cortado sozinho. Duração (opcional) corta o som com fade.
+  Adianto (opcional) faz o som começar antes do segundo dado (whoosh: pico no corte).
 Regra do Kayke: poucos sons (cerca de 8), só nos momentos principais.
 Juntar com o vídeo: ffmpeg -i mudo.mp4 -i sons.wav -c:v copy -c:a aac -b:a 192k -shortest final.mp4
 """
 import argparse
+import os
+import subprocess
 import wave
 
 import numpy as np
@@ -94,6 +103,30 @@ def tick():
     return np.sin(2 * np.pi * 3200 * np.arange(n) / SR) * env(n, 0.0005, 0.004) * 0.5
 
 
+PASTA_SONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'sons')
+
+
+def arquivo(nome, dur=None):
+    achados = [f for f in os.listdir(PASTA_SONS)
+               if f.lower().endswith(('.mp3', '.wav')) and nome.lower() in f.lower()]
+    if len(achados) != 1:
+        raise SystemExit(f'som "{nome}": achei {len(achados)} arquivos {achados[:5]}'
+                         + ('' if achados else ' (rodou scripts/baixar_sons.py?)'))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(PASTA_SONS, achados[0]),
+                          '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    pk = np.abs(x).max()
+    if pk <= 0:
+        return x
+    x = x / pk
+    x = x[max(0, np.argmax(np.abs(x) > 0.1) - int(0.005 * SR)):]  # corta o silêncio do começo
+    if dur:
+        x = x[:int(dur * SR)].copy()
+        f = min(len(x), int(0.06 * SR))
+        x[len(x) - f:] *= np.linspace(1, 0, f)
+    return x
+
+
 TIPOS = dict(whoosh=whoosh, notificacao=notificacao, pop=pop, sucesso=sucesso, encaixe=encaixe, clique=clique, tick=tick)
 
 
@@ -108,11 +141,17 @@ def main():
         linha = linha.split('#')[0].strip()
         if not linha:
             continue
-        p = linha.split()
-        t, tipo, vol = float(p[0]), p[1], float(p[2]) if len(p) > 2 else 1.0
-        s = TIPOS[tipo]()
-        if tipo == 'whoosh':
-            t -= 0.2  # o pico do whoosh cai no corte
+        if '|' in linha:
+            p = [c.strip() for c in linha.split('|')] + ['', '', '']
+            t, vol = float(p[0]), float(p[2] or 1)
+            s = arquivo(p[1], float(p[3]) if p[3] else None) * 0.6
+            t -= float(p[4] or 0)
+        else:
+            p = linha.split()
+            t, tipo, vol = float(p[0]), p[1], float(p[2]) if len(p) > 2 else 1.0
+            s = TIPOS[tipo]()
+            if tipo == 'whoosh':
+                t -= 0.2  # o pico do whoosh cai no corte
         k = max(0, int(t * SR))
         mix[k:k + len(s)] += s[: len(mix) - k] * vol
     mix = mix[: int(o.duracao * SR)]

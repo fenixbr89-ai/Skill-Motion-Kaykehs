@@ -249,18 +249,20 @@
       // odômetro: a última coluna rola contínua; as outras só giram quando a de baixo passa do 9
       // contas em unidades inteiras da menor casa (centavos etc.): evita 1085,00 virar 1.085,10 por arredondamento
       const u = Math.round((val / menor) * 1e6) / 1e6, pu = Math.round(p / menor);
+      // coluna rápida demais (mais de 9 dígitos por segundo) não rola: troca seco, nítido.
+      // Kayke reprovou o rolar rápido com blur ("um quadrado desfocado, muito feio").
+      const rola = rolar && vel / p < 9;
       let d;
-      if (i === c.cols.length - 1) d = rolar ? u % 10 : Math.floor(u) % 10;
+      if (i === c.cols.length - 1) d = rola ? u % 10 : Math.floor(u) % 10;
       else {
         d = Math.floor(u / pu) % 10;
         const resto = u % pu, falta = pu - 1; // ex.: p=10 -> roda quando unidades > 9
-        if (rolar) d += J.clamp(resto - falta);
+        if (rola) d += J.clamp(resto - falta);
       }
       const vazio = pos >= 1 && val < p && i < c.digitos - 1; // sem zeros à esquerda
       col.style.display = vazio ? 'none' : '';
       fita.style.transform = `translateY(${-(d / 11) * 100}%)`;
-      const bl = Math.min(6, (vel / p) * 0.04);
-      fita.style.filter = bl > 0.3 ? `blur(${bl}px)` : 'none';
+      fita.style.filter = 'none'; // sem blur nos dígitos
     });
     // separador de milhar antes do primeiro dígito visível some junto (evita "R$ .212,37")
     let viuCol = false, viuVisivel = false;
