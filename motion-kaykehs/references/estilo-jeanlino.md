@@ -75,7 +75,7 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 ## Regras do Kayke que continuam valendo
 - Ninguém aparece; formato 9:16; crédito "feito com o Claude" na tela.
 - A palavra-chave muda conforme o tema.
-- Aviso de releitura independente quando for marca real; "o app não existe, mas o vídeo sim" quando for app fictício.
+- Aviso de releitura independente quando for marca real. App fictício **não** leva aviso de que o app não existe (pedido do Kayke em 2026-12-11).
 - Não inventar resultados.
 - O Formato 3 leva "EDITOR HÁ MAIS DE 15 ANOS - @KAYKE.HS" e "Claude Opus 5.5" no topo, com o esboço à esquerda e o vídeo final à direita.
 

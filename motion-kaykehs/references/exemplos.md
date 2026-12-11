@@ -7,6 +7,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Os vídeos ficam em `videos/referencias/jeanlino/`, com pranchas de quadros e um README dizendo qual usar para cada tema.
 - 5 vídeos estudados: app de foco/sono, app de viagem com storyboard, app de mensagens/PIX, comercial narrado de perfume e rotina de dormir. As técnicas estão em `estilo-jeanlino.md`.
 - O Kayke pediu: **todos os vídeos do Instagram dele neste estilo**, mais dinâmicos, mais rápidos e com acabamento melhor.
+- O Kayke rejeitou: o aviso "o app não existe" em vídeo de app fictício (não usar mais).
 - O Kayke rejeitou: simular o monitor filmado ("não é pra simular monitor"). O que se copia é a dinâmica.
 
 ## Referência de ritmo: Spotify Wrapped
