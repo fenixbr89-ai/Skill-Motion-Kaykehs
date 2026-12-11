@@ -2,6 +2,12 @@
 
 Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guarda o ritmo de referência e o que já foi pedido ou rejeitado.
 
+## Referência de estilo do Instagram: @eujeanlino (2026-12-11)
+
+- 5 vídeos estudados: app de foco/sono, app de viagem com storyboard, app de mensagens/PIX, comercial narrado de perfume e rotina de dormir. As técnicas estão em `estilo-jeanlino.md`.
+- O Kayke pediu: **todos os vídeos do Instagram dele neste estilo**, mais dinâmicos, mais rápidos e com acabamento melhor.
+- O Kayke rejeitou: simular o monitor filmado ("não é pra simular monitor"). O que se copia é a dinâmica.
+
 ## Referência de ritmo: Spotify Wrapped
 
 - Arquivo: `videos/referencias/spotify-wrapped-2026-9x16.mp4` (24,4 s, 1080×1920).
