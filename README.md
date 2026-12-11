@@ -6,6 +6,20 @@ Skill para o Claude criar vídeos motion: anúncios 9:16 com 3D em HTML/CSS, mov
 
 Copie a pasta `motion-kaykehs/` para `.claude/skills/` do projeto (ou `~/.claude/skills/`), ou envie como skill em claude.ai.
 
+## MCP do Gemini
+
+O repositório traz o [gemini-mcp](https://github.com/RLabs-Inc/gemini-mcp) em `.mcp.json`: imagens até 4K (Nano Banana Pro), vídeo com Veo, voz (TTS), pesquisa com Google Search, análise de YouTube e mais de 30 ferramentas.
+
+1. Pegue uma chave grátis em https://aistudio.google.com/apikey
+2. Defina a variável `GEMINI_API_KEY` (no terminal ou nas configurações do ambiente). Nunca coloque a chave no `.mcp.json`.
+3. Abra o Claude Code na pasta do repositório e aprove o servidor `gemini`.
+
+Os arquivos gerados vão para `gemini-output/` (ignorada pelo git). Para instalar só para você, fora do projeto:
+
+```bash
+claude mcp add gemini -s user -- env GEMINI_API_KEY=SUA_CHAVE npx -y @rlabs-inc/gemini-mcp
+```
+
 ## Requisitos dos scripts
 
 - Node 18+ com `playwright` (Chromium) e `ffmpeg`/`ffprobe` no PATH.
