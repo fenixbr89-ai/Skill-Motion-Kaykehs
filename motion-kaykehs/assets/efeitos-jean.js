@@ -551,21 +551,22 @@
 
   // ---------- 31. fechamento padrão: "Me siga" + Seguir -> Seguindo, depois "Comente PALAVRA" ----------
   // Monta o HTML dentro de 'raiz' e devolve um objeto para J.fechamento(obj, t, t0).
-  // dados: {handle, sub, palavra, cor, corTexto, avatar (url ou ''), direct}
+  // dados: {handle, sub, palavra, cor, corTexto, corSobre (texto em cima da cor), avatar (url ou ''), direct, escuro:true}
   J.criaFechamento = (raiz, d) => {
-    const cor = d.cor || '#1f7bff', ct = d.corTexto || '#111';
+    const cor = d.cor || '#1f7bff', ct = d.corTexto || '#111', sobre = d.corSobre || '#ffffff';
+    if (d.escuro) raiz.classList.add('j-fech-escuro');
     raiz.classList.add('j-fech');
     raiz.innerHTML = `
       <div class="j-f-titulo" style="color:${cor}"></div>
       <div class="j-f-card"><div class="j-f-av" style="${d.avatar ? `background-image:url(${d.avatar})` : ''}"></div>
         <div class="j-f-nomes"><b>${d.handle}</b><small>${d.sub || ''}</small></div>
-        <div class="j-f-btn" style="background:${cor}"><span class="j-f-seguir">Seguir</span><span class="j-f-seguindo">Seguindo</span></div></div>
+        <div class="j-f-btn" style="background:${cor};color:${sobre}"><span class="j-f-seguir">Seguir</span><span class="j-f-seguindo">Seguindo</span></div></div>
       <div class="j-f-titulo2" style="color:${cor}"></div>
-      <div class="j-f-pilula" style="background:${cor}">${d.palavra}</div>
+      <div class="j-f-pilula" style="background:${cor};color:${sobre}"><span>${d.palavra}</span></div>
       <div class="j-f-direct">${d.direct || 'que eu te mando no seu direct'}</div>
       <div class="j-f-cursor"></div>`;
     const q = (s) => raiz.querySelector(s);
-    return { raiz, cor, ct, d, t1: q('.j-f-titulo'), card: q('.j-f-card'), btn: q('.j-f-btn'), seguir: q('.j-f-seguir'),
+    return { raiz, cor, ct, sobre, d, t1: q('.j-f-titulo'), card: q('.j-f-card'), btn: q('.j-f-btn'), seguir: q('.j-f-seguir'),
       seguindo: q('.j-f-seguindo'), t2: q('.j-f-titulo2'), pil: q('.j-f-pilula'), dir: q('.j-f-direct'), cur: q('.j-f-cursor') };
   };
   // duração total ~5,2 s a partir de t0
@@ -585,7 +586,7 @@
     const foi = J.clique(f.btn, t, tc);
     const pb = J.ease.outCubic(J.prog(t, tc, tc + 0.18));
     f.btn.style.background = J.misturaCor(f.cor, 'rgba(0,0,0,0)', pb);
-    f.btn.style.color = J.misturaCor('#ffffff', f.ct, pb);
+    f.btn.style.color = J.misturaCor(f.sobre, f.ct, pb);
     f.seguir.style.opacity = 1 - pb; f.seguindo.style.opacity = pb;
     // parte 2: Comente PALAVRA
     const t2 = t0 + 2.85;
@@ -597,7 +598,7 @@
     const w = J.lerp(14, 150, J.clamp(pp)), h = J.lerp(14, 40, J.clamp(pp));
     f.pil.style.width = w + 'px'; f.pil.style.height = h + 'px';
     f.pil.style.opacity = t > t2 + 0.55 ? 1 : 0;
-    f.pil.style.color = `rgba(255,255,255,${J.prog(t, t2 + 0.95, t2 + 1.1)})`;
+    f.pil.firstChild.style.opacity = J.prog(t, t2 + 0.95, t2 + 1.1);
     J.aplica(f.dir, J.entra(t, { t0: t2 + 1.15, de: { y: 12 }, blur: 8 }));
     return foi;
   };
@@ -640,6 +641,9 @@
       .j-fech .j-f-pilula{position:absolute;left:50%;top:452px;transform:translate(-50%,-50%);border-radius:24px;color:#fff;
         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
       .j-fech .j-f-direct{position:absolute;left:0;right:0;top:488px;text-align:center;font-size:16px;color:#666}
+      .j-fech-escuro .j-f-card{background:#16191f;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+      .j-fech-escuro .j-f-nomes b{color:#f2f4f7}.j-fech-escuro .j-f-direct{color:#8a93a0}
+      .j-fech-escuro .j-f-cursor{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.8)}
       .j-fech .j-f-cursor{position:absolute;left:404px;top:486px;width:22px;height:22px;border-radius:50%;
         background:rgba(60,60,60,.55);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25)}
     `;
