@@ -1,0 +1,329 @@
+<!doctype html>
+<!--
+  Comercial narrado do app fictício Sobra+ (roteiro: pautas/2026-12-11-app-gastos.md)
+  Formato 2 no estilo Jean, encaixado na narração gravada (narracao.wav, 26,44 s) + crédito + fechamento.
+  Sem celular: uma peça da interface por vez no centro. Fundo claro, azul do Kayke, vermelho só no que "vaza".
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="../../motion-kaykehs/assets/efeitos-jean.js"></script>
+<style>
+  :root{--bg:#F3F4F7;--card:#FFFFFF;--txt:#0F1115;--sub:#6B7280;--linha:#E6E8EE;--az:#2F7BFF;--az2:#6FA4FF;--az3:#A9C8FF;--az4:#D6E5FF;--verm:#FF4D4F}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden;background:radial-gradient(110% 70% at 50% 45%,#FFFFFF 0%,#F3F4F7 60%,#E9EBF1 100%);perspective:1300px}
+  #mundo{position:absolute;inset:0;transform-style:preserve-3d}
+  .g{position:absolute;display:none;transform-style:preserve-3d}
+  .card{background:var(--card);border-radius:24px;box-shadow:0 18px 50px rgba(20,30,60,.10),0 2px 6px rgba(20,30,60,.05)}
+  .rot{font:600 14px Inter;color:var(--sub)}
+  .sub{color:var(--sub)} .az{color:var(--az)} .verm{color:var(--verm)}
+  .nt{height:70px;border-radius:20px;display:flex;align-items:center;gap:14px;padding:0 18px;margin-top:10px}
+  .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:800 16px Inter;color:#fff;flex:none}
+  .nt .t{flex:1;font:600 17px Inter;line-height:1.25}.nt .t small{display:block;font:500 13px Inter;color:var(--sub)}
+  .nt .v{font:700 18px Inter;color:var(--verm)}
+  .pil{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px;border-radius:28px;font:700 19px Inter}
+  .big{font:800 76px Poppins;letter-spacing:-.04em;line-height:1}
+  .logo{display:flex;align-items:center;gap:14px;font:800 64px Poppins;letter-spacing:-.04em;color:#fff}
+  .logo i{width:74px;height:74px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 54px Poppins;color:var(--az);font-style:normal;line-height:1}
+  #logo{display:flex;justify-content:center}
+  .anel{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:50%}
+  .cat{height:72px;border-radius:20px;display:flex;align-items:center;gap:14px;padding:0 20px;margin-top:12px}
+  .cat .bol{width:14px;height:14px;border-radius:50%}
+  .cat .n{flex:1;font:600 18px Inter}.cat .v{font:700 19px Inter}
+  .tg{width:64px;height:38px;border-radius:19px;background:#D9DCE3;position:relative;flex:none}
+  .tg i{position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .gb{position:absolute;bottom:60px;width:70px;border-radius:14px;background:var(--az3)}
+  .gd{position:absolute;bottom:22px;width:90px;text-align:center;font:600 14px Inter;color:var(--sub)}
+  .luz{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+<div id="palco"><div id="mundo">
+
+  <!-- 1. saldo despencando com as notificações (gancho) -->
+  <div class="g" id="g1" style="left:40px;top:130px;width:460px">
+    <div style="text-align:center"><div class="rot">Saldo disponível</div>
+      <div class="big" id="saldo" style="margin-top:10px;font-size:68px"></div>
+      </div>
+    <div style="position:absolute;left:0;right:0;top:118px;text-align:center"><div id="dia15" class="pil" style="height:44px;font-size:18px;padding:0 18px"><span style="color:#fff">Dia 15</span></div></div>
+    <div id="notifs" style="margin-top:78px"></div>
+  </div>
+
+  <!-- 2. "Pra onde foi o dinheiro?" -->
+  <div class="g" id="g2" style="left:0;width:540px;top:350px;text-align:center">
+    <div id="g2a" style="font:700 54px Poppins;letter-spacing:-.03em;min-height:64px"></div>
+    <div style="position:relative;height:70px">
+      <div id="g2f1" style="position:absolute;left:0;right:0;font:700 54px Poppins;letter-spacing:-.03em;color:var(--az)">o dinheiro?</div>
+      <div id="g2f2" style="position:absolute;left:0;right:0;font:700 54px Poppins;letter-spacing:-.03em;color:var(--az)">o dinheiro?</div>
+      <div id="g2b" style="position:absolute;left:0;right:0;font:700 54px Poppins;letter-spacing:-.03em;color:var(--az)"></div>
+    </div>
+  </div>
+
+  <!-- 3 e 9. tela azul com o logo -->
+  <div id="azul" style="position:absolute;inset:0;background:var(--az);visibility:hidden">
+    <div class="luz" id="logoLuz" style="left:60px;top:270px"></div>
+    <div class="anel" id="an1" style="left:70px;top:280px;width:400px;height:400px"></div>
+    <div class="anel" id="an2" style="left:20px;top:230px;width:500px;height:500px;opacity:.5"></div>
+    <div id="logo" style="position:absolute;left:0;right:0;top:440px"><div class="logo"><i>+</i>sobra+</div></div>
+    <div id="frase" style="position:absolute;left:0;right:0;top:545px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95">o dinheiro que fica</div>
+    <div id="credito" style="position:absolute;left:0;right:0;top:455px;text-align:center;font:600 30px Poppins;color:#fff"></div>
+  </div>
+
+  <!-- 4. categorias + rosca -->
+  <div class="g" id="g4" style="left:40px;top:150px;width:460px">
+    <div style="position:relative;width:260px;height:260px;margin:0 auto">
+      <svg width="260" height="260" viewBox="0 0 260 260" style="transform:rotate(-90deg)">
+        <circle cx="130" cy="130" r="100" fill="none" stroke="#E6E8EE" stroke-width="34"/>
+        <g id="fatias"></g></svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div class="rot" style="font-size:13px">Gasto em novembro</div><div id="total" style="font:800 30px Poppins;letter-spacing:-.02em;margin-top:2px"></div></div>
+    </div>
+    <div id="cats" style="margin-top:18px;position:relative"></div>
+  </div>
+
+  <!-- 5. gráfico 3D: onde vaza -->
+  <div class="g" id="g5" style="left:30px;top:180px;width:480px">
+    <div class="rot">Gastos por categoria · novembro</div>
+    <div style="font:800 40px Poppins;letter-spacing:-.03em;margin-top:6px">Onde tá vazando</div>
+    <div id="graf" style="position:relative;height:470px;margin-top:16px">
+      <div id="fantasmaBarra" style="position:absolute;bottom:60px;width:70px;border-radius:14px;border:2.5px dashed #B8BDC8"></div>
+      <div id="tag38" class="pil" style="position:absolute;height:40px;font-size:15px;padding:0 14px;background:var(--verm);color:#fff">+38% que outubro</div>
+    </div>
+  </div>
+
+  <!-- 6. limite (seletor) -->
+  <div class="g" id="g6" style="left:40px;top:300px;width:460px">
+    <div class="card" style="padding:26px 26px 24px">
+      <div class="rot">Limite mensal · Delivery</div>
+      <div style="font:800 58px Poppins;letter-spacing:-.03em;margin-top:6px"><span id="limite"></span></div>
+      <div style="position:relative;height:40px;margin-top:18px">
+        <div style="position:absolute;left:0;right:0;top:16px;height:8px;border-radius:4px;background:#E6E8EE"></div>
+        <div id="trilho" style="position:absolute;left:0;top:16px;height:8px;border-radius:4px;background:var(--az)"></div>
+        <div id="bola" style="position:absolute;top:2px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#fff;border:3px solid var(--az);box-shadow:0 4px 12px rgba(47,123,255,.35)"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font:500 13px Inter;margin-top:4px" class="sub"><span>R$ 0</span><span>R$ 600</span></div>
+      <div style="height:1px;background:var(--linha);margin:20px 0"></div>
+      <div style="display:flex;align-items:center;gap:14px"><div style="flex:1;font:600 17px Inter">Avisar quando chegar em 80%<div class="sub" style="font:400 13px Inter;margin-top:3px">R$ 200,00 de R$ 250,00</div></div><div class="tg" id="tg"><i></i></div></div>
+    </div>
+    <div class="j-mao" id="mao" style="position:absolute;left:0;top:0"></div>
+  </div>
+
+  <!-- 7. aviso antes de estourar -->
+  <div class="g" id="g7" style="left:30px;top:360px;width:480px">
+    <div class="card" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;border-radius:28px">
+      <div style="position:relative;flex:none"><div class="ic" style="width:56px;height:56px;border-radius:16px;background:var(--az);font-size:30px">+</div>
+        <div id="ping" style="position:absolute;inset:-6px;border-radius:20px;border:3px solid var(--verm);opacity:0"></div></div>
+      <div style="flex:1;line-height:1.3"><div style="display:flex;justify-content:space-between;font:600 13px Inter" class="sub"><span>SOBRA+</span><span>agora</span></div>
+        <div style="font:700 19px Inter;margin-top:2px">Você já usou 80% do limite de delivery</div>
+        <div style="font:500 15px Inter;margin-top:3px" class="sub">R$ 200,00 de R$ 250,00 · faltam 9 dias</div>
+        <div style="height:8px;border-radius:4px;background:#E6E8EE;margin-top:12px;overflow:hidden"><div id="b80" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--az),var(--verm))"></div></div></div>
+    </div>
+  </div>
+
+  <!-- 8. sobra vai para a meta -->
+  <div class="g" id="g8" style="left:40px;top:220px;width:460px">
+    <div style="text-align:center;margin-bottom:22px"><span class="pil" id="sobrou" style="background:var(--az);color:#fff">Sobrou em novembro: R$ 320,00</span></div>
+    <div class="card" id="meta" style="padding:26px;display:flex;align-items:center;gap:22px">
+      <div style="position:relative;width:130px;height:130px;flex:none">
+        <svg width="130" height="130" style="transform:rotate(-90deg)"><circle cx="65" cy="65" r="54" fill="none" stroke="#E6E8EE" stroke-width="14"/>
+          <circle id="anelMeta" cx="65" cy="65" r="54" fill="none" stroke="#2F7BFF" stroke-width="14" stroke-linecap="round" pathLength="100"/></svg>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px Poppins"><span id="pct"></span>%</div></div>
+      <div style="flex:1"><div class="rot">Meta</div><div style="font:700 22px Inter;margin-top:4px">Viagem pro Nordeste</div>
+        <div style="font:800 26px Poppins;letter-spacing:-.02em;margin-top:8px" id="guardado"></div><div class="sub" style="font:500 14px Inter">de R$ 3.000,00</div></div>
+      <div id="ok" style="position:absolute;right:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:var(--az);color:#fff;font:800 22px Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(47,123,255,.4)">✓</div>
+    </div>
+  </div>
+</div>
+  <div id="FEfundo" style="position:absolute;inset:0;background:var(--bg);visibility:hidden"></div>
+  <div id="FE" style="position:absolute;inset:0;display:none"></div>
+</div>
+<script>
+J.css('../../motion-kaykehs/assets/fontes');
+const $ = (id) => document.getElementById(id);
+const mk = (pai, html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; pai.appendChild(e); return e; };
+
+/* ---------- montagem ---------- */
+J.criaContador($('saldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
+const gastos = [['iFood', 'Delivery · 12:41', '47,90', '#EA1D2C', 'i'], ['Uber', 'Transporte · 08:12', '23,40', '#111', 'U'], ['Pix enviado', 'Rafael Souza · ontem', '150,00', '#32BCAD', 'P'],
+  ['Spotify', 'Assinatura · ontem', '21,90', '#1DB954', 'S'], ['Shopee', 'Compras · 3 dias', '89,99', '#EE4D2D', 'S'], ['iFood', 'Delivery · 3 dias', '52,30', '#EA1D2C', 'i']];
+const notifs = gastos.map(([n, s, v, c, l]) => mk($('notifs'), `<div class="card nt"><div class="ic" style="background:${c}">${l}</div><div class="t">${n}<small>${s}</small></div><div class="v">− R$ ${v}</div></div>`));
+const cats = [['Mercado', 538.9, '#2F7BFF'], ['Delivery', 412.6, '#6FA4FF'], ['Transporte', 286.1, '#A9C8FF'], ['Assinaturas', 129.7, '#D6E5FF']];
+const tot = cats.reduce((a, c) => a + c[1], 0); // 1.367,30
+let acc = 0;
+const fatias = cats.map(([n, v, c]) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  ['cx', 'cy'].forEach((k) => el.setAttribute(k, 130)); el.setAttribute('r', 100); el.setAttribute('fill', 'none');
+  el.setAttribute('stroke', c); el.setAttribute('stroke-width', 34); el.setAttribute('pathLength', 100);
+  $('fatias').appendChild(el); const f = { el, ini: acc, tam: (v / tot) * 100 }; acc += f.tam; return f;
+});
+J.criaContador($('total'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
+const catEls = cats.map(([n, v, c], i) => {
+  const e = mk($('cats'), `<div class="card cat"><i class="bol" style="background:${c}"></i><div class="n">${n}</div><div class="v"><span></span></div></div>`);
+  J.criaContador(e.querySelector('.v span'), { digitos: 3, casas: 2, prefixo: 'R$&nbsp;' }); return e;
+});
+const fichas = ['iFood', 'Uber', 'Spotify', 'Mercado'].map((n) => mk($('g4'), `<div class="card" style="position:absolute;left:150px;top:0;height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;font:600 15px Inter">${n}</div>`));
+const fichaAlvo = [1, 2, 3, 0]; // iFood->Delivery, Uber->Transporte, Spotify->Assinaturas, Mercado->Mercado
+const barrasDados = [['Mercado', 538.9], ['Delivery', 412.6], ['Transporte', 286.1], ['Assinaturas', 129.7]];
+const barras = barrasDados.map(([n, v], i) => mk($('graf'), `<div class="gb" style="left:${20 + i * 116}px${i === 1 ? ';background:var(--verm);box-shadow:0 0 36px rgba(255,77,79,.45)' : ''}"></div>`));
+barrasDados.forEach(([n], i) => mk($('graf'), `<div class="gd" style="left:${10 + i * 116}px">${n}</div>`));
+const alt = barrasDados.map(([, v]) => v * 0.62);
+$('fantasmaBarra').style.left = 20 + 116 + 'px'; $('fantasmaBarra').style.height = (412.6 / 1.38) * 0.62 + 'px';
+$('tag38').style.left = 116 - 20 + 'px'; $('tag38').style.top = 470 - 60 - alt[1] - 58 + 'px';
+J.criaContador($('limite'), { digitos: 3, prefixo: 'R$&nbsp;' });
+J.criaContador($('pct'), { digitos: 2 });
+J.criaContador($('guardado'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
+const ecoG2 = [$('g2f1'), $('g2f2')];
+const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION', cor: '#2F7BFF', corTexto: '#0F1115', corSobre: '#FFFFFF', direct: 'se quer aprender a fazer motion igual esse' });
+
+/* ---------- tempo: encaixado nas frases da narração ---------- */
+const T = { g2: 4.6, g3: 6.75, g4: 9.0, g5: 12.75, vaza: 14.45, g6: 16.05, g7: 17.85, g8: 19.9, meta: 21.85, g9: 23.5, cred: 26.4, fe: 28.4 };
+
+function vive(el, t, a, b, { de = { y: 70 }, para = { y: -120 }, blur = 18, extra = null } = {}) {
+  if (t < a - 0.02 || t > b + 0.3) { el.style.display = 'none'; return false; }
+  el.style.display = 'block';
+  J.aplica(el, J.comRastro((tt) => {
+    let e = J.entra(tt, { t0: a, de, blur });
+    if (tt > b) e = J.soma(e, J.sai(tt, { t0: b, dur: 0.28, para, blur: 16 }));
+    if (extra) e = J.soma(e, extra(tt));
+    return e;
+  }, t));
+  return true;
+}
+const deriva = (a, b, s = 0.05) => (tt) => J.estado({ s: 1 + s * J.prog(tt, a, b) });
+
+window.VIDEO = { duration: 33.8, width: 540, height: 960 };
+window.setTime = (t) => {
+  // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15" e tremida
+  vive($('g1'), t, 0, T.g2 - 0.05, { de: { y: 0, s: 1.06 }, blur: 12, para: { y: -200 }, extra: (tt) => {
+    const d = tt - 3.0, tr = d > 0 && d < 0.35 ? Math.sin(d * 70) * 9 * (1 - d / 0.35) : 0;
+    return J.estado({ x: tr, s: 1 + 0.04 * J.prog(tt, 0, T.g2) });
+  } });
+  J.contador($('saldo'), t, { t0: 0.35, dur: 2.65, de: 3200, ate: 212.37, ease: J.ease.inOutSine });
+  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 2.6, 3.0));
+  notifs.forEach((n, i) => J.aplica(n, J.entra(t, { t0: 0.45 + i * 0.38, de: { y: -60, s: 0.9 }, blur: 14, z: 0.65, w: 18 })));
+  const pd = J.mola(t - 2.75, 0.5, 18);
+  $('dia15').style.background = '#FF4D4F';
+  J.aplica($('dia15'), J.estado({ s: Math.max(0, pd), o: J.prog(t, 2.73, 2.8) }));
+
+  // 2. "Pra onde foi" digitado + "o dinheiro?" em azul com fantasma
+  if (vive($('g2'), t, T.g2, T.g3 - 0.05, { de: { y: 0 }, blur: 0, para: { s: 1.5, y: 0 }, extra: deriva(T.g2, T.g3, 0.06) })) {
+    J.digita($('g2a'), 'Pra onde foi', t, { t0: 4.85, cps: 16, cursor: t < 5.45 });
+    J.digita($('g2b'), 'o dinheiro?', t, { t0: 5.45, cps: 18, cursor: t > 5.45, corCursor: '#2F7BFF' });
+    J.fantasma(ecoG2, t, { t0: 6.0, dy: 56, opac: [0.2, 0.09] });
+    if (t < 6.0) ecoG2.forEach((c) => (c.style.opacity = 0));
+  }
+
+  // 3. círculo azul cobre a tela; logo nasce de luz; anéis giram. 9. volta o logo com a frase. 10. crédito.
+  const azulOn = (t >= T.g3 && t < T.g4 + 0.3) || (t >= T.g9 && t < T.fe + 0.4);
+  $('azul').style.display = azulOn ? 'block' : 'none';
+  if (azulOn) {
+    const t0 = t < T.g4 + 0.3 ? T.g3 : T.g9;
+    J.wipeCirculo($('azul'), t, { t0, dur: 0.32 });
+    if (t >= T.g4 - 0.05 && t < T.g9) { // sai encolhendo no centro
+      const p = J.ease.inCubic(J.prog(t, T.g4 - 0.05, T.g4 + 0.25));
+      $('azul').style.clipPath = `circle(${(120 * (1 - p)).toFixed(2)}% at 50% 50%)`;
+    }
+    const logoOn = t < T.cred;
+    $('logo').style.display = $('logoLuz').style.display = logoOn ? '' : 'none';
+    if (logoOn) J.nasceLuz($('logoLuz'), $('logo'), t, { t0: t0 + 0.22 });
+    [['an1', 0.22], ['an2', 0.3]].forEach(([id, d], i) => J.aplica($(id), J.estado({ s: J.lerp(0.6, 1, J.ease.outCubic(J.prog(t, t0 + d, t0 + d + 0.6))) * (1 + 0.03 * Math.sin(t * 2 + i)), rz: t * 12, o: J.prog(t, t0 + d, t0 + d + 0.3) * (t > T.cred - 0.2 ? 1 - J.prog(t, T.cred - 0.2, T.cred) : 1) * (i ? 0.5 : 1) })));
+    const fr = t >= T.g9 && t < T.cred;
+    $('frase').style.display = fr ? '' : 'none';
+    if (fr) J.letrasBlur($('frase'), t, { t0: 24.85 });
+    if (t >= T.g9 && t < T.cred + 0.05) J.aplica($('logo'), J.soma(J.entra(t, { t0: T.g9 + 0.22, de: { s: 0.4 }, blur: 18 }), J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, 24.6, 24.95)), o: 1 - J.prog(t, T.cred - 0.2, T.cred) })));
+    $('credito').style.display = t >= T.cred ? '' : 'none';
+    if (t >= T.cred) J.digita($('credito'), 'Feito 100% com o Claude', t, { t0: T.cred + 0.1, cps: 28, cursor: t < T.cred + 1.4, corCursor: '#fff' });
+  }
+
+  // 4. as fichas caem nas categorias; rosca se desenha; total conta
+  if (vive($('g4'), t, T.g4, T.g5 - 0.05, { de: { y: 80 }, blur: 16, extra: deriva(T.g4, T.g5, 0.04) })) {
+    catEls.forEach((e, i) => J.aplica(e, J.entra(t, { t0: T.g4 + 0.15 + i * 0.07, de: { y: 60, s: 0.95 }, blur: 12 })));
+    fichas.forEach((f, i) => {
+      const a = T.g4 + 0.5 + i * 0.45, k = fichaAlvo[i];
+      const p = J.ease.inOutCubic(J.prog(t, a, a + 0.45));
+      const ty = 260 + 18 + 12 + k * 84 + 14;
+      J.aplica(f, J.comRastro((tt) => { const q = J.ease.inOutCubic(J.prog(tt, a, a + 0.45)); return J.estado({ x: J.lerp(-170 + i * 110, 140, q), y: J.lerp(-110, ty, q), s: J.lerp(1, 0.4, q), o: J.prog(tt, a - 0.1, a) * (1 - J.prog(tt, a + 0.38, a + 0.45)) }); }, t));
+      const pulso = Math.sin(J.prog(t, a + 0.4, a + 0.7) * Math.PI);
+      catEls[k].style.boxShadow = `0 18px 50px rgba(20,30,60,.10), 0 0 0 ${3 * pulso}px rgba(47,123,255,${0.6 * pulso})`;
+      J.contador(catEls[k].querySelector('.v span'), t, { t0: a + 0.4, dur: 0.6, de: 0, ate: cats[k][1] });
+    });
+    const pr = J.ease.inOutCubic(J.prog(t, T.g4 + 0.3, T.g4 + 2.6));
+    fatias.forEach((f) => { const vis = J.clamp((pr * 100 - f.ini) / f.tam) * f.tam; f.el.style.strokeDasharray = `${vis} ${100 - vis}`; f.el.style.strokeDashoffset = -f.ini; });
+    J.contador($('total'), t, { t0: T.g4 + 0.3, dur: 2.3, de: 0, ate: tot, ease: J.ease.inOutCubic });
+  }
+
+  // 5. gráfico 3D levanta; whip zoom no Delivery, que fica vermelho com +38%
+  vive($('g5'), t, T.g5, T.g6 - 0.05, { de: { y: 60 }, blur: 16, extra: (tt) => {
+    const p = J.ease.inOutQuint(J.prog(tt, T.g5, T.g5 + 0.7));
+    const z = J.ease.inOutQuint(J.prog(tt, T.vaza, T.vaza + 0.35));
+    return J.estado({ rx: J.lerp(48, 0, p), ry: J.lerp(-16, 0, p), s: J.lerp(0.9, 1, p) * J.lerp(1, 1.22, z) * (1 + 0.03 * J.prog(tt, T.vaza + 0.35, T.g6)), x: J.lerp(0, 50, z), y: J.lerp(0, -10, z) });
+  } });
+  J.barras(barras, t, { t0: T.g5 + 0.2, passo: 0.08, alturas: alt });
+  barras[1].style.background = J.misturaCor('#A9C8FF', '#FF4D4F', J.prog(t, T.vaza, T.vaza + 0.2));
+  barras[1].style.boxShadow = `0 0 ${36 * J.prog(t, T.vaza, T.vaza + 0.3)}px rgba(255,77,79,.45)`;
+  $('fantasmaBarra').style.opacity = J.prog(t, T.vaza + 0.1, T.vaza + 0.3);
+  J.aplica($('tag38'), J.estado({ s: Math.max(0, J.mola(t - T.vaza - 0.3, 0.5, 18)), o: J.prog(t, T.vaza + 0.28, T.vaza + 0.35) }));
+
+  // 6. a mão arrasta o limite de 500 para 250; a chave dos 80% liga
+  if (vive($('g6'), t, T.g6, T.g7 - 0.05, { de: { y: 90 }, blur: 16, extra: deriva(T.g6, T.g7, 0.04) })) {
+    const ps = J.ease.inOutCubic(J.prog(t, 16.45, 17.15)), v = J.lerp(500, 250, ps), x = (v / 600) * 408;
+    J.contador($('limite'), t, { t0: 16.45, dur: 0.7, de: 500, ate: 250, ease: J.ease.inOutCubic });
+    $('trilho').style.width = x + 'px'; $('bola').style.left = x + 'px';
+    const mx = 26 + x + 4, my = 26 + 14 + 58 + 18 + 22;
+    J.cursor($('mao'), t, [{ t: 16.1, x: mx + 120, y: my + 160, o: 0 }, { t: 16.3, x: 26 + 416 + 4, y: my, o: 1 }, { t: 16.45, x: 26 + 416 + 4, y: my, o: 1 },
+      { t: 17.15, x: mx, y: my, o: 1 }, { t: 17.3, x: 360, y: 300, o: 1 }, { t: 17.5, x: 372, y: 266, o: 1 }, { t: 17.75, x: 440, y: 360, o: 0 }], [16.42, 17.45]);
+    const on = J.mola(t - 17.47, 0.62, 22);
+    $('tg').querySelector('i').style.transform = `translateX(${26 * J.clamp(on, 0, 1.1)}px)`;
+    $('tg').style.background = J.misturaCor('#D9DCE3', '#2F7BFF', J.prog(t, 17.47, 17.6));
+  }
+
+  // 7. o aviso cai de cima; anel vermelho pinga; barra vai a 80%
+  if (vive($('g7'), t, T.g7, T.g8 - 0.05, { de: { y: -320, s: 0.92 }, blur: 12, extra: deriva(T.g7 + 0.4, T.g8, 0.05) })) {
+    J.ping($('ping'), t, { t0: T.g7 + 0.35, periodo: 0.7, escala: 1.35 });
+    $('b80').style.width = 80 * J.ease.outCubic(J.prog(t, T.g7 + 0.35, T.g7 + 1.0)) + '%';
+  }
+
+  // 8. "sobrou" aparece; voa para o anel da meta; 50,7% -> 61,3% e R$ 1.520 -> 1.840
+  if (vive($('g8'), t, T.g8, T.g9 - 0.05, { de: { y: 80 }, blur: 16, extra: deriva(T.g8, T.g9, 0.05) })) {
+    J.aplica($('meta'), J.entra(t, { t0: T.g8 + 0.15, de: { y: 60 }, blur: 12 }));
+    J.aplica($('sobrou'), J.comRastro((tt) => {
+      const v = J.ease.inCubic(J.prog(tt, T.meta - 0.1, T.meta + 0.3));
+      return J.soma(J.entra(tt, { t0: T.g8 + 0.35, de: { s: 0.5, y: 20 }, blur: 14, z: 0.6 }), J.estado({ x: J.lerp(0, -130, v), y: J.lerp(0, 150, v), s: J.lerp(1, 0.25, v), o: 1 - J.prog(tt, T.meta + 0.2, T.meta + 0.3) }));
+    }, t));
+    const pm = J.ease.outCubic(J.prog(t, T.meta + 0.3, T.meta + 1.0));
+    const pct = J.lerp(50.7, 61.3, pm);
+    $('anelMeta').style.strokeDasharray = `${pct * J.ease.outCubic(J.prog(t, T.g8 + 0.2, T.g8 + 0.9))} 100`;
+    J.contador($('pct'), t, { t0: T.meta + 0.3, dur: 0.7, de: 51, ate: 61 });
+    J.contador($('guardado'), t, { t0: T.meta + 0.3, dur: 0.7, de: 1520, ate: 1840 });
+    J.aplica($('ok'), J.estado({ s: Math.max(0, J.mola(t - T.meta - 1.0, 0.45, 20)), o: J.prog(t, T.meta + 0.98, T.meta + 1.05) }));
+  }
+
+  // 11. fechamento: fundo claro volta num círculo e entra o padrão (Kayke.hs, foto, MOTION)
+  $('FEfundo').style.display = t >= T.fe ? 'block' : 'none';
+  if (t >= T.fe) J.wipeCirculo($('FEfundo'), t, { t0: T.fe, dur: 0.32 });
+  $('FE').style.display = t >= T.fe ? 'block' : 'none';
+  if (t >= T.fe) J.fechamento(fech, t, T.fe + 0.3);
+};
+// quadros do storyboard: um por frase / acontecimento
+window.SCENES = [
+  { id: '01-saldo', start: 0, end: 2.4, key: 1.9 },
+  { id: '02-dia15', start: 2.4, end: 4.6, key: 3.6 },
+  { id: '03-pra-onde', start: 4.6, end: 6.75, key: 6.5 },
+  { id: '04-sobra-mais', start: 6.75, end: 9.0, key: 8.4 },
+  { id: '05-categorias', start: 9.0, end: 12.75, key: 12.3 },
+  { id: '06-grafico', start: 12.75, end: 14.45, key: 14.2 },
+  { id: '07-vazando', start: 14.45, end: 16.05, key: 15.7 },
+  { id: '08-limite', start: 16.05, end: 17.85, key: 17.7 },
+  { id: '09-aviso', start: 17.85, end: 19.9, key: 19.3 },
+  { id: '10-sobrou', start: 19.9, end: 21.85, key: 21.4 },
+  { id: '11-meta', start: 21.85, end: 23.5, key: 23.2 },
+  { id: '12-logo', start: 23.5, end: 26.4, key: 26.0 },
+  { id: '13-credito', start: 26.4, end: 28.4, key: 28.0 },
+  { id: '14-seguindo', start: 28.4, end: 31.2, key: 30.9 },
+  { id: '15-comente', start: 31.2, end: 33.8, key: 33.6 },
+];
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+</body>
+</html>

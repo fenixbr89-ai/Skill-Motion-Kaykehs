@@ -262,6 +262,12 @@
       const bl = Math.min(6, (vel / p) * 0.04);
       fita.style.filter = bl > 0.3 ? `blur(${bl}px)` : 'none';
     });
+    // separador de milhar antes do primeiro dígito visível some junto (evita "R$ .212,37")
+    let viuCol = false, viuVisivel = false;
+    for (const ch of el.children) {
+      if (ch.classList.contains('j-col')) { viuCol = true; if (ch.style.display !== 'none') viuVisivel = true; }
+      else if (viuCol) ch.style.display = viuVisivel ? '' : 'none';
+    }
     return val;
   };
 
