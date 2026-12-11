@@ -145,9 +145,11 @@ const mk = (pai, html) => { const d = document.createElement('div'); d.innerHTML
 
 /* ---------- montagem ---------- */
 J.criaContador($('saldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
-const gastos = [['iFood', 'Delivery · 12:41', '47,90', '#EA1D2C', 'i'], ['Uber', 'Transporte · 08:12', '23,40', '#111', 'U'], ['Pix enviado', 'Rafael Souza · ontem', '150,00', '#32BCAD', 'P'],
-  ['Spotify', 'Assinatura · ontem', '21,90', '#1DB954', 'S'], ['Shopee', 'Compras · 3 dias', '89,99', '#EE4D2D', 'S'], ['iFood', 'Delivery · 3 dias', '52,30', '#EA1D2C', 'i']];
-const notifs = gastos.map(([n, s, v, c, l]) => mk($('notifs'), `<div class="card nt"><div class="ic" style="background:${c}">${l}</div><div class="t">${n}<small>${s}</small></div><div class="v">− R$ ${v}</div></div>`));
+// logos reais: motion-kaykehs/assets/logos (Simple Icons, CC0)
+const LOGO = (m) => `../../motion-kaykehs/assets/logos/app-${m}.svg`;
+const gastos = [['iFood', 'Delivery · 12:41', '47,90', 'ifood'], ['Uber', 'Transporte · 08:12', '23,40', 'uber'], ['Pix enviado', 'Rafael Souza · ontem', '150,00', 'pix'],
+  ['Spotify', 'Assinatura · ontem', '21,90', 'spotify'], ['Shopee', 'Compras · 3 dias', '89,99', 'shopee'], ['iFood', 'Delivery · 3 dias', '52,30', 'ifood']];
+const notifs = gastos.map(([n, s, v, m]) => mk($('notifs'), `<div class="card nt"><img class="ic" src="${LOGO(m)}"><div class="t">${n}<small>${s}</small></div><div class="v">− R$ ${v}</div></div>`));
 const cats = [['Mercado', 538.9, '#2F7BFF'], ['Delivery', 412.6, '#6FA4FF'], ['Transporte', 286.1, '#A9C8FF'], ['Assinaturas', 129.7, '#D6E5FF']];
 const tot = cats.reduce((a, c) => a + c[1], 0); // 1.367,30
 let acc = 0;
@@ -162,7 +164,7 @@ const catEls = cats.map(([n, v, c], i) => {
   const e = mk($('cats'), `<div class="card cat"><i class="bol" style="background:${c}"></i><div class="n">${n}</div><div class="v"><span></span></div></div>`);
   J.criaContador(e.querySelector('.v span'), { digitos: 3, casas: 2, prefixo: 'R$&nbsp;' }); return e;
 });
-const fichas = ['iFood', 'Uber', 'Spotify', 'Mercado'].map((n) => mk($('g4'), `<div class="card" style="position:absolute;left:150px;top:0;height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;font:600 15px Inter">${n}</div>`));
+const fichas = [['iFood', 'ifood'], ['Uber', 'uber'], ['Spotify', 'spotify'], ['Mercado', null]].map(([n, m]) => mk($('g4'), `<div class="card" style="position:absolute;left:150px;top:0;height:48px;padding:0 16px 0 8px;border-radius:24px;display:flex;align-items:center;gap:10px;font:600 15px Inter">${m ? `<img src="${LOGO(m)}" style="width:32px;height:32px;border-radius:9px">` : '<i style="width:32px;height:32px;border-radius:9px;background:#2F7BFF;display:block"></i>'}${n}</div>`));
 const fichaAlvo = [1, 2, 3, 0]; // iFood->Delivery, Uber->Transporte, Spotify->Assinaturas, Mercado->Mercado
 const barrasDados = [['Mercado', 538.9], ['Delivery', 412.6], ['Transporte', 286.1], ['Assinaturas', 129.7]];
 const barras = barrasDados.map(([n, v], i) => mk($('graf'), `<div class="gb" style="left:${20 + i * 116}px${i === 1 ? ';background:var(--verm);box-shadow:0 0 36px rgba(255,77,79,.45)' : ''}"></div>`));
