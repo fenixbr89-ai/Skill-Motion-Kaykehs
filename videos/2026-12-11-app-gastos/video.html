@@ -278,6 +278,11 @@ window.setTime = (t) => {
   // o saldo cai rápido e chega em 212,37 bem na hora da troca (não fica parado)
   J.contador($('saldo'), t, { t0: 0.2, dur: 1.45, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
   $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 1.4, 1.65));
+  { // o "R$" desliza devagar até encostar no número quando o milhar some (os dígitos não saem do lugar)
+    const k = $('saldo').children, gap = k[1].offsetWidth + k[2].offsetWidth;
+    let tc = 0.2; while (tc < 2 && J.lerp(3185.73, 212.37, J.ease.inOutSine(J.prog(Math.ceil(tc * 30 - 1e-6) / 30, 0.2, 1.65))) >= 1000) tc += 1 / 60;
+    k[0].style.transform = `translateX(${(gap * J.ease.inOutCubic(J.prog(t, tc, tc + 0.3))).toFixed(2)}px)`;
+  }
   // cascata rápida, como a central de notificações do iPhone: as 5 descem juntas de cima,
   // uma empurrando a outra, 70 ms entre cada uma (nenhuma espera a outra terminar, nenhuma aparece do nada)
   notifs.forEach((n, i) => J.aplica(n, J.comRastro((tt) => {

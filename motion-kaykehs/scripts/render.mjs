@@ -21,7 +21,8 @@ import { pathToFileURL } from 'node:url';
 
 function args() {
   const a = process.argv.slice(2);
-  const o = { parts: 1, fps: 30, sub: 2, scale: 2, quality: 92, crf: 18 };
+  // png: 1 = quadro capturado sem perda (letra e borda nítidas); 0 = jpeg (mais rápido, borra o texto)
+  const o = { parts: 1, fps: 30, sub: 2, scale: 2, quality: 92, crf: 12, png: 1 };
   for (let i = 0; i < a.length; i++) {
     if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
     else o.html = a[i];
@@ -30,7 +31,7 @@ function args() {
     console.error('uso: node render.mjs video.html --out video.mp4 [--parts 2] [--start s] [--end s]');
     process.exit(1);
   }
-  for (const k of ['parts', 'fps', 'sub', 'scale', 'quality', 'crf']) o[k] = Number(o[k]);
+  for (const k of ['parts', 'fps', 'sub', 'scale', 'quality', 'crf', 'png']) o[k] = Number(o[k]);
   return o;
 }
 
@@ -63,8 +64,8 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
   const vf = o.sub > 1 ? `tmix=frames=${o.sub}:weights='${Array(o.sub).fill(1).join(' ')}',fps=${o.fps}` : `fps=${o.fps}`;
   const ff = run(
     'ffmpeg',
-    ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', 'mjpeg', '-i', '-',
-     '-vf', `${vf},format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', String(o.crf),
+    ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', o.png ? 'png' : 'mjpeg', '-i', '-',
+     '-vf', `${vf},format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', String(o.crf), '-profile:v', 'high', '-x264-params', 'aq-mode=3',
      '-movflags', '+faststart', outFile],
     { stdin: true },
   );
@@ -73,7 +74,7 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
     const t = t0 + i / rate;
     // espera 2 quadros de pintura: sem isso o Chrome às vezes grava cenas 3D pintadas pela metade
     await page.evaluate((tt) => { window.setTime(tt); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
-    const buf = await page.screenshot({ type: 'jpeg', quality: o.quality });
+    const buf = o.png ? await page.screenshot({ type: 'png' }) : await page.screenshot({ type: 'jpeg', quality: o.quality });
     if (!ff.p.stdin.write(buf)) await new Promise((r) => ff.p.stdin.once('drain', r));
     if (i % (rate * 2) === 0) {
       const pct = ((i / n) * 100).toFixed(0);

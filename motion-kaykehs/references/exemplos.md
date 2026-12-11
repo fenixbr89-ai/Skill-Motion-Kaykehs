@@ -120,3 +120,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Saldo pulava ao passar de R$ 1.000: `J.criaContador(..., { fixo: true })` guarda o lugar do dígito que zera (nada pula nem recentraliza).
 - Primeira cena: corta em 1,85 s (assim que o saldo chega em R$ 212,37) com a câmera chegando no saldo; nada de número contando sozinho.
 - Círculos de passagem com contorno claro na borda: o render mistura 2 subquadros e o raio mudava entre eles. Tempo do círculo preso ao quadro de 30 fps (`q30`), igual ao contador.
+
+### Sobra+, décima rodada (2026-12-11): "a qualidade tá ruim"
+- render.mjs agora captura cada quadro em PNG (antes JPEG 92, que borrava letra e borda) e codifica com CRF 12, preset slow, tune animation: vídeo saiu de ~1 Mbps para ~2 Mbps (picos de 4,5), menos faixas no degradê do fundo e texto mais nítido depois da compressão do Instagram. Para voltar ao modo rápido: `--png 0 --crf 18`.
+- Saldo: o "R$" desliza até encostar no número quando o milhar some (os dígitos não saem do lugar); antes ficava um buraco entre "R$" e o valor.
