@@ -205,7 +205,7 @@ window.setTime = (t) => {
   // 4. cartão de confirmação; o selo pula; depois encolhe e voa para a agenda
   vive($('g4'), t, T.g4, 99, { de: { y: 160, s: 0.8 }, blur: 20, extra: (tt) => {
     const v = J.ease.inCubic(J.prog(tt, T.g5 - 0.05, T.pousa));
-    return J.estado({ s: J.lerp(1, 0.55, v), y: J.lerp(0, -10, v), o: 1 - J.prog(tt, T.pousa - 0.12, T.pousa) });
+    return J.estado({ s: J.lerp(1, 0.55, v) * (1 + 0.06 * J.prog(tt, T.g4 + 0.4, T.g5)), y: J.lerp(0, -10, v), o: 1 - J.prog(tt, T.pousa - 0.12, T.pousa) });
   } });
   if (t > T.pousa + 0.05) $('g4').style.display = 'none';
   J.aplica($('g4-pil'), J.estado({ s: Math.max(0, J.mola(t - T.g4 - 0.45, 0.45, 20)), o: J.prog(t, T.g4 + 0.43, T.g4 + 0.5) }));
