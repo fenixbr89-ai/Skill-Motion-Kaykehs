@@ -247,11 +247,13 @@
     c.cols.forEach(({ col, fita, pos }, i) => {
       const p = Math.pow(10, pos);
       // odômetro: a última coluna rola contínua; as outras só giram quando a de baixo passa do 9
+      // contas em unidades inteiras da menor casa (centavos etc.): evita 1085,00 virar 1.085,10 por arredondamento
+      const u = Math.round((val / menor) * 1e6) / 1e6, pu = Math.round(p / menor);
       let d;
-      if (i === c.cols.length - 1) d = rolar ? (val / p) % 10 : Math.floor(val / p) % 10;
+      if (i === c.cols.length - 1) d = rolar ? u % 10 : Math.floor(u) % 10;
       else {
-        d = Math.floor(val / p) % 10;
-        const resto = (val % p) / menor, falta = p / menor - 1; // ex.: p=10 -> roda quando unidades > 9
+        d = Math.floor(u / pu) % 10;
+        const resto = u % pu, falta = pu - 1; // ex.: p=10 -> roda quando unidades > 9
         if (rolar) d += J.clamp(resto - falta);
       }
       const vazio = pos >= 1 && val < p && i < c.digitos - 1; // sem zeros à esquerda

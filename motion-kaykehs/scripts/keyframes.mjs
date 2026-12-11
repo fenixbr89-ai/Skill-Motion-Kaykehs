@@ -35,7 +35,7 @@ function areaSegura(id) {
   const k = W / 1080;
   const z = { topo: 220 * k, base: H - 420 * k, esq: 60 * k, dir: W - 120 * k };
   const out = [];
-  const cena = document.getElementById(id);
+  const cena = document.getElementById(id) || document.body; // sem elemento com o id da cena: checa a página toda
   const walker = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
   const vistos = new Set();
   while (walker.nextNode()) {
