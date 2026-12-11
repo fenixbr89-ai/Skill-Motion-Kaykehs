@@ -36,14 +36,14 @@
 
 ## Legenda
 
-Sábado, 23:47. A barbearia já fechou e o cliente manda mensagem perguntando se tem horário amanhã.
+Comenta AGENTE que eu te mando no direct como fiz esse motion inteiro com o Claude.
 
-Nesse vídeo o agente de IA responde na hora, mostra os horários livres, fecha o corte e já coloca na agenda. Depois manda o lembrete e confirma a presença sozinho.
+Sábado, 23:47. A barbearia já fechou e o cliente pergunta se tem horário amanhã. Quem responde é o agente de IA: mostra os horários livres, fecha o corte e coloca direto na agenda.
 
-Feito 100% com o Claude, sem After Effects.
+No domingo ele ainda manda o lembrete e pede a confirmação. No fim da semana, o relatório mostra tudo o que foi respondido.
 
-Comenta AGENTE que eu te mando no direct como fazer um motion desses.
+Eu fiz esse motion design 100% com o Claude, sem After Effects. Cada tela, cada número e cada movimento saíram de código.
 
-Se você quer ver mais motion de app feito com IA, fica de olho no perfil que os próximos já estão no forno.
+Curtiu o formato? Me segue que eu tô preparando os próximos.
 
-#motiondesign #claude #inteligenciaartificial #agentedeia #barbearia #designdeapp
+#motiondesign #agentedeia #claude #barbearia #inteligenciaartificial
