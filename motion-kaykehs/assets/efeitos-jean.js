@@ -77,8 +77,11 @@
   J.aplica = (el, e) => {
     if (!el) return;
     e = Object.assign({}, BASE, e);
+    // rotação 3D só quando existe: elemento com rotateX/Y (mesmo 0) sob perspective é rasterizado pelo Chrome
+    // em baixa resolução e esticado -> texto e bordas pixelados no vídeo
+    const r3 = e.rx || e.ry ? `rotateX(${e.rx}deg) rotateY(${e.ry}deg) ` : '';
     el.style.transform =
-      `translate3d(${e.x}px,${e.y}px,${e.z}px) rotateX(${e.rx}deg) rotateY(${e.ry}deg) rotateZ(${e.rz}deg) ` +
+      `translate3d(${e.x}px,${e.y}px,${e.z}px) ${r3}rotateZ(${e.rz}deg) ` +
       `scale(${e.s * e.sx},${e.s * e.sy})`;
     el.style.opacity = J.clamp(e.o);
     el.style.visibility = e.o <= 0.003 ? 'hidden' : 'visible';

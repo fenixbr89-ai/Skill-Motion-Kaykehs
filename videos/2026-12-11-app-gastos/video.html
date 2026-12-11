@@ -207,7 +207,7 @@ function cena(el, t, a, b, extra = null) {
   J.aplica(el, J.comRastro((tt) => {
     const pe = J.ease.outCubic(J.prog(tt, a, a + 0.3)), ps = J.ease.inCubic(J.prog(tt, b - 0.25, b + 0.05));
     const q = J.prog(tt, a, b);
-    const e = J.estado({ o: pe * (1 - ps), blur: 10 * (1 - pe) + 12 * ps, s: 1 - 0.06 * ps, ry: J.lerp(-4, 4, q), rx: J.lerp(3, -2, q) });
+    const e = J.estado({ o: pe * (1 - ps), blur: 10 * (1 - pe) + 12 * ps, s: 1 - 0.06 * ps }); // sem inclinação 3D: com rotateX/Y o Chrome desenhava a cena em baixa resolução e esticava (texto pixelado)
     return extra ? J.soma(e, extra(tt)) : e;
   }, t, 0.009));
   return true;
