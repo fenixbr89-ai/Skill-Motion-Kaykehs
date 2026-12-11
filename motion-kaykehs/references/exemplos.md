@@ -4,6 +4,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 ## Referência de estilo do Instagram: @eujeanlino (2026-12-11)
 
+- Os vídeos ficam em `videos/referencias/jeanlino/`, com pranchas de quadros e um README dizendo qual usar para cada tema.
 - 5 vídeos estudados: app de foco/sono, app de viagem com storyboard, app de mensagens/PIX, comercial narrado de perfume e rotina de dormir. As técnicas estão em `estilo-jeanlino.md`.
 - O Kayke pediu: **todos os vídeos do Instagram dele neste estilo**, mais dinâmicos, mais rápidos e com acabamento melhor.
 - O Kayke rejeitou: simular o monitor filmado ("não é pra simular monitor"). O que se copia é a dinâmica.

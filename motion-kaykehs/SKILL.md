@@ -9,7 +9,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 **Prioridade:** o pedido da pessoa > o tipo de vídeo (`references/tipos/`) > o estilo padrão (`references/estilo.md`).
 
-**Vídeos do Instagram @kayke.hs:** usar `references/estilo-jeanlino.md` (3 formatos, ritmo rápido, motion blur, texto digitado, fechamento Seguir → Seguindo + CTA com palavra-chave). Nesses vídeos ele vale em cima das regras 5, 6 e 10 e de `movimento.md`, no que conflitar.
+**Vídeos do Instagram @kayke.hs:** usar `references/estilo-jeanlino.md` (3 formatos, ritmo rápido, motion blur, texto digitado, fechamento Seguir → Seguindo + CTA com palavra-chave). Nesses vídeos ele vale em cima das regras 5, 6 e 10 e de `movimento.md`, no que conflitar. **Sempre** assistir antes ao vídeo de referência do formato escolhido em `videos/referencias/jeanlino/` (o README diz qual usar para cada tema).
 
 ## Regras que valem sempre
 
