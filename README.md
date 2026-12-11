@@ -14,6 +14,16 @@ O repositório traz o [gemini-mcp](https://github.com/RLabs-Inc/gemini-mcp) em `
 2. Defina a variável `GEMINI_API_KEY` (no terminal ou nas configurações do ambiente). Nunca coloque a chave no `.mcp.json`.
 3. Abra o Claude Code na pasta do repositório e aprove o servidor `gemini`.
 
+Para conferir, digite `/mcp` no Claude Code: o `gemini` tem que aparecer ligado. No Windows (PowerShell), o comando de instalação é `claude mcp add gemini -s user -e GEMINI_API_KEY=SUA_CHAVE -- cmd /c npx -y @rlabs-inc/gemini-mcp`.
+
+### Prompts prontos
+
+- **Imagem 9:16 que o Claude confere** (`gemini-generate-image`): "Usa o Gemini e cria uma imagem de [O QUE VOCÊ QUER], no formato 9:16. Depois olha a imagem que voltou, me diz o que ficou fraco e pede um ajuste pro Gemini até ficar bom."
+- **Por que um vídeo viralizou** (`gemini-youtube`): "Usa o Gemini e assiste este vídeo: [LINK DO YOUTUBE]. Me conta por que ele viralizou: o gancho dos primeiros segundos, o formato, o ritmo e o que eu posso copiar no meu conteúdo."
+- **Narração do roteiro** (`gemini-list-voices` + `gemini-speak`): "Escreve um roteiro de 30 segundos sobre [ASSUNTO] e usa o Gemini pra gravar a locução em português. Me mostra as vozes disponíveis antes de escolher e me entrega o arquivo de áudio."
+
+A chave grátis tem limite de uso. Se a imagem não sair ou aparecer erro de limite, confira no AI Studio se a chave tem acesso à geração de imagem.
+
 Os arquivos gerados vão para `gemini-output/` (ignorada pelo git). Para instalar só para você, fora do projeto:
 
 ```bash
