@@ -413,6 +413,7 @@
 
   // ---------- 20. cursor + clique ----------
   // keys [{t,x,y}], cliques [t...]. Retorna quanto o botão afunda (0..1) para usar em J.clique.
+  // el: use sempre <div class="j-mao"></div> (a mãozinha do Kayke, assets/cursor-mao.png); x,y = ponta do dedo.
   J.cursor = (el, t, keys, cliques = []) => {
     const e = J.trilha(keys.map((k) => Object.assign({ e: 'inOutCubic' }, k)), t);
     let afunda = 0;
@@ -566,7 +567,7 @@
       <div class="j-f-titulo2" style="color:${cor}"></div>
       <div class="j-f-pilula" style="background:${cor};color:${sobre}"><span>${d.palavra}</span></div>
       <div class="j-f-direct">${d.direct || 'que eu te mando no seu direct'}</div>
-      <div class="j-f-cursor"></div>`;
+      <div class="j-f-cursor j-mao"></div>`;
     const q = (s) => raiz.querySelector(s);
     return { raiz, cor, ct, sobre, d, t1: q('.j-f-titulo'), card: q('.j-f-card'), btn: q('.j-f-btn'), seguir: q('.j-f-seguir'),
       seguindo: q('.j-f-seguindo'), t2: q('.j-f-titulo2'), pil: q('.j-f-pilula'), dir: q('.j-f-direct'), cur: q('.j-f-cursor') };
@@ -618,6 +619,7 @@
 
   // CSS base dos componentes (fonte: assets/fontes)
   J.css = (raizFontes = 'fontes') => {
+    const raizAssets = raizFontes.replace(/\/?fontes\/?$/, '') || '.';
     const s = document.createElement('style');
     s.textContent = `
       @font-face{font-family:Poppins;font-weight:400;src:url(${raizFontes}/poppins-latin-400-normal.woff2)}
@@ -645,9 +647,10 @@
       .j-fech .j-f-direct{position:absolute;left:0;right:0;top:488px;text-align:center;font-size:16px;color:#666}
       .j-fech-escuro .j-f-card{background:#16191f;box-shadow:0 14px 40px rgba(0,0,0,.5)}
       .j-fech-escuro .j-f-nomes b{color:#f2f4f7}.j-fech-escuro .j-f-direct{color:#8a93a0}
-      .j-fech-escuro .j-f-cursor{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.8)}
-      .j-fech .j-f-cursor{position:absolute;left:404px;top:486px;width:22px;height:22px;border-radius:50%;
-        background:rgba(60,60,60,.55);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+      .j-fech .j-f-cursor{position:absolute;left:402px;top:496px}
+      /* cursor padrão do Kayke: a mãozinha (assets/cursor-mao.png, 385x422, ponta do dedo em 38,4% x 2%) */
+      .j-mao{width:34px;height:37px;background:url(${raizAssets}/cursor-mao.png) center/contain no-repeat;
+        transform-origin:38.4% 2%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.28))}
     `;
     document.head.appendChild(s);
   };

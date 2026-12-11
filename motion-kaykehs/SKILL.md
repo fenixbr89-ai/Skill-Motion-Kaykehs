@@ -61,6 +61,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 - `assets/base-cenas.html`: esqueleto de vídeo (4 cenas, 12 s) com área segura, mola, texto palavra por palavra e 3 transições. Troque `MODO_CAMERA` para `'intensa'` para ver os efeitos de câmera. Copie e adapte.
 - `assets/efeitos-jean.js`: os 44 efeitos do estilo @eujeanlino (entrada com blur e mola, whip, eco, digitação, odômetro, morph, olho de peixe, wipes, pixels, guias de design, fechamento Seguir -> Seguindo...). Catálogo em `references/estilo-jeanlino.md`.
+- `assets/cursor-mao.png`: o cursor de mãozinha do Kayke (fundo transparente). **Sempre** que um vídeo tiver cursor ou clique, usar essa mão (`<div class="j-mao">` depois de `J.css`), nunca uma bolinha ou a seta do sistema.
 - `assets/demo-jean.html`: todos esses efeitos funcionando, recriados das referências. Copie as cenas e adapte.
 - `assets/fontes/`: Poppins e Playfair Display itálico (fontes do estilo, licença OFL).
 - `assets/camera.js`: os efeitos de câmera prontos (`camera(el, 'orbita', x)`).
