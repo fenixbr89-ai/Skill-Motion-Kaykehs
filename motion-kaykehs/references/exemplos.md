@@ -59,3 +59,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+## Barbearia com agente de IA (2026-12-11): rejeitado
+
+`videos/2026-12-11-agente-barbearia/` e `pautas/2026-12-11-agente-barbearia.md`. O Kayke não gostou do vídeo nem do texto da narração. Motivos que ele marcou: escuro e sem graça, não parece o Jean, tema fraco, ritmo ruim. Para a próxima: tema mais forte, fundo claro e colorido, efeitos de impacto, e narração de comercial persuasivo (gancho + frases curtas vendendo), não a leitura das telas.
+
