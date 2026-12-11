@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Túneis de Cu Chi</title>
+<script src="../../motion-kaykehs/assets/efeitos-jean.js"></script>
+<script src="tempos.js"></script>
+<style>
+  html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#8fd0f5;-webkit-font-smoothing:antialiased}
+  #ceu{position:absolute;inset:0;background:linear-gradient(#5fb4ee 0%,#9fd8f7 55%,#d6f0fc 100%)}
+  #ceuEsc{position:absolute;inset:0;background:linear-gradient(#5d6b78,#8f9ba5);opacity:0}
+  svg#mundo{position:absolute;left:0;top:0;width:540px;height:960px}
+  #cap{position:absolute;left:10px;right:10px;top:418px;height:80px;text-align:center;font:800 46px/80px Poppins;letter-spacing:-.02em;color:#fff;
+       text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.45);white-space:nowrap}
+  #cap span{display:inline-block}
+  .am{color:#FFD23F}.az{color:#2F7BFF}.big{font-size:84px}
+  #museu{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:#fff;border-radius:22px;padding:18px 26px 18px 20px;display:flex;align-items:center;gap:14px;
+         box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;white-space:nowrap}
+  #museu b{font:800 30px Poppins;color:#1d1d1d;letter-spacing:-.01em}
+  #selo{width:46px;height:46px}
+  #cuchi{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 62px Poppins;color:#FFD23F;letter-spacing:-.01em;
+         text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 24px rgba(0,0,0,.4);opacity:0}
+  #escuro{position:absolute;inset:0;background:#0d1117;opacity:0}
+  #fim{position:absolute;left:50%;top:100px;width:330px;margin-left:-165px;background:#fff;border-radius:30px;padding:28px 0 26px;text-align:center;opacity:0;
+       box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  #av{width:118px;height:118px;border-radius:50%;margin:0 auto 12px;background:url(../../motion-kaykehs/assets/kayke-avatar.jpg) center/cover;border:4px solid #2F7BFF}
+  #nome{font:800 30px Poppins;color:#111;letter-spacing:-.01em}
+  #bt{position:relative;margin:16px auto 0;width:210px;height:56px;border-radius:16px;background:#2F7BFF;color:#fff;font:700 24px/56px Poppins;overflow:hidden}
+  #bt2{position:absolute;inset:0;background:#e9ebef;color:#111;opacity:0}
+  #mao{position:absolute;width:64px;left:300px;top:420px;opacity:0}
+</style></head>
+<body>
+<div id="ceu"></div><div id="ceuEsc"></div>
+<svg id="mundo" viewBox="0 0 540 960">
+  <defs>
+    <linearGradient id="gAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3ec" stop-opacity=".82"/><stop offset="1" stop-color="#1d6fb8" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86d3c"/><stop offset=".5" stop-color="#93592d"/><stop offset="1" stop-color="#7a4723"/></linearGradient>
+    <radialGradient id="gLuz"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFogo"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+    <clipPath id="clCeu"><path d="M-1500,-1500 L3200,-1500 L3200,250 L900,250 L520,600 L-1500,600 Z"/></clipPath>
+    <clipPath id="clNivel"><rect id="nivelR" x="-1500" y="600" width="4700" height="3000"/></clipPath>
+    <clipPath id="clU1"><rect x="905" y="530" width="125" height="90"/></clipPath>
+    <clipPath id="clU2"><rect x="1048" y="440" width="66" height="40"/></clipPath>
+  </defs>
+  <g id="world">
+    <g id="nuvens"></g>
+    <path id="agua" fill="url(#gAgua)"/>
+    <path id="terra" fill="url(#gTerra)" d="M520,600 L900,250 L3200,250 L3200,2600 L-1500,2600 L-1500,940 Q100,955 300,935 Q420,925 470,900 L520,600 Z"/>
+    <g id="estratos" fill="none" stroke="#7d4a25" stroke-width="3" stroke-linecap="round" opacity=".55"></g>
+    <path d="M-1500,940 Q100,955 300,935 Q420,925 470,900" fill="none" stroke="#d8b36a" stroke-width="10" opacity=".9"/>
+    <path id="topo" fill="#74c04a" d="M520,600 L900,250 L3200,250 L3200,234 L894,234 L512,594 Z"/>
+    <path d="M520,600 L900,250 L3200,250" fill="none" stroke="#4e8f2c" stroke-width="5"/>
+    <path d="M522,606 L901,257 L3200,257" fill="none" stroke="#6b3f1e" stroke-width="6" opacity=".6"/>
+    <g id="fundoPlantas"></g>
+    <g id="hlSob"></g>
+    <g id="tuneis"></g>
+    <g id="aguaTun"></g>
+    <g id="props"></g>
+    <g id="plantas"></g>
+    <g id="acamp"></g>
+    <g id="chars"></g>
+    <g id="fx"></g>
+    <g id="chuva" clip-path="url(#clCeu)"></g>
+  </g>
+</svg>
+<div id="museu"><svg id="selo" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#22b35e"/><path id="check" d="M13,24 L20,31 L34,16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MUSEU DO EXÉRCITO</b></div>
+<div id="cuchi">CU CHI, VIETNÃ</div>
+<div id="escuro"></div>
+<div id="fim"><div id="av"></div><div id="nome">Kayke.hs</div><div id="bt">Seguir<div id="bt2">Seguindo</div></div></div>
+<img id="mao" src="../../motion-kaykehs/assets/cursor-mao.png">
+<div id="cap"></div>
+<script>
+J.css('../../motion-kaykehs/assets/fontes');
+const NS = 'http://www.w3.org/2000/svg';
+const E = J.ease, P = J.prog, L = J.lerp, C = J.clamp;
+const $ = (id) => document.getElementById(id);
+const mk = (parent, html, attrs = {}) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; for (const k in attrs) g.setAttribute(k, attrs[k]); parent.appendChild(g); return g; };
+const el = (parent, tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const surf = (x) => (x < 520 ? 600 : x < 900 ? 600 - (x - 520) * 0.921 : 250);
+const gy = (x) => surf(x) - 7; // pé em cima da faixa de grama
+
+// ---------- tempos das palavras (áudio real) ----------
+const norm = (s) => s.toLowerCase().replace(/[.,!?]/g, '');
+for (let i = 1; i < PAL.length; i++) PAL[i].t = Math.max(PAL[i].t, PAL[i - 1].t + 0.1); // mínimo de 0,1 s por palavra
+function tw(p, key, n = 0) {
+  let c = 0;
+  for (const w of PAL) {
+    const a = norm(w.w);
+    if (w.p === p && (a === key || (key.length > 3 && a.startsWith(key)))) { if (c === n) return w.t; c++; }
+  }
+  throw new Error('palavra não achada: ' + p + ' ' + key);
+}
+const PI = (p) => PAR[p][0], PF = (p) => PAR[p][1];
+const T = {
+  merg: tw(0, 'mergulhar'), sold: tw(0, 'soldados'), vasc: tw(0, 'vasculham'), esc: tw(0, 'esconderijo'), fol: tw(0, 'fôlego'),
+  cava1: tw(1, 'cava'), buraco: tw(1, 'buraco'), entrada: tw(1, 'entrada'),
+  ar: tw(2, 'ar'), acaba: tw(2, 'acaba'), enfia: tw(2, 'enfia'), cupim: tw(2, 'cupinzeiro'), resp: tw(2, 'respirador'),
+  cach: tw(3, 'cachorro'), cheiro: tw(3, 'cheiro'), pimenta: tw(3, 'pimenta'), sab: tw(3, 'sabonete'), cheiro2: tw(3, 'cheiro', 1), segue: tw(3, 'segue'),
+  chuva: tw(4, 'chuva'), subir: tw(4, 'subir'), buraco4: tw(4, 'buraco'), cava4: tw(4, 'cava'), reb1: tw(4, 'rebaixo'), enchente: tw(4, 'enchente'), reb2: tw(4, 'rebaixo', 1), sifao: tw(4, 'sifão'),
+  fum: tw(5, 'fumaça'), heli: tw(5, 'helicóptero'), leva: tw(5, 'leva'), trinch: tw(5, 'trincheira'), sai: tw(5, 'sai'), longe: tw(5, 'longe'), neblina: tw(5, 'neblina'), cozinha: tw(5, 'cozinha'),
+  patr: tw(6, 'patrulha'), senta: tw(6, 'senta'), abre: tw(6, 'abre'), outra: tw(6, 'outra'), longe6: tw(6, 'longe'), bandeja: tw(6, 'bandeja'), capim: tw(6, 'capim'), cresc: tw(6, 'crescendo'),
+  varas: tw(6, 'varas'), batem: tw(6, 'batem'), terra: tw(6, 'terra', 1), alc: tw(6, 'alçapão'),
+  varas7: tw(7, 'varas'), madeira: tw(7, 'madeira'), granada: tw(7, 'granada'), depois: tw(7, 'depois'), entao7: tw(7, 'então'), zigue: tw(7, 'zigue-zague'), n75: tw(7, '75'),
+  largura: tw(7, 'largura'), segundo: tw(7, 'segundo'), sifao7: tw(7, 'sifão'), primeira: tw(7, 'primeira'), explosao: tw(7, 'explosão'), agua7: tw(7, 'água'), fum7: tw(7, 'fumaça'),
+  grand: tw(7, 'grandalhão'), ental: tw(7, 'entalado'),
+  exerc: tw(8, 'exército'), acampa: tw(8, 'acampa'), museu: tw(8, 'museu'), confirma: tw(8, 'confirma'), em8: tw(8, 'em', 1), cu: tw(8, 'cu'), tuneis: tw(8, 'túneis'), parab: tw(8, 'parabéns'),
+  me: tw(9, 'me'), segue9: tw(9, 'segue'), ver: tw(9, 'ver'),
+};
+window.T = T;
+const DUR = 96.5;
+window.VIDEO = { duration: DUR, width: 540, height: 960 };
+
+// ---------- legenda: uma palavra por vez, no lugar, saindo de um desfoque leve ----------
+const AM = [['esconderijo', 'fôlego'], ['entrada', 'subaquática'], ['bambu', 'cupinzeiro', 'respirador'], ['cachorro', 'pimenta', 'sabonete', 'soldado'],
+  ['chuva', 'rebaixo', 'sifão'], ['helicóptero', 'trincheira', 'neblina', 'cozinha', 'sem'], ['patrulha', 'porta', 'bandeja', 'capim', 'alçapão'],
+  ['madeira', 'granada', 'zigue-zague', '75', 'centímetros', 'segundo', 'sifão', 'explosão', 'água', 'entalado'],
+  ['acampa', 'museu', 'confirma', 'cu', 'chi', 'vietnã', 'túneis', 'parabéns', 'esconderijo'], ['segue']];
+PAL.forEach((w, i) => {
+  w.txt = w.w.replace(/[.,]+$/, '');
+  const a = norm(w.w);
+  w.cls = AM[w.p].includes(a) ? (w.p === 9 ? 'az' : 'am') : '';
+  if (a === '75') w.cls += ' big';
+  const nx = PAL[i + 1];
+  w.fim = nx && nx.p === w.p ? nx.t : Math.min(PF(w.p) + 0.25, nx ? nx.t : 99);
+});
+const cap = $('cap'); let capAt = -1; let capSpan = null;
+function legenda(t) {
+  let i = -1;
+  for (let k = 0; k < PAL.length; k++) { if (PAL[k].t <= t) i = k; else break; }
+  if (i < 0 || t >= PAL[i].fim + 0.1) { cap.style.opacity = 0; return; }
+  const w = PAL[i];
+  if (capAt !== i) { cap.innerHTML = ''; capSpan = document.createElement('span'); capSpan.textContent = w.txt; capSpan.className = w.cls; cap.appendChild(capSpan); capAt = i; }
+  const q = P(t, w.t, w.t + 0.1), s = P(t, w.fim, w.fim + 0.1);
+  cap.style.opacity = q * (1 - s);
+  const b = 5 * (1 - q) + 5 * s;
+  capSpan.style.filter = b > 0.01 ? `blur(${b.toFixed(2)}px)` : 'none';
+}
+
+// ---------- cenário ----------
+const nuv = $('nuvens');
+[[-300, -60, 1.2], [120, 40, 1], [520, -110, 1.3], [900, 20, 0.9], [1300, -80, 1.4], [1750, 0, 1.1], [2200, -70, 1.2], [2650, 30, 1]].forEach(([x, y, s]) =>
+  mk(nuv, `<ellipse cx="0" cy="0" rx="70" ry="26" fill="#fff"/><ellipse cx="-40" cy="8" rx="44" ry="20" fill="#fff"/><ellipse cx="45" cy="6" rx="50" ry="22" fill="#fff"/><ellipse cx="5" cy="-18" rx="40" ry="24" fill="#fff"/>`,
+    { transform: `translate(${x} ${y}) scale(${s})`, opacity: '.92' }));
+const est = $('estratos');
+for (let i = 0; i < 70; i++) {
+  const x = -1400 + hash(i) * 4400, y = 300 + hash(i + 50) * 2100, w = 30 + hash(i + 99) * 70;
+  if (y < surf(x) + 40) continue;
+  el(est, 'path', { d: `M${x},${y} q${w / 2},${-6 + hash(i + 7) * 12} ${w},0` });
+}
+for (let i = 0; i < 40; i++) { // pedrinhas
+  const x = -1400 + hash(i + 300) * 4400, y = 330 + hash(i + 400) * 2100;
+  if (y < surf(x) + 40) continue;
+  el(est, 'ellipse', { cx: x, cy: y, rx: 5 + hash(i) * 7, ry: 3 + hash(i + 1) * 4, fill: '#7a4622', stroke: 'none' });
+}
+// plantas
+const fp = $('fundoPlantas'), pl = $('plantas');
+function palmeira(par, x, s = 1, lado = 1) {
+  const y = surf(x) - 8;
+  let h = `<path d="M0,0 Q${8 * lado},-60 ${-6 * lado},-120" fill="none" stroke="#8a5a2f" stroke-width="9" stroke-linecap="round"/>`;
+  for (let k = 0; k < 7; k++) { const a = -150 + k * 50 + (k % 2) * 12; const r = (a * Math.PI) / 180; const ex = Math.cos(r) * 58, ey = Math.sin(r) * 34;
+    h += `<path d="M${-6 * lado},-120 q${ex * 0.5},${ey - 22} ${ex},${ey + 14}" fill="none" stroke="${k % 2 ? '#2f8f3a' : '#3fa548'}" stroke-width="11" stroke-linecap="round"/>`; }
+  h += `<circle cx="${-6 * lado}" cy="-118" r="6" fill="#6b4a22"/>`;
+  return mk(par, h, { transform: `translate(${x} ${y}) scale(${s})` });
+}
+function arvore(par, x, s = 1, cor = '#3b9a43') {
+  const y = surf(x) - 8;
+  return mk(par, `<rect x="-5" y="-50" width="10" height="50" fill="#7b4f28"/><circle cx="0" cy="-70" r="34" fill="${cor}"/><circle cx="-26" cy="-52" r="24" fill="${cor}"/><circle cx="26" cy="-54" r="25" fill="${cor}"/><circle cx="-8" cy="-86" r="20" fill="#56b85a" opacity=".7"/>`,
+    { transform: `translate(${x} ${y}) scale(${s})` });
+}
+function moita(par, x, s = 1) { const y = surf(x) - 6; return mk(par, `<circle cx="-12" cy="-8" r="13" fill="#2f8a37"/><circle cx="6" cy="-12" r="16" fill="#3aa043"/><circle cx="20" cy="-6" r="11" fill="#2f8a37"/>`, { transform: `translate(${x} ${y}) scale(${s})` }); }
+[[960, 1.1], [1230, 0.9], [1520, 1.2], [1880, 1], [2150, 1.15], [2450, 1], [700, 0.75]].forEach(([x, s], i) => arvore(fp, x, s, i % 2 ? '#2f8a3a' : '#3b9a43'));
+[[620, 0.9, 1], [870, 1.05, -1], [1170, 1.1, 1], [1440, 0.95, -1], [1700, 1.15, 1], [2050, 1, -1], [2350, 1.1, 1]].forEach(([x, s, l]) => palmeira(pl, x, s, l));
+[560, 680, 930, 1010, 1370, 1610, 1790, 2000, 2280].forEach((x, i) => moita(pl, x, 0.8 + hash(i) * 0.5));
+// juncos na beira do rio
+let jh = ''; for (let k = 0; k < 9; k++) { const x = 470 + k * 6 + hash(k) * 4, h = 40 + hash(k + 9) * 30; jh += `<path d="M${x},600 q${-4 + hash(k + 3) * 8},${-h / 2} ${-6 + hash(k + 5) * 12},${-h}" fill="none" stroke="#4d8f2e" stroke-width="3" stroke-linecap="round"/>`; }
+mk(pl, jh);
+
+// ---------- túneis ----------
+const PATHS = {
+  entr: 'M455,880 L600,880 Q640,880 652,845 L688,585',
+  sif: 'M785,565 Q840,560 880,522 Q900,503 920,522 L955,572 Q975,592 995,572 L1035,508 Q1050,490 1080,490 L1160,490',
+  uSo: 'M920,522 L955,572 Q975,592 995,572 L1035,508',
+  chamB: 'M1310,440 L1310,292', chamC: 'M1310,292 L1310,252',
+  trinch: 'M1310,292 Q1310,276 1330,276 L1950,276 Q1962,276 1962,262 L1962,250',
+  poco: 'M1080,252 L1080,440 L1150,440',
+  zig: 'M1080,252 L1080,295 L1025,325 L1130,362 L1058,398 Q1080,490 1112,440 L1150,445',
+};
+const tun = $('tuneis'), hlS = $('hlSob'), agT = $('aguaTun');
+function tunel(d, w) { // traço escuro com borda, revelado por dash
+  const g = mk(tun, '');
+  const a = el(g, 'path', { d, fill: 'none', stroke: '#26160b', 'stroke-width': w + 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const b = el(g, 'path', { d, fill: 'none', stroke: '#3e2716', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const len = a.getTotalLength();
+  return { g, a, b, len, d, w };
+}
+function revela(o, p) { const off = o.len * (1 - p) + 0.01; [o.a, o.b].forEach((e) => { e.setAttribute('stroke-dasharray', `${o.len + 1} ${o.len + 1}`); e.setAttribute('stroke-dashoffset', off); }); o.g.style.opacity = p > 0 ? 1 : 0; }
+function camara(x, y, w, h) {
+  const g = mk(tun, `<rect x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" rx="16" fill="#26160b"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="#3e2716"/><rect x="${x + 6}" y="${y + h - 8}" width="${w - 12}" height="5" rx="2" fill="#4c311c"/>`);
+  return g;
+}
+function hlPath(d, w, par = hlS) { const p = el(par, 'path', { d, fill: 'none', stroke: '#FF8C1A', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }); p._len = p.getTotalLength(); return p; }
+function hlSet(p, t, t0, t1, dur = 0.6) { const a = P(t, t0, t0 + dur), f = 1 - P(t, t1, t1 + 0.4); p.setAttribute('opacity', a > 0 ? f : 0); p.setAttribute('stroke-dasharray', `${p._len + 1} ${p._len + 1}`); p.setAttribute('stroke-dashoffset', p._len * (1 - E.inOutCubic(a))); }
+
+const hEntr = hlPath(PATHS.entr, 44), hU1 = hlPath(PATHS.uSo, 44), hTr = hlPath(PATHS.trinch, 26), hZig = hlPath(PATHS.zig, 34), hPoco = hlPath(PATHS.poco, 38);
+const tEntr = tunel(PATHS.entr, 30);
+const cam1 = camara(640, 520, 150, 65);
+const tSif = tunel(PATHS.sif, 30);
+const cam2 = camara(1150, 430, 180, 70);
+const tChB = tunel(PATHS.chamB, 18), tChC = tunel(PATHS.chamC, 18), tTr = tunel(PATHS.trinch, 14);
+const tPoco = tunel(PATHS.poco, 26), tZig = tunel(PATHS.zig, 22);
+// água dentro dos túneis (até o nível do rio) e água presa nos sifões
+function aguaTun(d, w, clip) { const p = el(agT, 'path', { d, fill: 'none', stroke: '#3d9be2', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'clip-path': `url(#${clip})`, opacity: '.92' }); p._len = p.getTotalLength(); return p; }
+const wEntr = aguaTun(PATHS.entr, 30, 'clNivel'), wSif = aguaTun(PATHS.sif, 30, 'clNivel');
+const wCam1 = el(agT, 'rect', { x: 640, y: 520, width: 150, height: 65, rx: 13, fill: '#3d9be2', 'clip-path': 'url(#clNivel)', opacity: '.92' });
+const wU1 = aguaTun(PATHS.sif, 30, 'clU1'), wU2 = aguaTun(PATHS.zig, 22, 'clU2');
+function dashW(p, prog) { p.setAttribute('stroke-dasharray', `${p._len + 1} ${p._len + 1}`); p.setAttribute('stroke-dashoffset', p._len * (1 - prog) + 0.01); }
+const pathEl = (d) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); return p; };
+const PE = {};
+for (const k in PATHS) { PE[k] = pathEl(PATHS[k]); }
+const PSmk1 = pathEl(PATHS.chamB + ' L1310,252'), PSmk2 = pathEl('M1310,440 L1310,292 Q1310,276 1330,276 L1950,276 Q1962,276 1962,262 L1962,250');
+const ptAt = (p, l) => p.getPointAtLength(C(l, 0, p.getTotalLength()));
+
+// ---------- adereços ----------
+const props = $('props');
+const luz1 = mk(props, `<circle cx="715" cy="532" r="46" fill="url(#gLuz)"/><circle cx="715" cy="530" r="5" fill="#ffd36b"/>`);
+const luz2 = mk(props, `<circle cx="1200" cy="442" r="50" fill="url(#gLuz)"/><circle cx="1200" cy="440" r="5" fill="#ffd36b"/>`);
+// cupinzeiro + cano de bambu
+const cupim = mk(props, `<path d="M722,384 Q726,340 740,318 Q746,296 756,286 Q764,282 770,290 Q782,312 788,336 Q796,360 800,384 Z" fill="#c08045" stroke="#9a5f2e" stroke-width="3"/>
+  <path d="M736,350 q6,-4 10,0 M766,330 q6,-4 10,0 M752,368 q6,-4 10,0" fill="none" stroke="#9a5f2e" stroke-width="3" stroke-linecap="round"/>`);
+const hPipe = el(props, 'path', { d: 'M760,522 L760,300', fill: 'none', stroke: '#FF8C1A', 'stroke-width': 16, 'stroke-linecap': 'round', opacity: 0 });
+hPipe._len = 222;
+const cano = mk(props, `<path d="M760,522 L760,300" stroke="#c9a85a" stroke-width="8" stroke-linecap="round"/><path d="M760,522 L760,300" stroke="#8d7234" stroke-width="8" stroke-dasharray="2 26" />`);
+const canoClip = el($('mundo').querySelector('defs'), 'clipPath', { id: 'clCano' });
+const canoR = el(canoClip, 'rect', { x: 740, y: 300, width: 40, height: 230 });
+cano.setAttribute('clip-path', 'url(#clCano)');
+const hCup = el(props, 'path', { d: 'M722,384 Q726,340 740,318 Q746,296 756,286 Q764,282 770,290 Q782,312 788,336 Q796,360 800,384 Z', fill: 'none', stroke: '#FF8C1A', 'stroke-width': 5, opacity: 0 });
+// fogo e panela na cozinha
+const fogo = mk(props, `<ellipse cx="1300" cy="497" rx="16" ry="4" fill="#2a1a10"/><circle class="ff" cx="1300" cy="486" r="14" fill="url(#gFogo)"/><path d="M1286,474 h28 v-12 h-28z" fill="#555c63"/><path d="M1284,462 h32" stroke="#3b4146" stroke-width="3"/>`);
+// tampa do alçapão: bandeja de terra com capim
+const tampa = mk(props, `<g class="tp"><rect x="-20" y="-6" width="40" height="12" rx="2" fill="#8b5a2b" stroke="#5e3a17" stroke-width="2"/><rect x="-18" y="-9" width="36" height="5" fill="#6f4520"/><g class="cap"></g></g>`, { transform: 'translate(1080 249)' });
+const tpG = tampa.querySelector('.tp'), capG = tampa.querySelector('.cap');
+let ch = ''; for (let k = 0; k < 9; k++) { const x = -16 + k * 4; ch += `<path d="M${x},-9 q${-2 + hash(k + 70) * 4},-6 ${-3 + hash(k + 80) * 6},-12" fill="none" stroke="#4fae38" stroke-width="2.4" stroke-linecap="round"/>`; }
+capG.innerHTML = ch;
+const hTampa = el(props, 'rect', { x: 1056, y: 236, width: 48, height: 24, rx: 5, fill: 'none', stroke: '#FF8C1A', 'stroke-width': 4, opacity: 0 });
+// medida 75 cm
+const medida = mk(props, `<path d="M1063,332 L1088,358" stroke="#FFD23F" stroke-width="3"/><path d="M1058,337 L1068,327 M1083,363 L1093,353" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>`, { opacity: 0 });
+const anelCurva = el(props, 'circle', { cx: 1025, cy: 325, r: 20, fill: 'none', stroke: '#FF8C1A', 'stroke-width': 4, opacity: 0 });
+
+// ---------- personagens ----------
+const chars = $('chars');
+function homem() {
+  return mk(chars, `<g class="c"><ellipse class="sh" cx="0" cy="1" rx="9" ry="2.5" fill="rgba(0,0,0,.25)"/>
+    <path class="lg" d="M-3,-14 L-4,0 M3,-14 L4,0" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="-6.5" y="-31" width="13" height="19" rx="5" fill="#1b1b1b"/>
+    <path class="br" d="M-5,-27 L-9,-16 M5,-27 L9,-16" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-37" r="6.5" fill="#d8a47a"/><path d="M-6.5,-39 a6.5,6.5 0 0 1 13,0 z" fill="#111"/></g>`);
+}
+function soldado(par = chars, vara = false, sent = false) {
+  const pernas = sent ? 'M-3,-14 L8,-13 L9,0 M3,-14 L12,-12 L13,0' : 'M-3,-14 L-4,0 M3,-14 L4,0';
+  return mk(par, `<g class="c"><ellipse cx="0" cy="1" rx="10" ry="2.5" fill="rgba(0,0,0,.25)"/>
+    <path class="lg" d="${pernas}" stroke="#3c5222" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-2,-12 L-2,-2 M2,-12 L2,-2" stroke="#2a2a2a" stroke-width="0" />
+    <rect x="-7.5" y="-32" width="15" height="20" rx="5" fill="#5a7a33"/>
+    <rect x="-7.5" y="-18" width="15" height="3" fill="#3f2a17"/>
+    ${vara ? '<path class="vr" d="M6,-24 L22,10" stroke="#a37a44" stroke-width="3" stroke-linecap="round"/>' : '<path d="M-10,-26 L12,-14" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>'}
+    <circle cx="0" cy="-38" r="6.5" fill="#e2b48a"/><path d="M-9,-39 Q0,-52 9,-39 Z" fill="#4a6328"/><rect x="-10" y="-40" width="20" height="3" rx="1.5" fill="#3d5321"/></g>`);
+}
+function cachorro() {
+  return mk(chars, `<g class="c"><ellipse cx="0" cy="1" rx="14" ry="2.5" fill="rgba(0,0,0,.2)"/>
+    <path class="lg" d="M-9,-8 L-10,0 M-4,-8 L-4,0 M5,-8 L5,0 M10,-8 L11,0" stroke="#b07a3e" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-11" rx="14" ry="6.5" fill="#d29a55"/>
+    <path d="M-13,-13 q-7,-4 -8,-11" fill="none" stroke="#d29a55" stroke-width="3" stroke-linecap="round"/>
+    <g class="cab"><ellipse cx="15" cy="-17" rx="7" ry="5.5" fill="#d29a55"/><ellipse cx="21" cy="-15" rx="4" ry="3" fill="#c48a48"/><circle cx="24" cy="-16" r="1.6" fill="#222"/><path d="M11,-21 q-2,6 2,8" fill="#9c6a33"/><circle cx="16" cy="-19" r="1.2" fill="#111"/></g></g>`);
+}
+function heli() {
+  return mk(chars, `<g class="c"><path d="M-60,-6 L-18,-4 L-18,4 L-60,0 Z" fill="#4d5d32"/><path d="M-64,-14 L-56,-14 L-54,2 L-62,2 Z" fill="#4d5d32"/>
+    <ellipse cx="0" cy="0" rx="30" ry="16" fill="#5c6e3a"/><path d="M8,-10 Q26,-8 28,2 L8,2 Z" fill="#a9d6f0" opacity=".9"/>
+    <path d="M-18,18 L22,18 M-10,14 L-12,18 M12,14 L14,18" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-2" y="-22" width="4" height="7" fill="#333"/><ellipse class="rot" cx="0" cy="-23" rx="58" ry="3" fill="#222" opacity=".55"/>
+    <ellipse class="rot2" cx="-60" cy="-8" rx="3" ry="11" fill="#222" opacity=".45"/></g>`);
+}
+const homemG = homem();
+const sold1 = soldado(), sold2 = soldado();
+const soldC = soldado(), cao = cachorro();
+const sent = [soldado(chars, false, true), soldado(chars, false, true), soldado(chars, false, true)];
+const varA = soldado(chars, true), varB = soldado(chars, true);
+const grand = soldado();
+const helic = heli();
+const ALL = [homemG, sold1, sold2, soldC, cao, ...sent, varA, varB, grand, helic];
+function pos(g, x, y, { s = 1, r = 0, flip = false, o = 1 } = {}) {
+  if (o <= 0) { g.style.display = 'none'; return; }
+  g.style.display = '';
+  g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${(flip ? -s : s).toFixed(3)} ${s.toFixed(3)})`);
+  g.setAttribute('opacity', o.toFixed(3));
+}
+function pernas(g, fase, amp = 4) { const lg = g.querySelector('.lg'); const a = Math.sin(fase) * amp; lg.setAttribute('d', `M-3,-14 L${(-3 - a).toFixed(2)},0 M3,-14 L${(3 + a).toFixed(2)},0`); }
+function pernasCao(g, fase) { const lg = g.querySelector('.lg'); const a = Math.sin(fase) * 3; lg.setAttribute('d', `M-9,-8 L${-10 + a},0 M-4,-8 L${-4 - a},0 M5,-8 L${5 - a},0 M10,-8 L${11 + a},0`); }
+function bracos(g, cima) { g.querySelector('.br').setAttribute('d', cima ? 'M-5,-27 L-8,-42 M5,-27 L8,-42' : 'M-5,-27 L-9,-16 M5,-27 L9,-16'); }
+
+// acampamento
+const acamp = $('acamp');
+const barracas = [1140, 1360, 1620, 1880, 2150].map((x, i) => mk(acamp, `<path d="M-70,0 L0,-78 L70,0 Z" fill="${i % 2 ? '#5f7436' : '#6c8240'}"/><path d="M0,-78 L22,0 L-22,0 Z" fill="#3e4d22"/><path d="M0,-78 L0,-92" stroke="#3a3a3a" stroke-width="3"/>`, { transform: `translate(${x} 244)` }));
+const jipe = mk(acamp, `<rect x="-46" y="-34" width="92" height="22" rx="5" fill="#56692f"/><path d="M-20,-34 L-10,-54 L24,-54 L30,-34 Z" fill="#4b5c29"/><path d="M-6,-50 L20,-50 L24,-36 L-12,-36 Z" fill="#a9d6f0" opacity=".8"/><circle cx="-28" cy="-10" r="11" fill="#222"/><circle cx="28" cy="-10" r="11" fill="#222"/><circle cx="-28" cy="-10" r="4" fill="#777"/><circle cx="28" cy="-10" r="4" fill="#777"/>`);
+const bandeira = mk(acamp, `<path d="M0,0 L0,-110" stroke="#ddd" stroke-width="4"/><rect class="pano" x="2" y="-108" width="44" height="28" fill="#c8102e"/><path d="M14,-94 l10,-8 l10,8" fill="none"/>`, { transform: 'translate(1500 244)' });
+const campSold = [1060, 1250, 1450, 1560, 1760, 1990, 2060].map(() => soldado(acamp));
+
+// ---------- efeitos (partículas) ----------
+const fx = $('fx');
+const pool = (n, tag, attrs) => Array.from({ length: n }, () => el(fx, tag, Object.assign({ opacity: 0 }, attrs)));
+const fumP = pool(70, 'circle', { fill: '#cfd3d6' });
+const fumT = pool(60, 'circle', { fill: '#d9dcdf' });
+const fum7 = pool(40, 'circle', { fill: '#bfc3c7' });
+const neb = pool(14, 'ellipse', { fill: '#ffffff' });
+const pim = pool(36, 'circle', { fill: '#e2261d' });
+const bolhas = pool(18, 'circle', { fill: 'none', stroke: '#e8f6ff', 'stroke-width': 1.5 });
+const espuma = pool(16, 'circle', { fill: '#ffffff' });
+const setas = pool(4, 'path', { d: 'M-7,-5 L0,3 L7,-5', fill: 'none', stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+const cheiro = [0, 1, 2].map((k) => el(fx, 'path', { fill: 'none', stroke: '#a6e07a', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 }));
+const respiro = el(fx, 'circle', { r: 9, fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: 0 });
+const respiroFundo = el(fx, 'circle', { r: 9, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 3, opacity: 0 });
+const sabao = mk(fx, `<rect x="-9" y="-5" width="18" height="10" rx="4" fill="#bfe6ff" stroke="#7fb8dc" stroke-width="1.5"/>`, { opacity: 0 });
+const espirro = mk(fx, `<path d="M0,0 l10,-6 M0,0 l12,0 M0,0 l10,6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`, { opacity: 0 });
+const granada = mk(fx, `<ellipse cx="0" cy="0" rx="5" ry="6.5" fill="#3e5a2a"/><rect x="-2" y="-9" width="4" height="4" fill="#555"/>`, { opacity: 0 });
+const expl = mk(fx, `<circle class="e1" r="30" fill="#ff8a1f"/><circle class="e2" r="20" fill="#ffe066"/><circle class="e3" r="12" fill="#fff"/>`, { opacity: 0 });
+const toc = el(fx, 'circle', { r: 8, fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: 0 });
+const poeira = pool(12, 'circle', { fill: '#c9a26b' });
+const respingo = pool(14, 'circle', { fill: '#dff3ff' });
+const chuva = Array.from({ length: 150 }, () => el($('chuva'), 'path', { stroke: '#e3f1ff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 }));
+const hide = (arr, from = 0) => { for (let k = from; k < arr.length; k++) arr[k].setAttribute('opacity', 0); };
+
+// fluxo contínuo de partículas: nascem a cada dtb entre t0 e t1, vivem 'vida' segundos
+function fluxo(pl, t, { t0, t1, dtb, vida, f }) {
+  let used = 0;
+  if (t >= t0) {
+    const iMax = Math.floor((Math.min(t, t1) - t0) / dtb), iMin = Math.max(0, Math.ceil((t - vida - t0) / dtb));
+    for (let i = iMin; i <= iMax && used < pl.length; i++) {
+      const age = t - (t0 + i * dtb); if (age < 0 || age > vida) continue;
+      const r = f(age, i, age / vida); const e = pl[used++];
+      if (e.tagName === 'ellipse') { e.setAttribute('cx', r.x); e.setAttribute('cy', r.y); e.setAttribute('rx', r.rx); e.setAttribute('ry', r.ry); }
+      else { e.setAttribute('cx', r.x); e.setAttribute('cy', r.y); e.setAttribute('r', Math.max(0.1, r.r)); }
+      e.setAttribute('opacity', C(r.o, 0, 1));
+    }
+  }
+  hide(pl, used);
+}
+
+// ---------- câmera ----------
+const CAM = [
+  [0, 470, 560, 1.55, 0.1], [T.sold - 0.2, 540, 520, 1.45, 1.4], [T.fol - 0.3, 470, 640, 1.55, 1.2],
+  [PI(1) - 0.1, 560, 760, 1.55, 1.1], [T.buraco - 0.3, 660, 660, 1.6, 1.2], [T.entrada - 0.2, 590, 730, 1.4, 1.0],
+  [PI(2) - 0.15, 720, 500, 1.7, 1.0], [T.enfia - 0.1, 745, 440, 1.7, 1.2], [T.resp - 0.2, 730, 470, 1.55, 0.9],
+  [PI(3) - 0.15, 830, 410, 1.45, 1.0], [T.pimenta - 0.2, 790, 430, 1.55, 0.9], [T.segue - 0.3, 860, 400, 1.35, 1.2],
+  [PI(4) - 0.15, 760, 470, 1.2, 1.1], [T.cava4 - 0.1, 900, 490, 1.25, 1.4], [T.reb2 - 0.2, 940, 520, 1.45, 1.2], [T.sifao - 0.2, 965, 545, 1.75, 0.8],
+  [PI(5) - 0.15, 1270, 400, 1.3, 1.1], [T.heli - 0.4, 1310, 300, 1.05, 1.2], [T.trinch - 0.2, 1500, 320, 0.85, 1.3], [T.longe - 0.4, 1820, 290, 1.05, 1.1], [T.cozinha - 0.2, 1600, 320, 0.8, 1.0],
+  [PI(6) - 0.15, 610, 520, 1.35, 1.2], [T.abre - 0.3, 1110, 360, 1.45, 1.2], [T.bandeja - 0.25, 1080, 262, 2.6, 1.0], [T.varas - 0.2, 1100, 300, 1.4, 1.0], [T.alc - 0.25, 1080, 290, 1.9, 0.8],
+  [PI(7) - 0.15, 1085, 300, 1.7, 0.9], [T.granada - 0.2, 1100, 380, 1.55, 0.9], [T.entao7 - 0.1, 1095, 365, 2.05, 1.0], [T.segundo - 0.3, 1090, 400, 2.15, 0.9],
+  [T.primeira - 0.2, 1070, 330, 2.0, 0.8], [T.agua7 - 0.3, 1085, 395, 2.1, 0.8], [T.grand - 0.3, 1070, 320, 2.05, 0.8],
+  [PI(8) - 0.1, 1330, 330, 0.66, 1.6], [T.museu - 0.2, 1380, 320, 0.6, 1.6], [T.cu - 0.2, 1400, 330, 0.56, 2.0], [T.parab - 0.3, 1250, 360, 0.68, 2.0],
+];
+function camera(t) {
+  let cx = CAM[0][1], cy = CAM[0][2], z = CAM[0][3];
+  for (const [t0, x, y, zz, d] of CAM) {
+    if (t < t0) break;
+    const p = E.inOutCubic(P(t, t0, t0 + d));
+    cx = L(cx, x, p); cy = L(cy, y, p); z = Math.exp(L(Math.log(z), Math.log(zz), p));
+  }
+  z *= 1 + 0.018 * Math.sin(t * 0.45); // respiração lenta, sem tremida
+  $('world').setAttribute('transform', `translate(270 480) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})`);
+}
+
+// ---------- quadro ----------
+window.setTime = (t) => {
+  camera(t);
+  legenda(t);
+
+  // --- rio: nível e ondas ---
+  let nivel = 600;
+  nivel = L(nivel, 562, E.inOutSine(P(t, T.subir, T.buraco4 + 0.6)));
+  nivel = L(nivel, 527, E.inOutSine(P(t, T.reb1, T.enchente + 1.0)));
+  nivel = L(nivel, 600, E.inOutSine(P(t, T.reb2 - 0.1, T.reb2 + 1.6)));
+  let d = `M-1500,1100 L-1500,${nivel}`;
+  for (let x = -1500; x <= 1000; x += 25) d += ` L${x},${(nivel + 2.2 * Math.sin(x * 0.045 + t * 2.2)).toFixed(2)}`;
+  d += ' L1000,1100 Z';
+  $('agua').setAttribute('d', d);
+  $('nivelR').setAttribute('y', nivel);
+  const chuvaO = P(t, T.chuva - 0.2, T.chuva + 0.6) * (1 - P(t, T.reb2, T.sifao + 0.3));
+  $('ceuEsc').style.opacity = 0.75 * chuvaO;
+  chuva.forEach((c, k) => {
+    if (chuvaO <= 0) { c.setAttribute('opacity', 0); return; }
+    const x0 = -200 + hash(k) * 2000, sp = 900 + hash(k + 33) * 300, ph = hash(k + 66);
+    const y = -400 + (((t * sp) / 1100 + ph) % 1) * 1100;
+    c.setAttribute('d', `M${(x0 - y * 0.15).toFixed(1)},${y.toFixed(1)} l-4,26`); c.setAttribute('opacity', 0.75 * chuvaO);
+  });
+
+  // --- túneis ---
+  const pEntr = E.inOutSine(P(t, T.cava1, T.buraco + 0.1));
+  revela(tEntr, pEntr); dashW(wEntr, pEntr);
+  const pC1 = E.outCubic(P(t, T.buraco, T.buraco + 0.4));
+  cam1.style.opacity = pC1; cam1.setAttribute('transform', `translate(715 552) scale(${L(0.6, 1, pC1)}) translate(-715 -552)`);
+  wCam1.setAttribute('opacity', 0.92 * pC1);
+  luz1.style.opacity = P(t, T.buraco + 0.2, T.buraco + 0.6);
+  const pSif = E.inOutSine(P(t, T.cava4, T.reb1 + 0.6));
+  revela(tSif, pSif); dashW(wSif, pSif);
+  wU1.setAttribute('opacity', P(t, T.enchente, T.enchente + 0.8) * 0.92);
+  const pC2 = E.outCubic(P(t, T.reb1 + 0.4, T.reb1 + 0.8));
+  cam2.style.opacity = pC2; cam2.setAttribute('transform', `translate(1240 465) scale(${L(0.6, 1, pC2)}) translate(-1240 -465)`);
+  luz2.style.opacity = P(t, T.reb1 + 0.6, T.reb1 + 1.0);
+  // cozinha: chaminé direta, depois tampada e desviada pela trincheira
+  revela(tChB, P(t, PI(5) - 0.2, PI(5) + 0.3));
+  revela(tChC, P(t, PI(5) + 0.1, PI(5) + 0.4));
+  tChC.g.style.opacity = P(t, PI(5) + 0.1, PI(5) + 0.11) * (1 - P(t, T.trinch - 0.1, T.trinch + 0.3));
+  revela(tTr, E.inOutSine(P(t, T.trinch, T.trinch + 1.0)));
+  fogo.style.opacity = P(t, PI(5) - 0.3, PI(5) + 0.2) * (1 - P(t, PI(6) + 0.2, PI(6) + 0.6));
+  fogo.querySelector('.ff').setAttribute('r', 13 + 2 * Math.sin(t * 9));
+  // alçapão: poço reto, depois zigue-zague
+  revela(tPoco, E.inOutSine(P(t, T.abre - 0.2, T.outra + 0.5)));
+  tPoco.g.style.opacity = P(t, T.abre - 0.2, T.abre - 0.19) * (1 - P(t, T.entao7, T.entao7 + 0.4));
+  revela(tZig, E.inOutSine(P(t, T.zigue - 0.1, T.largura)));
+  wU2.setAttribute('opacity', 0.92 * P(t, T.segundo - 0.1, T.segundo + 0.5));
+  // pilares de destaque
+  hlSet(hEntr, t, T.entrada - 0.05, PI(2) + 0.3);
+  hlSet(hU1, t, T.sifao - 0.1, PI(5) + 0.1);
+  hlSet(hTr, t, T.cozinha - 0.1, PI(6) + 0.3);
+  hlSet(hPoco, t, T.alc - 0.1, PI(7) + 0.3);
+  hlSet(hZig, t, T.zigue - 0.1, T.primeira - 0.2, (T.largura - T.zigue));
+  hlSet(hPipe, t, T.resp - 0.1, PI(3) + 0.3);
+  hCup.setAttribute('opacity', P(t, T.resp - 0.1, T.resp + 0.3) * (1 - P(t, PI(3) + 0.3, PI(3) + 0.7)));
+  hTampa.setAttribute('opacity', P(t, T.alc - 0.1, T.alc + 0.2) * (1 - P(t, PI(7) + 0.3, PI(7) + 0.7)));
+  medida.setAttribute('opacity', P(t, T.n75 - 0.1, T.n75 + 0.2) * (1 - P(t, T.segundo, T.segundo + 0.3)));
+  anelCurva.setAttribute('opacity', P(t, T.primeira - 0.05, T.primeira + 0.2) * (1 - P(t, T.agua7 - 0.2, T.agua7 + 0.1)));
+  anelCurva.setAttribute('r', 18 + 4 * E.outCubic(P(t, T.primeira, T.primeira + 0.4)));
+
+  // cano de bambu sobe do esconderijo até o cupinzeiro
+  const pCano = E.inOutSine(P(t, T.enfia, T.cupim + 0.3));
+  canoR.setAttribute('y', L(522, 296, pCano)); canoR.setAttribute('height', L(0, 232, pCano));
+  cano.style.opacity = pCano > 0 ? 1 : 0;
+
+  // --- homem ---
+  let mx = 600, my = gy(600), mr = 0, mflip = true, mo = 1, ms = 1;
+  const corre = P(t, 0, T.merg);
+  if (t < T.merg) { mx = L(610, 536, E.inOutSine(corre)); my = gy(mx); pernas(homemG, t * 14, 5); }
+  else if (t < T.merg + 0.5) { const p = P(t, T.merg, T.merg + 0.5); mx = L(536, 440, p); my = L(gy(536), 640, p) - 70 * Math.sin(Math.PI * Math.min(1, p * 1.1)) * (1 - p * 0.3); mr = L(0, -100, E.inOutSine(p)); pernas(homemG, 0, 0); }
+  else if (t < T.cava1) { // embaixo d'água
+    const p = E.inOutSine(P(t, T.merg + 0.5, T.merg + 1.6));
+    const q = E.inOutSine(P(t, PI(1), T.cava1));
+    mx = L(L(440, 390, p), 455, q); my = L(L(640, 720, p), 878, q) + 2.5 * Math.sin(t * 2.4); mr = L(-100, -80, p); mr = L(mr, -90, q); pernas(homemG, t * 6, 3);
+  } else if (t < T.buraco + 0.2) { // cava seguindo a ponta do túnel
+    const l = PE.entr.getTotalLength() * pEntr, pt = ptAt(PE.entr, l - 12), pt2 = ptAt(PE.entr, l);
+    mx = pt.x; my = pt.y + 10; mr = (Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180) / Math.PI - 90 + 180; mflip = false; pernas(homemG, t * 10, 3);
+    mr = L(-90, mr, P(t, T.cava1, T.cava1 + 0.3));
+  } else if (t < T.cava4) { // dentro do esconderijo 1
+    const p = E.inOutSine(P(t, T.buraco + 0.2, T.buraco + 0.8));
+    mx = L(688, 712, p); my = L(600, 582, p); mr = L(-10, 0, p); mflip = false; pernas(homemG, 0, 0);
+  } else if (t < T.reb1 + 0.9) { // cava o sifão até a cozinha
+    const l = PE.sif.getTotalLength() * pSif, pt = ptAt(PE.sif, l - 8);
+    const p = P(t, T.cava4, T.cava4 + 0.4);
+    mx = L(712, pt.x, p); my = L(582, pt.y + 13, p); mflip = false; pernas(homemG, t * 10, 3);
+    if (t > T.reb1 + 0.5) { const q = E.inOutSine(P(t, T.reb1 + 0.5, T.reb1 + 0.9)); mx = L(1160, 1240, q); my = L(503, 497, q); }
+  } else if (t < T.abre - 0.1) { // na cozinha
+    mx = 1250; my = 497; mflip = false; pernas(homemG, 0, 0);
+    const p = E.inOutSine(P(t, PI(5) - 0.6, PI(5)));
+    mx = L(1240, 1262, p);
+  } else if (t < T.varas + 0.4) { // sobe pelo poço e abre a porta
+    const p1 = E.inOutSine(P(t, T.abre - 0.1, T.outra + 0.5)), p2 = E.inOutSine(P(t, T.outra + 0.5, T.longe6));
+    const p3 = E.inOutSine(P(t, T.varas - 0.3, T.varas + 0.4));
+    mx = L(1262, 1100, p1); my = 482; mx = L(mx, 1080, p2); my = L(my, 300, p2); my = L(my, 470, p3);
+    if (p3 > 0) mx = L(1080, 1080, p3);
+    mflip = true; pernas(homemG, t * 8, p1 < 1 ? 3 : 0);
+    bracos(homemG, p2 > 0.5 && p3 < 0.5);
+  } else { // fica a salvo na cozinha
+    const p = E.inOutSine(P(t, T.varas + 0.4, T.varas + 1.2));
+    mx = L(1080, 1255, p); my = L(L(470, 455, Math.sin(Math.PI * p)), 497, p > 0.5 ? (p - 0.5) * 2 : 0); my = p < 1 ? L(470, 497, p) : 497; mflip = p < 1 ? false : false;
+    pernas(homemG, t * 9, p < 1 ? 3 : 0); bracos(homemG, false);
+    if (t > PI(8)) mx = 1255;
+  }
+  if (t < T.abre - 0.1 || t >= T.varas + 0.4) bracos(homemG, t > T.enfia && t < T.cupim + 0.3);
+  pos(homemG, mx, my, { r: mr, flip: mflip, s: ms, o: mo });
+  if (t >= T.merg && t < T.merg + 0.9) { // respingo do mergulho
+    const p = P(t, T.merg + 0.42, T.merg + 0.9);
+    respingo.forEach((e, k) => { const a = Math.PI * (0.15 + 0.7 * hash(k)); const v = 40 + hash(k + 5) * 40; e.setAttribute('cx', 450 + Math.cos(a) * v * p * (k % 2 ? 1 : -1)); e.setAttribute('cy', 600 - Math.sin(a) * v * p + 60 * p * p); e.setAttribute('r', 3.5 * (1 - p) + 0.5); e.setAttribute('opacity', p > 0 ? 1 - p : 0); });
+  } else hide(respingo);
+  // bolhas embaixo d'água
+  fluxo(bolhas, t, { t0: T.merg + 0.5, t1: T.buraco, dtb: 0.28, vida: 1.6, f: (a, i, q) => ({ x: mx + 8 * Math.sin(i * 1.7 + a * 3), y: my - 30 - a * 60, r: 2 + hash(i) * 2.5, o: my - 30 - a * 60 > nivel + 6 ? 0.9 * (1 - q) : 0 }) });
+
+  // fôlego / ar
+  let ar = -1, arCor = '#fff';
+  if (t >= T.fol - 0.1 && t < T.buraco + 0.6) ar = L(1, 0.2, P(t, T.fol, T.buraco));
+  if (t >= PI(2) - 0.2 && t < PI(3)) { ar = L(0.55, 0.06, E.outCubic(P(t, T.ar, T.acaba + 0.6))); arCor = '#ff4d4d'; ar = L(ar, 1, E.inOutSine(P(t, T.resp, T.resp + 0.9))); if (ar > 0.5) arCor = '#ffffff'; }
+  if (ar >= 0) {
+    const fo = P(t, T.fol - 0.1, T.fol + 0.1) * (1 - P(t, T.buraco + 0.4, T.buraco + 0.6)) + P(t, PI(2) - 0.2, PI(2)) * (1 - P(t, PI(3) - 0.3, PI(3)));
+    const cxr = mx + 20, cyr = my - 52, circ = 2 * Math.PI * 9;
+    [respiro, respiroFundo].forEach((c) => { c.setAttribute('cx', cxr); c.setAttribute('cy', cyr); c.setAttribute('opacity', fo); });
+    respiro.setAttribute('stroke', arCor); respiro.setAttribute('stroke-dasharray', `${circ * ar} ${circ}`);
+    respiro.setAttribute('transform', `rotate(-90 ${cxr} ${cyr})`);
+  } else { respiro.setAttribute('opacity', 0); respiroFundo.setAttribute('opacity', 0); }
+  // ar entrando pelo cano
+  setas.forEach((s, k) => {
+    const on = P(t, T.resp - 0.2, T.resp + 0.1) * (1 - P(t, PI(3) - 0.2, PI(3) + 0.2));
+    const ph = ((t * 0.9 + k / 4) % 1);
+    s.setAttribute('transform', `translate(760 ${L(296, 515, ph)})`); s.setAttribute('opacity', on * Math.sin(Math.PI * ph));
+  });
+
+  // --- soldados na margem (cena 1) ---
+  const sIn = E.outCubic(P(t, T.sold - 0.5, T.sold + 0.8));
+  const sOut = E.inOutSine(P(t, T.buraco, T.buraco + 1.6));
+  const x1 = L(L(760, 640, sIn), 900, sOut), x2 = L(L(830, 710, sIn), 980, sOut);
+  const olha = Math.sin(Math.max(0, t - T.vasc) * 2.2) > 0;
+  pos(sold1, x1, gy(x1), { o: P(t, T.sold - 0.5, T.sold - 0.3) * (1 - P(t, T.buraco + 1.4, T.buraco + 1.6)), flip: sOut > 0 ? false : (t > T.vasc ? olha : true) });
+  pos(sold2, x2, gy(x2), { o: P(t, T.sold - 0.5, T.sold - 0.3) * (1 - P(t, T.buraco + 1.4, T.buraco + 1.6)), flip: sOut > 0 ? false : (t > T.vasc + 0.5 ? !olha : true) });
+  const andando1 = (sIn > 0 && sIn < 1) || (sOut > 0 && sOut < 1);
+  pernas(sold1, t * 12, andando1 ? 4 : 0); pernas(sold2, t * 12 + 1, andando1 ? 4 : 0);
+
+  // --- cachorro (cena 4) ---
+  const cIn = E.outCubic(P(t, PI(3) - 0.3, T.cach + 0.9));
+  const cOut = E.inOutSine(P(t, T.segue - 0.2, T.segue + 1.8));
+  const recua = E.inOutSine(P(t, T.pimenta + 0.75, T.pimenta + 1.2));
+  const dx = L(L(1080, 812, cIn), 840, recua * (1 - cOut)), dxx = L(dx, 1150, cOut);
+  const sx = L(L(1150, 880, cIn), 1220, cOut);
+  const cO = P(t, PI(3) - 0.3, PI(3)) * (1 - P(t, PI(4) - 0.2, PI(4)));
+  pos(cao, dxx, gy(dxx), { flip: cOut > 0.02 ? false : true, o: cO, s: 1.05 });
+  pos(soldC, sx, gy(sx), { flip: cOut > 0.02 ? false : true, o: cO });
+  const cAnda = (cIn > 0 && cIn < 1) || (cOut > 0 && cOut < 1);
+  pernasCao(cao, cAnda ? t * 16 : 0); pernas(soldC, t * 12, cAnda ? 4 : 0);
+  const fareja = t > T.cach + 0.6 && t < T.pimenta + 0.7 ? Math.sin(t * 9) * 1.5 : 0;
+  const esp = P(t, T.pimenta + 0.7, T.pimenta + 0.85) * (1 - P(t, T.pimenta + 0.95, T.pimenta + 1.25));
+  cao.querySelector('.cab').setAttribute('transform', `translate(0 ${(fareja + 3 * esp).toFixed(2)}) rotate(${(-12 * esp).toFixed(2)} 15 -17)`);
+  espirro.setAttribute('opacity', esp);
+  espirro.setAttribute('transform', `translate(${dxx - 28} ${gy(dxx) - 16}) scale(-1 1)`);
+  // cheiro saindo do cupinzeiro (verde = homem, azul = sabonete de soldado)
+  const chO = P(t, T.cheiro - 0.2, T.cheiro + 0.3) * (1 - P(t, T.pimenta, T.pimenta + 0.3)) + P(t, T.cheiro2 - 0.2, T.cheiro2 + 0.2) * (1 - P(t, T.segue + 0.3, T.segue + 0.8));
+  cheiro.forEach((c, k) => {
+    let dd = `M${764 + k * 5},${292}`;
+    for (let s = 1; s <= 8; s++) dd += ` L${(764 + k * 5 + s * 5.5).toFixed(1)},${(292 - s * 3 + 4 * Math.sin(s * 1.2 + t * 4 + k)).toFixed(1)}`;
+    c.setAttribute('d', dd); c.setAttribute('opacity', chO * 0.9); c.setAttribute('stroke', t > T.sab ? '#9fd8ff' : '#a6e07a');
+  });
+  // pimenta
+  fluxo(pim, t, { t0: T.pimenta, t1: T.pimenta + 0.8, dtb: 0.025, vida: 1.1, f: (a, i, q) => {
+    const sub = Math.min(a / 0.3, 1);
+    if (sub < 1) return { x: 760 + (hash(i) - 0.5) * 4, y: L(515, 300, sub), r: 2.2, o: 1 };
+    const b = a - 0.3, ang = -Math.PI / 2 + (hash(i + 3) - 0.3) * 1.6; const v = 50 + hash(i + 7) * 40;
+    return { x: 760 + Math.cos(ang) * v * b * 1.3, y: 296 + Math.sin(ang) * v * b + 40 * b * b, r: 2.2, o: 1 - P(a, 0.8, 1.1) };
+  } });
+  // sabonete e espuma
+  const sbO = P(t, T.sab - 0.1, T.sab + 0.2) * (1 - P(t, T.segue, T.segue + 0.4));
+  sabao.setAttribute('opacity', sbO); sabao.setAttribute('transform', `translate(${mx + 18} ${my - 20}) rotate(${10 * Math.sin(t * 6)})`);
+  fluxo(espuma, t, { t0: T.sab, t1: T.segue, dtb: 0.12, vida: 1.2, f: (a, i, q) => ({ x: mx + (hash(i) - 0.5) * 26, y: my - 10 - hash(i + 2) * 28 - a * 12, r: 1.5 + hash(i + 4) * 2.5, o: 0.9 * Math.sin(Math.PI * q) }) });
+
+  // --- cozinha sem fumaça (cena 6) ---
+  const lC = PSmk1.getTotalLength();
+  fluxo(fumP, t, { t0: T.fum - 0.1, t1: T.trinch + 0.1, dtb: 0.07, vida: 4.2, f: (a, i, q) => {
+    const l = a * 140;
+    if (l < lC) { const p = ptAt(PSmk1, l); return { x: p.x + (hash(i) - 0.5) * 4, y: p.y, r: 4 + a * 2, o: 0.85 }; }
+    const b = (l - lC) / 140;
+    return { x: 1310 + Math.sin(i * 1.3 + b * 2) * (6 + b * 10) + b * 12, y: 252 - b * 75, r: 7 + b * 9, o: 0.85 * (1 - q) };
+  } });
+  const lS2 = PSmk2.getTotalLength();
+  fluxo(fumT, t, { t0: T.trinch + 0.25, t1: PI(6) + 0.2, dtb: 0.09, vida: lS2 / 230 + 0.5, f: (a, i, q) => {
+    const l = a * 230;
+    if (l < lS2) { const p = ptAt(PSmk2, l); return { x: p.x, y: p.y + (hash(i) - 0.5) * 3, r: 4.5, o: 0.8 * P(l, 0, 30) * P(t, T.trinch + 0.25, T.trinch + 1.0 + l / 230) }; }
+    return { x: 1962 + (a - lS2 / 230) * 60, y: 246, r: 6, o: 0.6 * (1 - P(a - lS2 / 230, 0, 0.5)) };
+  } });
+  const nO = P(t, T.sai - 0.2, T.neblina + 0.6) * (1 - P(t, PI(6) + 0.6, PI(6) + 1.4));
+  neb.forEach((e, k) => {
+    const x = 1940 + hash(k) * 340 + (t - T.sai) * (8 + hash(k + 1) * 10), y = 236 + hash(k + 2) * 12;
+    e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('rx', 40 + hash(k + 3) * 50); e.setAttribute('ry', 10 + hash(k + 4) * 7);
+    e.setAttribute('opacity', nO * (0.35 + 0.2 * hash(k + 5)) * P(t, T.sai - 0.2 + hash(k) * 1.2, T.sai + 0.6 + hash(k) * 1.2));
+  });
+  // helicóptero
+  const hIn = E.outCubic(P(t, T.heli - 0.6, T.heli + 1.2)), hOut = E.inCubic(P(t, T.neblina - 0.2, T.neblina + 1.8));
+  const hx = L(L(1760, 1360, hIn), 900, hOut), hy = L(L(60, 120, hIn), 20, hOut) + 4 * Math.sin(t * 1.6);
+  pos(helic, hx, hy, { s: 1.3, r: L(-4, 0, hIn) + L(0, -8, hOut), flip: hOut <= 0, o: hIn > 0 && hOut < 1 ? 1 : 0 });
+  helic.querySelector('.rot').setAttribute('rx', (58 * Math.abs(Math.cos(t * 23))).toFixed(1));
+  helic.querySelector('.rot2').setAttribute('ry', (11 * Math.abs(Math.cos(t * 31))).toFixed(1));
+
+  // --- patrulha sentada na porta (cena 7) ---
+  const pO = P(t, PI(6) - 0.4, PI(6)) * (1 - P(t, T.abre, T.abre + 0.4));
+  [560, 598, 636].forEach((x, k) => pos(sent[k], x, gy(x) + 2, { o: pO, flip: k === 1, r: -42 + (k === 1 ? 84 : 0) * 0 }));
+  // soldados com varas
+  const vO = P(t, T.varas - 0.5, T.varas - 0.1) * (1 - P(t, PI(8) - 0.2, PI(8) + 0.2));
+  pos(varA, 1010, gy(1010), { o: vO, flip: false }); pos(varB, 1132, gy(1132), { o: vO, flip: true });
+  const espeta = (tt, t0) => Math.sin(Math.PI * P(tt, t0, t0 + 0.5));
+  const vA = Math.max(espeta(t, T.batem - 0.15), espeta(t, T.terra - 0.15), espeta(t, T.alc + 0.3));
+  const vB = Math.max(espeta(t, T.batem + 0.25), espeta(t, T.terra + 0.25), espeta(t, T.madeira - 0.3));
+  varA.querySelector('.vr').setAttribute('d', `M6,-24 L${22 + 4 * vA},${10 + 18 * vA}`);
+  varB.querySelector('.vr').setAttribute('d', `M6,-24 L${22 + 4 * vB},${10 + (t > T.varas7 ? 8 : 18) * vB}`);
+  // poeira quando a vara bate em terra
+  const batidas = [[T.batem + 0.1, 1036], [T.terra + 0.1, 1036], [T.batem + 0.5, 1106], [T.terra + 0.5, 1106]];
+  poeira.forEach((e, k) => {
+    const [tb, x] = batidas[k % 4]; const p = P(t, tb, tb + 0.5);
+    e.setAttribute('cx', x + (hash(k) - 0.5) * 24 * p); e.setAttribute('cy', 262 - 10 * p * hash(k + 1)); e.setAttribute('r', 2.5 + 2 * p);
+    e.setAttribute('opacity', p > 0 && p < 1 ? 0.8 * (1 - p) : 0);
+  });
+  // tampa: abre, mostra o capim, fecha; na cena 8 a vara bate e a granada entra
+  const abre1 = E.inOutSine(P(t, T.longe6 - 0.1, T.longe6 + 0.5)) * (1 - E.inOutSine(P(t, T.varas - 0.4, T.varas + 0.1)));
+  const abre2 = E.inOutSine(P(t, T.granada - 0.35, T.granada - 0.05));
+  const ang = -105 * Math.max(abre1, abre2);
+  tpG.setAttribute('transform', `translate(20 0) rotate(${ang.toFixed(2)}) translate(-20 0)`);
+  tampa.style.opacity = P(t, T.abre - 0.3, T.abre) ;
+  const cresce = E.outCubic(P(t, T.capim - 0.2, T.cresc + 0.5));
+  capG.setAttribute('transform', `translate(0 -9) scale(1 ${L(0.35, 1.25, cresce).toFixed(3)}) translate(0 9)`);
+  toc.setAttribute('opacity', (1 - P(t, T.madeira, T.madeira + 0.45)) * P(t, T.madeira - 0.02, T.madeira));
+  toc.setAttribute('cx', 1084); toc.setAttribute('cy', 246); toc.setAttribute('r', 6 + 22 * E.outCubic(P(t, T.madeira, T.madeira + 0.45)));
+
+  // granada 1 (poço reto) e granada 2 (zigue-zague)
+  let gO = 0, gx = 1080, gyy = 240;
+  if (t >= T.granada - 0.1 && t < T.depois) { const p = E.inCubic(P(t, T.granada - 0.1, T.depois)); gO = 1; gyy = L(236, 430, p); }
+  if (t >= T.primeira - 0.6 && t < T.explosao) { const p = E.inCubic(P(t, T.primeira - 0.6, T.explosao)); gO = 1; const pz = ptAt(PE.zig, p * 115); gx = pz.x; gyy = pz.y - 4; }
+  granada.setAttribute('opacity', gO); granada.setAttribute('transform', `translate(${gx} ${gyy}) rotate(${t * 400 % 360})`);
+  let eO = 0, ex = 1085, ey = 430, ep = 0;
+  if (t >= T.depois && t < T.depois + 0.7) { ep = P(t, T.depois, T.depois + 0.7); eO = 1; }
+  if (t >= T.explosao && t < T.explosao + 0.7) { ep = P(t, T.explosao, T.explosao + 0.7); eO = 1; ex = 1025; ey = 325; }
+  if (eO) {
+    const s = E.outCubic(Math.min(1, ep * 2.2));
+    expl.querySelector('.e1').setAttribute('r', 30 * s); expl.querySelector('.e2').setAttribute('r', 21 * s); expl.querySelector('.e3').setAttribute('r', 12 * s * (1 - ep));
+    expl.setAttribute('opacity', 1 - E.inCubic(ep)); expl.setAttribute('transform', `translate(${ex} ${ey})`);
+  } else expl.setAttribute('opacity', 0);
+  // fumaça da granada: 1) toma o poço e a cozinha  2) para na água do segundo sifão
+  const lCv = 115, lU2 = PE.zig.getTotalLength() - 70;
+  if (t >= T.depois && t < T.entao7 + 0.6) {
+    fluxo(fum7, t, { t0: T.depois, t1: T.depois + 0.4, dtb: 0.012, vida: 1.6 + (T.entao7 - T.depois), f: (a, i, q) => {
+      const ang = hash(i) * Math.PI * 2, v = 20 + hash(i + 1) * 40; const s = 1 - Math.exp(-a * 2.2);
+      return { x: 1085 + Math.cos(ang) * v * s + (hash(i + 2) > 0.5 ? 70 * s : 0), y: 430 - Math.abs(Math.sin(ang)) * v * s * 1.6, r: 6 + 6 * s, o: 0.85 * (1 - P(t, T.entao7, T.entao7 + 0.6)) };
+    } });
+  } else {
+    fluxo(fum7, t, { t0: T.explosao + 0.1, t1: T.fum7 + 1.8, dtb: 0.05, vida: 3.2, f: (a, i, q) => {
+      const l = Math.min(lCv + a * 60, lU2 - hash(i) * 22); const p = ptAt(PE.zig, l);
+      return { x: p.x + (hash(i + 3) - 0.5) * 8, y: p.y + (hash(i + 4) - 0.5) * 8, r: 5 + hash(i + 5) * 3, o: 0.8 * Math.min(1, a * 3) * (1 - P(t, PI(8) + 0.5, PI(8) + 1.2)) };
+    } });
+  }
+  // soldado grandalhão entalado na primeira curva
+  const gIn = E.inOutSine(P(t, T.grand - 0.4, T.ental - 0.1));
+  const gx2 = L(1080, 1054, gIn), gy2 = L(232, 318, gIn);
+  pos(grand, gx2, gy2, { s: 1.45, r: L(0, -58, gIn) + (gIn >= 1 ? 2 * Math.sin((t - T.ental) * 3) : 0), o: P(t, T.grand - 0.5, T.grand - 0.3) * (1 - P(t, PI(8) + 3, PI(8) + 3.5)) });
+
+  // --- acampamento (cena 9) ---
+  const aT = T.acampa - 0.3;
+  barracas.forEach((b, k) => { const p = E.outCubic(P(t, aT + k * 0.12, aT + k * 0.12 + 0.45)); const x = [1140, 1360, 1620, 1880, 2150][k];
+    b.setAttribute('transform', `translate(${x} 244) scale(${L(0.2, 1, p).toFixed(3)} ${p.toFixed(3)})`); b.setAttribute('opacity', p); });
+  const jp = E.outCubic(P(t, aT + 0.2, aT + 1.6)); jipe.setAttribute('transform', `translate(${L(2500, 1760, jp)} 244)`); jipe.setAttribute('opacity', jp > 0 ? 1 : 0);
+  const bp = E.outCubic(P(t, aT + 0.3, aT + 0.8)); bandeira.setAttribute('opacity', bp);
+  bandeira.querySelector('.pano').setAttribute('transform', `skewY(${(4 * Math.sin(t * 3)).toFixed(2)})`);
+  campSold.forEach((s, k) => { const x = [1060, 1250, 1450, 1560, 1760, 1990, 2060][k]; const p = P(t, aT + 0.4 + k * 0.08, aT + 0.7 + k * 0.08); pos(s, x, gy(x), { s: 1.4, flip: k % 2 === 0, o: p }); pernas(s, 0, 0); });
+
+  // --- textos de tela ---
+  const mI = P(t, T.museu - 0.1, T.museu + 0.15), mS = P(t, T.em8 - 0.15, T.em8 + 0.05);
+  const mu = $('museu'); mu.style.opacity = mI * (1 - mS); const mb = 6 * (1 - mI) + 6 * mS; mu.style.filter = mb > 0.01 ? `blur(${mb.toFixed(2)}px)` : 'none';
+  const ck = E.outCubic(P(t, T.confirma - 0.05, T.confirma + 0.35)); $('check').setAttribute('stroke-dasharray', `${ck * 32} 40`);
+  const cI = P(t, T.cu - 0.05, T.cu + 0.15), cS = P(t, T.me - 0.4, T.me - 0.2);
+  const cc = $('cuchi'); cc.style.opacity = cI * (1 - cS); const cb = 6 * (1 - cI) + 6 * cS; cc.style.filter = cb > 0.01 ? `blur(${cb.toFixed(2)}px)` : 'none';
+
+  // --- fechamento ---
+  const fI = E.outCubic(P(t, T.me - 0.35, T.me + 0.1));
+  $('escuro').style.opacity = 0.55 * fI;
+  const fim = $('fim'); fim.style.opacity = fI; fim.style.transform = `scale(${L(0.94, 1, fI).toFixed(4)})`;
+  const fb = 6 * (1 - P(t, T.me - 0.35, T.me - 0.25)); fim.style.filter = fb > 0.01 && fI > 0 ? `blur(${fb.toFixed(2)}px)` : 'none';
+  const maoIn = E.inOutCubic(P(t, T.segue9 - 0.2, T.ver - 0.05)), toque = P(t, T.ver - 0.05, T.ver + 0.1) * (1 - P(t, T.ver + 0.15, T.ver + 0.3));
+  const mao = $('mao'); mao.style.opacity = P(t, T.segue9 - 0.2, T.segue9) * (1 - P(t, T.ver + 1.3, T.ver + 1.6));
+  mao.style.left = L(420, 290, maoIn) + 'px'; mao.style.top = L(520, 330, maoIn) + 'px'; mao.style.transform = `scale(${1 - 0.12 * toque})`;
+  $('bt2').style.opacity = P(t, T.ver + 0.05, T.ver + 0.15);
+};
+window.SCENES = PAR.map((p, i) => ({ id: 'cena' + (i + 1), t0: p[0], t1: p[1] }));
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+</body></html>
