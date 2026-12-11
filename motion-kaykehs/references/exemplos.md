@@ -79,3 +79,11 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Sem crédito "feito 100% com o Claude" no final.
 - O vídeo não estava dinâmico: faltava a câmera indo pro lado / pra cima entre as cenas (ver "Câmera entre cenas" no estilo-jeanlino.md).
 - Sons: usar os arquivos dele em assets/sons.
+
+### Sobra+, terceira rodada (2026-12-11): reprovado de novo
+- Tremida no fim da cena 1 ("já falei umas 500 vezes que não gosto desse efeito tremido"). Regra 1 do PROIBIDO em estilo-jeanlino.md.
+- Notificações entrando uma por vez: "feio". Agora descem todas juntas como a central de notificações do iPhone.
+- Cena 2 com letras voando e marca-texto: não gostou. Marca-texto proibido. Agora palavras saindo do blur no lugar.
+- Delivery ficando vermelho "do nada": agora o vermelho sobe enchendo a barra.
+- Dígitos do saldo sobrepostos ("R$ 634,36" fantasma): contador preso ao quadro.
+- Pediu para reproduzir o jeito das referências: Jean, Spotify e o vídeo dele (meta-10mil).

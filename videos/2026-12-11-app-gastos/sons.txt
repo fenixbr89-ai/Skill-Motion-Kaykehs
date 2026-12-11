@@ -1,6 +1,5 @@
 # sons do Kayke (motion-kaykehs/assets/sons): "segundo | nome | volume | duração | adianto"
 0.45  | Menu UI, Notification 01 | 0.7
-1.97  | Menu UI, Notification 01 | 0.6
 2.75  | Access Denied 02 | 0.55 | 0.9
 4.60  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
 7.00  | UI Confirm Tone, Bright 02 | 0.8 | 1.4

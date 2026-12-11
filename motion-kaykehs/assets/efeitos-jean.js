@@ -197,6 +197,26 @@
       J.aplica(s, J.entra(t, { t0: t0 + i * passo, de, blur, z: 0.85, w: 22, fade: 0.12 })));
   };
 
+  // ---------- 6b. palavras surgindo do blur, no lugar (jeito das referências do Kayke e do Spotify) ----------
+  // cada palavra aparece parada no lugar, saindo do desfoque, uma depois da outra, sem pular nem crescer.
+  // Proibido: marca-texto, fantasma descendo, digitação letra a letra, letras voando com escala.
+  J.preparaPalavras = (el) => {
+    if (el._palavras) return el._palavras;
+    const txt = el.textContent.trim(); el.textContent = '';
+    el._palavras = txt.split(/\s+/).map((w, i) => {
+      if (i) el.appendChild(document.createTextNode(' '));
+      const s = document.createElement('span'); s.textContent = w; s.style.display = 'inline-block';
+      el.appendChild(s); return s;
+    });
+    return el._palavras;
+  };
+  J.palavrasBlur = (el, t, { t0 = 0, passo = 0.13, dur = 0.42, blur = 14, y = 6 } = {}) => {
+    J.preparaPalavras(el).forEach((s, i) => {
+      const p = J.ease.outCubic(J.prog(t, t0 + i * passo, t0 + i * passo + dur));
+      J.aplica(s, J.estado({ o: p, blur: blur * (1 - p), y: y * (1 - p) }));
+    });
+  };
+
   // ---------- 7. palavras se espalhando (saída "explode" em 3D, com blur) ----------
   // alvos: [{x,y,z,rz}] por palavra
   J.espalha = (els, t, { t0 = 0, dur = 0.55, alvos = [] } = {}) => {
@@ -241,6 +261,10 @@
   };
   J.contador = (el, t, { t0 = 0, dur = 0.6, de = 0, ate = 100, ease = J.ease.outCubic, rolar = true } = {}) => {
     const c = el._cont;
+    // valor preso ao quadro de 30 fps: o render mistura 2 subquadros (motion blur) e, se o número mudasse
+    // entre eles, os dígitos saíam sobrepostos (o Kayke reprovou: "R$ 634,36" com dígitos fantasmas)
+    // o tmix do render junta os subquadros 2n-1 e 2n (60 fps) no quadro n: arredondar PRA CIMA põe os dois no mesmo valor
+    t = Math.ceil(t * 30 - 1e-6) / 30;
     const v = (tt) => J.lerp(de, ate, ease(J.prog(tt, t0, t0 + dur)));
     const val = v(t), vel = Math.abs(val - v(t - 1 / 60)) * 60;
     const menor = Math.pow(10, c.cols[c.cols.length - 1].pos); // 1, 0.1, 0.01...
@@ -251,7 +275,7 @@
       const u = Math.round((val / menor) * 1e6) / 1e6, pu = Math.round(p / menor);
       // coluna rápida demais (mais de 9 dígitos por segundo) não rola: troca seco, nítido.
       // Kayke reprovou o rolar rápido com blur ("um quadrado desfocado, muito feio").
-      const rola = rolar && vel / p < 9;
+      const rola = false && rolar && vel / p < 9; // dígito sempre nítido: troca seco, nunca meio rolado
       let d;
       if (i === c.cols.length - 1) d = rola ? u % 10 : Math.floor(u) % 10;
       else {

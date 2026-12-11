@@ -6,6 +6,22 @@ Fonte: 5 vídeos de referência do @eujeanlino, estudados em câmera lenta (10 q
 
 **Não simular monitor.** Os vídeos do Jean são gravados com o celular filmando a tela, mas o Kayke pediu para não reproduzir isso. O que se copia é a dinâmica: mais rápido, mais fluido, melhor acabamento.
 
+## PROIBIDO (o Kayke já pediu muitas vezes; vale para todo vídeo, sem exceção)
+
+1. **Nada de efeito tremido.** Nenhum shake, tremida, vibração ou chacoalhão em tela, número, card, pílula ou câmera, nem em momento de "impacto" ou alerta. Para dar peso use mola de escala, cor ou som, nunca tremer.
+2. **Nada de marcador / marca-texto.** Nenhuma faixa colorida passando atrás ou embaixo de palavra, nenhum sublinhado que se desenha. Destaque de palavra é só a cor da marca no texto.
+3. **Nada de palavra fantasma** (cópias apagadas da palavra descendo ou repetidas embaixo).
+4. **Nada de digitar a frase palavra por palavra** nem de letras voando com escala e deslize (`J.letrasBlur` com escala) em frase de cena. Frase entra com `J.palavrasBlur`: cada palavra parada no lugar, saindo do desfoque, uma depois da outra, no ritmo da fala, como nas referências do Kayke (`videos/referencias/kayke/meta-10mil.mp4`) e do Spotify (`videos/referencias/spotify-wrapped-2026-9x16.mp4`). Exceção já aprovada: a frase curta embaixo do logo na cena de logo (`assets/cena-logo.html`).
+5. **Lista de notificações/cards não entra um por um.** Entra tudo junto e suave, como a central de notificações do iPhone puxada pra baixo: o bloco desce de cima e o espaço entre os cards abre enquanto desce (atraso de 0,03 s entre eles, ease outExpo, cerca de 1 s).
+6. **Mudança de cor nunca é "do nada".** Barra que vira vermelha (ou qualquer cor de alerta) enche de baixo pra cima dentro da barra, com o brilho crescendo junto; só depois aparece a etiqueta.
+7. **Contador sempre nítido.** Dígitos trocam seco, presos ao quadro de 30 fps (o render mistura 2 subquadros e número mudando entre eles sai sobreposto). Sem blur e sem rolagem pela metade (`J.contador` já faz isso).
+8. Sem anéis em volta do logo, sem celular/monitor simulado, sem crédito "feito com o Claude" (ver abaixo).
+
+## Referências do próprio Kayke (estudar junto com as do Jean)
+
+- `videos/referencias/kayke/meta-10mil.mp4` (21,8 s): uma forma vira a próxima (janela SKILL.md → quadrado azul → botão play → círculo → foto → o círculo abre e vira o perfil); câmera passeia pelo perfil em 3D com rastro; cards de mensagem aparecem um sobre o outro com "..." de digitando; o toggle liga com brilho azul atrás e vira barra de progresso da meta; frase digitada na 1ª linha e 2ª linha com palavras saindo do blur, palavra-chave em azul.
+- `videos/referencias/spotify-wrapped-2026-9x16.mp4` (24 s): formas morfando (onda de som → bolinha → logo → play), círculo cobrindo a tela e encolhendo em anel para revelar a próxima, títulos palavra a palavra saindo do blur com a palavra-chave na cor da marca, pilha de capas em 3D, grade de capas inclinada em 3D com a câmera recuando.
+
 **Sem anéis ou círculos girando em volta do logo** (o Kayke não gosta, 2026-12-11), mesmo que o Jean use "anéis e órbita no logo". Cena de logo padrão: `assets/cena-logo.html`.
 
 **Não mostrar "um celular".** Nada de barra de status, relógio do sistema, abas ou a tela inteira do app (o Kayke disse que fica "parecendo um app dentro do meu celular"). O Jean mostra uma peça da interface por vez, grande, no centro de um fundo vazio: o gráfico, a pílula, o cadeado, a bolha. "App em tela cheia" quer dizer a peça ocupando o quadro, não o celular inteiro. A interface continua real e densa nos dados de cada peça.
