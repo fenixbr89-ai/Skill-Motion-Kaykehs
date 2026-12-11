@@ -72,6 +72,7 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 ## Som (sincroniza o motion)
 - Música eletrônica ou pop de 125 a 130 BPM. Cada transição cai na batida: a 128 BPM, uma batida dura 14 quadros.
 - Whoosh em cada whip, clique em cada toque ou botão, "tick" curto no contador e na digitação.
+- Sons prontos e sem direitos: `scripts/sons.py lista.txt sons.wav --duracao N` (whoosh, notificacao, pop, sucesso, encaixe, clique, tick). Lista de exemplo: `videos/2026-12-11-agente-barbearia/sons.txt`. O Kayke prefere poucos: cerca de 8, só nos momentos principais.
 - Narração (só no Formato 2): uma frase por cena, voz de IA (TTS do Gemini).
 
 ## Regras do Kayke que continuam valendo

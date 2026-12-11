@@ -1,0 +1,9 @@
+# segundo tipo volume  (8 sons, só nos momentos principais)
+0.15  whoosh       0.8    # agenda 3D achata
+2.50  notificacao  0.9    # chega a mensagem do Lucas
+5.25  pop          0.8    # resposta do agente aparece
+8.85  sucesso      0.8    # "Confirmado"
+10.80 encaixe      1.0    # horário entra na agenda
+15.50 sucesso      0.7    # "Presença confirmada"
+18.90 whoosh       0.7    # gráfico 3D levanta
+24.10 clique       0.9    # Seguir -> Seguindo

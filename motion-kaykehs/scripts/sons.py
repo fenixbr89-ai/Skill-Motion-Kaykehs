@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Efeitos sonoros sintetizados (sem banco de sons, sem direitos autorais).
+
+Uso:
+  python3 sons.py lista.txt saida.wav --duracao 27.75
+lista.txt: uma linha por som, "segundo tipo [volume]". Ex.: "2.50 notificacao 0.8".
+Tipos: whoosh, notificacao, pop, sucesso, encaixe, clique, tick.
+Regra do Kayke: poucos sons (cerca de 8), só nos momentos principais.
+Juntar com o vídeo: ffmpeg -i mudo.mp4 -i sons.wav -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+"""
+import argparse
+import wave
+
+import numpy as np
+
+SR = 48000
+rng = np.random.default_rng(7)
+
+
+def env(n, ataque=0.005, queda=0.15):
+    t = np.arange(n) / SR
+    return np.clip(t / max(ataque, 1e-4), 0, 1) * np.exp(-t / queda)
+
+
+def tom(f, dur, queda=0.15, harm=(1, 0.3, 0.1)):
+    t = np.arange(int(dur * SR)) / SR
+    s = sum(a * np.sin(2 * np.pi * f * (i + 1) * t) for i, a in enumerate(harm))
+    return s * env(len(t), 0.003, queda)
+
+
+def passa_banda(x, freqs, q=0.9, bloco=256):
+    """Biquad passa-banda (RBJ) com a frequência central mudando a cada bloco."""
+    out = np.zeros_like(x)
+    x1 = x2 = y1 = y2 = 0.0
+    for i in range(0, len(x), bloco):
+        w = 2 * np.pi * freqs[i] / SR
+        al = np.sin(w) / (2 * q)
+        a0, a1, a2 = 1 + al, -2 * np.cos(w), 1 - al
+        b0, b2 = al / a0, -al / a0
+        a1, a2 = a1 / a0, a2 / a0
+        for j in range(i, min(i + bloco, len(x))):
+            y = b0 * x[j] + b2 * x2 - a1 * y1 - a2 * y2
+            x2, x1, y2, y1 = x1, x[j], y1, y
+            out[j] = y
+    return out
+
+
+def whoosh(dur=0.45):
+    n = int(dur * SR)
+    p = np.linspace(0, 1, n)
+    s = passa_banda(rng.standard_normal(n), 300 + 2600 * np.sin(np.pi * p) ** 1.5)
+    return s * np.sin(np.pi * p) ** 2 * 1.6
+
+
+def notificacao():
+    s = np.zeros(int(0.8 * SR))
+    a, b = tom(1318.5, 0.5, 0.18, (1, 0.15)), tom(1760, 0.6, 0.25, (1, 0.15))
+    s[:len(a)] += a
+    k = int(0.09 * SR)
+    s[k:k + len(b)] += b
+    return s * 0.6
+
+
+def pop():
+    n = int(0.09 * SR)
+    t = np.arange(n) / SR
+    f = 900 * np.exp(-t * 30) + 300
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.001, 0.025)
+
+
+def sucesso():
+    s = np.zeros(int(0.95 * SR))
+    for i, f in enumerate((783.99, 987.77, 1318.5)):
+        a = tom(f, 0.7, 0.22, (1, 0.2, 0.05))
+        k = int(i * 0.07 * SR)
+        s[k:k + len(a)] += a * 0.5
+    return s
+
+
+def encaixe():
+    n = int(0.18 * SR)
+    t = np.arange(n) / SR
+    corpo = np.sin(2 * np.pi * (180 * np.exp(-t * 18) + 60) * t) * env(n, 0.001, 0.06)
+    return corpo + rng.standard_normal(n) * env(n, 0.0005, 0.004) * 0.5
+
+
+def clique():
+    n = int(0.04 * SR)
+    return (rng.standard_normal(n) * 0.4 + np.sin(2 * np.pi * 2400 * np.arange(n) / SR)) * env(n, 0.0005, 0.006)
+
+
+def tick():
+    n = int(0.03 * SR)
+    return np.sin(2 * np.pi * 3200 * np.arange(n) / SR) * env(n, 0.0005, 0.004) * 0.5
+
+
+TIPOS = dict(whoosh=whoosh, notificacao=notificacao, pop=pop, sucesso=sucesso, encaixe=encaixe, clique=clique, tick=tick)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('lista')
+    ap.add_argument('saida')
+    ap.add_argument('--duracao', type=float, required=True)
+    o = ap.parse_args()
+    mix = np.zeros(int((o.duracao + 1) * SR))
+    for linha in open(o.lista, encoding='utf-8'):
+        linha = linha.split('#')[0].strip()
+        if not linha:
+            continue
+        p = linha.split()
+        t, tipo, vol = float(p[0]), p[1], float(p[2]) if len(p) > 2 else 1.0
+        s = TIPOS[tipo]()
+        if tipo == 'whoosh':
+            t -= 0.2  # o pico do whoosh cai no corte
+        k = max(0, int(t * SR))
+        mix[k:k + len(s)] += s[: len(mix) - k] * vol
+    mix = mix[: int(o.duracao * SR)]
+    mix = mix / max(1e-9, np.abs(mix).max()) * 0.7  # pico em -3 dB
+    est = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, axis=1)
+    with wave.open(o.saida, 'wb') as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(est.tobytes())
+    print(f'sons: {o.saida}')
+
+
+if __name__ == '__main__':
+    main()
