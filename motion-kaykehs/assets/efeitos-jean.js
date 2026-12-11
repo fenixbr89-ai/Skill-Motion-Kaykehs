@@ -270,7 +270,9 @@
     // valor preso ao quadro de 30 fps: o render mistura 2 subquadros (motion blur) e, se o número mudasse
     // entre eles, os dígitos saíam sobrepostos (o Kayke reprovou: "R$ 634,36" com dígitos fantasmas)
     // o tmix do render junta os subquadros 2n-1 e 2n (60 fps) no quadro n: arredondar PRA CIMA põe os dois no mesmo valor
-    t = Math.ceil(t * 30 - 1e-6) / 30;
+    // J.prende (opcional): o vídeo informa o tempo do quadro quando o relógio dele é deformado (ex.: respiros
+    // cortados no Sobra+); sem isso os 2 subquadros caíam em valores diferentes e o número saía com fantasma
+    t = J.prende ? J.prende(t) : Math.ceil(t * 30 - 1e-6) / 30;
     const v = (tt) => J.lerp(de, ate, ease(J.prog(tt, t0, t0 + dur)));
     const val = v(t), vel = Math.abs(val - v(t - 1 / 60)) * 60;
     const menor = Math.pow(10, c.cols[c.cols.length - 1].pos); // 1, 0.1, 0.01...

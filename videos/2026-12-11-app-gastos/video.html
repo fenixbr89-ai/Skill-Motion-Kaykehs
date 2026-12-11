@@ -276,6 +276,7 @@ const novo = (old) => JANELAS.reduce((n, [w0, w1, d]) => n - d * tirada((old - w
 const antigo = (t) => { let lo = 0, hi = 40; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (novo(m) < t) lo = m; else hi = m; } return (lo + hi) / 2; };
 let NOVO = 0;
 const q30 = () => antigo(Math.ceil(NOVO * 30 - 1e-6) / 30); // tempo preso ao quadro (do vídeo novo): borda nítida, sem contorno claro
+J.prende = () => q30(); // contadores presos ao quadro do vídeo novo (sem dígito fantasma)
 function subida(t, p) {
   const el = $('subida'), r = 1150 * p;
   el.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
