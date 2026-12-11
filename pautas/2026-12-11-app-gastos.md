@@ -43,6 +43,24 @@ Você coloca um limite...
 E o que sobra no fim do mês vai direto pra sua meta.
 Sobra mais. O dinheiro que fica.
 
+## Narração gravada
+
+Arquivo: `videos/2026-12-11-app-gastos/narracao.wav` (voz feminina, 26,44 s). Tempos medidos por silêncio e conferidos com transcrição; as cenas serão encaixadas nestes tempos:
+
+| Frase | Início | Fim |
+|---|---|---|
+| Sabe aquele mês que o salário cai / e no dia 15 já sumiu? | 0,00 | 4,14 |
+| Pra onde foi o dinheiro? | 4,88 | 6,03 |
+| Conheça o Sobra mais. | 6,90 | 8,69 |
+| Ele separa cada gasto sozinho, / por categoria. | 9,17 | 12,32 |
+| E te mostra na hora / onde o dinheiro tá vazando. | 12,89 | 15,80 |
+| Você coloca um limite, | 16,24 | 17,65 |
+| e ele te avisa antes de estourar. | 18,00 | 19,46 |
+| E o que sobra no fim do mês / vai direto pra sua meta. | 20,11 | 23,21 |
+| Sobra mais. / O dinheiro que fica. | 23,67 | 26,16 |
+
+Depois da voz: "Feito 100% com o Claude" (26,4 a 28,4) e o fechamento (28,4 a 33,8). Vídeo com cerca de 34 s.
+
 ## Legenda
 
 Comenta MOTION que eu te mando no direct como fiz esse comercial inteiro com o Claude.
