@@ -109,3 +109,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Ponto solto no meio da tela entre o calendário e a frase (o 15 encolhendo): tirado; o calendário sai limpo e a frase entra limpa.
 - Desfoque das palavras era pesado e lento (névoa): agora leve e rápido como no Gustavo, 0,1 s por palavra, 5 px.
 - A frase fica legível ~1,5 s antes de cobrir; o círculo azul sobe de baixo (nascendo no centro virava um ponto em cima da frase). Feito com um div redondo: clip-path com centro fora da tela apagava o fundo no Chrome.
+
+### Sobra+, oitava rodada (2026-12-11): marca nova e fala do fechamento
+- Marca nova em preto e branco (`assets/marca-sobra/`: símbolo S+ e nome, recortados e vetorizados). Cena do logo agora é fundo preto com a marca branca; o preto vira o azul da rosca enquanto encolhe.
+- Fala gravada do fechamento ("Me segue e comenta MOTION, se quer aprender a fazer motion igual a esse"): `J.fechamento` ganhou tempos opcionais pra encaixar na fala (Me siga, clique, Comente, pílula e linha de baixo caem nas palavras).
+- Miolo da rosca: abria de um ponto (pontinho no meio); agora some por transparência.
