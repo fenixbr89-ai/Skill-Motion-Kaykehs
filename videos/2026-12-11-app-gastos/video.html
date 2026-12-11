@@ -231,12 +231,12 @@ let ROSCA = { cx: 270, cy: 270, r: 136 }, OK = { cx: 470, cy: 230 };
 function medePontes() {
   MEDINDO = true;
   for (const p of PONTES) {
-    window.setTime(p.t - 0.25); p.A = retang(p.de());
-    if (p.para) { window.setTime(p.t + 0.3); p.B = retang(p.para()); } else p.B = p.fim;
+    quadro(p.t - 0.25); p.A = retang(p.de());
+    if (p.para) { quadro(p.t + 0.3); p.B = retang(p.para()); } else p.B = p.fim;
   }
-  window.setTime(T.g4 + 0.35); const rr = $('fatias').parentNode.getBoundingClientRect();
+  quadro(T.g4 + 0.35); const rr = $('fatias').parentNode.getBoundingClientRect();
   ROSCA = { cx: rr.left + rr.width / 2, cy: rr.top + rr.height / 2, r: (rr.width / 2) * (136 / 150), rin: (rr.width / 2) * (108 / 150) };
-  window.setTime(T.g9 - 0.02); OK = retang($('ok'));
+  quadro(T.g9 - 0.02); OK = retang($('ok'));
   MEDINDO = false;
 }
 function pontes(t) {
@@ -264,14 +264,26 @@ function pontes(t) {
 }
 
 // círculo azul que sobe de baixo (div redondo; clip-path aqui apagava o fundo no Chrome)
-const q30 = (t) => Math.ceil(t * 30 - 1e-6) / 30; // tempo preso ao quadro: borda nítida, sem contorno claro
+/* ---------- respiros cortados: o tempo do vídeo (novo) anda mais rápido nos trechos parados ----------
+   Cada janela [w0, w1] do tempo antigo perde d segundos (rampa suave nas pontas, velocidade constante no meio),
+   no mesmo lugar em que a narração perdeu a pausa de respiro. Fora das janelas, nada muda de velocidade. */
+const JANELAS = [[2.36, 2.72, 0.13], [3.55, 4.45, 0.58], [5.50, 6.85, 0.72], [8.60, 9.45, 0.34], [11.20, 11.80, 0.14],
+  [11.95, 12.55, 0.30], [12.90, 13.35, 0.12], [13.80, 14.28, 0.13], [15.10, 15.65, 0.34], [16.05, 16.45, 0.20],
+  [17.50, 18.15, 0.19], [19.05, 19.75, 0.35], [20.20, 20.55, 0.15], [21.30, 22.10, 0.16], [22.50, 23.25, 0.30],
+  [23.70, 24.35, 0.19], [24.65, 25.40, 0.28], [27.95, 28.65, 0.30]];
+const tirada = (x, a = 0.2) => { x = Math.min(1, Math.max(0, x)); return (x < a ? x * x / (2 * a) : x > 1 - a ? (1 - a) - (1 - x) ** 2 / (2 * a) : x - a / 2) / (1 - a); };
+const novo = (old) => JANELAS.reduce((n, [w0, w1, d]) => n - d * tirada((old - w0) / (w1 - w0)), old);
+const antigo = (t) => { let lo = 0, hi = 40; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (novo(m) < t) lo = m; else hi = m; } return (lo + hi) / 2; };
+let NOVO = 0;
+const q30 = () => antigo(Math.ceil(NOVO * 30 - 1e-6) / 30); // tempo preso ao quadro (do vídeo novo): borda nítida, sem contorno claro
 function subida(t, p) {
   const el = $('subida'), r = 1150 * p;
   el.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
   el.style.left = 270 - r + 'px'; el.style.top = 1000 - r + 'px'; el.style.width = el.style.height = 2 * r + 'px';
 }
-window.VIDEO = { duration: 31.0, width: 540, height: 960 };
-window.setTime = (t) => {
+window.VIDEO = { duration: 25.83, width: 540, height: 960 }; // 30,75 s antigos sem os respiros
+window.setTime = (t) => { NOVO = t; quadro(antigo(t)); };
+function quadro(t) {
   if (!MEDINDO && !PONTES[1].A) medePontes();
   // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15". ZERO tremida.
   cena($('g1'), t, 0, T.cal, (tt) => J.estado({ s: 1 + 0.1 * J.ease.inOutSine(J.prog(tt, 0.3, T.cal)), y: 40 * J.ease.inOutSine(J.prog(tt, 0.3, T.cal)) })); // câmera vai chegando no saldo
@@ -461,8 +473,8 @@ window.SCENES = [
   { id: '13-meta', start: 20.55, end: 23.2, key: 23.0 },
   { id: '14-logo', start: 23.2, end: 25.9, key: 25.6 },
   { id: '15-seguindo', start: 25.9, end: 28.7, key: 28.4 },
-  { id: '16-comente', start: 28.7, end: 31.0, key: 30.8 },
-];
+  { id: '16-comente', start: 28.7, end: 30.75, key: 30.6 },
+].map((c) => ({ ...c, start: +novo(c.start).toFixed(2), end: +novo(c.end).toFixed(2), key: +novo(c.key).toFixed(2) }));
 document.fonts.ready.then(() => {
   medePontes(); window.setTime(0);
 });

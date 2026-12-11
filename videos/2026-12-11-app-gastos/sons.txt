@@ -1,3 +1,4 @@
+# tempos no vídeo SEM os respiros (25,83 s); os comentários abaixo citam os tempos antigos (31 s)
 # segundo | som (arquivo em assets/sons) | volume | duração | adianto | tom (semitons)
 # só os efeitos pedidos pelo Kayke; cada um no quadro em que o movimento começa
 # 1. saldo caindo: whoosh descendente (o saldo começa a cair em 0,20) + batida seca quando chega em R$ 212,37 e fica vermelho (1,65)
@@ -11,18 +12,18 @@
 0.53  | Select, Notification 21 | 0.35
 # 3. "Pra onde foi o dinheiro?" (4,6 a 6,75): SEM efeito, só a narração (o Kayke pediu para tirar o swoosh)
 # 4. logo: whoosh grave quando o círculo azul começa a subir (6,75) + ding quando o logo fica nítido (7,30)
-6.75  | Glassy, Blurry Tones 07 | 0.7 |      |      | -7
-7.30  | UI Confirm Tone, Bright 02 | 0.7 | 1.4
+5.33  | Glassy, Blurry Tones 07 | 0.7 |      |      | -7
+5.87  | UI Confirm Tone, Bright 02 | 0.7 | 1.4
 # 5. rosca: swell que cresce enquanto ela enche (8,60 a 10,35)
-8.60  | Sci-Fi Riser | 0.7 | | | -7
+7.17  | Sci-Fi Riser | 0.7 | | | -7
 # 6. barra do Delivery ficando vermelha (14,30): alerta suave de aviso
-14.30 | Access Denied 03 | 0.6 | 1.0
+11.84 | Access Denied 03 | 0.6 | 1.0
 # 7. aviso de 80% aparece (18,15): ding de notificação
-18.15 | Menu UI, Notification 01 | 0.8
+14.96 | Menu UI, Notification 01 | 0.8
 # 8. meta chega em 61% (22,45): moeda + chime de conquista no ✓ (22,50)
-22.45 | SFX- Ui02 | 0.6
-22.50 | Happy Twinkle 03 | 0.8 | 1.5
+18.60 | SFX- Ui02 | 0.6
+18.65 | Happy Twinkle 03 | 0.8 | 1.5
 # 9. clique no Seguir (27,75) + pop quando vira Seguindo (27,88)
-27.75 | SFX- Ui04 | 0.8
-27.88 | Select, Notification 21 | 0.5
+23.13 | SFX- Ui04 | 0.8
+23.26 | Select, Notification 21 | 0.5
 # 10. CTA "Comente MOTION": SEM efeito, só a narração (o Kayke não gostou do pop)
