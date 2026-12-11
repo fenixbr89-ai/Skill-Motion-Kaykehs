@@ -106,7 +106,7 @@ def tick():
 PASTA_SONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'sons')
 
 
-def arquivo(nome, dur=None):
+def arquivo(nome, dur=None, tom=0.0):
     achados = [f for f in os.listdir(PASTA_SONS)
                if f.lower().endswith(('.mp3', '.wav')) and nome.lower() in f.lower()]
     if len(achados) != 1:
@@ -119,6 +119,9 @@ def arquivo(nome, dur=None):
     if pk <= 0:
         return x
     x = x / pk
+    if tom:  # tom em semitons (negativo = mais grave e mais longo), como girar o disco mais devagar
+        r = 2 ** (tom / 12)
+        x = np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x)
     x = x[max(0, np.argmax(np.abs(x) > 0.1) - int(0.005 * SR)):]  # corta o silêncio do começo
     # iguala pelo volume que se ouve (trecho de 50 ms mais forte), não pelo pico: som com um clique
     # no começo e o corpo baixo ficava quase mudo (o Kayke ouviu o vídeo "sem efeito")
@@ -148,9 +151,9 @@ def main():
         if not linha:
             continue
         if '|' in linha:
-            p = [c.strip() for c in linha.split('|')] + ['', '', '']
+            p = [c.strip() for c in linha.split('|')] + ['', '', '', '']
             t, vol = float(p[0]), float(p[2] or 1)
-            s = arquivo(p[1], float(p[3]) if p[3] else None) * 0.6
+            s = arquivo(p[1], float(p[3]) if p[3] else None, float(p[5] or 0)) * 0.6
             t -= float(p[4] or 0)
         else:
             p = linha.split()

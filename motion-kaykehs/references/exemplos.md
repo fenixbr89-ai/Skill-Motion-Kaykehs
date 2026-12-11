@@ -128,3 +128,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 ### Sobra+, décima primeira rodada (2026-12-11): "tá sem efeito sonoro"
 - Os sons estavam no vídeo, mas inaudíveis: mixados a 35% e igualados pelo pico (som com clique no começo ficava mudo). `sons.py` agora iguala cada som pelo volume que se ouve (trecho de 50 ms mais forte) e usa ganho fixo com limitador suave; mix com os sons a 100%, logo abaixo da narração.
 - Som em cada acontecimento da tela (30 sons): cascata, trocas de cena, dias do calendário, dia 15, logo, rosca, fichas caindo, barra vermelha, +38%, seletor, chave, aviso, zoom, sobrou, ✓, Seguir, pílula MOTION.
+
+### Sobra+, décima segunda rodada (2026-12-11): efeitos sonoros pedidos um a um
+- O Kayke listou 10 momentos com o som de cada um (whoosh descendente + batida no saldo, pop por cartão, swoosh na frase, whoosh grave + ding no logo, swell na rosca, alerta no vermelho, ding no aviso, moeda + chime na meta, clique + pop no Seguir, pop no CTA). Feitos só com `assets/sons/` (os sites do catálogo estão bloqueados neste ambiente); `sons.py` ganhou a coluna `tom` (semitons) para deixar o whoosh grave e esticar o swell até a rosca fechar.
+- Cada som no quadro em que o movimento começa, conferido tirando o quadro do vídeo no segundo exato de cada som.
