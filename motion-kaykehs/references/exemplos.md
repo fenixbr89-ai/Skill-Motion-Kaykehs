@@ -124,3 +124,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 ### Sobra+, décima rodada (2026-12-11): "a qualidade tá ruim"
 - render.mjs agora captura cada quadro em PNG (antes JPEG 92, que borrava letra e borda) e codifica com CRF 12, preset slow, tune animation: vídeo saiu de ~1 Mbps para ~2 Mbps (picos de 4,5), menos faixas no degradê do fundo e texto mais nítido depois da compressão do Instagram. Para voltar ao modo rápido: `--png 0 --crf 18`.
 - Saldo: o "R$" desliza até encostar no número quando o milhar some (os dígitos não saem do lugar); antes ficava um buraco entre "R$" e o valor.
+
+### Sobra+, décima primeira rodada (2026-12-11): "tá sem efeito sonoro"
+- Os sons estavam no vídeo, mas inaudíveis: mixados a 35% e igualados pelo pico (som com clique no começo ficava mudo). `sons.py` agora iguala cada som pelo volume que se ouve (trecho de 50 ms mais forte) e usa ganho fixo com limitador suave; mix com os sons a 100%, logo abaixo da narração.
+- Som em cada acontecimento da tela (30 sons): cascata, trocas de cena, dias do calendário, dia 15, logo, rosca, fichas caindo, barra vermelha, +38%, seletor, chave, aviso, zoom, sobrou, ✓, Seguir, pílula MOTION.

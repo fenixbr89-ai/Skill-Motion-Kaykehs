@@ -120,6 +120,12 @@ def arquivo(nome, dur=None):
         return x
     x = x / pk
     x = x[max(0, np.argmax(np.abs(x) > 0.1) - int(0.005 * SR)):]  # corta o silêncio do começo
+    # iguala pelo volume que se ouve (trecho de 50 ms mais forte), não pelo pico: som com um clique
+    # no começo e o corpo baixo ficava quase mudo (o Kayke ouviu o vídeo "sem efeito")
+    w = int(0.05 * SR)
+    if len(x) > w:
+        rms = np.sqrt(np.convolve(x * x, np.ones(w) / w, 'valid')).max()
+        x = x * (0.35 / max(rms, 1e-4))
     if dur:
         x = x[:int(dur * SR)].copy()
         f = min(len(x), int(0.06 * SR))
@@ -155,7 +161,7 @@ def main():
         k = max(0, int(t * SR))
         mix[k:k + len(s)] += s[: len(mix) - k] * vol
     mix = mix[: int(o.duracao * SR)]
-    mix = mix / max(1e-9, np.abs(mix).max()) * 0.7  # pico em -3 dB
+    mix = np.tanh(mix * 1.2) * 0.8  # ganho fixo e limitador suave: todos os sons no mesmo nível, sem estourar
     est = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, axis=1)
     with wave.open(o.saida, 'wb') as w:
         w.setnchannels(2)

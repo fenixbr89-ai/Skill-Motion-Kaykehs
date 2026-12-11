@@ -1,11 +1,31 @@
-0.30  | Menu UI, Notification 01 | 0.7
-3.00  | Access Denied 02 | 0.55 | 0.9
+# segundo | som | volume | duração | adianto   (um som em cada acontecimento da tela)
+0.30  | Menu UI, Notification 01 | 0.8
+1.85  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
+2.15  | Very Short, Open 01 | 0.5
+3.00  | Access Denied 02 | 0.7 | 0.9
 4.60  | UI, Swipe 02 | 0.6 | 0.6 | 0.15
-6.95  | UI Confirm Tone, Bright 02 | 0.8 | 1.4
-12.75 | UI, Swipe 02 | 0.5 | 0.6 | 0.15
-14.30 | SFX- Ui06 | 0.8
+6.75  | Glassy, Blurry Tones 07 | 0.9
+6.97  | UI Confirm Tone, Bright 02 | 0.9 | 1.4
+8.05  | Very Short, Close 09 | 0.6
+8.60  | Interaction Tones, Short, Simple | 0.5
+10.40 | UI, Swipe 02 | 0.5 | 0.6 | 0.15
+10.95 | Very Short, Open 04 | 0.45
+11.31 | Very Short, Open 04 | 0.45
+11.67 | Very Short, Open 04 | 0.45
+12.03 | Very Short, Open 04 | 0.45
+12.75 | UI, Swipe 02 | 0.6 | 0.6 | 0.15
+14.30 | SFX- Ui06 | 0.9
+15.00 | Access Denied 03 | 0.6 | 0.8
+15.90 | UI, Swipe 02 | 0.6 | 0.6 | 0.15
+16.45 | Very Short, Open 08 | 0.5
 17.47 | Neutral, Dry, Bright | 0.8 | 0.5
-18.15 | Confirm, Round, Soft | 0.7 | 0.9
-22.50 | Happy Twinkle, Short | 0.6 | 1.2
-23.20 | Glassy, Blurry Tones 07 | 0.7
+18.15 | Confirm, Round, Soft | 0.8 | 0.9
+18.65 | Very Short, Close 14 | 0.5
+19.90 | UI, Swipe 02 | 0.6 | 0.6 | 0.15
+20.05 | UI, Positive 02 | 0.6
+22.50 | Happy Twinkle, Short | 0.8 | 1.2
+23.20 | Glassy, Blurry Tones 07 | 0.9
+23.45 | UI Confirm Tone, Bright 02 | 0.7 | 1.4
+25.90 | UI, Swipe 02 | 0.6 | 0.6 | 0.15
 27.75 | Select, Notification 21 | 0.9
+29.65 | Round Tone, Clicky | 0.8
