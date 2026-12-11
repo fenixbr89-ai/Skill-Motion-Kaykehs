@@ -556,6 +556,9 @@
   // Monta o HTML dentro de 'raiz' e devolve um objeto para J.fechamento(obj, t, t0).
   // dados: {handle, sub, palavra, cor, corTexto, corSobre (texto em cima da cor), avatar (url ou ''), direct, escuro:true}
   J.criaFechamento = (raiz, d) => {
+    // padrão do Kayke: nome "Kayke.hs" sem @ e a foto dele (assets/kayke-avatar.jpg). Chamar depois de J.css.
+    d = Object.assign({ handle: 'Kayke.hs', avatar: (J._raizAssets || '.') + '/kayke-avatar.jpg' }, d);
+    d.handle = String(d.handle).replace(/^@/, '');
     const cor = d.cor || '#1f7bff', ct = d.corTexto || '#111', sobre = d.corSobre || '#ffffff';
     if (d.escuro) raiz.classList.add('j-fech-escuro');
     raiz.classList.add('j-fech');
@@ -620,6 +623,7 @@
   // CSS base dos componentes (fonte: assets/fontes)
   J.css = (raizFontes = 'fontes') => {
     const raizAssets = raizFontes.replace(/\/?fontes\/?$/, '') || '.';
+    J._raizAssets = raizAssets;
     const s = document.createElement('style');
     s.textContent = `
       @font-face{font-family:Poppins;font-weight:400;src:url(${raizFontes}/poppins-latin-400-normal.woff2)}

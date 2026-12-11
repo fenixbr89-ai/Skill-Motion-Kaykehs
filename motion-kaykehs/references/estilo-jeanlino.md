@@ -60,7 +60,7 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 ## Fechamento (os últimos 5 a 6 s)
 1. A tela anterior sai com whip vertical e blur (0,3 s). A tela fica limpa.
 2. "Me siga" é digitado (cerca de 0,5 s).
-3. O card de perfil (foto, @kayke.hs, subtítulo e botão azul "Seguir") sobe de baixo com blur e spring (0,4 s).
+3. O card de perfil (foto do Kayke `assets/kayke-avatar.jpg`, nome "Kayke.hs" **sem @**, subtítulo e botão azul "Seguir") sobe de baixo com blur e spring (0,4 s).
 4. O cursor entra, clica (o botão afunda para 0.92 e volta) e o botão vira "Seguindo".
 5. Whip de saída, depois "Comente" é digitado, aparece a pílula azul "PALAVRA" com escala elástica e, embaixo, "que eu te mando no seu direct".
 
@@ -76,7 +76,7 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 - Narração (só no Formato 2): uma frase por cena, voz de IA (TTS do Gemini).
 
 ## Regras do Kayke que continuam valendo
-- Ninguém aparece; formato 9:16; crédito "feito com o Claude" na tela.
+- Ninguém aparece no vídeo, exceto a foto do Kayke no card do fechamento (pedido dele em 2026-12-11); formato 9:16; crédito "feito com o Claude" na tela.
 - A palavra-chave muda conforme o tema.
 - Aviso de releitura independente quando for marca real. App fictício **não** leva aviso de que o app não existe (pedido do Kayke em 2026-12-11).
 - Não inventar resultados.
