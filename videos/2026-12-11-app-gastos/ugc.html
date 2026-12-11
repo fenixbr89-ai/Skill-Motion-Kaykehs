@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>UGC teste Kayke</title>
+<script src="../../motion-kaykehs/assets/efeitos-jean.js"></script>
+<style>
+  html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#2b2c2f;-webkit-font-smoothing:antialiased}
+  /* foto 828x1104 recortada em 9:16 pela altura, rosto no centro (x ~ 408 de 828) */
+  #foto{position:absolute;left:50%;top:0;height:960px;width:auto;transform-origin:50% 33%}
+  #sombra{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%)}
+  #txt{position:absolute;left:30px;right:30px;top:650px;text-align:center;font:800 44px/1.15 Poppins;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .fr{position:absolute;left:0;right:0;top:0}
+  .fr span{display:inline-block;opacity:0;white-space:pre}
+  .az{color:#2F7BFF}
+</style></head>
+<body>
+<img id="foto" src="ugc-kayke-foto.jpg">
+<div id="sombra"></div>
+<div id="txt"></div>
+<script>
+J.css('../../motion-kaykehs/assets/fontes');
+// tempo de cada palavra na narração (s); a frase fica na tela até a próxima começar
+const FRASES = [
+  { p: [['Oi,', 0.03], ['eu', 0.40], ['sou', 0.70], ['o', 1.05], ['Kayke.', 1.50, 1]] },
+  { p: [['Eu', 2.60], ['faço', 2.82], ['motion', 3.12, 1], ['pra', 3.50], ['empresas.', 3.65]] },
+  { p: [['Se', 7.90], ['o', 8.08], ['teu', 8.18], ['perfil', 8.45], ['tá', 9.00], ['parado...', 9.22, 1]] },
+  { p: [['Um', 10.09], ['vídeo', 10.30], ['em', 10.87], ['motion', 11.16], ['muda', 11.55, 1], ['o', 11.80, 1], ['jogo.', 11.90, 1]] },
+  { p: [['Me', 12.40], ['chama', 12.70], ['no', 13.15], ['direct.', 13.40, 1]] },
+];
+const box = document.getElementById('txt');
+FRASES.forEach((f, i) => {
+  f.el = document.createElement('div'); f.el.className = 'fr'; box.appendChild(f.el);
+  f.sp = f.p.map(([w, , az], k) => { const s = document.createElement('span'); s.textContent = w + (k < f.p.length - 1 ? ' ' : ''); if (az) s.className = 'az'; f.el.appendChild(s); return s; });
+  f.fim = i < FRASES.length - 1 ? FRASES[i + 1].p[0][1] : 99;
+});
+const foto = document.getElementById('foto');
+window.VIDEO = { duration: 15.9, width: 540, height: 960 };
+window.setTime = (t) => {
+  // foto: zoom lento e contínuo, centrado no rosto (sem tremida)
+  const s = 1 + 0.08 * J.ease.inOutSine(J.prog(t, 0, VIDEO.duration));
+  foto.style.transform = `translateX(-50%) scale(${s.toFixed(5)})`;
+  FRASES.forEach((f) => {
+    const sai = J.prog(t, f.fim - 0.12, f.fim); // sai rápido, no lugar, logo antes da próxima frase
+    f.el.style.opacity = 1 - sai;
+    f.el.style.filter = sai > 0 ? `blur(${(5 * sai).toFixed(2)}px)` : 'none';
+    f.sp.forEach((sp, k) => { // cada palavra sai do desfoque leve (5 px) em 0,1 s, parada no lugar
+      const q = J.prog(t, f.p[k][1], f.p[k][1] + 0.1);
+      sp.style.opacity = q; sp.style.filter = q < 1 ? `blur(${(5 * (1 - q)).toFixed(2)}px)` : 'none';
+    });
+  });
+};
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+</body></html>
