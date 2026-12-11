@@ -48,7 +48,7 @@ function cenaLogo(t, t0) {
   J.nasceLuz(c.querySelector('.luz'), logo, t, { t0: t0 + 0.22 });
   const e = J.entra(t, { t0: t0 + 0.22, de: { s: 0.4 }, blur: 18 });
   J.aplica(logo, J.soma(e, J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, t0 + FRASE - 0.25, t0 + FRASE + 0.1)), s: 1 + 0.04 * J.prog(t, t0, t0 + 3) })));
-  J.letrasBlur(c.querySelector('.frase'), t, { t0: t0 + FRASE });
+  J.palavrasBlur(c.querySelector('.frase'), t, { t0: t0 + FRASE, passo: 0.17 }); // frase sai do desfoque no lugar
 }
 
 window.VIDEO = { duration: 3.2, width: 540, height: 960 };

@@ -210,7 +210,12 @@
     });
     return el._palavras;
   };
-  J.palavrasBlur = (el, t, { t0 = 0, passo = 0.13, dur = 0.42, blur = 14, y = 6 } = {}) => {
+  J.textoBlur = (el, txt, t, { t0 = 0, dur = 0.45, blur = 14 } = {}) => {
+    if (el._txt !== txt) { el.textContent = txt; el._txt = txt; }
+    const p = J.ease.outCubic(J.prog(t, t0, t0 + dur));
+    el.style.opacity = p; el.style.filter = p < 1 ? `blur(${(blur * (1 - p)).toFixed(2)}px)` : 'none';
+  };
+  J.palavrasBlur = (el, t, { t0 = 0, passo = 0.13, dur = 0.42, blur = 14, y = 0 } = {}) => {
     J.preparaPalavras(el).forEach((s, i) => {
       const p = J.ease.outCubic(J.prog(t, t0 + i * passo, t0 + i * passo + dur));
       J.aplica(s, J.estado({ o: p, blur: blur * (1 - p), y: y * (1 - p) }));
@@ -458,7 +463,7 @@
     const d = t - tc;
     let s = 1;
     if (d > -0.05 && d < 0) s = 1 - 0.08 * J.prog(d, -0.05, 0);
-    else if (d >= 0) s = 1 - 0.08 * (1 - J.mola(d, 0.45, 26));
+    else if (d >= 0) s = 1 - 0.08 * (1 - J.ease.outCubic(J.prog(d, 0, 0.25))); // volta lisa, sem balançar
     J.aplica(btn, J.soma(J.estado({ s }), J.estado(extra)));
     return d >= 0;
   };
@@ -595,7 +600,7 @@
     if (d.escuro) raiz.classList.add('j-fech-escuro');
     raiz.classList.add('j-fech');
     raiz.innerHTML = `
-      <div class="j-f-titulo" style="color:${cor}"></div>
+      <div class="j-f-titulo" style="color:${cor}">Me siga</div>
       <div class="j-f-card"><div class="j-f-av" style="${d.avatar ? `background-image:url(${d.avatar})` : ''}"></div>
         <div class="j-f-nomes"><b>${d.handle}</b><small>${d.sub || ''}</small></div>
         <div class="j-f-btn" style="background:${cor};color:${sobre}"><span class="j-f-seguir">Seguir</span><span class="j-f-seguindo">Seguindo</span></div></div>
@@ -613,7 +618,8 @@
     // parte 1: Me siga
     const sai1 = 2.55;
     const st1 = (tt) => (tt - t0 > sai1 ? J.sai(tt, { t0: t0 + sai1, dur: 0.25, para: { y: -40 }, blur: 18 }) : J.estado());
-    J.digita(f.t1, 'Me siga', t, { t0: t0 + 0.05, cps: 13, cursor: r < 1.2, corCursor: f.cor });
+    // legenda sai do desfoque no lugar: nunca digitada, nunca deslizando (regra do Kayke)
+    J.palavrasBlur(f.t1, t, { t0: t0 + 0.05, passo: 0.16 });
     const pTit = J.prog(t, t0 + 0.6, t0 + 0.9);
     f.t1.style.color = J.misturaCor(f.cor, f.ct, pTit); // título fica escuro quando o card chega
     J.aplica(f.t1, J.comRastro(st1, t));
@@ -628,16 +634,16 @@
     f.seguir.style.opacity = 1 - pb; f.seguindo.style.opacity = pb;
     // parte 2: Comente PALAVRA
     const t2 = t0 + 2.85;
-    J.digita(f.t2, 'Comente', t, { t0: t2, cps: 13, cursor: t < t2 + 1.0, corCursor: f.cor });
+    J.textoBlur(f.t2, 'Comente', t, { t0: t2 });
     f.t2.style.color = J.misturaCor(f.cor, f.ct, J.prog(t, t2 + 0.75, t2 + 1.0));
     f.t2.style.visibility = t >= t2 - 0.2 ? 'visible' : 'hidden';
     // ponto azul que vira a pílula
-    const pp = J.mola(t - (t2 + 0.7), 0.6, 16);
+    const pp = J.ease.outCubic(J.prog(t, t2 + 0.6, t2 + 0.95)); // sem mola: nada balança
     const w = J.lerp(14, 150, J.clamp(pp)), h = J.lerp(14, 40, J.clamp(pp));
     f.pil.style.width = w + 'px'; f.pil.style.height = h + 'px';
     f.pil.style.opacity = t > t2 + 0.55 ? 1 : 0;
     f.pil.firstChild.style.opacity = J.prog(t, t2 + 0.95, t2 + 1.1);
-    J.aplica(f.dir, J.entra(t, { t0: t2 + 1.15, de: { y: 12 }, blur: 8 }));
+    J.textoBlur(f.dir, f.d.direct || 'que eu te mando no seu direct', t, { t0: t2 + 1.15, blur: 10 });
     return foi;
   };
 

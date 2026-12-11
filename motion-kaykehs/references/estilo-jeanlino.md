@@ -8,14 +8,17 @@ Fonte: 5 vídeos de referência do @eujeanlino, estudados em câmera lenta (10 q
 
 ## PROIBIDO (o Kayke já pediu muitas vezes; vale para todo vídeo, sem exceção)
 
-1. **Nada de efeito tremido.** Nenhum shake, tremida, vibração ou chacoalhão em tela, número, card, pílula ou câmera, nem em momento de "impacto" ou alerta. Para dar peso use mola de escala, cor ou som, nunca tremer.
+1. **Nada de efeito tremido.** Nenhum shake, tremida, vibração ou chacoalhão em tela, número, card, pílula ou câmera, nem em momento de "impacto" ou alerta. Para dar peso use cor, brilho ou som, nunca tremer.
 2. **Nada de marcador / marca-texto.** Nenhuma faixa colorida passando atrás ou embaixo de palavra, nenhum sublinhado que se desenha. Destaque de palavra é só a cor da marca no texto.
 3. **Nada de palavra fantasma** (cópias apagadas da palavra descendo ou repetidas embaixo).
-4. **Nada de digitar a frase palavra por palavra** nem de letras voando com escala e deslize (`J.letrasBlur` com escala) em frase de cena. Frase entra com `J.palavrasBlur`: cada palavra parada no lugar, saindo do desfoque, uma depois da outra, no ritmo da fala, como nas referências do Kayke (`videos/referencias/kayke/meta-10mil.mp4`) e do Spotify (`videos/referencias/spotify-wrapped-2026-9x16.mp4`). Exceção já aprovada: a frase curta embaixo do logo na cena de logo (`assets/cena-logo.html`).
-5. **Lista de notificações/cards não entra um por um.** Entra tudo junto e suave, como a central de notificações do iPhone puxada pra baixo: o bloco desce de cima e o espaço entre os cards abre enquanto desce (atraso de 0,03 s entre eles, ease outExpo, cerca de 1 s).
+4. **Frase e legenda entram no lugar, saindo do desfoque.** Nunca digitada, nunca deslizando de lado, nunca com letra voando. Vale para frase de cena, legenda, "Me siga", "Comente" e a frase do logo. Proibido: frase digitada, letras voando, palavra deslizando, marca-texto ou sublinhado. Palavra em destaque é só a cor. Usar `J.palavrasBlur` (cada palavra parada no lugar, saindo do desfoque, no ritmo da fala) ou `J.textoBlur` (frase curta inteira), como nas referências do Kayke (`videos/referencias/kayke/meta-10mil.mp4`) e do Spotify (`videos/referencias/spotify-wrapped-2026-9x16.mp4`). `J.digita` e `J.letrasBlur` não se usam mais em texto de vídeo.
+5. **Lista de cards nunca entra uma por vez nem toda de uma vez: entra em cascata rápida, uma empurrando a outra.** As 5 descem juntas de cima pra baixo com uns 70 ms entre cada uma, como a central de notificações do iPhone quando você abre as notificações. Nenhuma fica parada esperando a outra terminar e nenhuma aparece do nada.
 6. **Mudança de cor nunca é "do nada".** Barra que vira vermelha (ou qualquer cor de alerta) enche de baixo pra cima dentro da barra, com o brilho crescendo junto; só depois aparece a etiqueta.
 7. **Contador sempre nítido.** Dígitos trocam seco, presos ao quadro de 30 fps (o render mistura 2 subquadros e número mudando entre eles sai sobreposto). Sem blur e sem rolagem pela metade (`J.contador` já faz isso).
-8. Sem anéis em volta do logo, sem celular/monitor simulado, sem crédito "feito com o Claude" (ver abaixo).
+8. **Sem mola que balança.** Nada de escala elástica que passa e volta (toggle, pílula, ✓, clique, barras): entrada lisa com outCubic. Mola balançando lê como tremida.
+9. **Nada de corte seco entre cenas: uma cena vira a outra por troca de forma.** A peça principal de uma cena viaja, muda de tamanho, canto e cor e vira a peça da próxima (card → barra → card → aviso → pílula); o círculo azul cobre a tela e encolhe até virar o anel da rosca; o ✓ cresce e vira a tela azul do logo. Implementação pronta: `PONTES` / `pontes()` em `videos/2026-12-11-app-gastos/video.html`. Telas azuis (overlay) ficam FORA do mundo 3D, senão a cena inclinada atravessa o azul.
+10. Antes de entregar, conferir quadro a quadro: sem tremida (últimos 0,5 s de cada cena), sem dígito fantasma (contador a cada 0,1 s no vídeo renderizado), sem marca-texto, sem letra voando, lista em cascata, cor de alerta subindo.
+11. Sem anéis em volta do logo, sem celular/monitor simulado, sem crédito "feito com o Claude" (ver abaixo).
 
 ## Referências do próprio Kayke (estudar junto com as do Jean)
 

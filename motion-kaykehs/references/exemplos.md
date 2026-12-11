@@ -87,3 +87,10 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Delivery ficando vermelho "do nada": agora o vermelho sobe enchendo a barra.
 - Dígitos do saldo sobrepostos ("R$ 634,36" fantasma): contador preso ao quadro.
 - Pediu para reproduzir o jeito das referências: Jean, Spotify e o vídeo dele (meta-10mil).
+
+### Sobra+, quarta rodada (2026-12-11): o que o Kayke pediu e foi feito
+- Notificações: nem uma por vez, nem todas de uma vez. Cascata rápida, 70 ms entre cada uma, uma empurrando a outra (regra 5 do PROIBIDO).
+- Frase e legenda saindo do desfoque no lugar. A legenda do fechamento ("Me siga", "Comente") era digitada e ficou feia; agora sai do desfoque (regra 4).
+- Zero tremida e sem mola balançando (regras 1 e 8). Conferido quadro a quadro nos últimos 0,5 s da cena 1.
+- Contador conferido a cada 0,1 s no vídeo renderizado: sem dígito fantasma.
+- Passagens por troca de forma (regra 9): pílula "Dia 15" → ponto → frase; tela azul → disco → anel da rosca; card Delivery → barra; barra vermelha → card do limite → aviso → pílula "Sobrou"; ✓ → tela azul do logo.

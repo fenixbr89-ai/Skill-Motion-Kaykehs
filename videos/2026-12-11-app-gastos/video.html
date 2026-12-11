@@ -2,7 +2,8 @@
 <!--
   Comercial narrado do app fictício Sobra+ (roteiro: pautas/2026-12-11-app-gastos.md)
   Formato 2 no estilo Jean, encaixado na narração gravada (narracao.wav, 26,44 s) + fechamento.
-  Câmera: cada cena mora numa casa de um "mundo" grande; entre as cenas a câmera dá um chicote pro lado ou pra cima (com rastro).
+  Passagens por troca de forma (referências meta-10mil e Spotify): a peça de uma cena vira a peça da próxima;
+  o azul cobre a tela num círculo e encolhe até virar o anel da rosca. Câmera passeando em 3D devagar em cada cena.
   Sem celular: uma peça da interface por vez no centro. Fundo claro, azul do Kayke, vermelho só no que "vaza".
 -->
 <html lang="pt-BR">
@@ -85,7 +86,7 @@
 
   <!-- 6. limite (seletor) -->
   <div class="g" id="g6" style="left:40px;top:300px;width:460px">
-    <div class="card" style="padding:26px 26px 24px">
+    <div class="card" id="card6" style="padding:26px 26px 24px">
       <div class="rot">Limite mensal · Delivery</div>
       <div style="font:800 58px Poppins;letter-spacing:-.03em;margin-top:6px"><span id="limite"></span></div>
       <div style="position:relative;height:40px;margin-top:18px">
@@ -102,7 +103,7 @@
 
   <!-- 7. aviso antes de estourar -->
   <div class="g" id="g7" style="left:30px;top:360px;width:480px">
-    <div class="card" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;border-radius:28px">
+    <div class="card" id="card7" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;border-radius:28px">
       <div style="position:relative;flex:none"><div class="ic" style="width:56px;height:56px;border-radius:16px;background:var(--az);font-size:30px">+</div>
         <div id="ping" style="position:absolute;inset:-6px;border-radius:20px;border:3px solid var(--verm);opacity:0"></div></div>
       <div style="flex:1;line-height:1.3"><div style="display:flex;justify-content:space-between;font:600 13px Inter" class="sub"><span>SOBRA+</span><span>agora</span></div>
@@ -125,6 +126,7 @@
       <div id="ok" style="position:absolute;right:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:var(--az);color:#fff;font:800 22px Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(47,123,255,.4)">✓</div>
     </div>
   </div>
+</div>
   <!-- 3 e 9. tela azul com o logo -->
   <div id="azul" style="position:absolute;inset:0;background:var(--az);visibility:hidden">
     <div class="luz" id="logoLuz" style="left:60px;top:270px"></div>
@@ -132,7 +134,8 @@
     <div id="frase" style="position:absolute;left:0;right:0;top:545px;text-align:center;font:600 30px Poppins;color:#fff;opacity:.95">o dinheiro que fica</div>
   </div>
 
-</div>
+  <!-- forma que viaja entre as cenas: uma peça vira a próxima (troca de forma) -->
+  <div id="forma" style="position:absolute;left:0;top:0;visibility:hidden;box-shadow:0 18px 50px rgba(20,30,60,.12)"></div>
   <div id="FEfundo" style="position:absolute;inset:0;background:var(--bg);visibility:hidden"></div>
   <div id="FE" style="position:absolute;inset:0;display:none"></div>
 </div>
@@ -146,7 +149,7 @@ J.criaContador($('saldo'), { digitos: 4, casas: 2, prefixo: 'R$&nbsp;' });
 // logos reais: motion-kaykehs/assets/logos (Simple Icons, CC0)
 const LOGO = (m) => `../../motion-kaykehs/assets/logos/app-${m}.svg`;
 const gastos = [['iFood', 'Delivery · 12:41', '47,90', 'ifood'], ['Uber', 'Transporte · 08:12', '23,40', 'uber'], ['Pix enviado', 'Rafael Souza · ontem', '150,00', 'pix'],
-  ['Spotify', 'Assinatura · ontem', '21,90', 'spotify'], ['Shopee', 'Compras · 3 dias', '89,99', 'shopee'], ['iFood', 'Delivery · 3 dias', '52,30', 'ifood']];
+  ['Spotify', 'Assinatura · ontem', '21,90', 'spotify'], ['Shopee', 'Compras · 3 dias', '89,99', 'shopee']];
 const notifs = gastos.map(([n, s, v, m]) => mk($('notifs'), `<div class="card nt"><img class="ic" src="${LOGO(m)}"><div class="t">${n}<small>${s}</small></div><div class="v">− R$ ${v}</div></div>`));
 const cats = [['Mercado', 538.9, '#2F7BFF'], ['Delivery', 412.6, '#6FA4FF'], ['Transporte', 286.1, '#A9C8FF'], ['Assinaturas', 129.7, '#D6E5FF']];
 const tot = cats.reduce((a, c) => a + c[1], 0); // 1.367,30
@@ -182,89 +185,126 @@ const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION'
 /* ---------- tempo: encaixado nas frases da narração ---------- */
 const T = { g2: 4.6, g3: 6.75, g4: 9.0, g5: 12.75, vaza: 14.45, g6: 16.05, g7: 17.85, g8: 19.9, meta: 21.85, g9: 23.5, fe: 26.6 };
 
-/* ---------- câmera do mundo (o jeito Jean: a próxima cena é a câmera indo pro lado / pra cima) ----------
-   Cada cena mora numa casa [coluna, linha] de um mundo de casas 620 x 1040.
-   Nos cortes a câmera dá um chicote de 0,5 s (inOutQuint) até a casa seguinte, com rastro na direção
-   do movimento e um leve recuo no meio. Atrás da tela azul ela pula sem ser vista. */
-const W = 620, H = 1040;
-const CASA = { g1: [0, 0], g2: [1, 0], g4: [5, 0], g5: [5, -1], g6: [6, -1], g7: [6, -2], g8: [7, -2] };
-const CHICOTES = [[T.g2, 'g2'], [8.0, 'g4', 0], [T.g5, 'g5'], [T.g6, 'g6'], [T.g7, 'g7'], [T.g8, 'g8']];
-function cam(t) {
-  let [x, y] = CASA.g1, s = 1;
-  for (const [tc, alvo, dur = 0.5] of CHICOTES) {
-    const p = dur ? J.ease.inOutQuint(J.prog(t, tc - dur * 0.44, tc + dur * 0.56)) : (t >= tc ? 1 : 0);
-    x = J.lerp(x, CASA[alvo][0], p); y = J.lerp(y, CASA[alvo][1], p);
-    s *= 1 - 0.06 * Math.sin(Math.PI * p);
-  }
-  s *= J.lerp(1.12, 1, J.ease.outCubic(J.prog(t, T.g4 - 0.1, T.g4 + 0.7))); // depois do azul, a câmera assenta
-  return { x: x * W, y: y * H, s };
-}
-// mostra a cena enquanto ela está perto da câmera; posição = casa - câmera (escala em volta do centro da tela)
-function cena(el, t, id, a, b, extra = null) {
-  const on = t > a - 0.4 && t < b + 0.4;
+/* ---------- cenas: entram e saem no lugar; a câmera passeia em 3D devagar (sem chicote, sem tremida) ---------- */
+function cena(el, t, a, b, extra = null) {
+  const on = t > a - 0.02 && t < b + 0.08;
   el.style.display = on ? 'block' : 'none';
   if (!on) return false;
-  const gx = el.offsetLeft + el.offsetWidth / 2, gy = el.offsetTop + el.offsetHeight / 2;
   J.aplica(el, J.comRastro((tt) => {
-    const c = cam(tt), dx = CASA[id][0] * W - c.x, dy = CASA[id][1] * H - c.y;
-    const e = J.estado({ x: (gx + dx - 270) * c.s + 270 - gx, y: (gy + dy - 480) * c.s + 480 - gy, s: c.s });
+    const pe = J.ease.outCubic(J.prog(tt, a, a + 0.3)), ps = J.ease.inCubic(J.prog(tt, b - 0.25, b + 0.05));
+    const q = J.prog(tt, a, b);
+    const e = J.estado({ o: pe * (1 - ps), blur: 10 * (1 - pe) + 12 * ps, s: 1 - 0.06 * ps, ry: J.lerp(-4, 4, q), rx: J.lerp(3, -2, q) });
     return extra ? J.soma(e, extra(tt)) : e;
   }, t, 0.009));
   return true;
 }
 const deriva = (a, b, s = 0.05) => (tt) => J.estado({ s: 1 + s * J.prog(tt, a, b) });
+const suave = (t, t0, d = 0.32) => J.ease.outCubic(J.prog(t, t0, t0 + d)); // entrada lisa, sem mola (nada balança)
+
+/* ---------- pontes: a peça de uma cena vira a peça da próxima ----------
+   de -> para: retângulos medidos na tela (medePontes). Entre t-0.25 e t+0.3 a forma viaja, muda de tamanho,
+   de canto e de cor; antes disso a peça de origem se apaga dentro dela, depois a de destino aparece. */
+let MEDINDO = false;
+const PONTES = [
+  { t: T.g2, de: () => $('dia15'), corDe: '#FF4D4F', corPara: '#0F1115', fim: { w: 18, h: 18, r: 9, cx: 270, cy: 480 } },
+  { t: T.g5, de: () => catEls[1], para: () => barras[1], corDe: '#FFFFFF', corPara: '#A9C8FF' },
+  { t: T.g6, de: () => barras[1], para: () => $('card6'), corDe: '#FF4D4F', corPara: '#FFFFFF' },
+  { t: T.g7, de: () => $('card6'), para: () => $('card7'), corDe: '#FFFFFF', corPara: '#FFFFFF' },
+  { t: T.g8, de: () => $('card7'), para: () => $('sobrou'), corDe: '#FFFFFF', corPara: '#2F7BFF' },
+];
+const retang = (el) => { const r = el.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, r: Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.height / 2) }; };
+let ROSCA = { cx: 270, cy: 270, r: 136 }, OK = { cx: 470, cy: 230 };
+function medePontes() {
+  MEDINDO = true;
+  for (const p of PONTES) {
+    window.setTime(p.t - 0.25); p.A = retang(p.de());
+    if (p.para) { window.setTime(p.t + 0.3); p.B = retang(p.para()); } else p.B = p.fim;
+  }
+  window.setTime(T.g4 + 0.35); const rr = $('fatias').parentNode.getBoundingClientRect();
+  ROSCA = { cx: rr.left + rr.width / 2, cy: rr.top + rr.height / 2, r: (rr.width / 2) * (136 / 150), rin: (rr.width / 2) * (108 / 150) };
+  window.setTime(T.g9 - 0.02); OK = retang($('ok'));
+  MEDINDO = false;
+}
+function pontes(t) {
+  const f = $('forma');
+  f.style.visibility = 'hidden';
+  if (MEDINDO) return;
+  for (const p of PONTES) {
+    const a = p.t - 0.4, b0 = p.t - 0.25, b1 = p.t + 0.3, c = p.t + 0.45;
+    const src = p.de(), dst = p.para && p.para();
+    if (t >= p.t - 1.2 && t < b1 + 0.2 && dst) { // destino escondido até a forma chegar, depois aparece saindo do blur
+      const q = J.prog(t, b1, c); dst.style.opacity = q; dst.style.filter = q < 1 ? `blur(${(8 * (1 - q)).toFixed(1)}px)` : 'none';
+      if (q <= 0) dst.style.visibility = 'hidden';
+    }
+    if (t < a || t > c) continue;
+    const q0 = J.prog(t, a, b0);
+    if (t < b1 + 0.2) { src.style.opacity = (parseFloat(src.style.opacity || 1)) * (1 - q0); src.style.filter = `blur(${(8 * q0).toFixed(1)}px)`; }
+    const pos = (tt) => { const k = J.ease.inOutCubic(J.prog(tt, b0, b1)); const o = {}; for (const key of ['cx', 'cy', 'w', 'h', 'r']) o[key] = J.lerp(p.A[key], p.B[key], k); return o; };
+    const g = pos(t), g2 = pos(t - 1 / 60);
+    f.style.left = g.cx - g.w / 2 + 'px'; f.style.top = g.cy - g.h / 2 + 'px';
+    f.style.width = g.w + 'px'; f.style.height = g.h + 'px'; f.style.borderRadius = g.r + 'px';
+    f.style.background = J.misturaCor(p.corDe, p.corPara, J.ease.inOutCubic(J.prog(t, b0, b1)));
+    const op = q0 * (p.para ? 1 - J.prog(t, b1, c) : 1 - J.prog(t, b1 - 0.05, b1 + 0.1));
+    J.aplica(f, J.estado({ o: op, bx: Math.min(30, Math.abs(g.cx - g2.cx) * 60 * 0.008), by: Math.min(30, Math.abs(g.cy - g2.cy) * 60 * 0.008) }));
+  }
+}
 
 window.VIDEO = { duration: 32.3, width: 540, height: 960 };
 window.setTime = (t) => {
-  // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15" e tremida
-  cena($('g1'), t, 'g1', 0, T.g2, (tt) => {
-    // sem tremida (o Kayke não gosta): só a deriva lenta
-    return J.soma(J.entra(tt, { t0: 0, de: { s: 1.06 }, blur: 12 }), J.estado({ s: 1 + 0.04 * J.prog(tt, 0, T.g2) }));
-  });
+  if (!MEDINDO && !PONTES[0].A) medePontes();
+  // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15". ZERO tremida.
+  cena($('g1'), t, 0, T.g2, deriva(0, T.g2, 0.04));
   J.contador($('saldo'), t, { t0: 0.35, dur: 2.65, de: 3200, ate: 212.37, ease: J.ease.inOutSine });
   $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 2.6, 3.0));
-  // as notificações descem TODAS juntas, suaves, como a central de notificações do iPhone puxada pra baixo:
-  // o bloco inteiro vem de cima, e o espaço entre elas abre enquanto desce (atraso mínimo de uma pra outra)
+  // cascata rápida, como a central de notificações do iPhone: as 5 descem juntas de cima,
+  // uma empurrando a outra, 70 ms entre cada uma (nenhuma espera a outra terminar, nenhuma aparece do nada)
   notifs.forEach((n, i) => J.aplica(n, J.comRastro((tt) => {
-    const p = J.ease.outExpo(J.prog(tt, 0.4 + i * 0.03, 1.5 + i * 0.03));
-    return J.estado({ y: -(260 + i * 62) * (1 - p), o: J.ease.outCubic(J.prog(tt, 0.4 + i * 0.03, 0.85 + i * 0.03)), s: J.lerp(0.94, 1, p) });
+    const t0 = 0.4 + i * 0.07, p = J.ease.outCubic(J.prog(tt, t0, t0 + 0.65));
+    return J.estado({ y: -(140 + i * 82) * (1 - p), o: J.prog(tt, t0, t0 + 0.16), s: J.lerp(0.96, 1, p) });
   }, t)));
-  const pd = J.mola(t - 2.75, 0.5, 18);
   $('dia15').style.background = '#FF4D4F';
-  J.aplica($('dia15'), J.estado({ s: Math.max(0, pd), o: J.prog(t, 2.73, 2.8) }));
+  J.aplica($('dia15'), J.estado({ s: J.lerp(0.6, 1, suave(t, 2.75, 0.3)), o: J.prog(t, 2.75, 2.9) }));
 
-  // 2. a câmera chega e a pergunta entra inteira, letra a letra com blur (mesmo efeito da frase do logo);
-  //    "o dinheiro?" em azul com um marca-texto azul claro passando por baixo
-  if (cena($('g2'), t, 'g2', T.g2, T.g3, deriva(T.g2, T.g3, 0.07))) {
-    // palavras saindo do blur no lugar, no ritmo da fala ("Pra onde foi" 4,88 / "o dinheiro?" 5,5)
+  // 2. "Pra onde foi o dinheiro?": cada palavra parada no lugar, saindo do desfoque, no ritmo da fala
+  if (cena($('g2'), t, T.g2, T.g3 + 0.35, deriva(T.g2, T.g3, 0.06))) {
     J.palavrasBlur($('g2a'), t, { t0: 4.8, passo: 0.17 });
     J.palavrasBlur($('g2b'), t, { t0: 5.38, passo: 0.2 });
   }
 
-  // 3. círculo azul cobre a tela; logo nasce de luz (sem anéis: o Kayke não gosta). 9. volta o logo com a frase. 10. crédito.
-  const azulOn = (t >= T.g3 && t < T.g4 + 0.3) || (t >= T.g9 && t < T.fe + 0.4);
-  $('azul').style.display = azulOn ? 'block' : 'none';
+  // 3. círculo azul cobre a tela; logo nasce de luz (sem anéis). Na saída o azul encolhe até virar o anel da rosca.
+  //    9. o círculo azul nasce do ✓ da meta e cobre a tela; logo + frase saindo do desfoque.
+  const azulOn = (t >= T.g3 && t < T.g4 + 0.65) || (t >= T.g9 && t < T.fe + 0.4);
+  const az = $('azul');
+  az.style.display = azulOn ? 'block' : 'none';
   if (azulOn) {
-    const t0 = t < T.g4 + 0.3 ? T.g3 : T.g9;
-    J.wipeCirculo($('azul'), t, { t0, dur: 0.32 });
-    $('azul').style.transform = `scale(${1 + 0.07 * J.prog(t, t0, t0 + 2.6) + 0.03 * J.prog(t, t0 + 2.6, T.fe + 0.3)})`; // câmera sempre andando (sem anéis)
-    if (t >= T.g4 - 0.05 && t < T.g9) { // sai encolhendo no centro
-      const p = J.ease.inCubic(J.prog(t, T.g4 - 0.05, T.g4 + 0.25));
-      $('azul').style.clipPath = `circle(${(120 * (1 - p)).toFixed(2)}% at 50% 50%)`;
-    }
+    const ida = t < T.g4 + 0.65, t0 = ida ? T.g3 : T.g9;
+    const sc = 1 + (ida ? 0.12 * J.prog(t, t0, T.g4 - 0.3) : 0.07 * J.prog(t, t0, t0 + 2.6) + 0.03 * J.prog(t, t0 + 2.6, T.fe + 0.3));
+    az.style.transform = `scale(${sc})`;
+    const loc = (x, y) => [270 + (x - 270) / sc, 480 + (y - 480) / sc]; // tela -> coordenada do azul escalado
+    az.style.opacity = 1; az.style.webkitMaskImage = az.style.maskImage = 'none';
+    if (ida && t >= T.g4 - 0.3) {
+      const [cx, cy] = loc(ROSCA.cx, ROSCA.cy);
+      const k = J.ease.inOutCubic(J.prog(t, T.g4 - 0.3, T.g4 + 0.2));
+      az.style.clipPath = `circle(${J.lerp(1150, ROSCA.r / sc, k).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+      az.style.visibility = 'visible';
+      const furo = J.ease.inOutCubic(J.prog(t, T.g4 + 0.1, T.g4 + 0.4)) * ROSCA.rin / sc;
+      if (furo > 0.5) { const m = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, transparent ${furo.toFixed(1)}px, #000 ${(furo + 0.8).toFixed(1)}px)`; az.style.webkitMaskImage = az.style.maskImage = m; }
+      az.style.opacity = 1 - J.prog(t, T.g4 + 0.35, T.g4 + 0.62);
+    } else if (ida) J.wipeCirculo(az, t, { t0, dur: 0.32 });
+    else { const [cx, cy] = loc(OK.cx, OK.cy); J.wipeCirculo(az, t, { t0, dur: 0.42, cx: cx + 'px', cy: cy + 'px' }); }
     J.nasceLuz($('logoLuz'), $('logo'), t, { t0: t0 + 0.22 });
-    const fr = t >= T.g9;
+    if (ida) $('logo').style.opacity = 1 - J.prog(t, T.g4 - 0.35, T.g4 - 0.1);
+    const fr = !ida;
     $('frase').style.display = fr ? '' : 'none';
-    if (fr) J.letrasBlur($('frase'), t, { t0: 24.85 });
-    if (t >= T.g9) J.aplica($('logo'), J.soma(J.entra(t, { t0: T.g9 + 0.22, de: { s: 0.4 }, blur: 18 }), J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, 24.6, 24.95)) })));
+    if (fr) J.palavrasBlur($('frase'), t, { t0: 24.85, passo: 0.17 });
+    if (!ida) J.aplica($('logo'), J.soma(J.entra(t, { t0: T.g9 + 0.3, de: { s: 0.4 }, blur: 18 }), J.estado({ y: -40 * J.ease.inOutCubic(J.prog(t, 24.6, 24.95)) })));
   }
 
-  // 4. as fichas caem nas categorias; rosca se desenha; total conta
-  if (cena($('g4'), t, 'g4', T.g4, T.g5, deriva(T.g4, T.g5, 0.04))) {
-    catEls.forEach((e, i) => J.aplica(e, J.entra(t, { t0: T.g4 + 0.15 + i * 0.07, de: { y: 60, s: 0.95 }, blur: 12 })));
+  // 4. a rosca nasce do anel azul; as fichas caem nas categorias; total conta (dentro do miolo branco)
+  if (cena($('g4'), t, T.g4 - 0.05, T.g5, deriva(T.g4, T.g5, 0.04))) {
+    catEls.forEach((e, i) => { const p = suave(t, T.g4 + 0.2 + i * 0.07, 0.4); J.aplica(e, J.estado({ o: p, blur: 10 * (1 - p) })); });
     fichas.forEach((f, i) => {
       const a = T.g4 + 0.5 + i * 0.45, k = fichaAlvo[i];
-      const p = J.ease.inOutCubic(J.prog(t, a, a + 0.45));
       const ty = 300 + 8 + 12 + k * 84 + 14;
       J.aplica(f, J.comRastro((tt) => { const q = J.ease.inOutCubic(J.prog(tt, a, a + 0.45)); return J.estado({ x: J.lerp(-170 + i * 110, 140, q), y: J.lerp(-110, ty, q), s: J.lerp(1, 0.4, q), o: J.prog(tt, a - 0.1, a) * (1 - J.prog(tt, a + 0.38, a + 0.45)) }); }, t));
       const pulso = Math.sin(J.prog(t, a + 0.4, a + 0.7) * Math.PI);
@@ -276,71 +316,76 @@ window.setTime = (t) => {
     J.contador($('total'), t, { t0: T.g4 + 0.3, dur: 2.3, de: 0, ate: tot, ease: J.ease.inOutCubic });
   }
 
-  // 5. gráfico 3D levanta; whip zoom no Delivery, que fica vermelho com +38%
-  // 5. a câmera sobe para o gráfico deitado em 3D; ele levanta enquanto tudo se monta:
-  //    título letra a letra, linhas de grade se desenhando, barras crescendo uma a uma com o valor contando em cima
-  cena($('g5'), t, 'g5', T.g5, T.g6, (tt) => {
-    const p = J.ease.inOutQuint(J.prog(tt, T.g5 - 0.1, T.g5 + 0.9));
-    const z = J.ease.inOutQuint(J.prog(tt, T.vaza, T.vaza + 0.35));
-    return J.estado({ rx: J.lerp(48, 0, p), ry: J.lerp(-16, 0, p), s: J.lerp(0.9, 1, p) * (1 + 0.05 * J.prog(tt, T.g5 + 0.9, T.vaza)) * J.lerp(1, 1.22, z) * (1 + 0.03 * J.prog(tt, T.vaza + 0.35, T.g6)), x: J.lerp(0, 50, z), y: J.lerp(0, -10, z) });
+  // 5. o card do Delivery vira a barra do Delivery; o resto do gráfico se monta em volta dela;
+  //    zoom no Delivery, o vermelho sobe enchendo a barra, e só depois o "+38%"
+  cena($('g5'), t, T.g5 - 0.05, T.g6, (tt) => {
+    const z = J.ease.inOutCubic(J.prog(tt, T.vaza, T.vaza + 0.45));
+    return J.estado({ s: (1 + 0.04 * J.prog(tt, T.g5, T.vaza)) * J.lerp(1, 1.22, z) * (1 + 0.03 * J.prog(tt, T.vaza + 0.45, T.g6)), x: J.lerp(0, 50, z), y: J.lerp(0, -10, z) });
   });
   if (t > T.g5 - 0.5 && t < T.g6 + 0.5) {
-    J.aplica($('g5r'), J.entra(t, { t0: T.g5 + 0.05, de: { y: 16 }, blur: 8 }));
-    J.letrasBlur($('g5t'), t, { t0: T.g5 + 0.12, passo: 0.028 });
+    const ap = (el, t0, d = 0.4) => { const p = suave(t, t0, d); J.aplica(el, J.estado({ o: p, blur: 10 * (1 - p) })); };
+    ap($('g5r'), T.g5 + 0.1);
+    J.palavrasBlur($('g5t'), t, { t0: T.g5 + 0.15, passo: 0.12 });
     linhasGraf.forEach((l, i) => { l.style.transform = `scaleX(${J.ease.inOutCubic(J.prog(t, T.g5 + 0.15 + (3 - i) * 0.07, T.g5 + 0.75 + (3 - i) * 0.07))})`; });
-    rotBarras.forEach((r, i) => J.aplica(r, J.entra(t, { t0: T.g5 + 0.3 + i * 0.12, de: { y: 14 }, blur: 6 })));
+    rotBarras.forEach((r, i) => ap(r, T.g5 + 0.3 + i * 0.1));
     const tb = T.g5 + 0.45, pb = 0.16;
-    J.barras(barras, t, { t0: tb, passo: pb, alturas: alt });
+    barras.forEach((b, i) => {
+      const p = i === 1 ? 1 : J.ease.outCubic(J.prog(t, tb + i * pb, tb + i * pb + 0.6)); // sem mola: cresce liso
+      b.style.height = alt[i] * p + 'px';
+      b.style.opacity = i === 1 ? 1 : J.prog(t, tb + i * pb, tb + i * pb + 0.08);
+      b.style.filter = 'none'; b.style.visibility = 'visible';
+    });
     valBarras.forEach((v, i) => {
-      const h = parseFloat(barras[i].style.height) || 0;
+      const h = parseFloat(barras[i].style.height) || 0, t0 = i === 1 ? T.g5 + 0.35 : tb + i * pb;
       v.style.bottom = 60 + h + 8 + 'px';
-      v.style.opacity = J.prog(t, tb + i * pb + 0.05, tb + i * pb + 0.2);
-      J.contador(v.firstChild, t, { t0: tb + i * pb, dur: 0.75, de: 0, ate: Math.round(barrasDados[i][1]) });
+      v.style.opacity = J.prog(t, t0 + 0.05, t0 + 0.2);
+      J.contador(v.firstChild, t, { t0, dur: 0.75, de: 0, ate: Math.round(barrasDados[i][1]) });
       v.style.color = i === 1 ? J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, T.vaza + 0.55, T.vaza + 0.8)) : '';
     });
-    // depois de montado, as barras "respiram" de leve até o zoom (nada parado)
-    if (t > tb + 1.4) barras.forEach((b, i) => { b.style.height = alt[i] * (1 + 0.015 * Math.sin((t - tb) * 3 + i)) + 'px'; });
   }
-  // o vermelho sobe de baixo pra cima dentro da barra (enchendo), e o brilho cresce junto
   const pv = J.ease.inOutCubic(J.prog(t, T.vaza + 0.05, T.vaza + 0.75));
   enche.style.height = (pv * 100).toFixed(2) + '%';
   barras[1].style.boxShadow = `0 0 ${36 * pv}px rgba(255,77,79,${0.45 * pv})`;
   $('fantasmaBarra').style.opacity = J.prog(t, T.vaza + 0.6, T.vaza + 0.85);
-  J.aplica($('tag38'), J.estado({ s: Math.max(0, J.mola(t - T.vaza - 0.75, 0.5, 18)), o: J.prog(t, T.vaza + 0.73, T.vaza + 0.8) }));
+  J.aplica($('tag38'), J.estado({ s: J.lerp(0.7, 1, suave(t, T.vaza + 0.75, 0.3)), o: J.prog(t, T.vaza + 0.75, T.vaza + 0.9) }));
 
-  // 6. a mão arrasta o limite de 500 para 250; a chave dos 80% liga
-  if (cena($('g6'), t, 'g6', T.g6, T.g7, deriva(T.g6, T.g7, 0.04))) {
+  // 6. a barra vermelha vira o card do limite; a mão arrasta de 500 para 250; a chave dos 80% liga
+  if (cena($('g6'), t, T.g6 - 0.05, T.g7, deriva(T.g6, T.g7, 0.04))) {
+    $('card6').style.opacity = 1; $('card6').style.filter = 'none'; $('card6').style.visibility = 'visible';
     const ps = J.ease.inOutCubic(J.prog(t, 16.45, 17.15)), v = J.lerp(500, 250, ps), x = (v / 600) * 408;
     J.contador($('limite'), t, { t0: 16.45, dur: 0.7, de: 500, ate: 250, ease: J.ease.inOutCubic });
     $('trilho').style.width = x + 'px'; $('bola').style.left = x + 'px';
     const mx = 26 + x + 4, my = 26 + 14 + 58 + 18 + 22;
     J.cursor($('mao'), t, [{ t: 16.1, x: mx + 120, y: my + 160, o: 0 }, { t: 16.3, x: 26 + 416 + 4, y: my, o: 1 }, { t: 16.45, x: 26 + 416 + 4, y: my, o: 1 },
       { t: 17.15, x: mx, y: my, o: 1 }, { t: 17.3, x: 360, y: 300, o: 1 }, { t: 17.5, x: 372, y: 266, o: 1 }, { t: 17.75, x: 440, y: 360, o: 0 }], [16.42, 17.45]);
-    const on = J.mola(t - 17.47, 0.62, 22);
-    $('tg').querySelector('i').style.transform = `translateX(${26 * J.clamp(on, 0, 1.1)}px)`;
+    const on = J.ease.outCubic(J.prog(t, 17.47, 17.7));
+    $('tg').querySelector('i').style.transform = `translateX(${26 * on}px)`;
     $('tg').style.background = J.misturaCor('#D9DCE3', '#2F7BFF', J.prog(t, 17.47, 17.6));
   }
 
-  // 7. o aviso cai de cima; anel vermelho pinga; barra vai a 80%
-  if (cena($('g7'), t, 'g7', T.g7, T.g8, (tt) => J.soma(J.entra(tt, { t0: T.g7 - 0.05, de: { y: -220, s: 0.92 }, blur: 12 }), deriva(T.g7 + 0.4, T.g8, 0.05)(tt)))) {
+  // 7. o card do limite vira o aviso; anel vermelho pinga; barra vai a 80%
+  if (cena($('g7'), t, T.g7 - 0.05, T.g8, deriva(T.g7 + 0.4, T.g8, 0.05))) {
+    $('card7').style.opacity = 1; $('card7').style.filter = 'none'; $('card7').style.visibility = 'visible';
     J.ping($('ping'), t, { t0: T.g7 + 0.35, periodo: 0.7, escala: 1.35 });
     $('b80').style.width = 80 * J.ease.outCubic(J.prog(t, T.g7 + 0.35, T.g7 + 1.0)) + '%';
   }
 
-  // 8. "sobrou" aparece; voa para o anel da meta; 50,7% -> 61,3% e R$ 1.520 -> 1.840
-  if (cena($('g8'), t, 'g8', T.g8, T.g9, deriva(T.g8, T.g9, 0.05))) {
-    J.aplica($('meta'), J.entra(t, { t0: T.g8 + 0.15, de: { y: 60 }, blur: 12 }));
+  // 8. o aviso vira a pílula "Sobrou"; ela voa para o anel da meta; 51% -> 61% e R$ 1.520 -> 1.840
+  if (cena($('g8'), t, T.g8 - 0.05, T.g9 + 0.45, deriva(T.g8, T.g9 + 0.45, 0.09))) {
+    { const p = suave(t, T.g8 + 0.2, 0.4); J.aplica($('meta'), J.estado({ o: p, blur: 10 * (1 - p) })); }
     J.aplica($('sobrou'), J.comRastro((tt) => {
       const v = J.ease.inCubic(J.prog(tt, T.meta - 0.1, T.meta + 0.3));
-      return J.soma(J.entra(tt, { t0: T.g8 + 0.35, de: { s: 0.5, y: 20 }, blur: 14, z: 0.6 }), J.estado({ x: J.lerp(0, -130, v), y: J.lerp(0, 150, v), s: J.lerp(1, 0.25, v), o: 1 - J.prog(tt, T.meta + 0.2, T.meta + 0.3) }));
+      return J.estado({ x: J.lerp(0, -130, v), y: J.lerp(0, 150, v), s: J.lerp(1, 0.25, v), o: 1 - J.prog(tt, T.meta + 0.2, T.meta + 0.3) });
     }, t));
     const pm = J.ease.outCubic(J.prog(t, T.meta + 0.3, T.meta + 1.0));
     const pct = J.lerp(50.7, 61.3, pm);
     $('anelMeta').style.strokeDasharray = `${pct * J.ease.outCubic(J.prog(t, T.g8 + 0.2, T.g8 + 0.9))} 100`;
     J.contador($('pct'), t, { t0: T.meta + 0.3, dur: 0.7, de: 51, ate: 61 });
     J.contador($('guardado'), t, { t0: T.meta + 0.3, dur: 0.7, de: 1520, ate: 1840 });
-    J.aplica($('ok'), J.estado({ s: Math.max(0, J.mola(t - T.meta - 1.0, 0.45, 20)), o: J.prog(t, T.meta + 0.98, T.meta + 1.05) }));
+    J.aplica($('ok'), J.estado({ s: J.lerp(0.5, 1, suave(t, T.meta + 1.0, 0.3)), o: J.prog(t, T.meta + 1.0, T.meta + 1.1) }));
   }
+
+  pontes(t);
 
   // 11. fechamento: fundo claro volta num círculo e entra o padrão (Kayke.hs, foto, MOTION)
   $('FEfundo').style.display = t >= T.fe ? 'block' : 'none';
@@ -365,7 +410,7 @@ window.SCENES = [
   { id: '13-seguindo', start: 26.6, end: 29.4, key: 29.1 },
   { id: '14-comente', start: 29.4, end: 32.3, key: 32.1 },
 ];
-document.fonts.ready.then(() => window.setTime(0));
+document.fonts.ready.then(() => { medePontes(); window.setTime(0); });
 </script>
 </body>
 </html>
