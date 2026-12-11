@@ -1,0 +1,592 @@
+<!doctype html>
+<!--
+  Demo dos efeitos do estilo @eujeanlino (assets/efeitos-jean.js), recriados a partir dos vídeos de referência.
+  Conteúdo neutro (app fictício), só para estudar e copiar os movimentos.
+    0-10 s   app de foco escuro (gráfico 3D -> anel contador -> pontuação -> play -> pixels -> cadeado -> Iniciar -> pausa)
+    10-23 s  app de viagem claro (lista olho de peixe -> "Para onde agora?" -> busca -> card -> linha -> mapa -> logo)
+    23-41 s  galeria: um efeito por cena (rótulo pequeno no canto)
+    41-46.5  fechamento Seguir -> Seguindo + Comente PALAVRA
+  Render: node scripts/render.mjs assets/demo-jean.html --out demo.mp4 --parts 2
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="efeitos-jean.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Poppins,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .abs{position:absolute}
+  .centro{position:absolute;left:50%;top:50%}
+  .escuro{background:radial-gradient(80% 50% at 50% 42%,#1d1c22,#0b0b0e 70%)}
+  .lilas{background:radial-gradient(90% 60% at 50% 40%,#f6f5fb,#e6e4f0)}
+  .branco{background:radial-gradient(90% 60% at 50% 40%,#ffffff,#ececee)}
+  .rosa{background:radial-gradient(90% 70% at 50% 40%,#f2399a,#d81b7c)}
+  .rotulo{position:absolute;left:14px;top:14px;font:500 11px Poppins;color:rgba(120,120,130,.8);letter-spacing:.04em;z-index:50}
+  /* app escuro */
+  .plano{position:absolute;left:50%;top:50%;width:420px;height:300px;margin:-150px 0 0 -210px;transform-style:preserve-3d}
+  .grafico{position:absolute;inset:0;border-radius:18px}
+  .barra{position:absolute;bottom:70px;width:34px;border-radius:7px;background:linear-gradient(#e9e6dc,#b9b5aa)}
+  .rotdia{position:absolute;bottom:40px;width:34px;text-align:center;font:500 13px Poppins;color:#9a98a2}
+  .pilula-anel{position:absolute;width:112px;height:62px}
+  .pilula-anel svg{position:absolute;inset:0;overflow:visible}
+  .pilula-anel .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:600 26px Poppins}
+  .pilula-anel .leg{position:absolute;left:0;right:0;top:70px;text-align:center;color:#d8d6de;font:500 14px Poppins}
+  .vidro{position:absolute;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 40px rgba(0,0,0,.5);overflow:hidden}
+  /* app claro */
+  .item{position:absolute;left:150px;top:480px;height:60px;display:flex;align-items:center;gap:18px;font:500 24px Poppins;color:#222;transform-origin:30px 50%}
+  .ico{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(30,30,60,.1);display:flex;align-items:center;justify-content:center}
+  .ico i{width:20px;height:24px;border-radius:6px}
+  .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(40,40,80,.14)}
+  .foto{border-radius:14px;background:linear-gradient(160deg,#9ad1f5 0%,#4a90c9 45%,#2f6b4f 46%,#77a66b 100%)}
+  .botao-azul{background:#1f7bff;color:#fff;border-radius:16px;font:600 14px Poppins;display:flex;align-items:center;justify-content:center}
+  .pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ff5f7e,#e8336b)}
+  .pin::after{content:"";position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:#fff}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:600;letter-spacing:-.02em}
+  .azul{color:#1f7bff}.cinza{color:#222}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- ===================== A: app de foco (0-5 s) ===================== -->
+<section class="cena escuro" id="A">
+  <div class="abs" style="inset:0;perspective:900px">
+    <div id="A-cam" class="abs" style="inset:0;transform-style:preserve-3d">
+      <div class="plano" id="A-plano">
+        <div class="grafico" id="A-graf" style="background:rgba(255,255,255,.035)"></div>
+        <div class="abs" id="A-media-lbl" style="left:16px;top:6px;color:#a9a7b0;font:500 14px Poppins">Média diária</div>
+        <div class="abs" id="A-media" style="left:16px;top:24px;color:#fff;font:600 44px Poppins;letter-spacing:-.02em">9h 15m</div>
+        <div class="abs" id="A-linha" style="left:16px;right:40px;top:122px;border-top:2px dashed rgba(255,255,255,.55)"></div>
+        <div class="abs" id="A-linha-lbl" style="right:-14px;top:110px;color:#bdbbc4;font:500 13px Poppins">média</div>
+        <div id="A-barras"></div>
+        <div id="A-spec" class="abs" style="left:240px;bottom:72px;height:120px;width:170px"></div>
+        <div id="A-lat" class="abs" style="left:-40px;bottom:72px;width:36px;height:160px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="abs" id="A-capsula" style="left:50%;top:50%;width:46px;height:150px;border-radius:14px;background:#fff;box-shadow:0 0 40px 10px rgba(255,255,255,.55),0 0 90px 20px rgba(120,220,255,.35);opacity:0"></div>
+  <div id="A-pills" class="abs" style="inset:0"></div>
+  <div class="abs" id="A-pont" style="left:0;right:0;top:330px;text-align:center;color:#fff;opacity:0">
+    <div style="font:500 15px Poppins;color:#cfcdd6">Pontuação</div>
+    <div style="font:600 64px Poppins;line-height:1"><span id="A-pont-n"></span><span style="font-size:24px;vertical-align:18px;margin-left:6px">▲</span></div>
+  </div>
+  <svg class="abs" id="A-chave" style="left:0;top:0;width:540px;height:960px;overflow:visible" viewBox="0 0 540 960">
+    <path id="A-chave-p" d="M110 585 V565 Q110 548 127 548 H413 Q430 548 430 565 V585 M270 548 V528" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<!-- ===================== B: play -> cadeado -> Iniciar -> pausa (5-10 s) ===================== -->
+<section class="cena escuro" id="B">
+  <div class="abs" id="B-gota" style="left:268px;top:300px;width:4px;height:26px;border-radius:2px;background:linear-gradient(transparent,#fff);box-shadow:0 0 10px #fff"></div>
+  <div class="abs" id="B-play" style="left:225px;top:435px;width:90px;height:90px;border-radius:22px;background:#1a1a1f;display:flex;align-items:center;justify-content:center">
+    <div style="width:0;height:0;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px"></div>
+  </div>
+  <canvas id="B-pix" class="abs" width="1080" height="1920" style="left:0;top:0;width:540px;height:960px"></canvas>
+  <div class="abs" id="B-halo" style="left:150px;top:360px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,40,60,.0) 30%,rgba(255,40,60,.55) 48%,rgba(255,40,60,.0) 70%);opacity:0"></div>
+  <div class="abs" id="B-lock" style="left:225px;top:435px;width:90px;height:90px;border-radius:22px;background:#17171b;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0">
+    <div class="abs" id="B-arco" style="left:29px;top:16px;width:32px;height:34px;border:6px solid #fff;border-bottom:none;border-radius:16px 16px 0 0"></div>
+    <div class="abs" style="left:23px;top:44px;width:44px;height:32px;border-radius:7px;background:#fff"></div>
+  </div>
+  <div class="abs" id="B-apps" style="left:0;right:0;top:268px;text-align:center;color:#d0ced6;font:500 14px Poppins;opacity:0">Apps bloqueados</div>
+  <div class="abs" id="B-regras" style="left:190px;top:420px;color:#bdbbc4;font:500 13px Poppins;opacity:0">Regras ›</div>
+  <div class="abs" id="B-card3d" style="left:190px;top:450px;width:160px;height:150px;border-radius:18px;background:linear-gradient(160deg,#3a3940,#25242a);
+    box-shadow:0 20px 50px rgba(0,0,0,.6);padding:16px;color:#fff;opacity:0">
+    <div style="font:600 11px Poppins;background:#55545c;border-radius:6px;display:inline-block;padding:2px 6px;margin-bottom:34px">Seg a sex</div>
+    <div style="font:600 17px Poppins">Expediente</div><div style="font:500 13px Poppins;color:#aaa">Bloquear ✕</div>
+  </div>
+  <div class="abs" id="B-luz" style="left:50%;top:50%;width:60px;height:34px;margin:-17px 0 0 -30px;border-radius:20px;background:#fff;box-shadow:0 0 40px 14px rgba(255,255,255,.6);opacity:0"></div>
+  <div class="vidro" id="B-iniciar" style="left:90px;top:452px;width:360px;height:56px;opacity:0">
+    <div class="abs" id="B-luzv" style="left:120px;top:-30px;width:140px;height:120px;background:radial-gradient(closest-side,rgba(150,120,255,.75),transparent)"></div>
+    <div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font:500 20px Poppins">▶ Iniciar</div>
+  </div>
+  <div class="abs" id="B-pausa" style="left:0;right:0;top:455px;display:flex;justify-content:center;align-items:center;gap:10px;color:#fff;font:600 32px Poppins;opacity:0">
+    <span style="width:34px;height:34px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">❚❚</span>pausa</div>
+</section>
+
+<!-- ===================== D: viagem (10-20 s) ===================== -->
+<section class="cena lilas" id="D">
+  <div id="D-lista" class="abs" style="inset:0"></div>
+  <div class="titulo cinza" id="D-t1" style="top:400px;font-size:46px"></div>
+  <div class="titulo azul" id="D-t2" style="top:462px;font-size:28px;font-weight:500"></div>
+  <div class="abs" id="D-busca" style="background:#fff;box-shadow:0 10px 30px rgba(40,40,80,.12);overflow:hidden;opacity:0">
+    <div class="abs" style="left:14px;top:50%;margin-top:-8px;width:16px;height:16px"><div class="pin" style="width:14px;height:14px;position:relative"></div></div>
+    <div class="abs" id="D-busca-t" style="left:40px;top:0;bottom:0;display:flex;align-items:center;font:500 16px Poppins;color:#1f5fd0;white-space:nowrap"></div>
+  </div>
+  <div id="D-mundo" class="abs" style="inset:0;transform-origin:0 0">
+    <svg class="abs" style="left:0;top:0;overflow:visible" width="540" height="960">
+      <path id="D-l1" d="M392 575 C 520 640, 640 700, 760 820" fill="none" stroke="#1f7bff" stroke-width="2.5" stroke-linecap="round"/>
+      <path id="D-l2" d="M922 840 C 980 700, 1060 560, 1180 520" fill="none" stroke="#1f7bff" stroke-width="2.5" stroke-linecap="round"/>
+      <path id="D-l3" d="M1332 470 C 1420 380, 1480 260, 1540 200" fill="none" stroke="#1f7bff" stroke-width="2.5" stroke-linecap="round"/>
+      <circle id="D-dot" r="7" fill="#1f7bff"/>
+    </svg>
+    <div id="D-cards"></div>
+  </div>
+  <div class="abs" id="D-pinc" style="left:240px;top:420px;width:60px;height:60px;opacity:0"><div class="pin" style="position:relative;width:60px;height:60px;background:linear-gradient(135deg,#ff4f7b,#ff8a3d);box-shadow:-6px 10px 24px rgba(255,80,110,.35)"></div></div>
+  <div class="abs cinza" id="D-logo" style="left:232px;top:452px;font:600 40px Poppins;letter-spacing:-.02em;opacity:0">Rotta</div>
+  <div class="abs azul" id="D-tag" style="left:196px;top:506px;font:500 15px Poppins;white-space:nowrap"></div>
+</section>
+
+<!-- ===================== G: galeria (20-38 s) ===================== -->
+<section class="cena branco" id="G1"><div class="rotulo">clique + preenchimento</div>
+  <div class="card abs" id="G1-row" style="left:70px;top:440px;width:400px;height:76px;display:flex;align-items:center;gap:14px;padding:0 16px">
+    <div style="width:44px;height:44px;border-radius:50%;background:#8ee000;display:flex;align-items:center;justify-content:center;font:700 20px Poppins">7</div>
+    <div style="flex:1;font:500 15px Poppins;color:#333">Conta Wise<br><small style="color:#999">Transferência</small></div>
+  </div>
+  <div class="abs" id="G1-fill" style="background:#63d212;border-radius:38px"></div>
+  <div class="abs" id="G1-val" style="left:330px;top:466px;font:600 18px Poppins;color:#5ab516">+R$ 884</div>
+  <div class="abs" id="G1-tag" style="left:330px;top:398px;padding:4px 14px;border-radius:8px;background:#9be05a;color:#fff;font:600 12px Poppins;opacity:0">Enviado</div>
+  <div class="abs" id="G1-cur" style="width:22px;height:22px;border-radius:50%;background:rgba(60,60,60,.55);border:2px solid #fff;left:400px;top:470px"></div>
+</section>
+<section class="cena branco" id="G2"><div class="rotulo">cascata lateral + dissolver + morph em pílula</div>
+  <div id="G2-fotos"></div>
+  <div class="abs" id="G2-pronto" style="left:50%;top:50%;margin:-22px 0 0 -80px;width:160px;height:44px;border-radius:22px;background:#63d212;color:#fff;font:600 17px Poppins;display:flex;align-items:center;justify-content:center;opacity:0">Pronto ✓</div>
+</section>
+<section class="cena branco" id="G3"><div class="rotulo">números rolando + push de câmera</div>
+  <div id="G3-cam" class="abs" style="inset:0"><div id="G3-rows"></div></div>
+</section>
+<section class="cena branco" id="G4"><div class="rotulo">faixa com rastro -> bolha digitada -> seta verde -> check</div>
+  <div class="abs" id="G4-faixa" style="left:-300px;top:450px;width:300px;height:42px;border-radius:21px;background:#1f8cff"></div>
+  <div class="abs" id="G4-bolha" style="left:115px;top:450px;width:310px;height:42px;border-radius:21px;background:#1f8cff;color:#fff;font:500 16px Poppins;display:flex;align-items:center;padding-left:20px;opacity:0"></div>
+  <div class="abs" id="G4-verde" style="inset:0;background:#4cb81a;visibility:hidden"></div>
+  <div class="abs" id="G4-bora" style="left:190px;top:350px;width:160px;height:42px;border-radius:21px;background:#fff;font:600 17px Poppins;display:flex;align-items:center;justify-content:center;opacity:0">Bora!!</div>
+  <svg class="abs" style="left:240px;top:450px;overflow:visible" width="60" height="60" viewBox="0 0 60 60">
+    <circle id="G4-circ" cx="30" cy="30" r="22" fill="#fff" style="transform-origin:30px 30px;opacity:0"/>
+    <path id="G4-ck" d="M20 31 L27 38 L41 23" fill="none" stroke="#4cb81a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</section>
+<section class="cena branco" id="G5"><div class="rotulo">"digitando..." -> bolha -> vira a tela</div>
+  <div class="abs" id="G5-box" style="background:#e9e9ee;overflow:hidden">
+    <div class="abs" id="G5-dots" style="inset:0;display:flex;align-items:center;justify-content:center;gap:6px"><i></i><i></i><i></i></div>
+    <div class="abs" id="G5-txt" style="left:20px;top:0;bottom:0;display:flex;align-items:center;color:#fff;font:500 16px Poppins;white-space:nowrap"></div>
+  </div>
+  <div id="G5-tela" class="abs" style="inset:0;opacity:0">
+    <div class="abs" style="left:40px;right:40px;top:300px;display:flex;justify-content:space-between;font:500 14px Poppins"><span class="azul">Editar</span><b>Mensagens</b><span></span></div>
+    <div class="abs" style="left:40px;right:40px;top:335px;height:32px;border-radius:10px;background:#eee;color:#999;font:13px Poppins;padding:7px 12px">Buscar</div>
+    <div id="G5-rows"></div>
+  </div>
+</section>
+<section class="cena rosa" id="G6"><div class="rotulo" style="color:#ffd0e6">comentários em cascata + letras com blur</div>
+  <div class="abs" style="left:205px;top:300px;width:130px;height:360px;border-radius:24px 24px 30px 30px;background:linear-gradient(#2a2026,#5a1838 60%,#f0569b)"></div>
+  <div class="titulo" id="G6-logo" style="top:330px;color:#fff;font-size:86px;font-weight:800;letter-spacing:-.04em">marca</div>
+  <div id="G6-coms"></div>
+</section>
+<section class="cena branco" id="G7"><div class="rotulo">fundo em faixas + letra gigante + texto</div>
+  <div id="G7-faixas" class="abs" style="inset:0"></div>
+  <div class="abs" id="G7-big" style="left:-20px;top:430px;font:800 360px Poppins;color:rgba(0,0,0,.12);letter-spacing:-.05em">JÁ</div>
+  <div class="abs" id="G7-t1" style="left:40px;top:330px;font:700 64px Poppins;color:#fff;letter-spacing:-.03em"></div>
+  <div class="abs" id="G7-t2" style="left:40px;top:410px;font:700 44px Poppins;color:#fff;letter-spacing:-.03em"></div>
+  <div class="abs" id="G7-linha" style="left:30px;right:30px;top:700px;border-top:2px dotted rgba(255,255,255,.7);transform-origin:0 0"></div>
+</section>
+<section class="cena branco" id="G8"><div class="rotulo">guias de design -> raios</div>
+  <div class="abs" id="G8-rosa" style="inset:0;background:#e0268a;visibility:hidden"></div>
+  <div class="abs" id="G8-raios" style="left:-400px;top:-200px;width:1340px;height:1340px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 1.2deg,transparent 1.2deg 7.5deg);
+    -webkit-mask:radial-gradient(circle,transparent 18%,#000 30%);opacity:0"></div>
+  <div class="abs" data-eixo="v" style="left:60px;top:0;bottom:0;border-left:1px solid rgba(80,110,200,.6);transform-origin:0 0"></div>
+  <div class="abs" data-eixo="v" style="left:480px;top:0;bottom:0;border-left:1px solid rgba(80,110,200,.6);transform-origin:0 100%"></div>
+  <div class="abs" data-eixo="h" style="left:0;right:0;top:445px;border-top:1px solid rgba(80,110,200,.6);transform-origin:0 0"></div>
+  <div class="abs" data-eixo="h" style="left:0;right:0;top:512px;border-top:1px solid rgba(80,110,200,.6);transform-origin:100% 0"></div>
+  <div class="abs" id="G8-txt" style="left:78px;top:442px;white-space:nowrap"><span style="font:italic 500 34px Playfair;color:#e0268a;vertical-align:14px">é </span><span id="G8-w" style="font:800 58px Poppins;color:#e0268a;letter-spacing:-.03em"></span></div>
+  <div class="abs" id="G8-box" style="left:118px;top:450px;width:330px;height:62px;border:1.5px solid #4a7be0">
+    <i style="position:absolute;left:-5px;top:-5px;width:9px;height:9px;background:#fff;border:1.5px solid #4a7be0"></i>
+    <i style="position:absolute;right:-5px;top:-5px;width:9px;height:9px;background:#fff;border:1.5px solid #4a7be0"></i>
+    <i style="position:absolute;left:-5px;bottom:-5px;width:9px;height:9px;background:#fff;border:1.5px solid #4a7be0"></i>
+    <i style="position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:#fff;border:1.5px solid #4a7be0"></i>
+  </div>
+  <div class="abs" id="G8-med" style="left:390px;top:522px;font:500 11px Poppins;color:#e0268a">• 150px</div>
+</section>
+<section class="cena lilas" id="G9"><div class="rotulo">seletor deslizante + spray</div>
+  <div class="abs" style="left:150px;top:300px;width:240px;height:64px;border-radius:32px;background:#2b2b30"></div>
+  <div class="abs" id="G9-pil" style="top:308px;height:48px;border-radius:24px;background:#e0268a"></div>
+  <div class="abs" style="left:150px;top:300px;width:240px;height:64px;display:flex;justify-content:space-around;align-items:center;color:#fff;font:20px Poppins"><span>◉</span><span>▢</span><span>✦</span></div>
+  <div class="abs" id="G9-lbl" style="left:50%;top:380px;transform:translateX(-50%);padding:6px 16px;border-radius:16px;background:#e0268a;color:#fff;font:600 16px Poppins;white-space:nowrap"></div>
+  <canvas id="G9-spray" class="abs" width="1080" height="1920" style="left:0;top:0;width:540px;height:960px"></canvas>
+  <div class="abs" id="G9-frasco" style="left:330px;top:520px;width:90px;height:270px;border-radius:18px 18px 26px 26px;background:linear-gradient(90deg,#3aa6c8,#7fd3ea 50%,#3aa6c8);transform-origin:50% 100%"></div>
+</section>
+<section class="cena branco" id="G10"><div class="rotulo">anéis + órbita com foco</div>
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="540" height="960">
+    <circle id="G10-a1" cx="270" cy="480" r="175" fill="none" stroke="#e7a3bf" stroke-width="1.5" transform="rotate(-90 270 480)"/>
+    <circle id="G10-a2" cx="270" cy="480" r="195" fill="none" stroke="#e7a3bf" stroke-width="1.2" transform="rotate(90 270 480)"/>
+  </svg>
+  <div class="abs" id="G10-circ" style="left:140px;top:350px;width:260px;height:260px;border-radius:50%;background:#f9d3e3"></div>
+  <div class="titulo" id="G10-logo" style="top:440px;font-size:56px;font-weight:800;color:#e0268a;letter-spacing:-.03em">marca</div>
+  <div class="titulo" id="G10-sub" style="top:510px;font-size:15px;font-weight:400;color:#555"></div>
+  <div id="G10-orb" class="abs" style="left:270px;top:480px"></div>
+</section>
+<section class="cena branco" id="G11"><div class="rotulo">palavras com relógio -> explodem em 3D</div>
+  <div class="abs" style="inset:0;perspective:700px">
+    <div class="abs" style="left:0;right:0;top:455px;display:flex;justify-content:center;align-items:center;gap:12px;font:500 26px Poppins;color:#222;transform-style:preserve-3d">
+      <span id="G11-w1">Hora</span><span id="G11-w2">de</span>
+      <span id="G11-rel" style="width:52px;height:52px;border-radius:50%;background:#f2f2f4;box-shadow:inset 0 0 0 1px #e2e2e6;position:relative">
+        <i id="G11-ph" style="position:absolute;left:25px;top:8px;width:2px;height:18px;background:#222;transform-origin:1px 18px"></i>
+        <i id="G11-pm" style="position:absolute;left:25px;top:13px;width:2px;height:13px;background:#222;transform-origin:1px 13px"></i></span>
+      <span id="G11-w3">ir</span><span id="G11-w4">dormir</span>
+    </div>
+  </div>
+</section>
+<section class="cena branco" id="G12"><div class="rotulo">linha que abre em mapa + alarme</div>
+  <div class="abs" id="G12-mapa" style="left:110px;top:400px;width:320px;height:160px;border-radius:10px;background:
+    linear-gradient(115deg,transparent 47%,#f3e3b9 47% 49%,transparent 49%),linear-gradient(25deg,transparent 60%,#f3e3b9 60% 62%,transparent 62%),#f6eed8;transform-origin:50% 50%"></div>
+  <svg class="abs" style="left:110px;top:400px;overflow:visible" width="320" height="160"><path id="G12-rota" d="M10 120 C 90 110, 140 90, 200 95 S 290 60, 315 62" fill="none" stroke="#2f8cff" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="abs" id="G12-alarme" style="left:110px;top:410px;width:320px;height:140px;opacity:0">
+    <div style="font:300 54px Poppins;color:#111">06:30</div><div style="font:13px Poppins;color:#555">Alarme, todos os dias</div>
+    <div class="abs" id="G12-tg" style="right:0;top:40px;width:56px;height:32px;border-radius:16px;background:#e4e4e8"><i id="G12-kn" style="position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2)"></i></div>
+  </div>
+</section>
+
+<!-- ===================== F: fechamento (38-43.5 s) ===================== -->
+<section class="cena branco" id="F"><div id="F-raiz"></div></section>
+
+</div>
+<script>
+J.css('fontes');
+const $ = (id) => document.getElementById(id);
+const mk = (pai, html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; pai.appendChild(e); return e; };
+
+/* ---------- escala das cenas A e B (conteúdo maior, como a tela do app ocupando o vídeo) ---------- */
+['A', 'B'].forEach((id) => {
+  const sec = $(id), w = document.createElement('div');
+  w.className = 'abs'; w.style.cssText = 'inset:0;transform:scale(1.38);transform-origin:270px 480px;transform-style:preserve-3d';
+  while (sec.firstChild) w.appendChild(sec.firstChild);
+  sec.appendChild(w);
+});
+/* ---------- A: montagem ---------- */
+const alturasA = [130, 185, 120, 150, 205, 160, 128], diasA = ['S','T','Q','Q','S','S','D'];
+const barrasA = alturasA.map((h, i) => mk($('A-barras'), `<div class="barra" style="left:${22 + i * 54}px"></div>`));
+diasA.forEach((d, i) => mk($('A-barras'), `<div class="rotdia" style="left:${22 + i * 54}px">${d}</div>`));
+const destaque = barrasA[4];
+destaque.innerHTML = '<div class="abs" style="left:0;right:0;bottom:0;top:0;border-radius:7px;background:linear-gradient(#a6f3ff,#55d6f2);box-shadow:0 0 24px 4px rgba(90,220,255,.65)" id="A-ciano"></div><div class="abs" id="A-laranja" style="left:0;right:0;top:0;border-radius:7px 7px 0 0;background:linear-gradient(#ffb21a,#ff8a00);box-shadow:0 0 18px rgba(255,160,20,.7)"></div>';
+const specA = Array.from({ length: 22 }, (_, i) => mk($('A-spec'), `<div class="abs" style="left:${i * 7.6}px;bottom:0;width:5px;border-radius:2px;background:${i === 15 ? '#ff9d00' : '#4fb8ff'}"></div>`));
+const latA = [mk($('A-lat'), '<div class="abs" style="left:0;bottom:0;width:12px;border-radius:3px;background:#59c5ff"></div>'), mk($('A-lat'), '<div class="abs" style="left:18px;bottom:0;width:12px;border-radius:3px;background:#ffb21a"></div>')];
+const ecoMedia = J.criaEco($('A-media'), 3);
+// pílulas com anel
+function pilula(pai, icone, leg) {
+  const el = mk(pai, `<div class="pilula-anel"><svg viewBox="0 0 112 62"><rect x="2" y="2" width="108" height="58" rx="29" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+    <rect class="tr" x="2" y="2" width="108" height="58" rx="29" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.9))"/></svg>
+    <div class="num"><span style="font-size:18px">${icone}</span><span class="n"></span></div><div class="leg">${leg}</div></div>`);
+  J.criaContador(el.querySelector('.n'), { digitos: 2 });
+  return el;
+}
+const pSono = pilula($('A-pills'), '☾', 'Sono'), pFoco = pilula($('A-pills'), '⧗', 'Foco'), pDesc = pilula($('A-pills'), '●', 'Descanso');
+const ecoSono = J.criaEco(pSono, 4);
+const luzes = [pFoco, pDesc].map(() => mk($('A-pills'), '<div class="abs" style="width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 0 30px 12px rgba(255,255,255,.8)"></div>'));
+J.criaContador($('A-pont-n'), { digitos: 2 });
+
+function cenaA(t) {
+  // 0-1.0: plano 3D inclinado; 1.0-1.5: whip para a frente (achata e aproxima); 1.5-2.0: gráfico 2D
+  J.camera($('A-cam'), [
+    { t: 0, y: 40, s: 0.92, rx: 0 }, { t: 0.9, y: 10, s: 1.0 }, { t: 1.12, y: -20, s: 1.22, e: 'inCubic' },
+    { t: 1.4, y: 0, s: 1.12, e: 'outCubic' }, { t: 1.95, y: 0, s: 1.18 }], t, 0.0035);
+  const tilt = J.lerp(58, 0, J.ease.inOutCubic(J.prog(t, 0.9, 1.35)));
+  $('A-plano').style.transform = `rotateX(${tilt}deg) rotateZ(${J.lerp(-8, 0, J.prog(t, 0.9, 1.35))}deg)`;
+  $('A-plano').style.opacity = J.prog(t, 0.05, 0.35) * (1 - J.prog(t, 2.0, 2.12));
+  J.barras(barrasA, t, { t0: 0.15, passo: 0.05, alturas: alturasA });
+  J.barras(specA, t, { t0: 0.45, passo: 0.012, alturas: specA.map((_, i) => 25 + 80 * Math.abs(Math.sin(i * 1.7)) + (i === 15 ? 30 : 0)) });
+  J.barras(latA, t, { t0: 0.4, passo: 0.06, alturas: [150, 110] });
+  const lado = 1 - J.prog(t, 0.95, 1.2); // espectro e laterais somem no whip
+  $('A-spec').style.opacity = lado; $('A-lat').style.opacity = lado;
+  $('A-graf').style.opacity = 1 - J.prog(t, 1.0, 1.3);
+  $('A-linha').style.opacity = $('A-linha-lbl').style.opacity = J.prog(t, 1.3, 1.45);
+  // título com eco durante o whip
+  J.eco(ecoMedia, t, (tt) => J.comRastro((u) => J.estado({ x: J.lerp(20, 0, J.ease.outCubic(J.prog(u, 1.05, 1.5))), o: J.prog(u, 0.25, 0.5) }), tt), { liga: J.prog(t, 1.0, 1.1) * (1 - J.prog(t, 1.45, 1.6)) });
+  $('A-media-lbl').style.opacity = J.prog(t, 1.3, 1.5);
+  // destaque: ciano acende, ponta laranja cresce acima da média
+  const pc = J.prog(t, 1.05, 1.25);
+  $('A-ciano').style.opacity = pc;
+  barrasA.forEach((b, i) => { if (i !== 4) b.style.filter = `brightness(${J.lerp(1, 0.55, pc)})`; });
+  $('A-laranja').style.height = 52 * J.mola(t - 1.55, 0.6, 18) + 'px';
+  $('A-laranja').style.opacity = J.prog(t, 1.5, 1.6);
+  // 2.0-2.3: a barra vira cápsula de luz e depois a pílula
+  const pm = J.prog(t, 1.95, 2.28);
+  const cap = $('A-capsula');
+  cap.style.opacity = t > 1.93 && t < 2.34 ? 1 - J.prog(t, 2.22, 2.34) : 0;
+  J.morfo(cap, t, { t0: 1.95, dur: 0.33, de: { x: 285, y: 520, w: 48, h: 190, r: 14 }, para: { x: 270, y: 480, w: 112, h: 62, r: 31 }, ease: J.ease.inOutCubic });
+  cap.style.filter = `blur(${2 + 6 * Math.sin(pm * Math.PI)}px)`;
+  // pílulas
+  const xSono = J.lerp(270, 140, J.ease.inOutCubic(J.prog(t, 3.0, 3.35)));
+  const estSono = (tt) => {
+    const xs = J.lerp(270, 140, J.ease.inOutCubic(J.prog(tt, 3.0, 3.35)));
+    const e = J.entra(tt, { t0: 2.2, de: { s: 0.55 }, blur: 10, z: 0.65, w: 16 });
+    e.x = xs - 56; e.y = 480 - 31;
+    return J.soma(e, pullBack(tt, 0));
+  };
+  J.eco(ecoSono, t, (tt) => J.comRastro(estSono, tt, 0.02), { liga: J.prog(t, 2.95, 3.05) * (1 - J.prog(t, 3.4, 3.5)), passo: 0.03 });
+  J.traco(pSono.querySelector('.tr'), J.ease.outCubic(J.prog(t, 2.2, 2.85)) * 0.67);
+  J.contador(pSono.querySelector('.n'), t, { t0: 2.2, dur: 0.65, de: 16, ate: 67 });
+  [[pFoco, 270, 3.15, 20, 43, 0.43], [pDesc, 400, 3.45, 10, 33, 0.33]].forEach(([el, x, t0, de, ate, fr], k) => {
+    J.nasceLuz(luzes[k], el, t, { t0 });
+    luzes[k].style.left = x + 'px'; luzes[k].style.top = '480px';
+    const e = J.soma(J.entra(t, { t0: t0 + 0.08, de: { s: 0.4 }, blur: 18, z: 0.62, w: 20 }), pullBack(t, k + 1));
+    e.x += x - 56; e.y += 480 - 31; e.br = 1 + 1.4 * (1 - J.prog(t, t0 + 0.08, t0 + 0.5));
+    J.aplica(el, e);
+    J.traco(el.querySelector('.tr'), J.ease.outCubic(J.prog(t, t0 + 0.1, t0 + 0.6)) * fr);
+    J.contador(el.querySelector('.n'), t, { t0: t0 + 0.1, dur: 0.5, de, ate });
+  });
+  // 4.1-4.5: câmera recua e as pílulas descem; chave liga à "Pontuação"
+  J.linha($('A-chave-p'), t, { t0: 4.3, dur: 0.35 });
+  $('A-chave').style.opacity = J.prog(t, 4.25, 4.3);
+  J.aplica($('A-pont'), J.entra(t, { t0: 4.35, de: { y: 30, s: 0.8 }, blur: 14 }));
+  J.contador($('A-pont-n'), t, { t0: 4.35, dur: 0.6, de: 20, ate: 47 });
+}
+// recuo: pílulas descem 120 px e encolhem um pouco (com rastro vertical no movimento)
+function pullBack(t, k) {
+  const p = J.ease.inOutCubic(J.prog(t, 4.05, 4.45));
+  return J.estado({ y: 120 * p, s: J.lerp(1, 1.12, p), x: [-24, 0, 24][k] * p });
+}
+
+/* ---------- B ---------- */
+J.criaEco($('B-pausa'), 0);
+function cenaB(t) {
+  // play com borda RGB e gota de luz caindo
+  J.aplica($('B-play'), J.soma(J.entra(t, { t0: 0.1, de: { s: 0.6 }, blur: 16 }), J.estado({ o: 1 - J.prog(t, 1.05, 1.15) })));
+  J.bordaRGB($('B-play'), t, { forca: 2.5 });
+  J.aplica($('B-gota'), J.comRastro((tt) => J.estado({ y: J.lerp(0, 130, J.ease.inQuart(J.prog(tt, 0.65, 1.0))), o: tt > 0.6 && tt < 1.02 ? 1 : 0 }), t));
+  // pixels explodindo e o cadeado nasce aberto, fecha, halo vermelho pulsa
+  J.pixels($('B-pix'), t, { t0: 1.02, dur: 0.42, n: 170, tam: [5, 12], cores: ['#ff4d6d', '#ff8fa3', '#ffffff', '#4dd6ff', '#7dffb0'] });
+  J.aplica($('B-lock'), J.entra(t, { t0: 1.06, de: { s: 0.7 }, blur: 6, z: 0.55, fade: 0.08 }));
+  const fecha = J.mola(t - 1.45, 0.5, 22);
+  $('B-arco').style.transform = `translateY(${J.lerp(-12, 0, J.clamp(fecha))}px) rotateY(${J.lerp(180, 0, J.clamp(fecha))}deg)`;
+  $('B-arco').style.transformOrigin = '100% 100%';
+  J.pulso($('B-halo'), t, { t0: 1.5, periodo: 0.7 });
+  $('B-halo').style.opacity = parseFloat($('B-halo').style.opacity || 0) * (1 - J.prog(t, 2.05, 2.2));
+  // 2.2: cadeado encolhe para o topo, card 3D inclinado entra
+  const sobe = J.ease.inOutCubic(J.prog(t, 2.1, 2.45));
+  const lockE = J.comRastro((tt) => { const q = J.ease.inOutCubic(J.prog(tt, 2.1, 2.45)); return J.estado({ y: J.lerp(0, -150, q), s: J.lerp(1, 0.62, q), o: 1 - J.prog(tt, 3.1, 3.2) }); }, t);
+  if (t > 2.1) J.aplica($('B-lock'), lockE);
+  $('B-apps').style.opacity = J.prog(t, 2.3, 2.5) * (1 - J.prog(t, 3.1, 3.2));
+  J.aplica($('B-regras'), J.soma(J.entra(t, { t0: 2.35, de: { x: -20 }, blur: 8 }), J.estado({ o: 1 - J.prog(t, 3.1, 3.2) })));
+  const c3 = J.entra(t, { t0: 2.25, de: { y: 120, rx: 50, ry: -35, rz: 12, s: 0.8 }, blur: 16, z: 0.75, w: 12 });
+  c3.rx += 18; c3.ry += -22; c3.rz += 6; // fica inclinado
+  J.aplica($('B-card3d'), J.soma(c3, J.estado({ o: 1 - J.prog(t, 3.05, 3.2), blur: 10 * J.prog(t, 3.05, 3.2) })));
+  $('B-card3d').parentNode.style.perspective = '800px';
+  // 3.2: cápsula de luz estica na horizontal e vira o botão de vidro
+  const pl = J.prog(t, 3.15, 3.5);
+  $('B-luz').style.opacity = t > 3.15 && t < 3.6 ? 1 - J.prog(t, 3.45, 3.6) : 0;
+  J.morfo($('B-luz'), t, { t0: 3.15, dur: 0.35, de: { x: 270, y: 480, w: 40, h: 30, r: 15 }, para: { x: 270, y: 480, w: 360, h: 56, r: 28 }, ease: J.ease.outCubic });
+  $('B-luz').style.filter = `blur(${10 - 6 * pl}px)`;
+  $('B-iniciar').style.opacity = J.prog(t, 3.4, 3.55) * (1 - J.prog(t, 3.9, 4.0));
+  J.luzVidro($('B-luzv'), t, { periodo: 1.2, larg: 140 });
+  // 3.95: o botão encolhe e vira "pausa" (blur cruzado)
+  const pp = J.entra(t, { t0: 3.95, de: { s: 1.4 }, blur: 20 });
+  pp.br = 1 + 0.8 * (1 - J.prog(t, 3.95, 4.3));
+  J.aplica($('B-pausa'), pp);
+}
+
+/* ---------- D ---------- */
+const nomesD = ['Notas', 'Textos', 'Planilhas', 'Notas', 'Rotta', 'Loja', 'Música', 'Fotos', 'Slides', 'Mapas'];
+const coresD = ['#4a8cff', '#4a8cff', '#2fae55', '#ff9f1a', '#ff4f74', '#1fb7c9', '#ff6a6a', '#ffbf1a', '#8a6cff', '#3fc08a'];
+const itensD = nomesD.map((n, i) => mk($('D-lista'), `<div class="item"><div class="ico"><i style="background:${coresD[i]}"></i></div><span>${n}</span></div>`));
+const destinos = [
+  { n: 'Lago Moraine', s: 'Banff, Canadá', x: 270, y: 560, g: 'linear-gradient(160deg,#9ad1f5,#4a90c9 45%,#2f6b4f 46%,#77a66b)' },
+  { n: 'Capadócia', s: 'Nevşehir, Turquia', x: 840, y: 860, g: 'linear-gradient(170deg,#d8c7a8,#a98d67 60%,#7d6446)' },
+  { n: 'Santorini', s: 'Cíclades, Grécia', x: 1250, y: 520, g: 'linear-gradient(170deg,#7ec3ff,#ffffff 55%,#2f6fd6)' },
+  { n: 'Quioto', s: 'Kansai, Japão', x: 1620, y: 160, g: 'linear-gradient(170deg,#e9d7c4,#8c5a44 55%,#3b3030)' },
+];
+const cardsD = destinos.map((d) => mk($('D-cards'), `<div class="card" style="left:${d.x - 125}px;top:${d.y - 105}px;width:250px;height:210px;padding:12px">
+  <div class="foto" style="height:130px;background:${d.g}"></div>
+  <div style="margin-top:10px;font:600 16px Poppins;color:#222">${d.n}</div><div style="font:12px Poppins;color:#999">${d.s}</div>
+  <div class="botao-azul abs" style="right:14px;bottom:20px;width:66px;height:30px">+ Rota</div></div>`));
+J.criaEco($('D-t1'), 0);
+function cenaD(t) {
+  // lista: entra com whip vertical, rola com olho de peixe; Rotta fica, o resto some
+  const rol = (tt) => J.lerp(-500, 4 * 66 - 0, J.ease.outCubic(J.prog(tt, 0, 0.9))) + 4 * 66 * 0 ;
+  const focoP = J.prog(t, 0.9, 1.1);
+  J.olhoDePeixe(itensD, t, { rolagem: rol, alturaItem: 66, centroY: 0, raio: 230, foco: 4, focoP });
+  itensD.forEach((el) => { el.style.top = '480px'; el.style.marginTop = '-30px'; });
+  // Rotta: desliza para o centro e o texto vira o título
+  const r = itensD[4];
+  const sumir = J.prog(t, 1.38, 1.46);
+  r.style.opacity = parseFloat(r.style.opacity) * (1 - sumir);
+  J.digita($('D-t1'), 'Para onde', t, { t0: 1.42, cps: 13, cursor: t < 2.3, corCursor: '#1f7bff' });
+  $('D-t1').style.color = J.misturaCor('#1f7bff', '#222', J.prog(t, 1.95, 2.2));
+  $('D-t2').innerHTML = `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff4f74;margin-right:8px;vertical-align:-1px"></span>`;
+  J.digita($('D-t2').appendChild(document.createElement('span')), 'agora?', t, { t0: 1.75, cps: 10, cursor: false });
+  $('D-t2').style.opacity = J.prog(t, 1.45, 1.55);
+  const saiT = J.sai(t, { t0: 2.6, dur: 0.25, para: { s: 1.25, y: -10 }, blur: 16 });
+  J.aplica($('D-t1'), saiT); J.aplica($('D-t2'), J.soma(saiT, J.estado({ o: 1 })));
+  // 2.9: o ponto vira a barra de busca (morph) e digita; 3.9 a barra sobe e sai
+  const b = $('D-busca');
+  b.style.opacity = t > 2.85 && t < 4.1 ? 1 : 0;
+  J.morfo(b, t, { t0: 2.85, de: { x: 270, y: 480, w: 18, h: 18, r: 9 }, para: { x: 270, y: 480, w: 300, h: 44, r: 22 }, mola: true });
+  J.digita($('D-busca-t'), 'Lago Moraine', t, { t0: 3.15, cps: 18, cursor: false });
+  J.aplica(b, J.comRastro((tt) => J.estado({ y: -420 * J.ease.inCubic(J.prog(tt, 3.75, 4.05)), o: tt > 2.85 && tt < 4.1 ? 1 : 0 }), t));
+  // card nasce de baixo; botão vira ponto; ponto dispara a linha e a câmera segue (5.3-8.0)
+  J.aplica(cardsD[0], J.comRastro((tt) => J.entra(tt, { t0: 3.85, de: { y: 420 }, blur: 22, z: 0.78, w: 14 }), t));
+  const bt0 = cardsD[0].querySelector('.botao-azul');
+  J.morfo(bt0, t, { t0: 4.75, dur: 0.25, de: { x: 217, y: 175, w: 66, h: 30, r: 15 }, para: { x: 238, y: 175, w: 16, h: 16, r: 8 } });
+  bt0.style.color = `rgba(255,255,255,${1 - J.prog(t, 4.75, 4.9)})`;
+  J.linha($('D-l1'), t, { t0: 5.0, dur: 0.9 });
+  J.linha($('D-l2'), t, { t0: 6.35, dur: 0.9 });
+  J.linha($('D-l3'), t, { t0: 7.75, dur: 0.8 });
+  const dot = $('D-dot'), lin = t < 6.35 ? $('D-l1') : t < 7.75 ? $('D-l2') : $('D-l3'), t0d = t < 6.35 ? 5.0 : t < 7.75 ? 6.35 : 7.75;
+  const pd = J.ease.inOutCubic(J.prog(t, t0d, t0d + (t0d === 7.75 ? 0.8 : 0.9)));
+  const pt = lin.getPointAtLength(lin.getTotalLength() * pd);
+  dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.style.opacity = pd > 0 && pd < 1 ? 1 : 0;
+  [5.7, 7.05, 8.25].forEach((t0, k) => J.aplica(cardsD[k + 1], J.comRastro((tt) => J.entra(tt, { t0, de: { y: 60, s: 0.85 }, blur: 18 }), t)));
+  // câmera do mundo: segue a linha; 9.45 recua rápido mostrando o mapa todo
+  J.camera($('D-mundo'), [
+    { t: 4.9, x: 0, y: 0, s: 1 }, { t: 5.9, x: -570, y: -300, s: 1 }, { t: 6.3, x: -570, y: -300, s: 1 },
+    { t: 7.25, x: -980, y: 40, s: 1 }, { t: 7.7, x: -980, y: 40, s: 1 }, { t: 8.55, x: -1350, y: 320, s: 1 },
+    { t: 9.35, x: -1350, y: 320, s: 1 }, { t: 9.85, x: -127, y: 266, s: 0.42, e: 'inOutQuint' }, { t: 10.5, x: -110, y: 262, s: 0.43 }], t, 0.004);
+  // 10.15 pino cai do alto no centro; 10.55 os cards voam para fora; 11.25 o pino encolhe para a esquerda e vira o logo
+  const fora = J.ease.inCubic(J.prog(t, 10.5, 10.8));
+  $('D-mundo').style.opacity = 1 - fora;
+  if (fora > 0) $('D-mundo').style.transform += ` scale(${1 + fora * 0.6})`;
+  $('D-mundo').style.filter = `blur(${fora * 16}px)`;
+  J.aplica($('D-pinc'), J.comRastro((tt) => {
+    const e = J.entra(tt, { t0: 10.1, de: { y: -520, s: 0.7 }, blur: 0, z: 0.55, w: 15, fade: 0.05 });
+    const q = J.ease.inOutCubic(J.prog(tt, 10.65, 10.95));
+    const w = J.ease.inOutQuint(J.prog(tt, 11.2, 11.45));
+    e.y += J.lerp(-110, 0, J.clamp(J.prog(tt, 10.1, 10.6))) * 0 + J.lerp(-90, 0, q) + J.lerp(0, 2, w);
+    e.x += J.lerp(0, -62, w); e.s *= J.lerp(1, 1.25, q) * J.lerp(1, 0.48, w);
+    return e;
+  }, t, 0.006));
+  J.aplica($('D-logo'), J.entra(t, { t0: 11.4, de: { x: 24 }, blur: 14 }));
+  J.digita($('D-tag'), 'Planeje sua próxima viagem', t, { t0: 11.95, cps: 32, cursor: false });
+}
+
+/* ---------- G: galeria ---------- */
+const fotosG2 = ['linear-gradient(170deg,#bcd6f0,#e9e3da 50%,#a5a39d)', 'linear-gradient(170deg,#5f86c8,#b4c8ea 55%,#3d4f73)', 'linear-gradient(170deg,#e9b38f,#8d5d75 55%,#22304a)']
+  .map((g, i) => mk($('G2-fotos'), `<div class="abs" style="left:205px;top:${300 + i * 125}px;width:130px;height:110px;border-radius:12px;background:${g}"></div>`));
+fotosG2.forEach((f) => J.criaDissolver(f, { freq: 0.03 }));
+const rowsG3 = [0, 1, 2].map((i) => {
+  const r = mk($('G3-rows'), `<div class="card abs" style="left:70px;top:${360 + i * 90}px;width:400px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px">
+    <div style="width:42px;height:42px;border-radius:50%;background:${['#ffcf9a', '#c9d6ff', '#d3c5ff'][i]}"></div><div style="flex:1;font:500 15px Poppins;color:#333">Conta Wise</div>
+    <div class="v" style="font:600 18px Poppins;color:#4cb81a"></div></div>`);
+  J.criaContador(r.querySelector('.v'), { digitos: 3, casas: 3, prefixo: 'R$', milhar: '', decimal: '.' }); return r;
+});
+const dotsG5 = [...$('G5-dots').children];
+dotsG5.forEach((d) => (d.style.cssText = 'width:9px;height:9px;border-radius:50%;background:#8b8b95;display:block'));
+const rowsG5 = [['Ana Lima', 'Valeu! Pode me contar um pouco mais sobre o projeto?'], ['Caio Rosa', 'Algo bem dinâmico, com legendas'], ['Eva Lee', 'Os vídeos podem sair essa semana?']]
+  .map(([n, m], i) => mk($('G5-rows'), `<div class="abs" style="left:40px;right:40px;top:${390 + i * 64}px;display:flex;gap:12px;align-items:center">
+    <div style="width:40px;height:40px;border-radius:50%;background:${['#d9a', '#abd', '#cda'][i]}"></div><div style="font:600 15px Poppins">${n}<div style="font:400 12px Poppins;color:#777">${m}</div></div></div>`));
+const comsG6 = [['sua amiga', 'que cheiro é esse??'], ['no trabalho', 'me passa o nome!!'], ['seu crush', 'qual é esse perfume?']]
+  .map(([a, b], i) => mk($('G6-coms'), `<div class="card abs" style="left:${[40, 130, 60][i]}px;top:${560 + i * 70}px;width:290px;height:56px;border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:center">
+    <div style="width:32px;height:32px;border-radius:50%;background:#f4b3d0"></div><div style="flex:1;font:600 11px Poppins;color:#555">${a}<div style="font:500 14px Poppins;color:#222">${b}</div></div><span style="color:#e0268a">♥</span></div>`));
+const faixasG7 = Array.from({ length: 5 }, (_, i) => mk($('G7-faixas'), `<div class="abs" style="left:0;right:0;top:${i * 20}%;height:20.5%;background:#e0268a;transform-origin:50% 100%"></div>`));
+const guiasG8 = { linhas: [...document.querySelectorAll('#G8 [data-eixo]')], caixa: $('G8-box'), medida: $('G8-med') };
+const orbG10 = [['#f39bb8', 0, 205], ['#cfe6c4', 1.4, 215], ['#f6d9a0', 2.6, 200], ['#f39bb8', 4.0, 210], ['#ffffff', 5.1, 195]]
+  .map(([c, a, r]) => ({ el: mk($('G10-orb'), `<div class="abs" style="left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,${c} 60%);box-shadow:0 6px 14px rgba(0,0,0,.12)"></div>`), ang: a, raio: r, vel: 0.5 }));
+
+function g1(t) {
+  const tc = 0.55;
+  J.cursor($('G1-cur'), t, [{ t: 0, x: 40, y: 60 }, { t: tc, x: 0, y: 0 }, { t: 1.4, x: 0, y: 0 }], [tc]);
+  J.aplica($('G1-row'), J.entra(t, { t0: 0, de: { y: 40 }, blur: 14 }));
+  const pf = J.ease.outExpo(J.prog(t, tc, tc + 0.5));
+  J.morfo($('G1-fill'), t, { t0: tc, dur: 0.45, de: { x: 412, y: 478, w: 12, h: 40, r: 20 }, para: { x: 400, y: 478, w: 120, h: 70, r: 35 }, ease: J.ease.outExpo });
+  $('G1-fill').style.opacity = t > tc ? 1 - J.prog(t, 1.25, 1.4) : 0;
+  J.aplica($('G1-tag'), J.entra(t, { t0: tc + 0.15, de: { y: 14, s: 0.8 }, blur: 8 }));
+}
+function g2(t) {
+  fotosG2.forEach((f, i) => {
+    J.aplica(f, J.comRastro((tt) => J.entra(tt, { t0: i * 0.12, de: { x: 360 }, blur: 10, z: 0.8, w: 14 }), t));
+    if (t > 0.75) J.dissolver(f, t, { t0: 0.8 + i * 0.04, dur: 0.4, max: 70 });
+  });
+  J.aplica($('G2-pronto'), J.entra(t, { t0: 1.1, de: { s: 0.6 }, blur: 16, z: 0.55 }));
+}
+function g3(t) {
+  J.camera($('G3-cam'), [{ t: 0, s: 1 }, { t: 0.5, s: 1 }, { t: 0.75, s: 1.45, x: -60, e: 'inCubic' }, { t: 1.1, s: 1.05, x: 0, e: 'outCubic' }], t, 0.01);
+  rowsG3.forEach((r, i) => { J.aplica(r, J.entra(t, { t0: i * 0.06, de: { y: 50 }, blur: 12 })); J.contador(r.querySelector('.v'), t, { t0: 0.2, dur: 1.2, de: 880.1, ate: 884.261 }); });
+}
+function g4(t) {
+  J.aplica($('G4-faixa'), J.comRastro((tt) => J.estado({ x: J.lerp(0, 415, J.ease.outExpo(J.prog(tt, 0, 0.3))), o: 1 - J.prog(tt, 0.28, 0.32) }), t, 0.02));
+  J.aplica($('G4-bolha'), J.estado({ o: J.prog(t, 0.26, 0.3) }));
+  J.digita($('G4-bolha'), 'Vamos sair pra jantar?', t, { t0: 0.3, cps: 28, cursor: false });
+  J.wipeSeta($('G4-verde'), t, { t0: 1.05, dur: 0.38 });
+  J.aplica($('G4-bora'), J.soma(J.entra(t, { t0: 1.25, de: { y: 60, s: 0.8 }, blur: 12 }), J.estado({ o: 1 - J.prog(t, 1.65, 1.75) })));
+  J.check($('G4-circ'), $('G4-ck'), t, { t0: 1.75 });
+}
+function g5(t) {
+  const b = $('G5-box');
+  J.morfo(b, t, { t0: 0.45, dur: 0.3, de: { x: 270, y: 300, w: 64, h: 34, r: 17, cor: '#e9e9ee' }, para: { x: 270, y: 300, w: 280, h: 42, r: 21, cor: '#1f8cff' }, ease: J.ease.outCubic });
+  if (t > 1.05) J.morfo(b, t, { t0: 1.05, dur: 0.35, de: { x: 270, y: 300, w: 280, h: 42, r: 21, cor: '#1f8cff' }, para: { x: 270, y: 480, w: 540, h: 960, r: 0, cor: '#ffffff' }, ease: J.ease.inOutCubic });
+  J.aplica(b, J.entra(t, { t0: 0, de: { s: 0.5 }, blur: 12 }));
+  J.digitando(dotsG5, t);
+  $('G5-dots').style.opacity = 1 - J.prog(t, 0.45, 0.55);
+  J.digita($('G5-txt'), 'Como você prospecta?', t, { t0: 0.55, cps: 40, cursor: false });
+  $('G5-txt').style.opacity = 1 - J.prog(t, 1.05, 1.15);
+  $('G5-tela').style.opacity = J.prog(t, 1.3, 1.45);
+  rowsG5.forEach((r, i) => J.aplica(r, J.entra(t, { t0: 1.4 + i * 0.12, de: { y: 30 }, blur: 12 })));
+}
+function g6(t) {
+  J.letrasBlur($('G6-logo'), t, { t0: 0, passo: 0.05 });
+  comsG6.forEach((c, i) => J.aplica(c, J.comRastro((tt) => J.entra(tt, { t0: 0.35 + i * 0.35, de: { x: i % 2 ? 260 : -260 }, blur: 12, z: 0.75, w: 16 }), t, 0.015)));
+}
+function g7(t) {
+  J.wipeFaixas(faixasG7, t, { t0: 0, passo: 0.05, dur: 0.3 });
+  J.aplica($('G7-big'), J.entra(t, { t0: 0.15, de: { y: 60, s: 1.1 }, blur: 20 }));
+  $('G7-big').style.opacity = 0.9 * J.prog(t, 0.15, 0.4);
+  J.letrasBlur($('G7-t1'), t, { t0: 0.3, passo: 0.06 });
+  J.letrasBlur($('G7-t2'), t, { t0: 0.55, passo: 0.035 });
+  $('G7-linha').style.transform = `scaleX(${J.ease.outExpo(J.prog(t, 0.4, 1.0))})`;
+}
+$('G7-t1').textContent = 'já tá'; $('G7-t2').textContent = 'a caminho';
+function g8(t) {
+  J.guias(guiasG8, t, { t0: 0.05, ate: 1.25 });
+  J.digita($('G8-w'), 'autoestima', t, { t0: 0.3, cps: 22, cursor: false });
+  $('G8-w').style.filter = `blur(${4 * (1 - J.prog(t, 0.3, 0.6))}px)`;
+  const pr = J.wipeCirculo($('G8-rosa'), t, { t0: 1.2, dur: 0.22 });
+  if (t > 1.3) $('G8-w').textContent = 'presença';
+  $('G8-txt').style.filter = t > 1.3 ? 'brightness(0) invert(1)' : 'none';
+  J.raios($('G8-raios'), t, { t0: 1.35, dur: 0.45 });
+}
+function g9(t) {
+  J.seletor($('G9-pil'), t, [{ x: 190, w: 64 }, { x: 270, w: 64 }, { x: 350, w: 64 }], [{ t: 0, i: 0 }, { t: 0.45, i: 1 }, { t: 0.85, i: 2 }]);
+  const lbl = t < 0.5 ? 'do banho' : t < 0.9 ? 'ao trabalho' : 'à última borrifada';
+  $('G9-lbl').textContent = lbl;
+  J.aplica($('G9-lbl'), J.soma(J.estado({ blur: Math.max(0, 6 - 40 * Math.min(Math.abs(t - 0.5), Math.abs(t - 0.9))) }), J.estado()));
+  J.aplica($('G9-frasco'), J.comRastro((tt) => J.entra(tt, { t0: 0.8, de: { x: 200, y: 200, rz: 40 }, blur: 10 }), t));
+  $('G9-frasco').style.transform += ' rotate(-18deg)';
+  J.spray($('G9-spray'), t, { t0: 1.15, dur: 0.6, ox: 0.64, oy: 0.56, ang: -2.6, abre: 0.7 });
+}
+function g10(t) {
+  J.aplica($('G10-circ'), J.entra(t, { t0: 0, de: { s: 0.4 }, blur: 20 }));
+  J.letrasBlur($('G10-logo'), t, { t0: 0.15, passo: 0.04 });
+  J.traco($('G10-a1'), J.ease.inOutCubic(J.prog(t, 0.3, 0.9)));
+  J.traco($('G10-a2'), J.ease.inOutCubic(J.prog(t, 0.4, 1.0)));
+  J.orbita(orbG10, t, { cx: 0, cy: 0, inclina: 0.5 });
+  J.digita($('G10-sub'), [{ t: 'o seu mundo ' }, { t: 'rosa', c: 'pf' }], t, { t0: 0.6, cps: 22, cursor: false });
+}
+function g11(t) {
+  ['G11-w1', 'G11-w2', 'G11-w3', 'G11-w4'].forEach((id, i) => J.aplica($(id), J.entra(t, { t0: i * 0.12, de: { y: 18 }, blur: 10 })));
+  J.aplica($('G11-rel'), J.entra(t, { t0: 0.35, de: { s: 0.3 }, blur: 10 }));
+  $('G11-ph').style.transform = `rotate(${J.ease.outCubic(J.prog(t, 0.4, 1.0)) * 300}deg)`;
+  $('G11-pm').style.transform = `rotate(${J.ease.outCubic(J.prog(t, 0.4, 1.0)) * 60}deg)`;
+  if (t > 1.05) J.espalha([$('G11-w1'), $('G11-w2'), $('G11-w3'), $('G11-w4')], t, { t0: 1.05, dur: 0.5,
+    alvos: [{ x: -150, y: -120, z: 160 }, { x: -80, y: 30, z: 90 }, { x: 90, y: 40, z: 120 }, { x: 180, y: 120, z: 200 }] });
+}
+function g12(t) {
+  const pa = J.ease.outExpo(J.prog(t, 0, 0.35));
+  $('G12-mapa').style.transform = `perspective(600px) rotateX(${J.lerp(80, 35, pa)}deg) scaleY(${J.lerp(0.02, 1, pa)})`;
+  $('G12-mapa').style.opacity = 1 - J.prog(t, 1.0, 1.15);
+  J.linha($('G12-rota'), t, { t0: 0.15, dur: 0.6 });
+  $('G12-rota').parentNode.style.transform = $('G12-mapa').style.transform; $('G12-rota').parentNode.style.opacity = $('G12-mapa').style.opacity;
+  J.aplica($('G12-alarme'), J.entra(t, { t0: 1.1, de: { y: 30 }, blur: 14 }));
+  const on = J.mola(t - 1.55, 0.7, 20);
+  $('G12-kn').style.transform = `translateX(${24 * on}px)`;
+  $('G12-tg').style.background = J.misturaCor('#e4e4e8', '#34c759', J.clamp(on));
+}
+
+/* ---------- F ---------- */
+const fech = J.criaFechamento($('F-raiz'), { handle: '@kayke.hs', sub: 'motion com IA', palavra: 'MOTION', cor: '#1f7bff' });
+
+/* ---------- linha do tempo ---------- */
+const G = [['G1', g1], ['G2', g2], ['G3', g3], ['G4', g4], ['G5', g5], ['G6', g6], ['G7', g7], ['G8', g8], ['G9', g9], ['G10', g10], ['G11', g11], ['G12', g12]];
+const lista = [
+  { id: 'A', ini: 0, fim: 5, fn: cenaA },
+  { id: 'B', ini: 5, fim: 10, fn: cenaB },
+  { id: 'D', ini: 10, fim: 23, fn: cenaD },
+  ...G.map(([id, fn], i) => ({ id, ini: 23 + i * 1.5, fim: 23 + (i + 1) * 1.5, fn })),
+  { id: 'F', ini: 41, fim: 46.5, fn: (t) => J.fechamento(fech, t, 0.1) },
+];
+window.VIDEO = { duration: 46.5, width: 540, height: 960 };
+window.SCENES = lista.map((c) => ({ id: c.id, start: c.ini, end: c.fim }));
+window.setTime = J.cenas(lista);
+document.fonts.ready.then(() => window.setTime(0));
+</script>
+<style>.pf{font-family:Playfair;font-style:italic;color:#e0268a}</style>
+</body>
+</html>

@@ -95,3 +95,86 @@ O gráfico aparece em perspectiva (`rotateX 25-35°`) e as barras sobem em stagg
 Conferir antes de entregar: gancho nos 3 primeiros segundos, número grande na tela, crédito "feito com o Claude", "Seguir" virando "Seguindo", CTA com a palavra-chave, e ninguém aparecendo.
 
 Público: homens de 18 a 34 anos, no Brasil, que querem aprender motion com o Claude ou contratar motion para a empresa.
+
+## Catálogo completo de efeitos (copiados quadro a quadro)
+
+Biblioteca: `assets/efeitos-jean.js` (objeto `J`). Demo com tudo funcionando: `assets/demo-jean.html` (render em `videos/2026-12-11-efeitos-jean/`). Cada efeito abaixo foi medido nos vídeos de referência a 4 a 10 quadros por segundo e recriado lado a lado com o original.
+
+**Padrão de uso:** `J.aplica(el, J.entra(t, {t0}))`. Os efeitos devolvem um estado (`x, y, s, rx, ry, rz, o, blur, bx, by, br`) e `J.aplica` escreve no elemento. `J.comRastro(fn, t)` acrescenta o blur direcional pela velocidade. `J.cenas([...])` monta o `setTime`.
+
+### Entradas, saídas e ritmo
+| # | Efeito | Onde aparece (vídeo, tempo) | Função |
+|---|---|---|---|
+| 1 | Entrada com blur e mola (todo elemento) | todos | `J.entra` |
+| 2 | Saída whip: acelera, rastro na direção, some | lista do app de viagem 12,9 s; "Me siga" saindo | `J.sai`, `J.vida` |
+| 3 | Blur direcional automático pela velocidade | listas, cards, câmera | `J.comRastro` |
+| 4 | Cascata (stagger) | menu do app de viagem, barras, comentários | `J.cascata`, `J.barras` |
+| 5 | Eco / ghosting (cópias atrasadas) | "9h 15m" no whip 1,2 s; pílula "Sono" deslizando 3,3 s | `J.criaEco` + `J.eco` |
+| 6 | Câmera por keyframes (whip zoom, segue a linha, recuo rápido) | gráfico 3D 1,0 s; mapa 5 a 10 s; recuo da pontuação 4,1 s | `J.trilha`, `J.camera` |
+
+### Texto
+| # | Efeito | Onde | Função |
+|---|---|---|---|
+| 7 | Digitação com cursor; a palavra-chave em outra cor; o título escurece quando assenta | "Para onde agora?", "Me siga", "Comente" | `J.digita` |
+| 8 | Letras entrando uma a uma com blur, vindo da direita | logo "wepink" (comercial 3,0 s), "Marcante.", "inesquecível." | `J.letrasBlur` |
+| 9 | Palavras se espalhando em 3D (saída) | "Hora de ir dormir" (rotina de dormir 2,0 s) | `J.espalha` |
+| 10 | Palavra fantasma repetida abaixo / letra gigante ao fundo | "virgínia" (comercial 4,2 s), "JÁ" atrás de "já tá a caminho" | `J.fantasma`, demo G7 |
+| 11 | Guias de design (linhas tipo Figma, caixa com alças, "150px") | "é autoestima" (comercial 31,8 s) | `J.guias` |
+| 12 | Raios (sunburst) piscando atrás da palavra | "é presença" (comercial 32,3 s) | `J.raios` |
+
+### Números e dados
+| # | Efeito | Onde | Função |
+|---|---|---|---|
+| 13 | Contador odômetro (dígitos rolando com blur) | anel 16 -> 67; Pontuação 44 -> 47; R$ 882 -> 884; 1 USD = 5,92 -> 6,09 | `J.criaContador` + `J.contador` |
+| 14 | Pílula com anel que se desenha, com glow | "67 Sono", "43 Foco", "33 Descanso" | `J.traco` |
+| 15 | Gráfico de barras em plano 3D que achata com whip; barra em destaque ciano com glow; ponta laranja acima da média tracejada | app de foco 0 a 2 s | `J.barras` + câmera (demo cena A) |
+| 16 | Linha de gráfico se desenhando / trocando de cor | mensagens, 9,0 s | `J.linha` |
+| 17 | Chave (bracket) ligando 3 itens a um total | Pontuação 4,3 s | `J.linha` |
+
+### Transformações (um elemento vira outro)
+| # | Efeito | Onde | Função |
+|---|---|---|---|
+| 18 | Morph de forma: barra -> cápsula de luz -> pílula; ícone -> barra de busca; "digitando..." -> bolha -> tela inteira; botão -> ponto | app de foco 2,0 s; app de viagem 12,9 s; mensagens 16,8 s | `J.morfo` |
+| 19 | Elemento que continua de uma cena para a outra (lista some, só "Rotta" fica e vira o título) | app de viagem 1,0 s | `J.olhoDePeixe({foco})` + `J.digita` |
+| 20 | Nascer de um ponto de luz (flash, brilho alto, assenta) | pílulas Foco/Descanso 3,2 s | `J.nasceLuz` |
+| 21 | Cápsula de luz que estica e vira botão de vidro | "▶ Iniciar" 8,2 s | `J.morfo` + `J.luzVidro` |
+| 22 | Dissolver com distorção (papel/líquido) e virar pílula | fotos -> "Pronto ✓" (mensagens 3,2 s) | `J.criaDissolver` + `J.dissolver` |
+| 23 | Ponto que dispara uma linha curva e a câmera segue até o próximo card | app de viagem 5 a 9 s | `J.linha` + `J.camera` |
+| 24 | Pino que cai do alto, os cards voam para fora e o pino encolhe virando o logo | app de viagem 10,1 a 11,5 s | demo cena D |
+
+### Listas, UI e interação
+| # | Efeito | Onde | Função |
+|---|---|---|---|
+| 25 | Lista olho de peixe (centro nítido, bordas pequenas e borradas) | menu inicial do app de viagem | `J.olhoDePeixe` |
+| 26 | Cursor + clique (afunda e volta com mola) | Seguir, "+R$", "finalizar kit" | `J.cursor`, `J.clique` |
+| 27 | Preenchimento verde que nasce no ponto do clique | transferência (mensagens 0,5 s) | `J.morfo` (demo G1) |
+| 28 | Pontinhos "digitando..." | mensagens 16,5 s | `J.digitando` |
+| 29 | Seletor com pílula deslizando e esticando | Obsessed/Ruby/Vanilla; "do banho / à última borrifada" | `J.seletor` |
+| 30 | Toggle que liga com mola e muda de cor | alarme 06:30 | demo G12 |
+| 31 | Card 3D inclinado entrando girando | "Regras / Expediente" (app de foco 7,3 s) | `J.entra({de:{rx,ry,rz}})` |
+| 32 | Comentários em cascata, entrando pelos lados | "que cheiro é esse??" (comercial 1,5 s) | `J.entra` + `J.comRastro` |
+
+### Wipes, luz e partículas
+| # | Efeito | Onde | Função |
+|---|---|---|---|
+| 33 | Círculo da cor da marca cobrindo a tela | "conheça a" -> rosa (comercial 3,7 s) | `J.wipeCirculo` |
+| 34 | Seta/triângulo subindo e tomando a tela | verde "Bora!!" (mensagens 6,3 s) | `J.wipeSeta` |
+| 35 | Faixas horizontais subindo em cascata | "pronto!" -> "já tá a caminho" (comercial 20,0 s) | `J.wipeFaixas` |
+| 36 | Faixa com rastro forte atravessando e virando a bolha | "Vamos sair pra jantar?" | demo G4 |
+| 37 | Explosão de pixels (glitch) | play -> cadeado (app de foco 6,2 s) | `J.pixels` |
+| 38 | Halo pulsante / anel que pinga | cadeado vermelho; ícone com anel verde | `J.pulso`, `J.ping` |
+| 39 | Borda RGB (aberração cromática) + gota de luz caindo | ícone play (app de foco 5,3 s) | `J.bordaRGB` |
+| 40 | Spray de partículas (borrifada) | "à última borrifada" (comercial 33,7 s) | `J.spray` |
+| 41 | Anéis se desenhando em volta do logo + órbita com profundidade de campo | logo final (comercial 35,0 s) | `J.traco` + `J.orbita` |
+| 42 | Check que pula (círculo elástico + traço) | "pronto! pedido confirmado", "Bora!!" | `J.check` |
+| 43 | Flash branco entre blocos | trocas de bloco | `J.flash` |
+
+### Fechamento
+| # | Efeito | Função |
+|---|---|---|
+| 44 | "Me siga" digitado em azul que escurece; card sobe; cursor clica; Seguir -> Seguindo; saída com blur; "Comente" digitado; o ponto azul vira a pílula PALAVRA; "que eu te mando no seu direct" | `J.criaFechamento` + `J.fechamento` (5,2 s) |
+
+## Tempos medidos (para copiar o ritmo)
+- **App de foco (15 s):** um acontecimento a cada 0,5 a 1 s. 0-1 gráfico 3D; 1,0-1,4 whip para 2D; 2,0 barra vira pílula; 2,2-2,9 contador; 3,0 desliza com eco; 3,2/3,45 nascem as outras pílulas; 4,1 recuo + pontuação; 5,2 play; 6,1 pixels; 6,4 cadeado fecha + halo; 7,2 card 3D; 8,2 Iniciar; 9,0 pausa; 10,2 crédito; 11 fechamento.
+- **App de viagem (21 s):** 0-0,9 lista entra; 1,0 foco no item; 1,4-2,4 título digitado; 2,6 sai; 2,9 busca; 3,9 card; 5,0-9,0 linha + câmera por 4 destinos; 9,5 recuo; 10,1 pino; 11,4 logo; 12,0 slogan; 13,0 a lista volta (loop); 14,2 fechamento.
+- **Comercial narrado (38 s):** cada frase da narração = uma cena de 1,5 a 3 s; o efeito principal da cena cai na palavra forte da frase.
