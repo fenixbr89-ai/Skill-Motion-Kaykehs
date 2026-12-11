@@ -17,8 +17,9 @@ Fonte: 5 vídeos de referência do @eujeanlino, estudados em câmera lenta (10 q
 7. **Contador sempre nítido.** Dígitos trocam seco, presos ao quadro de 30 fps (o render mistura 2 subquadros e número mudando entre eles sai sobreposto). Sem blur e sem rolagem pela metade (`J.contador` já faz isso).
 8. **Sem mola que balança.** Nada de escala elástica que passa e volta (toggle, pílula, ✓, clique, barras): entrada lisa com outCubic. Mola balançando lê como tremida.
 9. **Nada de corte seco entre cenas: uma cena vira a outra por troca de forma.** A peça principal de uma cena viaja, muda de tamanho, canto e cor e vira a peça da próxima (card → barra → card → aviso → pílula); o círculo azul cobre a tela e encolhe até virar o anel da rosca; o ✓ cresce e vira a tela azul do logo. Implementação pronta: `PONTES` / `pontes()` em `videos/2026-12-11-app-gastos/video.html`. Telas azuis (overlay) ficam FORA do mundo 3D, senão a cena inclinada atravessa o azul.
-10. Antes de entregar, conferir quadro a quadro: sem tremida (últimos 0,5 s de cada cena), sem dígito fantasma (contador a cada 0,1 s no vídeo renderizado), sem marca-texto, sem letra voando, lista em cascata, cor de alerta subindo.
-11. Sem anéis em volta do logo, sem celular/monitor simulado, sem crédito "feito com o Claude" (ver abaixo).
+10. **Ritmo:** nenhuma cena passa de 2 s sem algo novo acontecendo; quando a animação da cena termina, troca na hora (nada de número travado, card congelado ou logo parado esperando).
+11. Antes de entregar, conferir quadro a quadro: sem tremida (últimos 0,5 s de cada cena), sem dígito fantasma (contador a cada 0,1 s no vídeo renderizado), sem marca-texto, sem letra voando, lista em cascata, cor de alerta subindo.
+12. Sem anéis em volta do logo (nem círculo de transição nascendo em cima do logo), sem celular/monitor simulado, sem crédito "feito com o Claude" (ver abaixo).
 
 ## Referências do próprio Kayke (estudar junto com as do Jean)
 

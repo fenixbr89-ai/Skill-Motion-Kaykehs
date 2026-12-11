@@ -122,7 +122,7 @@
           <circle id="anelMeta" cx="65" cy="65" r="54" fill="none" stroke="#2F7BFF" stroke-width="14" stroke-linecap="round" pathLength="100"/></svg>
         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px Poppins"><span id="pct"></span>%</div></div>
       <div style="flex:1"><div class="rot">Meta</div><div style="font:700 22px Inter;margin-top:4px">Viagem pro Nordeste</div>
-        <div style="font:800 26px Poppins;letter-spacing:-.02em;margin-top:8px" id="guardado"></div><div class="sub" style="font:500 14px Inter">de R$ 3.000,00</div></div>
+        <div style="font:800 26px Poppins;letter-spacing:-.02em;margin-top:8px" id="guardado"></div><div class="sub" style="font:500 14px Inter">de R$ 3.000,00</div><div id="falta" style="font:600 14px Inter;color:var(--az);margin-top:6px"></div></div>
       <div id="ok" style="position:absolute;right:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:var(--az);color:#fff;font:800 22px Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(47,123,255,.4)">✓</div>
     </div>
   </div>
@@ -183,7 +183,7 @@ J.preparaPalavras($('g2b'))[1].classList.add('az'); // "dinheiro?" em azul
 const fech = J.criaFechamento($('FE'), { sub: 'motion com IA', palavra: 'MOTION', cor: '#2F7BFF', corTexto: '#0F1115', corSobre: '#FFFFFF', direct: 'se quer aprender a fazer motion igual esse' });
 
 /* ---------- tempo: encaixado nas frases da narração ---------- */
-const T = { g2: 4.6, g3: 6.75, g4: 9.0, g5: 12.75, vaza: 14.45, g6: 16.05, g7: 17.85, g8: 19.9, meta: 21.85, g9: 23.5, fe: 26.6 };
+const T = { g2: 4.6, g3: 6.75, g4: 9.0, g5: 12.75, vaza: 14.45, g6: 16.05, g7: 17.85, g8: 19.9, meta: 21.2, g9: 23.5, fe: 25.9 } // fe: o logo troca assim que a frase termina;
 
 /* ---------- cenas: entram e saem no lugar; a câmera passeia em 3D devagar (sem chicote, sem tremida) ---------- */
 function cena(el, t, a, b, extra = null) {
@@ -249,13 +249,14 @@ function pontes(t) {
   }
 }
 
-window.VIDEO = { duration: 32.3, width: 540, height: 960 };
+window.VIDEO = { duration: 31.0, width: 540, height: 960 };
 window.setTime = (t) => {
   if (!MEDINDO && !PONTES[0].A) medePontes();
   // 1. saldo cai de 3.200 para 212,37 enquanto as notificações chegam; "Dia 15". ZERO tremida.
   cena($('g1'), t, 0, T.g2, deriva(0, T.g2, 0.04));
-  J.contador($('saldo'), t, { t0: 0.35, dur: 2.65, de: 3200, ate: 212.37, ease: J.ease.inOutSine });
-  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 2.6, 3.0));
+  // o saldo conta até quase a passagem (não trava em 212,37): termina em 3,95 s, a passagem começa em 4,2 s
+  J.contador($('saldo'), t, { t0: 0.35, dur: 3.6, de: 3185.73, ate: 212.37, ease: J.ease.inOutSine });
+  $('saldo').style.color = J.misturaCor('#0F1115', '#FF4D4F', J.prog(t, 3.4, 3.9));
   // cascata rápida, como a central de notificações do iPhone: as 5 descem juntas de cima,
   // uma empurrando a outra, 70 ms entre cada uma (nenhuma espera a outra terminar, nenhuma aparece do nada)
   notifs.forEach((n, i) => J.aplica(n, J.comRastro((tt) => {
@@ -263,7 +264,7 @@ window.setTime = (t) => {
     return J.estado({ y: -(140 + i * 82) * (1 - p), o: J.prog(tt, t0, t0 + 0.16), s: J.lerp(0.96, 1, p) });
   }, t)));
   $('dia15').style.background = '#FF4D4F';
-  J.aplica($('dia15'), J.estado({ s: J.lerp(0.6, 1, suave(t, 2.75, 0.3)), o: J.prog(t, 2.75, 2.9) }));
+  J.aplica($('dia15'), J.estado({ s: J.lerp(0.6, 1, suave(t, 2.9, 0.3)), o: J.prog(t, 2.9, 3.05) }));
 
   // 2. "Pra onde foi o dinheiro?": cada palavra parada no lugar, saindo do desfoque, no ritmo da fala
   if (cena($('g2'), t, T.g2, T.g3 + 0.35, deriva(T.g2, T.g3, 0.06))) {
@@ -383,20 +384,25 @@ window.setTime = (t) => {
     J.contador($('pct'), t, { t0: T.meta + 0.3, dur: 0.7, de: 51, ate: 61 });
     J.contador($('guardado'), t, { t0: T.meta + 0.3, dur: 0.7, de: 1520, ate: 1840 });
     J.aplica($('ok'), J.estado({ s: J.lerp(0.5, 1, suave(t, T.meta + 1.0, 0.3)), o: J.prog(t, T.meta + 1.0, T.meta + 1.1) }));
+    J.textoBlur($('falta'), 'Faltam R$ 1.160,00', t, { t0: T.meta + 1.4 }); // algo novo antes do azul (nada parado 2 s)
   }
 
   pontes(t);
 
   // 11. fechamento: fundo claro volta num círculo e entra o padrão (Kayke.hs, foto, MOTION)
   $('FEfundo').style.display = t >= T.fe ? 'block' : 'none';
-  if (t >= T.fe) J.wipeCirculo($('FEfundo'), t, { t0: T.fe, dur: 0.32 });
+  if (t >= T.fe) { // o fundo claro sobe de baixo num círculo (nascendo no centro ele parecia um anel em volta do logo)
+    const p = J.ease.inCubic(J.prog(t, T.fe, T.fe + 0.36));
+    $('FEfundo').style.clipPath = `circle(${(p * 1150).toFixed(1)}px at 270px 1000px)`;
+    $('FEfundo').style.visibility = p > 0 ? 'visible' : 'hidden';
+  }
   $('FE').style.display = t >= T.fe ? 'block' : 'none';
   if (t >= T.fe) J.fechamento(fech, t, T.fe + 0.3);
 };
 // quadros do storyboard: um por frase / acontecimento
 window.SCENES = [
   { id: '01-saldo', start: 0, end: 2.4, key: 1.9 },
-  { id: '02-dia15', start: 2.4, end: 4.6, key: 3.6 },
+  { id: '02-dia15', start: 2.4, end: 4.6, key: 3.95 },
   { id: '03-pra-onde', start: 4.6, end: 6.75, key: 6.5 },
   { id: '04-sobra-mais', start: 6.75, end: 9.0, key: 8.4 },
   { id: '05-categorias', start: 9.0, end: 12.75, key: 12.3 },
@@ -404,11 +410,11 @@ window.SCENES = [
   { id: '07-vazando', start: 14.45, end: 16.05, key: 15.7 },
   { id: '08-limite', start: 16.05, end: 17.85, key: 17.7 },
   { id: '09-aviso', start: 17.85, end: 19.9, key: 19.3 },
-  { id: '10-sobrou', start: 19.9, end: 21.85, key: 21.4 },
-  { id: '11-meta', start: 21.85, end: 23.5, key: 23.2 },
-  { id: '12-logo', start: 23.5, end: 26.6, key: 26.2 },
-  { id: '13-seguindo', start: 26.6, end: 29.4, key: 29.1 },
-  { id: '14-comente', start: 29.4, end: 32.3, key: 32.1 },
+  { id: '10-sobrou', start: 19.9, end: 21.2, key: 20.9 },
+  { id: '11-meta', start: 21.2, end: 23.5, key: 23.2 },
+  { id: '12-logo', start: 23.5, end: 25.9, key: 25.8 },
+  { id: '13-seguindo', start: 25.9, end: 28.7, key: 28.4 },
+  { id: '14-comente', start: 28.7, end: 31.0, key: 30.8 },
 ];
 document.fonts.ready.then(() => { medePontes(); window.setTime(0); });
 </script>

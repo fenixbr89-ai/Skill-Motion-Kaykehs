@@ -94,3 +94,8 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Zero tremida e sem mola balançando (regras 1 e 8). Conferido quadro a quadro nos últimos 0,5 s da cena 1.
 - Contador conferido a cada 0,1 s no vídeo renderizado: sem dígito fantasma.
 - Passagens por troca de forma (regra 9): pílula "Dia 15" → ponto → frase; tela azul → disco → anel da rosca; card Delivery → barra; barra vermelha → card do limite → aviso → pílula "Sobrou"; ✓ → tela azul do logo.
+
+### Sobra+, quinta rodada (2026-12-11): ritmo
+- Regra do Kayke: nenhuma cena passa de 2 s sem algo novo; quando a animação da cena termina, troca na hora.
+- Saldo conta de R$ 3.185,73 até quase a passagem (não trava em R$ 212,37); a meta voa logo depois de aparecer (não fica 2 s em 51%) e ganha "Faltam R$ 1.160,00"; o logo troca assim que a frase termina.
+- Círculo do fechamento nascendo no centro, em cima do logo, parecia anel: agora sobe de baixo.
