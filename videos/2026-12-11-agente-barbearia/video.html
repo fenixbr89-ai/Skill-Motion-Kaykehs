@@ -194,7 +194,7 @@ window.setTime = (t) => {
   vive($('g2b'), t, T.not, T.g3 - 0.12, { de: { y: -260, s: 0.9 }, para: { s: 1.6, y: 0 }, blur: 10, extra: deriva(T.not + 0.4, T.g3, 0.06) });
 
   // 3. conversa: pergunta, "digitando..." que vira a resposta, "10:15 fechado"
-  if (vive($('g3'), t, T.g3, T.g4 - 0.08, { de: { y: 0 }, blur: 0, para: { y: -260 }, extra: (tt) => J.estado({ y: -90 * J.ease.inOutCubic(J.prog(tt, T.m3 - 0.15, T.m3 + 0.2)) }) })) {
+  if (vive($('g3'), t, T.g3, T.g4 - 0.08, { de: { y: 0 }, blur: 0, para: { y: -260 }, extra: (tt) => J.estado({ y: -90 * J.ease.inOutCubic(J.prog(tt, T.m3 - 0.15, T.m3 + 0.2)), s: 1 + 0.05 * J.prog(tt, T.g3, T.g4) }) })) {
     bolha($('m1'), t, T.g3 + 0.02, 'e');
     $('dig').style.display = t >= T.dig && t < T.m2 + 0.1 ? 'flex' : 'none';
     bolha($('dig'), t, T.dig, 'd'); J.digitando([...$('dig').children], t);
