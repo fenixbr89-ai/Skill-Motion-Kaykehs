@@ -228,8 +228,8 @@
       <div class="vidro" id="c12-perfil" style="left:60px;right:60px;top:500px;height:120px;display:flex;align-items:center;gap:18px;padding:0 22px;color:#fff">
         <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(150deg,var(--marca2),var(--marca-esc));display:flex;align-items:center;justify-content:center">
           <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff"/></svg></div>
-        <div style="flex:1"><div style="font:800 27px Inter;letter-spacing:-.02em">@kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
-        <div id="c12-seguir" style="padding:14px 22px;border-radius:16px;background:var(--marca);font:800 20px Inter">Seguir</div>
+        <div style="flex:1;min-width:0"><div style="font:800 27px Inter;letter-spacing:-.02em">@kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
+        <div id="c12-seguir" style="width:132px;flex:none;text-align:center;padding:14px 0;border-radius:16px;background:var(--marca);font:800 20px Inter">Seguir</div>
       </div>
     </div></div>
   </section>
@@ -244,6 +244,8 @@ const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 const outCubic = (x) => 1 - Math.pow(1 - x, 3);
 const lerp = (a, b, x) => a + (b - a) * x;
+const q30 = (x) => Math.ceil(x * 30 - 1e-6) / 30;   // quadro de saída: render.mjs mistura os subquadros t-1/60 e t, então o número só muda entre eles
+
 function spring(t, z = 0.8, w = 9) {
   if (t <= 0) return 0;
   const wd = w * Math.sqrt(1 - z * z);
@@ -277,10 +279,10 @@ document.querySelectorAll('[data-palavras]').forEach((el) => {
 });
 function palavras(cena, lt, t0, passo = 0.08) {
   cena.querySelectorAll('.p').forEach((p, i) => {
-    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.6));
-    p.style.opacity = x;
-    p.style.filter = x < 1 ? `blur(${(1 - x) * 16}px)` : 'none';
-    p.style.transform = `translateY(${(1 - x) * 26}px)`;
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.35));   // nítida em ~0,1 s
+    p.style.opacity = clamp(x * 1.3);
+    p.style.filter = x < 0.98 ? `blur(${(1 - x) * 8}px)` : 'none';
+    p.style.transform = 'none';                                            // entra no lugar
   });
 }
 const entra = (el, s, dy = 40, sc = 0.9) => {
@@ -359,8 +361,9 @@ const RENDER = {
     $('#c02-cod').style.opacity = clamp(s * 1.4);
     $('#c02-cod').style.transform = `translateY(${(1 - s) * 80}px) rotateX(${lerp(18, 6, s) + Math.sin(lt) * 1}deg) rotateY(${-4 + lt * 1.5}deg)`;
     c02ln.forEach((l, i) => {
-      const x = prog(lt, 0.6 + i * 0.28, 0.6 + i * 0.28 + 0.3);
-      l.style.clipPath = x < 1 ? `inset(0 ${100 - x * 100}% 0 0)` : 'none';
+      const x = outExpo(prog(lt, 0.6 + i * 0.07, 0.6 + i * 0.07 + 0.35));   // cascata ~70 ms, no lugar
+      l.style.opacity = clamp(x * 1.3);
+      l.style.filter = x < 0.98 ? `blur(${(1 - x) * 8}px)` : 'none';
     });
   },
   c03(el, lt, dur) {
@@ -382,7 +385,7 @@ const RENDER = {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
     palavras(el, lt, 0.2);
     el.querySelectorAll('.c04t').forEach((t, i) => {
-      const s = spring(lt - 0.6 - i * 0.18, 0.7, 9);
+      const s = spring(lt - 0.6 - i * 0.07, 0.8, 9);
       t.style.opacity = clamp(s * 1.5);
       t.style.transform = `translateY(${(1 - s) * 70 + Math.sin(lt * 1.6 + i) * 5}px) rotate(${(i - 1) * 6 * s}deg) scale(${lerp(.6, 1, s)})`;
     });
@@ -395,13 +398,13 @@ const RENDER = {
     const fs = el.querySelectorAll('.c05f'), bs = el.querySelectorAll('.c05b'), vs = el.querySelectorAll('.c05v');
     CTRL.forEach(([, v], i) => {
       const x = lerp(0.15, v, inOut(prog(lt, 0.9 + i * 0.25, 1.7 + i * 0.25)));
-      fs[i].style.width = x * 100 + '%'; bs[i].style.left = x * 100 + '%'; vs[i].textContent = Math.round(x * 100);
+      fs[i].style.width = x * 100 + '%'; bs[i].style.left = x * 100 + '%'; vs[i].textContent = Math.round(lerp(0.15, v, inOut(prog(q30(lt), 0.9 + i * 0.25, 1.7 + i * 0.25))) * 100);
     });
   },
   c06(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 520 });
     palavras(el, lt, 0.2);
-    el.querySelectorAll('.mini').forEach((m, i) => entra(m, spring(lt - 0.4 - i * 0.09, 0.8, 10), 40, 0.8));
+    el.querySelectorAll('.mini').forEach((m, i) => entra(m, spring(lt - 0.4 - i * 0.07, 0.8, 10), 40, 0.8));
     const k = spring(lt - 1.6, 0.6, 11);
     $('#c06-ok').style.opacity = clamp(k * 2);
     $('#c06-ok').style.transform = `scale(${k})`;
@@ -411,7 +414,7 @@ const RENDER = {
     palavras(el, lt, 0.2);
     tira.style.transform = `translateX(${lerp(40, -700, inOut(prog(lt, 0.2, dur)))}px)`;
     tira.style.opacity = prog(lt, 0.2, 0.6);
-    $('#c07-n').textContent = Math.round(900 * outCubic(prog(lt, 0.4, dur - 0.3)));
+    $('#c07-n').textContent = Math.round(900 * outCubic(prog(q30(lt), 0.4, dur - 0.3)));
   },
   c08(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
@@ -426,7 +429,7 @@ const RENDER = {
     palavras(el, lt, 0.2, 0.12);
     const p = inOut(prog(lt, 0.5, dur - 0.2));
     $('#c09-barra').style.width = p * 100 + '%';
-    $('#c09-pct').textContent = Math.round(p * 100) + '%';
+    $('#c09-pct').textContent = Math.round(inOut(prog(q30(lt), 0.5, dur - 0.2)) * 100) + '%';
   },
   c10(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 500 });
@@ -448,8 +451,11 @@ const RENDER = {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
     palavras(el, lt, 0.2);
     entra($('#c12-perfil'), spring(lt - 1.1, 0.8, 9), 40, 0.9);
-    const b = spring(lt - 2.0, 0.55, 12);
-    $('#c12-seguir').style.transform = `scale(${1 + 0.08 * Math.sin(Math.min(b, 1) * Math.PI)})`;
+    const bt = $('#c12-seguir');
+    bt.style.transform = `scale(${lt >= 2.0 ? 1 - 0.1 * Math.sin(Math.min(1, (lt - 2.0) / 0.2) * Math.PI) : 1})`;   // achata ~10% no clique
+    const seg = q30(lt) >= 2.0;                                                    // Seguir → Seguindo no quadro do clique
+    bt.textContent = seg ? 'Seguindo' : 'Seguir';
+    bt.style.background = seg ? 'rgba(255,255,255,.16)' : 'var(--marca)';
   },
 };
 
