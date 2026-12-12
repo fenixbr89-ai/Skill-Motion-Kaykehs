@@ -22,20 +22,21 @@ for cena, b in ORDEM:
     INICIO[cena] = acc
     acc += float(b)
 DUR = acc
-CLIQUE = INICIO["c12b"] + 1.2
+CLIQUE = INICIO["s16"] + 1.3
 
 # cena | tempo na cena (s) | arquivo | volume (dB) | o que acontece no mesmo quadro
 SONS = [
-    ("c03", 0.6, "pop-elemento.wav", -6, "balão do pedido chega"),
-    ("cpedido", 0.0, "whoosh-circulo.wav", -4, "círculo abre a cena do pedido (transição grande)"),
-    ("c04", 0.3, "pop-cascata-1.wav", -8, "card cor (cascata)"),
-    ("c04", 0.37, "pop-cascata-2.wav", -8, "card texto (cascata)"),
-    ("c04", 0.44, "pop-cascata-3.wav", -8, "card movimento (cascata)"),
-    ("c06", 1.0, "ding-check.wav", -4, "check das telas aprovadas"),
-    ("c11", 0.0, "whoosh-circulo.wav", -4, "círculo da cor da marca cobre a tela (transição grande)"),
-    ("c11", 0.3, "chime-logo.wav", -2, "estrela da marca chega"),
-    ("c12b", 0.3, "pop-pilula-cta.wav", -2, "card do perfil com o Seguir chega"),
-    ("c12b", 1.2, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo"),
+    ("s01", 1.05, "pop-elemento.wav", -6, "palavra editado. vira a pílula roxa"),
+    ("s03", 0.5, "pop-elemento.wav", -6, "balão da IA chega"),
+    ("s08", 0.0, "whoosh-circulo.wav", -4, "círculo roxo cobre a tela (transição grande)"),
+    ("s09", 0.1, "pop-cascata-1.wav", -8, "telas em cascata"),
+    ("s09", 0.17, "pop-cascata-2.wav", -8, "telas em cascata"),
+    ("s09", 0.24, "pop-cascata-3.wav", -8, "telas em cascata"),
+    ("s09", 0.9, "ding-check.wav", -4, "check das telas aprovadas"),
+    ("s14", 0.0, "whoosh-circulo.wav", -4, "círculo roxo sai da estrela e cobre a tela"),
+    ("s14", 0.05, "chime-logo.wav", -2, "estrela da marca chega"),
+    ("s16", 0.5, "pop-pilula-cta.wav", -2, "botão Seguir chega"),
+    ("s16", 1.3, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo"),
 ]
 
 
