@@ -69,6 +69,7 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 `videos/2026-12-11-app-gastos/` e `pautas/2026-12-11-app-gastos.md`. Fundo claro, azul do Kayke, logos reais dos apps (assets/logos), narração gravada por ele (voz feminina).
 - **Aprovado e salvo como modelo:** a cena 12 (logo "sobra+" no azul com "o dinheiro que fica") → `assets/cena-logo.html`.
 - **Rejeitado:** anéis/círculos girando em volta do logo. Tirados do vídeo e da skill.
+- **Versão final aprovada (12/12/2026), salva como referência:** `videos/referencias/kayke/sobra-mais.mp4` (25,8 s, 1080x1920, sem as pausas de respiro, 8 efeitos sonoros). É a mesma que foi para o portfólio, na aba Aplicativos.
 
 
 ### Sobra+, segunda rodada (2026-12-11): o que o Kayke corrigiu
