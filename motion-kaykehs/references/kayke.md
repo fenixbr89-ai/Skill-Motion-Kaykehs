@@ -11,7 +11,10 @@ Ler antes de qualquer vídeo. O que está aqui vale por cima de `estilo.md` e `m
 | **Cursor (oficial, para sempre)** | `assets/cursor-mao.png` (mãozinha branca de contorno preto, fundo transparente, 248x270, ponta do dedo em x 96, y 6) | Sempre que a cena tiver clique, em **todos** os vídeos. Usar esse PNG, nunca cursor desenhado em código, seta do sistema nem bolinha. Só aparece para clicar; o clique dispara a próxima cena (botão achata ~10%, sem tremer). Em vídeo de cliente, só se pedirem. |
 | **Efeitos sonoros do Kayke** | `assets/sons/` (Epidemic Sound) | Usar primeiro. **Não vão para o GitHub** (licença): `assets/sons/lista.json` guarda os ids e `python3 scripts/baixar_sons.py` baixa de novo. |
 | **Kit de sons do Jean** | `sons-jean/` (17 sons originais, WAV + MP3) | Complemento de `assets/sons/`. Tabela e regras no `SKILL.md`, seção "Kit `sons-jean/`". |
+| **Movimento do Jean** | `scripts/jean.js` (biblioteca) + `references/efeitos-jean-codigo.js` (código original do Jarvis) + `references/jean/rotta-prancha-*.jpg` (quadros medidos no Rotta) | Em todo vídeo: `JEAN.chega` (entra deslizando borrado, mola com overshoot, assenta nítido), `JEAN.vai` (acelera borrando e voa para fora), `JEAN.desenha` (linha se desenhando), `JEAN.CASCATA` (70 ms), `JEAN.respira`. Blur direcional proporcional à velocidade (filtro SVG; precisa de `<defs id="mb-defs">` na página). |
 | **Bolinha em loop** | `videos/2026-12-12-motion-com-ia/bolinha.js` | Bolinha que pula de letra em letra, voa e vira avião, cai e vira triângulo, se divide em 3, vira 3 bolinhas e volta a ser uma. Ciclo de 6 s com emenda perfeita. `criarBolinha(palco, { palavra, fonte, topo, escala, voo, cor, destaque })` e `desenhar(t)`. |
+
+Material novo (imagem, foto, referência, ícone 3D, código) vem do Jarvis pelo Kayke. Se faltar algo num vídeo, **pedir pelo Kayke** em vez de inventar substituto.
 
 Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_sons.py`; para o resto, pedir ao Kayke em vez de inventar um substituto (não desenhar uma foto, um cursor ou um som "parecido").
 

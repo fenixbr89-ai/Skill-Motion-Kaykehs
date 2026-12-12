@@ -26,7 +26,7 @@
   .fundo.escuro{background:radial-gradient(62% 42% at 50% 44%, color-mix(in srgb,var(--marca) 34%,transparent), transparent 72%),var(--escuro)}
   .fundo.claro{background:radial-gradient(70% 48% at 50% 42%, #ffffff, transparent 72%),var(--claro)}
   .fundo.marca{background:radial-gradient(70% 50% at 50% 40%, var(--marca2), transparent 75%),var(--marca)}
-  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
+  .safe{position:absolute;inset:0;transform:scale(.84);transform-origin:50% 44%;transform-style:preserve-3d;perspective:1500px}
   .camera{position:absolute;inset:0;transform-style:preserve-3d}
   .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:58px;line-height:1.02;letter-spacing:-.035em}
   .titulo .p{display:inline-block;white-space:pre}
@@ -44,10 +44,6 @@
   .vidro{position:absolute;border-radius:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
     box-shadow:0 30px 60px rgba(30,10,90,.35);backdrop-filter:blur(10px)}
   .branco{position:absolute;border-radius:26px;background:#fff;box-shadow:0 28px 56px rgba(20,10,60,.18)}
-  .deco{position:absolute;inset:0;pointer-events:none}
-  .deco .grade-pts{position:absolute;inset:-40px;background-size:22px 22px;
-    -webkit-mask-image:radial-gradient(70% 55% at 50% 45%,transparent 35%,#000 100%);mask-image:radial-gradient(70% 55% at 50% 45%,transparent 35%,#000 100%)}
-  .deco .it{position:absolute;will-change:transform}
   .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace}
 </style>
 </head>
@@ -57,8 +53,6 @@
   <section class="cena" id="c01">
     <div class="fundo escuro"></div>
     <div class="safe"><div class="camera">
-      <div class="tile desf" style="left:-30px;top:110px;transform:rotate(-14deg)"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></div>
-      <div class="tile desf" style="left:440px;top:700px;transform:rotate(12deg)"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
       <div class="titulo vivo escuro-txt" style="top:320px;font-size:68px">
         <div class="fino" data-palavras>esse vídeo</div>
         <div data-palavras>não foi</div>
@@ -75,9 +69,8 @@
         <div data-palavras><span class="chave">escrito.</span></div>
       </div>
       <div id="c02-cod" data-vivo style="position:absolute;left:50px;right:50px;top:360px;height:330px;border-radius:26px;background:#15131f;
-        box-shadow:0 34px 70px rgba(30,15,90,.32);padding:22px 24px;transform-style:flat;isolation:isolate">
-        <div style="display:flex;gap:8px;margin-bottom:22px"><i style="width:12px;height:12px;border-radius:50%;background:#ff6159"></i><i style="width:12px;height:12px;border-radius:50%;background:#ffbd2e"></i><i style="width:12px;height:12px;border-radius:50%;background:#28c941"></i></div>
-        <div class="mono" id="c02-linhas" style="font-size:19px;line-height:1.75;color:#d9d6ea;white-space:pre"></div>
+        box-shadow:0 34px 70px rgba(30,15,90,.32);padding:30px 28px;transform-style:flat;isolation:isolate;display:flex;align-items:center">
+        <div class="mono" id="c02-linhas" style="font-size:21px;line-height:1.8;color:#d9d6ea;white-space:pre"></div>
       </div>
     </div></div>
   </section>
@@ -119,9 +112,6 @@
       </div>
       </div>
       <div id="cloop-palco" style="position:absolute;inset:0"></div>
-      <div id="cloop-chip" style="position:absolute;left:0;right:0;top:790px;text-align:center">
-        <span style="display:inline-flex;gap:10px;align-items:center;padding:12px 24px;border-radius:30px;background:rgba(255,255,255,.1);
-          border:1px solid rgba(255,255,255,.22);color:#fff;font:700 22px Inter"><span style="color:var(--marca2);font-size:28px;line-height:0">∞</span>loop</span></div>
     </div></div>
   </section>
 
@@ -198,11 +188,10 @@
         <div data-palavras>em <span class="chave">minutos,</span></div>
         <div class="fino" style="font-size:34px;margin-top:12px" data-palavras>não em dias.</div>
       </div>
-      <div class="vidro vivo" id="c09-card" style="left:60px;right:60px;top:480px;height:150px;padding:26px 28px;color:#fff">
-        <div style="display:flex;justify-content:space-between;font:600 20px Inter;opacity:.8"><span>renderizando</span><span id="c09-pct">0%</span></div>
-        <div style="margin-top:22px;height:18px;border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden">
+      <div class="vidro vivo" id="c09-card" style="left:60px;right:60px;top:470px;height:150px;padding:24px 28px;color:#fff">
+        <div style="font:800 44px Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums"><span id="c09-pct">0%</span></div>
+        <div style="margin-top:16px;height:18px;border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden">
           <div id="c09-barra" style="height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--marca),var(--marca2))"></div></div>
-        <div style="font:500 17px Inter;opacity:.55;margin-top:14px">video.mp4 · 1080×1920 · 30 fps</div>
       </div>
     </div></div>
   </section>
@@ -244,28 +233,19 @@
         <div style="flex:1;min-width:0"><div style="font:800 27px Inter;letter-spacing:-.02em">Kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
         <div id="c12-seguir" style="width:132px;flex:none;text-align:center;padding:14px 0;border-radius:16px;background:var(--marca);font:800 20px Inter">Seguir</div>
       </div>
-      <!-- mãozinha: só aparece para clicar (silhueta = contorno escuro por baixo + mesmas formas em branco por cima) -->
-      <svg id="c12-mao" width="66" height="74" viewBox="0 0 24 27" style="position:absolute;left:0;top:0;overflow:visible;
-        filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-origin:30px 3px">
-        <g fill="#14121c" stroke="#14121c" stroke-width="2.4" stroke-linejoin="round">
-          <rect x="8.6" y="1.2" width="4.6" height="14" rx="2.3"/><rect x="13" y="8.4" width="3.9" height="7" rx="1.95"/>
-          <rect x="16.6" y="9.6" width="3.6" height="6.4" rx="1.8"/><rect x="5.6" y="11" width="15.4" height="13" rx="4.6"/>
-          <rect x="2.2" y="12.6" width="7.4" height="3.8" rx="1.9" transform="rotate(38 5.9 14.5)"/></g>
-        <g fill="#ffffff">
-          <rect x="8.6" y="1.2" width="4.6" height="14" rx="2.3"/><rect x="13" y="8.4" width="3.9" height="7" rx="1.95"/>
-          <rect x="16.6" y="9.6" width="3.6" height="6.4" rx="1.8"/><rect x="5.6" y="11" width="15.4" height="13" rx="4.6"/>
-          <rect x="2.2" y="12.6" width="7.4" height="3.8" rx="1.9" transform="rotate(38 5.9 14.5)"/></g>
-        <path d="M13 13.2v3.4M16.8 14.2v2.6" stroke="#c9c4dc" stroke-width=".8" stroke-linecap="round"/>
-      </svg>
+      <!-- mãozinha oficial do Kayke (assets/cursor-mao.png, ponta do dedo em 96,6 do PNG) -->
+      <div id="c12-mao" style="position:absolute;left:0;top:0;width:70px;transform-origin:27px 2px"><img src="../../motion-kaykehs/assets/cursor-mao.png" alt="" style="display:block;width:70px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))"></div>
     </div></div>
   </section>
 
 </div>
 <!-- cenas que dividem cenário com outra (só para keyframes.mjs achar o id) -->
 <i id="cpedido" hidden></i><i id="cbolaA" hidden></i><i id="cbolaB" hidden></i><i id="c12a" hidden></i><i id="c12b" hidden></i>
+<svg width="0" height="0" style="position:absolute"><defs id="mb-defs"></defs></svg>
 <div id="trans" style="position:absolute;inset:0;z-index:100;pointer-events:none;display:none"></div>
 <script src="camera.js"></script>
 <script src="bolinha.js"></script>
+<script src="../../motion-kaykehs/scripts/jean.js"></script>
 <script src="ritmo.js"></script>
 </body>
 </html>
