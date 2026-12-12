@@ -544,7 +544,7 @@ function pecaEstrela(t) {
 const FCENTRO = { x: 222, y: 512, w: 96, h: 96 }, FAVATAR = { x: 82, y: 522, w: 76, h: 76 };
 const CARDP = mk(`<div class="ab vidro" style="overflow:hidden"></div>`);
 const NOME = mk(`<div class="ab" style="left:176px;top:534px;color:#fff"><div style="font:800 27px Inter;letter-spacing:-.02em">Kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>`);
-const BTN = mk(`<div class="ab" style="left:326px;top:534px;width:132px;height:52px;line-height:52px;text-align:center;border-radius:16px;background:var(--marca);color:#fff;font:800 20px Inter">Seguir</div>`);
+const BTN = mk(`<div class="ab" style="left:326px;top:534px;width:132px;height:52px;text-align:center;border-radius:16px;background:var(--marca);color:#fff;font:800 20px/52px Inter">Seguir</div>`);
 const MAO_W = 46, MAO_PX = MAO_W * 95.5 / 248, MAO_PY = MAO_W * 6 / 248;   // cursor menor (pedido do Kayke); ponta do dedo
 const MAO = mk(`<div class="ab" style="width:${MAO_W}px;transform-origin:${MAO_PX}px ${MAO_PY}px"><img src="../../motion-kaykehs/assets/cursor-mao.png" alt="" style="display:block;width:${MAO_W}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))"></div>`);
 const fotoBox = (t) => (t < at('s16', 0.1) ? FCENTRO : lerpB(FCENTRO, FAVATAR, mola(t - (at('s16', 0.1)), 150, 15)));

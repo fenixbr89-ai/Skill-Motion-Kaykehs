@@ -94,3 +94,4 @@ O caminho mais simples é gerar um HTML por versão (substituindo os valores) e 
 | Chicote lateral entre duas cenas claras parece corte | só a cena nova se move | a cena que sai se move junto, mesma curva |
 | Primeiro quadro da transição pula | estado de saída ≠ estado de entrada | `checar_saltos.py` e igualar os dois lados |
 | Cena congelada | `setTime` não atualiza algo, ou a cena acabou antes do fim | conferir com `checar_saltos.py` |
+| Texto do botão fora do centro (ex.: "Seguir" no alto do botão) | `font:` em atalho depois de `line-height` volta a altura da linha para `normal`; e `display:flex` some quando a peça é mostrada/escondida com `style.display = ""` | pôr a altura da linha dentro do atalho (`font:800 20px/52px Inter`, igual à altura do botão) + `text-align:center`; conferir o botão nos dois estados (Seguir e Seguindo) num quadro ampliado antes de renderizar |

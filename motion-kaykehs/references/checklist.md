@@ -20,7 +20,7 @@
 ## Depois de renderizar
 
 - [ ] `checar_ritmo.py`: 1080×1920, 60 fps, bitrate ≥ 10 Mbps (ou CRF 18–20), maior pausa ≤ 0,7 s, corte seco nenhum, cenas ≤ 3 s, sons no quadro do movimento.
-- [ ] Quadro do clique: o anterior com Seguir, o do clique com Seguindo, sem mistura (contadores idem, sem dígito fantasma).
+- [ ] Quadro do clique: o anterior com Seguir, o do clique com Seguindo, sem mistura (contadores idem, sem dígito fantasma). Texto de botão, pílula e card centralizado nos dois estados.
 - [ ] Som: narração da Manus + efeitos (máx. 2 por transição) + trilha sumindo antes do CTA (ou o que o Kayke decidiu para o vídeo).
 - [ ] Entregar com a duração total e a duração de cada cena.
 - [ ] `checar_saltos.py` sem picos isolados (salto no 1º quadro de transição) e sem trechos congelados.
