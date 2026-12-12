@@ -20,13 +20,18 @@ const DT = 1 / 60;
 
 // ---------- narração: [palavra, início, fim, frase] (s, medido no narracao.wav) ----------
 const NARR = [["Esse",0.18,0.352,1],["vídeo",0.352,0.57,1],["não",0.57,0.71,1],["foi",0.71,0.866,1],["editado,",0.866,1.35,1],["ele",1.49,1.719,2],["foi",1.719,1.948,2],["escrito.",1.948,2.59,2],["Eu",2.96,3.046,3],["só",3.046,3.181,3],["peço",3.181,3.341,3],["o",3.341,3.378,3],["que",3.378,3.452,3],["eu",3.452,3.513,3],["quero.",3.513,3.71,3],["Pega",4.38,4.592,4],["essa",4.592,4.716,4],["bolinha",4.716,5.034,4],["aqui,",5.034,5.37,4],["faz",5.76,5.934,5],["ela",5.934,6.073,5],["pular",6.073,6.333,5],["de",6.333,6.42,5],["letra",6.42,6.663,5],["em",6.663,6.75,5],["letra,",6.75,7.08,5],["Agora",7.59,7.841,6],["faz",7.841,7.975,6],["ela",7.975,8.093,6],["voar",8.093,8.359,6],["e",8.359,8.418,6],["virar",8.418,8.655,6],["avião,",8.655,9.01,6],["Cai",9.6,9.773,7],["como",9.773,9.931,7],["triângulo,",9.931,10.45,7],["vira",10.85,11.086,8],["três",11.086,11.413,8],["triângulos,",11.413,12.03,8],["e",12.56,12.628,9],["volta",12.628,12.819,9],["a",12.819,12.874,9],["ser",12.874,12.997,9],["bolinha",12.997,13.256,9],["de",13.256,13.324,9],["novo.",13.324,13.57,9],["Cor,",14.55,14.75,10],["texto",15.1,15.393,11],["e",15.393,15.452,11],["movimento.",15.452,15.95,11],["Cada",16.15,16.447,12],["detalhe",16.447,16.966,12],["do",16.966,17.089,12],["meu",17.089,17.361,12],["jeito.",17.361,17.93,12],["Primeiro",18.52,18.826,13],["eu",18.826,18.907,13],["aprovo",18.907,19.245,13],["as",19.245,19.326,13],["telas,",19.326,19.68,13],["depois",19.87,20.187,14],["ele",20.187,20.31,14],["anima",20.31,20.627,14],["quadro",20.627,20.927,14],["a",20.927,20.997,14],["quadro.",20.997,21.42,14],["Nada",21.87,22.152,15],["de",22.152,22.26,15],["arrastar",22.26,22.672,15],["keyframe.",22.672,23.3,15],["Em",23.73,23.816,16],["minutos,",23.816,24.28,16],["não",24.51,24.643,17],["em",24.643,24.709,17],["dias.",24.709,25.04,17],["Pra",25.38,25.498,18],["qualquer",25.498,25.777,18],["marca.",25.777,26.16,18],["Motion",26.63,26.974,19],["feito",26.974,27.186,19],["com",27.186,27.317,19],["IA.",27.317,27.71,19],["Quer",28.1,28.218,20],["aprender?",28.218,28.56,20],["Me",29.07,29.153,21],["segue",29.153,29.345,21],["que",29.345,29.414,21],["eu",29.414,29.483,21],["te",29.483,29.552,21],["ensino.",29.552,29.91,21]];
+// corte do respiro depois de "bolinha de novo" (pedido do Kayke): a narração perde 0,75 s de silêncio a partir de 13,7 s
+// (sons.py corta o mesmo trecho do narracao.wav); tudo o que vem depois anda 0,55 s para trás
+const CORTE_EM = 13.7, CORTE = 0.75;               // sobram ~0,2 s entre "de novo" e "Cor": contínuo
+NARR.forEach((w) => { if (w[1] > CORTE_EM) { w[1] -= CORTE; w[2] -= CORTE; } });
 const FR = (k) => NARR.filter((w) => w[3] === k);                       // palavras da frase k
 const VOZ = (k, j = 0) => FR(k)[j][1];                                  // início da palavra j da frase k
 // ---------- cenas: [id, início]. Começa ~0,17 s antes da primeira palavra da frase. Nenhuma passa de 3 s ----------
-const FIM = 31.0;
+const CL = 29.45;                                  // clique do Seguir: logo depois de ensino (29,16 s depois do corte), no silêncio
+const FIM = CL + 0.62;                             // fecha logo depois de a mãozinha sair
 const INI = [['s01', 0], ['s02', 1.36], ['s03', 2.79], ['s04', 4.21], ['s05', 5.59], ['s05b', 7.42], ['s06', 9.43], ['s06b', 10.68],
-  ['s06c', 12.39], ['s07', 14.38], ['s08', 15.98], ['s09', 18.35], ['s10', 19.70], ['s11', 21.70], ['s12', 23.56], ['s13', 25.21],
-  ['s14', 26.46], ['s15', 27.93], ['s16', 28.90]];
+  ['s06c', 12.39], ['s07', 13.63], ['s08', 15.23], ['s09', 17.60], ['s10', 18.95], ['s11', 20.95], ['s12', 22.81], ['s13', 24.46],
+  ['s14', 25.71], ['s15', 27.18], ['s16', 28.15]];
 const ORDEM = INI.map(([id, a], i) => [id, +((i + 1 < INI.length ? INI[i + 1][1] : FIM) - a).toFixed(3)]);
 // frases da narração em cada cena (títulos e comandos da bolinha)
 const FRASES = { s01: [1], s02: [2], s03: [3], s04: [4], s05: [5], s05b: [6], s06: [7], s06b: [8], s06c: [9], s07: [10, 11], s08: [12],
@@ -191,7 +196,7 @@ const CMD = [4, 5, 6, 7, 8, 9].map((k) => {
   COD.querySelector('#cmds').appendChild(el);
   return { el, k, ps: [...el.querySelectorAll('.p')] };
 });
-const SAI_BALAO = 13.8;                            // depois de "de novo": o balão voa para cima
+const SAI_BALAO = 13.58;                            // depois de "de novo": o balão voa para cima
 const CARD = { x: 50, y: 340, w: 440, h: 290 }, B3 = { x: 140, y: 380, w: 360, h: 140 }, B5 = { x: 50, y: 118, w: 440, h: 106 };
 let ED = null;   // caixa da palavra "editado." (medida no primeiro quadro)
 function codBox(t) {
@@ -248,7 +253,7 @@ const YR = TOPO + 0.137 * FONTE - 24;              // bolinha parada em cima do 
 let XM = 0;
 // [tempo do vídeo, tempo do loop]: pular 6,07 · voar 8,09 · cai 9,60 · vira 10,85 · volta 12,63 · bolinha 13,00
 const ANC = [[6.07, 0.15], [7.80, 1.80], [9.55, 2.95], [10.15, 3.55], [10.85, 3.75], [11.55, 4.25], [12.50, 4.27], [12.90, 4.62],
-  [13.0, 4.70], [13.80, 5.72], [14.10, 6.0]];
+  [13.0, 4.70], [13.50, 5.72], [13.62, 6.0]];   // volta mais rápida (sem respiro no fim)
 const TB = (() => {                                // interpolação monótona (Fritsch–Carlson): sem tranco nas âncoras
   const n = ANC.length, x = ANC.map((a) => a[0]), y = ANC.map((a) => a[1]);
   const dk = x.slice(0, -1).map((_, i) => (y[i + 1] - y[i]) / (x[i + 1] - x[i]));
@@ -540,8 +545,8 @@ const FCENTRO = { x: 222, y: 512, w: 96, h: 96 }, FAVATAR = { x: 82, y: 522, w: 
 const CARDP = mk(`<div class="ab vidro" style="overflow:hidden"></div>`);
 const NOME = mk(`<div class="ab" style="left:176px;top:534px;color:#fff"><div style="font:800 27px Inter;letter-spacing:-.02em">Kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>`);
 const BTN = mk(`<div class="ab" style="left:326px;top:534px;width:132px;height:52px;line-height:52px;text-align:center;border-radius:16px;background:var(--marca);color:#fff;font:800 20px Inter">Seguir</div>`);
-const MAO = mk(`<div class="ab" style="width:70px;transform-origin:27px 2px"><img src="../../motion-kaykehs/assets/cursor-mao.png" alt="" style="display:block;width:70px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))"></div>`);
-const CL = 30.2;                                   // clique do Seguir: logo depois de ensino (29,91 s), no silêncio
+const MAO_W = 46, MAO_PX = MAO_W * 95.5 / 248, MAO_PY = MAO_W * 6 / 248;   // cursor menor (pedido do Kayke); ponta do dedo
+const MAO = mk(`<div class="ab" style="width:${MAO_W}px;transform-origin:${MAO_PX}px ${MAO_PY}px"><img src="../../motion-kaykehs/assets/cursor-mao.png" alt="" style="display:block;width:${MAO_W}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))"></div>`);
 const fotoBox = (t) => (t < at('s16', 0.1) ? FCENTRO : lerpB(FCENTRO, FAVATAR, mola(t - (at('s16', 0.1)), 150, 15)));
 const cardBox = (t) => lerpB(FAVATAR, { x: 60, y: 500, w: 420, h: 120 }, mola(t - (at('s16', 0.2)), 140, 14));
 function pecaFim(t) {
@@ -563,7 +568,7 @@ function pecaFim(t) {
     BTN.textContent = seg ? 'Seguindo' : 'Seguir';
     BTN.style.background = seg ? 'rgba(255,255,255,.16)' : 'var(--marca)';
     if (vis(MAO, t > CL - 0.5 && t < CL + 0.7)) {
-      MAO.style.left = 392 - 27 + 'px'; MAO.style.top = 561 - 2 + 'px';
+      MAO.style.left = 392 - MAO_PX + 'px'; MAO.style.top = 561 - MAO_PY + 'px';
       chega(MAO, t - (CL - 0.45), { dx: 170, dy: 340, escala: 1.1, depois: `scale(${1 - 0.1 * aperta})` });
       vai(MAO, t - (CL + 0.3), { dx: 220, dy: 400 });
     }
