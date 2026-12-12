@@ -11,7 +11,8 @@ const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const outCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const inOutSine = (x) => -(Math.cos(Math.PI * clamp(x)) - 1) / 2;
 const lerp = (a, b, x) => a + (b - a) * x;
-const q60 = (x) => Math.ceil(x * 60 - 1e-6) / 60;     // número muda só entre quadros de saída (sem dígito fantasma)
+// número/estado discreto muda só entre quadros de saída. Medido no render.mjs (--fps 60 --sub 4): o quadro n mistura as amostras de (n-0,5)/60 a (n+0,25)/60, então o grupo é round(t*60).
+const q60 = (x) => Math.floor(x * 60 + 0.5 + 1e-6) / 60;
 const { mola, chega, vai, borra, desenha, respira, blurPorVelocidade } = JEAN;
 const DT = 1 / 60;
 

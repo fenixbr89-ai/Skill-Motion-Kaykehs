@@ -32,6 +32,7 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 - **Transições com troca de forma:** uma forma vira a próxima, com a câmera passeando em 3D. **Nada de corte seco.**
 - **Ritmo:** a sensação dos vídeos de referência do Jean e do Gustaf: cena curta, uma empurrando a outra.
 - **Exportação:** **60 fps**, 1080x1920 (os vídeos do Jean são 60 fps; a 30 fica picotado). Bitrate alto, CRF 18–20 (ou 10–20 Mbps). `render.mjs --fps 60 --crf 18`.
+- **Número e estado que trocam (contador, Seguir → Seguindo):** com `render.mjs --fps 60 --sub 4`, o quadro n mistura as amostras de (n−0,5)/60 a (n+0,25)/60. Para não ter dígito ou texto fantasma, a troca usa `q60 = x => Math.floor(x*60 + 0.5 + 1e-6)/60` (medido em 12/12/2026; `Math.ceil` deixava fantasma no quadro do clique).
 
 ## Som
 
