@@ -5,6 +5,8 @@
   adaptada SEM computador, SEM pessoa na câmera e com destinos brasileiros. Nada copiado; só estrutura.
   Cards ilustrados em código (SVG): nenhuma foto falsa de lugar real.
   1080x1920 (viewport 540x960 a 2x), 60 fps. Sem música; só efeitos do kit sons-jean (lista em window.SONS).
+  Paleta teal/verde-azulado (aprovada pelo Jarvis em 12/12/2026 para este vídeo).
+  Componentes adaptados (21st.dev, fornecidos pelo Jarvis): Zoom Parallax (@shaban) na cena 3 e Dual Wipe Reveal (@soralabs, MIT) na entrada da cena 4.
   Camadas: #mundo (cards e rota, dentro da câmera 3D) e #tela (frases, menu, forma, mão, fechamento: fixos na tela).
   Etapa atual: SÓ telas para aprovação. Não renderizar MP4 antes da aprovação do Jarvis.
 -->
@@ -14,6 +16,9 @@
 <title>Roteiro de viagem pelo Brasil montado no Claude</title>
 <link rel="stylesheet" href="../2026-12-12-motor-comum/motor.css">
 <style>
+  /* Paleta de viagem só deste vídeo: teal / verde-azulado (não repete o roxo do vídeo 1). Sobrepõe motor.css. */
+  :root{ --marca:#0a8a88; --marca2:#3fd0c4; --marca-esc:#075e62; --escuro:#061418; --claro:#f1f6f4; --tinta:#10201f; --tinta-roxa:#04282b; --cortina:#0b3a3f; }
+  .card{box-shadow:0 18px 40px rgba(6,40,44,.16),0 2px 6px rgba(6,40,44,.06)}
   #mundo{position:absolute;left:0;top:0;width:540px;height:900px;transform-origin:0 0}
   #tela{position:absolute;inset:0}
   .nome{position:absolute;left:14px;right:12px;top:178px;font-weight:800;font-size:18px;line-height:1.08;letter-spacing:-.02em}

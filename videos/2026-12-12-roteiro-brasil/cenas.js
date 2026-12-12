@@ -6,7 +6,15 @@
 //  s04 rota    rota completa + "Planeje sua próxima viagem."
 //  s05 virada  "Isso tudo foi escrito, não editado."
 //  s06 fecho   foto oficial + Kayke.hs, Seguir → Seguindo, "Comenta MOTION que eu te mando a skill no direct."
-// Transições por troca de forma: palavra → círculo do fundo; linha "Roteiro" → card; card de Noronha → tela roxa → botão Seguir.
+// Transições por troca de forma: palavra → círculo do fundo; linha "Roteiro" → card; card de Noronha → cortina → Dual Wipe Reveal
+// para a cena 4; card de Noronha → tela teal → botão Seguir.
+// Paleta: teal / verde-azulado (variáveis CSS em video.html; motor.js e motor.css ficam como no vídeo 1).
+// Componentes do 21st.dev adaptados ao motor (fornecidos pelo Jarvis):
+//  - Zoom Parallax (@shaban): na cena 3 cada card cresce a partir do centro da câmera com uma taxa pela profundidade
+//    (o mais perto cresce mais e se afasta mais do centro; o mais longe, menos). Sem scroll: função de t, 60 fps.
+//  - Dual Wipe Reveal (@soralabs, MIT): duas cortinas na tela cheia, scaleX 1 → 0 com origem à direita (revela da
+//    esquerda para a direita), 0,5 s cada, cubic-bezier(0.65, 0, 0.35, 1); a de cima (cobertura) sai primeiro e a de
+//    destaque 0,1 s depois. Aqui as cortinas nascem do card de Noronha (troca de forma), sem corte seco.
 const { clamp, prog, lerp, inOut, outCubic, q60, lerpB, mk, vis, caixa } = M;
 const { chega, vai, borra, respira, desenha } = JEAN;
 const TELA_EL = document.getElementById('tela'), MUNDO = document.getElementById('mundo'), CAM = document.getElementById('cam');
@@ -51,11 +59,11 @@ const OPC = [['Roteiro', 'rota'], ['Hospedagem', 'cama'], ['Passagens', 'aviao']
 const MENU = { x: 45, y: 248, w: 420, h: 4 * 76 + 20 };
 const LINHA = (i) => ({ x: MENU.x + 10, y: MENU.y + 10 + i * 76, w: MENU.w - 20, h: 72 });
 const MENU_EL = mk(`<div class="card" style="left:${MENU.x}px;top:${MENU.y}px;width:${MENU.w}px;height:${MENU.h}px;border-radius:30px"></div>`);
-const FORMA = mk(`<div class="ab"></div>`);                     // forma que viaja: linha "Roteiro" → card → tela roxa → botão
+const FORMA = mk(`<div class="ab"></div>`);                     // forma que viaja: linha "Roteiro" → card → tela teal → botão
 const LINHAS = OPC.map(([txt, ic], i) => {
   const b = LINHA(i);
   return mk(`<div class="ab" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:2">
-    <div class="ab centro ico" style="left:12px;top:13px;width:46px;height:46px;border-radius:15px;background:#efedf7;color:var(--marca)">
+    <div class="ab centro ico" style="left:12px;top:13px;width:46px;height:46px;border-radius:15px;background:#e4f3f1;color:var(--marca)">
       <svg viewBox="0 0 24 24" width="25" height="25">${ICON[ic]}</svg></div>
     <div class="ab txt" style="left:74px;top:21px;font-weight:700;font-size:25px;letter-spacing:-.02em;color:var(--tinta)">${txt}</div></div>`);
 });
@@ -101,11 +109,20 @@ const CW = 190, CH = 236;
 const ROTA_D = 'M230 198 C330 198 385 220 385 300 L290 418 C190 418 135 440 135 520 L230 638 C330 638 385 660 385 740';
 const ROTA = mk(`<svg class="ab" width="540" height="900" viewBox="0 0 540 900" style="overflow:visible">
   <defs><mask id="r-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="900"><path id="r-mpath" d="${ROTA_D}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>
-  <path d="${ROTA_D}" fill="none" stroke="var(--marca)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 14" mask="url(#r-mask)"/>
+  <path id="r-vis" d="${ROTA_D}" fill="none" stroke="var(--marca)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 14" mask="url(#r-mask)"/>
   <path id="r-base" d="${ROTA_D}" fill="none" stroke="none"/></svg>`, MUNDO);
-const MASCARA = ROTA.querySelector('#r-mpath'), BASE = ROTA.querySelector('#r-base');
+const MASCARA = ROTA.querySelector('#r-mpath'), BASE = ROTA.querySelector('#r-base'), VISIVEL = ROTA.querySelector('#r-vis');
+// rota presa aos cards: refeita a cada quadro a partir das caixas atuais (o Zoom Parallax move e escala cada card)
+function rotaD(B) {
+  const f = (v) => v.toFixed(2);
+  const dir = (b) => [b.cx + b.w / 2, b.cy], esq = (b) => [b.cx - b.w / 2, b.cy], topo = (b) => [b.cx, b.cy - b.h / 2];
+  const [a1, b2, a2, b3, a3, b4] = [dir(B[0]), topo(B[1]), esq(B[1]), topo(B[2]), dir(B[2]), topo(B[3])];
+  return `M${f(a1[0])} ${f(a1[1])} C${f(a1[0] + 100)} ${f(a1[1])} ${f(b2[0])} ${f(b2[1] - 80)} ${f(b2[0])} ${f(b2[1])} L${f(a2[0])} ${f(a2[1])} ` +
+    `C${f(a2[0] - 100)} ${f(a2[1])} ${f(b3[0])} ${f(b3[1] - 80)} ${f(b3[0])} ${f(b3[1])} L${f(a3[0])} ${f(a3[1])} ` +
+    `C${f(a3[0] + 100)} ${f(a3[1])} ${f(b4[0])} ${f(b4[1] - 80)} ${f(b4[0])} ${f(b4[1])}`;
+}
 // ponto que percorre a rota: por baixo dos cards (some atrás de um e reaparece no próximo)
-const PONTO = mk(`<div class="ab" style="width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--marca);border:4px solid #fff;box-shadow:0 6px 14px rgba(60,30,180,.4)"></div>`, MUNDO);
+const PONTO = mk(`<div class="ab" style="width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--marca);border:4px solid #fff;box-shadow:0 6px 14px rgba(6,80,80,.35)"></div>`, MUNDO);
 const CARDS = DEST.map(([k, nome], i) => {
   const c = mk(`<div class="card" style="left:${POS[i].x}px;top:${POS[i].y}px;width:${CW}px;height:${CH}px;border-radius:24px">
     <svg class="ab" width="190" height="168" viewBox="0 0 190 168" style="border-radius:24px 24px 0 0">${ILU[k]}</svg>
@@ -118,21 +135,33 @@ const caixaTela = (el) => { const r = el.getBoundingClientRect(); return { x: r.
 // ---------- câmera: passagem 3D leve, contínua (curva com velocidade contínua; sem ruído, sem tremor) ----------
 const K = (pares) => M.curva(pares);
 const t0c = S3 - 0.3;
-const CAMERA = {
-  py: K([[t0c, 300], [NOME_T[1], 420], [NOME_T[2], 632], [NOME_T[3], 700], [S4 + 0.75, 528], [S5 + 0.6, 528]]),
-  s: K([[t0c, 0.98], [NOME_T[1], 0.95], [NOME_T[2], 0.93], [NOME_T[3], 0.9], [S4 + 0.75, 0.61], [S5 + 0.6, 0.6]]),
-  sy: K([[t0c, 480], [NOME_T[3], 470], [S4 + 0.75, 486], [S5 + 0.6, 486]]),
-  rx: K([[t0c, 20], [NOME_T[1], 17], [NOME_T[2], 15], [NOME_T[3], 13], [S4 + 0.75, 9], [S5 + 0.6, 8]]),
-  ry: K([[t0c, -12], [NOME_T[1], -4], [NOME_T[2], 6], [NOME_T[3], 10], [S4 + 0.75, 2], [S5 + 0.6, -2]]),
+// A cortina do Dual Wipe cobre a tela inteira em [S4 - 0,05; S4]: a troca da cena 3 para a cena 4 acontece em TROCA,
+// escondida pela cortina (nenhum quadro mostra a troca).
+const TROCA = S4 - 0.03;
+const CAM3 = {
+  py: K([[t0c, 300], [NOME_T[1], 430], [NOME_T[2], 640], [NOME_T[3], 700], [TROCA, 730]]),
+  s: K([[t0c, 0.9], [NOME_T[1], 0.88], [NOME_T[2], 0.86], [NOME_T[3], 0.85], [TROCA, 0.85]]),
+  sy: K([[t0c, 470], [NOME_T[3], 462], [TROCA, 462]]),
+  rx: K([[t0c, 20], [NOME_T[1], 17], [NOME_T[2], 15], [NOME_T[3], 13], [TROCA, 12]]),
+  ry: K([[t0c, -12], [NOME_T[1], -4], [NOME_T[2], 6], [NOME_T[3], 10], [TROCA, 11]]),
 };
+const CAM4 = {
+  py: K([[TROCA, 528], [S5 + 0.6, 528]]),
+  s: K([[TROCA, 0.6], [S5 + 0.6, 0.585]]),
+  sy: K([[TROCA, 480], [S5 + 0.6, 480]]),
+  rx: K([[TROCA, 10], [S5 + 0.6, 8]]),
+  ry: K([[TROCA, 4], [S5 + 0.6, -2]]),
+};
+const camAt = (t) => (t < TROCA ? CAM3 : CAM4);
 function camera(t) {
+  const CAMERA = camAt(t);
   const s = CAMERA.s(t), py = CAMERA.py(t), sy = CAMERA.sy(t);
   MUNDO.style.transform = `translate(${(255 - 265 * s).toFixed(2)}px,${(sy - py * s).toFixed(2)}px) scale(${s.toFixed(4)})`;
   CAM.style.transform = `rotateX(${CAMERA.rx(t).toFixed(3)}deg) rotateY(${CAMERA.ry(t).toFixed(3)}deg)`;
 }
 
 // ---------- forma que viaja ----------
-const ROXO = 'radial-gradient(80% 60% at 50% 36%, var(--marca2), transparent 78%), var(--marca)';
+const TEAL = 'radial-gradient(80% 60% at 50% 36%, #17b0a8, transparent 78%), var(--marca)';   // fundo da virada (texto branco legível)
 const TELA = { x: -20, y: -20, w: 580, h: 1000 };
 const L0 = LINHA(0), L0p = { x: L0.x + 40, y: L0.y + 10, w: L0.w - 80, h: L0.h - 20 };
 const C1 = () => caixaTela(CARDS[0].g), C4 = () => caixaTela(CARDS[3].g);
@@ -140,19 +169,60 @@ const CH_FORMA = [
   { t: 0, b: L0p, r: 18, cor: 'var(--marca)', op: 0 }, { t: CLIQUE, b: L0p, r: 18, cor: 'var(--marca)', op: 0 },
   { t: CLIQUE + 0.2, b: L0, r: 20, cor: 'var(--marca)', op: 1 }, { t: T_DOBRA + 0.12, b: L0, r: 20, cor: 'var(--marca)', op: 1 },
   { t: S3 + 0.22, b: C1, r: 24, cor: 'var(--marca)', op: 1 }, { t: S3 + 0.42, b: C1, r: 24, cor: '#ffffff', op: 0 },
-  { t: S5, b: C4, r: 24, cor: ROXO, op: 0 }, { t: S5 + 0.55, b: TELA, r: 0, cor: ROXO, op: 1 },
-  { t: S6, b: TELA, r: 0, cor: ROXO }, { t: S6 + 0.5, b: M.BOT, r: 25, cor: ROXO },
+  { t: S5, b: C4, r: 24, cor: TEAL, op: 0 }, { t: S5 + 0.55, b: TELA, r: 0, cor: TEAL, op: 1 },
+  { t: S6, b: TELA, r: 0, cor: TEAL }, { t: S6 + 0.5, b: M.BOT, r: 25, cor: TEAL },
 ];
 const FECHO = M.fechamento();
 const CL_SEG = S6 + 0.98;
 const MAO = M.mao();
 const T_CARD = (i) => S3 + 0.06 + i * 0.07;                 // cascata de 70 ms
 
-// ---------- sons (kit sons-jean; 5 no vídeo, máx. 2 por transição) ----------
+// ---------- Zoom Parallax (adaptado de @shaban/zoom-parallax) ----------
+// No componente original, cada imagem fica numa camada de tela cheia que escala a partir do centro da tela com uma
+// taxa diferente (as de perto crescem mais rápido). Aqui: o centro é o ponto que a câmera olha (265, py), e cada card
+// tem uma profundidade. Escala = 1 + (taxa − 1) · z(t); a posição se afasta do centro na mesma proporção, então o
+// card de perto cresce e abre mais que o de longe. z(t) é contínua e suave, sem ruído (zero tremor).
+const PROF = [0.3, 0.65, 1.0, 0.5];                          // 1 = mais perto (cresce mais), 0 = mais longe
+const TAXA = PROF.map((p) => 1 + 0.36 * p);                  // escala final de cada card no fim da cena 3
+const z3 = (t) => M.inOutSine(prog(t, S3, TROCA + 0.45));    // ainda em movimento quando a cortina cobre
+const z4 = (t) => 0.18 * M.inOutSine(prog(t, TROCA, S5 + 0.6));   // cena 4: o mesmo zoom em profundidade, bem mais leve
+function parallax(i, t) {
+  const z = t < TROCA ? z3(t) : z4(t), f = 1 + (TAXA[i] - 1) * z;
+  const zx = 265, zy = camAt(t).py(t);                       // centro do zoom em coordenadas do mundo
+  const cx = POS[i].x + CW / 2, cy = POS[i].y + CH / 2;
+  const nx = zx + f * (cx - zx), ny = zy + f * (cy - zy);
+  return { f, dx: nx - cx, dy: ny - cy, cx: nx, cy: ny, w: CW * f, h: CH * f, z };
+}
+
+// ---------- Dual Wipe Reveal (adaptado de @soralabs/dual-wipe-reveal, MIT) ----------
+function cubicBezier(x1, y1, x2, y2) {                       // mesma curva do componente: [0.65, 0, 0.35, 1]
+  const B = (u, a, b) => 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u;
+  return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, u = x;
+    for (let k = 0; k < 40; k++) { if (B(u, x1, x2) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return B(u, y1, y2); };
+}
+const EASE_POWER3_IN_OUT = cubicBezier(0.65, 0, 0.35, 1);
+const WIPE = { delay: S4, duration: 0.5, stagger: 0.1 };     // padrões do componente: 0,5 s por cortina, 0,1 s de intervalo
+const CORT_IN = S4 - 0.45, CORT_CHEIA = S4 - 0.05;           // a cortina de cobertura nasce do card de Noronha e cobre a tela
+const DESTAQUE = mk(`<div class="ab" style="z-index:4;background:var(--marca2);transform-origin:100% 50%"></div>`);   // camada 1 (destaque)
+const CORTINA = mk(`<div class="ab" style="z-index:4;transform-origin:100% 50%"></div>`);                             // camada 2 (cobertura, por cima)
+const CH_CORT = [
+  { t: 0, b: C4, r: 24, cor: 'var(--cortina)', op: 0 }, { t: CORT_IN, b: C4, r: 24, cor: 'var(--cortina)', op: 0 },
+  { t: CORT_CHEIA, b: TELA, r: 0, cor: 'var(--cortina)', op: 1 },
+];
+// cortina encolhendo em scaleX com origem à direita; blur só no eixo x, pela velocidade da borda
+function varre(el, t, ini) {
+  const e = EASE_POWER3_IN_OUT(prog(t, ini, ini + WIPE.duration)), e1 = EASE_POWER3_IN_OUT(prog(t - M.DT, ini, ini + WIPE.duration));
+  el.style.transform = `scaleX(${(1 - e).toFixed(5)})`;
+  borra(el, JEAN.blurPorVelocidade((e - e1) * TELA.w), 0);
+  return e;
+}
+
+// ---------- sons (kit sons-jean; 6 no vídeo, máx. 2 por transição) ----------
 M.som(S2, 'whoosh-circulo.wav', -12, '"Claude." vira o círculo do fundo claro');
 M.som(CLIQUE, 'clique-maozinha.wav', -16, 'mãozinha clica em Roteiro');
 M.som(T_CARD(0), 'pop-cascata-1.wav', -16, 'primeiro card de destino entra (cascata)');
-M.som(S5, 'whoosh-transicao.wav', -14, 'card de Noronha vira a tela roxa (virada)');
+M.som(WIPE.delay, 'whoosh-transicao.wav', -14, 'Dual Wipe: a cortina varre da esquerda para a direita (whoosh com pan esq→dir)');
+M.som(S5, 'whoosh-circulo.wav', -12, 'card de Noronha vira a tela teal (virada)');
 M.som(CL_SEG, 'clique-seguir.wav', -8, 'Seguir vira Seguindo');
 
 let ORIGEM = null;
@@ -175,10 +245,10 @@ window.setTime = function (t) {
     const tin = tMenu + 0.07 * (i + 1), tsai = i === 0 ? T_DOBRA + 0.12 : T_DOBRA + 0.04 * (i - 1);
     if (!vis(L, t > tin && t < tsai + 0.4)) return;
     chega(L, t - tin, { dy: 120, escala: 0.94 });
-    if (i === 0) {                                                       // Roteiro: destaque só por cor (fica roxo no clique)
+    if (i === 0) {                                                       // Roteiro: destaque só por cor (fica teal no clique)
       const a = q60(t) >= CLIQUE ? outCubic((t - CLIQUE) / 0.18) : 0;
       L.querySelector('.txt').style.color = a ? `color-mix(in srgb, #ffffff ${(a * 100).toFixed(1)}%, var(--tinta))` : 'var(--tinta)';
-      L.querySelector('.ico').style.background = a ? `color-mix(in srgb, rgba(255,255,255,.2) ${(a * 100).toFixed(1)}%, #efedf7)` : '#efedf7';
+      L.querySelector('.ico').style.background = a ? `color-mix(in srgb, rgba(255,255,255,.2) ${(a * 100).toFixed(1)}%, #e4f3f1)` : '#e4f3f1';
       L.querySelector('.ico').style.color = a ? `color-mix(in srgb, #ffffff ${(a * 100).toFixed(1)}%, var(--marca))` : 'var(--marca)';
       const e = clamp((t - (T_DOBRA + 0.12)) / 0.22);                    // o texto some quando a linha vira card
       L.style.opacity = +L.style.opacity * (1 - e);
@@ -191,33 +261,43 @@ window.setTime = function (t) {
   vis(MUNDO, noMundo);
   if (noMundo) {
     camera(t);
-    const e = clamp((t - S5) / 0.42);                                    // saída na virada: desfoca e some atrás da forma roxa
+    const e = clamp((t - S5) / 0.42);                                    // saída na virada: desfoca e some atrás da forma teal
     MUNDO.style.opacity = 1 - inOut(e);
     MUNDO.style.filter = e > 0 ? `blur(${(e * 10).toFixed(2)}px)` : 'none';
     CARDS.forEach((C, i) => {
       const d = t - T_CARD(i);
       let push = 0;
       for (let j = i + 1; j < 4; j++) push -= 8 * empurra(t - T_CARD(j) - 0.1);   // o próximo empurra o anterior
-      chega(C.c, d, i === 0 ? { dy: 26, escala: 0.97, blurInicial: 2 } : { dy: 190, escala: 0.9, depois: `translateY(${push.toFixed(2)}px)` });
-      if (i === 0 && push) C.c.style.transform += ` translateY(${push.toFixed(2)}px)`;
-      const a = outCubic((t - NOME_T[i]) / 0.18);                       // nome fica roxo quando é falado (destaque só por cor)
+      const P = parallax(i, t), zoom = `translate(${P.dx.toFixed(2)}px,${P.dy.toFixed(2)}px) scale(${P.f.toFixed(4)})`;
+      chega(C.c, d, i === 0 ? { dy: 26, escala: 0.97, blurInicial: 2, depois: `translateY(${push.toFixed(2)}px) ${zoom}` }
+        : { dy: 190, escala: 0.9, depois: `translateY(${push.toFixed(2)}px) ${zoom}` });
+      C.g.style.transform = zoom;                                       // fantasma acompanha (forma e cortina saem do card certo)
+      C.c.style.zIndex = 1 + Math.round(PROF[i] * 10);                  // o mais perto fica por cima
+      const sz = PROF[i] * P.z;                                         // sombra cresce com a proximidade
+      C.c.style.boxShadow = `0 ${(18 + 22 * sz).toFixed(1)}px ${(40 + 34 * sz).toFixed(1)}px rgba(6,40,44,${(0.16 + 0.08 * sz).toFixed(3)}),0 2px 6px rgba(6,40,44,.06)`;
+      const a = outCubic((t - NOME_T[i]) / 0.18);                       // nome fica teal quando é falado (destaque só por cor)
       C.nome.style.color = a > 0 ? `color-mix(in srgb, var(--marca) ${(a * 100).toFixed(1)}%, var(--tinta))` : 'var(--tinta)';
       C.c.style.scale = respira(t, i);
     });
-    // linha pontilhada se desenhando: um trecho por destino falado
+    // rota presa aos cards (refeita a cada quadro) e se desenhando: um trecho por destino falado
+    const D = rotaD([0, 1, 2, 3].map((i) => parallax(i, t)));
+    [MASCARA, VISIVEL, BASE].forEach((el) => { el.setAttribute('d', D); el._len = null; });
     let p = 0;
     for (let k = 0; k < 3; k++) p += inOut(prog(t, NOME_T[k] + 0.1, NOME_T[k + 1] + 0.05));
     desenha(MASCARA, p / 3);
     // "um destino ligando no outro": um ponto percorre a rota inteira
     if (vis(PONTO, t > S4 + 0.05 && t < S5 + 0.5)) {
-      if (!BASE._len) BASE._len = BASE.getTotalLength();
-      const q = inOut(prog(t, S4 + 0.05, S5 - 0.05)), pt = BASE.getPointAtLength(BASE._len * q);
+      const q = inOut(prog(t, S4 + 0.05, S5 - 0.05)), pt = BASE.getPointAtLength(BASE.getTotalLength() * q);
       PONTO.style.left = pt.x + 'px'; PONTO.style.top = pt.y + 'px';
       PONTO.style.opacity = clamp((t - S4 - 0.05) / 0.12);
     }
   }
 
   M.forma(FORMA, CH_FORMA, t);
+  // Dual Wipe Reveal na entrada da cena 4: cobertura nasce do card de Noronha, cobre a tela, e as duas cortinas varrem
+  if (t < WIPE.delay) { M.forma(CORTINA, CH_CORT, t); CORTINA.style.transform = 'none'; }
+  else if (vis(CORTINA, t < WIPE.delay + WIPE.duration)) { caixa(CORTINA, TELA); CORTINA.style.borderRadius = '0px'; CORTINA.style.opacity = 1; CORTINA.style.background = 'var(--cortina)'; varre(CORTINA, t, WIPE.delay); }
+  if (vis(DESTAQUE, t >= CORT_CHEIA && t < WIPE.delay + WIPE.stagger + WIPE.duration)) { caixa(DESTAQUE, TELA); varre(DESTAQUE, t, WIPE.delay + WIPE.stagger); }
   if (M.corBotao(t, CL_SEG)) FORMA.style.background = M.corBotao(t, CL_SEG);
   M.mostraFechamento(FECHO, t, S6, CL_SEG);
 

@@ -15,6 +15,10 @@ Skill seguida: `motion-kaykehs/` (SKILL.md + references/kayke.md). Motor comum: 
 Prancha: `prancha.jpg`. Tempos de cena, das palavras e lista de sons: `tempos-e-sons.json`.
 
 - Cards ilustrados em código (SVG). Nenhuma foto de lugar real.
+- Paleta: teal / verde-azulado (decisão do Jarvis, 12/12/2026), só neste vídeo, por variáveis CSS em `video.html`. O vídeo 1 e o motor comum não mudaram.
+- Componentes do 21st.dev (fornecidos pelo Jarvis), adaptados ao motor, sem scroll, quadro a quadro a 60 fps:
+  - **Zoom Parallax** (@shaban) na cena 3: cada card cresce a partir do centro da câmera numa taxa pela profundidade (Chapada mais perto, 1,36×; Lençóis mais longe, 1,11×). A rota é refeita a cada quadro e fica presa aos cards.
+  - **Dual Wipe Reveal** (@soralabs, MIT) na entrada da cena 4: a cortina de cobertura (teal escuro) nasce do card de Noronha e cobre a tela; depois as duas cortinas encolhem em scaleX com origem à direita (revela da esquerda para a direita), 0,5 s cada, 0,1 s de intervalo, cubic-bezier(0.65, 0, 0.35, 1). Quadro de referência: `transicoes/s04_dual-wipe-reveal_meio.png`.
 - Narração ainda não gravada: tempos estimados (7 sílabas/s, `motor.js`); trocar pelos reais quando o áudio chegar.
-- Sons (kit `sons-jean`, WAV, no quadro do movimento): 5 no vídeo, máx. 2 por transição. Mixagem só no render.
+- Sons (kit `sons-jean`, WAV, no quadro do movimento): 6 no vídeo, máx. 2 por transição. `whoosh-transicao` no início da varredura do Dual Wipe; `whoosh-circulo` na virada (card de Noronha vira a tela teal). Mixagem só no render.
 - Render futuro (depois da aprovação): `node ../../motion-kaykehs/scripts/render.mjs video.html --out roteiro-brasil.mp4 --fps 60 --sub 4 --crf 18`.
