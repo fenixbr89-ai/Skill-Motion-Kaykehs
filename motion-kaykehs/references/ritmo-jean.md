@@ -132,6 +132,7 @@ python3 scripts/checar_ritmo.py motion.mp4 --html video.html && python3 scripts/
 ## 12. Ordem de trabalho
 
 1. Roteiro: uma frase por tela.
+1b. Pedir pelo Kayke os componentes do 21st.dev que o Jarvis separou (`references/componentes-21st.md`) e decidir em que cena entra cada um.
 2. Escolher o objeto de cada frase (seção 6).
 3. Decidir onde entra a transformação (seção 4) e onde entra a virada de fundo (seção 5).
 4. Montar a `ORDEM` e o motor no palco único.

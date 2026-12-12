@@ -30,6 +30,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 1. **Briefing:** cliente, ramo, oferta, público, logo, cores, fotos reais, contatos, duração. Perguntar o que faltar de uma vez só.
 2. **Tipo e estilo:** escolher o arquivo em `references/tipos/` e oferecer os estilos como múltipla escolha. Perguntar se querem câmera calma (padrão) ou **muitos efeitos de câmera**.
 3. **Roteiro + narração:** texto corrido, sem números nem minutagem.
+3b. **Componentes do 21st.dev (regra permanente):** o Jarvis manda, pelo Kayke, código e prompt de componentes de motion do 21st.dev para deixar o vídeo mais dinâmico; o Claude adapta para o tempo do vídeo. Compatíveis, proibidos e como adaptar: `references/componentes-21st.md`.
 4. **Keyframes:** `scripts/keyframes.mjs` + `scripts/prancha.py` → mostrar e esperar aprovação.
 5. **Descrição da animação** de cada cena, quando pedirem.
 6. **Render:** `scripts/render.mjs --fps 60 --sub 4 --mbps 14`, depois conferir com `scripts/checar_ritmo.py` (pausa, corte seco, cenas ≤ 3 s, bitrate, som) e `scripts/checar_saltos.py`.
@@ -49,6 +50,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 ## Referências
 
 - `references/ritmo-jean.md`: **o padrão aprovado** (vídeo roxo): palco único, ritmo, entradas, transformações, saídas, objeto por ideia, qualidade, som, comandos.
+- `references/componentes-21st.md`: **componentes de motion do 21st.dev** que o Jarvis manda (compatíveis, proibidos, como adaptar).
 - `references/estilo.md`: visual, cores, tipografia, área segura, o que não fazer.
 - `references/movimento.md`: curvas, molas, texto, transições conectadas e clássicas.
 - `references/camera.md`: catálogo de efeitos de câmera (modo calmo e modo "muito efeito").

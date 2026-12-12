@@ -14,6 +14,8 @@ Ler antes de qualquer vídeo. O que está aqui vale por cima de `estilo.md` e `m
 | **Movimento do Jean** | `scripts/jean.js` (biblioteca) + `references/efeitos-jean-codigo.js` (código original do Jarvis) + `references/jean/rotta-prancha-*.jpg` (quadros medidos no Rotta) | Em todo vídeo: `JEAN.chega` (entra deslizando borrado, mola com overshoot, assenta nítido), `JEAN.vai` (acelera borrando e voa para fora), `JEAN.desenha` (linha se desenhando), `JEAN.CASCATA` (70 ms), `JEAN.respira`. Blur direcional proporcional à velocidade (filtro SVG; precisa de `<defs id="mb-defs">` na página). |
 | **Bolinha em loop** | `videos/2026-12-12-motion-com-ia/bolinha.js` | Bolinha que pula de letra em letra, voa e vira avião, cai e vira triângulo, se divide em 3, vira 3 bolinhas e volta a ser uma. Ciclo de 6 s com emenda perfeita. `criarBolinha(palco, { palavra, fonte, topo, escala, voo, cor, destaque })` e `desenhar(t)`. |
 
+**Componentes do 21st.dev (regra permanente):** sempre que for fazer motion, o Jarvis copia código e prompt de componentes de motion do 21st.dev e manda para o Claude colocar no vídeo. Compatíveis: Scroll Morph Hero, Text Morph, Container Scroll Animation, Zoom Parallax, Word Rotate, Dual Wipe Reveal, Number Ticker, Morphing Cursor, Dynamic Island. **Typewriter e Text Highlight continuam proibidos** (ele odeia frase digitada e marca-texto). Ver `references/componentes-21st.md`.
+
 Material novo (imagem, foto, referência, ícone 3D, código) vem do Jarvis pelo Kayke. Se faltar algo num vídeo, **pedir pelo Kayke** em vez de inventar substituto.
 
 Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_sons.py`; para o resto, pedir ao Kayke em vez de inventar um substituto (não desenhar uma foto, um cursor ou um som "parecido").

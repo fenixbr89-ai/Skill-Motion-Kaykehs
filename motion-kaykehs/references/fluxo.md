@@ -18,6 +18,10 @@ Pergunte tudo que faltar **de uma vez** (múltipla escolha quando der):
 - ~15–16 cenas para 30–45 s; misture cenas de produto, closes e telas só de tipografia.
 - Texto da narração **corrido, sem números nem minutagem**. Em primeira pessoa quando o anúncio for de um profissional autônomo falando de si.
 
+## 2b. Componentes do 21st.dev (sempre)
+
+Sempre que for fazer motion, o Jarvis olha <https://21st.dev/community/components/s/motion>, copia código e prompt dos componentes de motion e manda pelo Kayke. Se ainda não chegou nada para o vídeo, pedir pelo Kayke antes das imagens. Adaptar para função de `t` e usar só os compatíveis: Scroll Morph Hero, Text Morph, Container Scroll Animation, Zoom Parallax, Word Rotate, Dual Wipe Reveal, Number Ticker, Morphing Cursor (só com a mãozinha oficial), Dynamic Island. **Proibidos: Typewriter e Text Highlight.** Detalhes em `componentes-21st.md`.
+
 ## 3. Keyframes (obrigatório antes do vídeo)
 
 1. Montar o HTML com todas as cenas (`assets/base-cenas.html`).

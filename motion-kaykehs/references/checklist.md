@@ -4,6 +4,7 @@
 
 - [ ] Keyframes aprovados (uma imagem por cena, na ordem) e nenhum aviso de área segura do `keyframes.mjs`.
 - [ ] Ritmo do `references/ritmo-jean.md`: palco único, nenhuma cena acima de 3 s, evento a cada 0,7–1,5 s, transformação de um elemento na próxima cena só em algumas cenas, saídas variadas, um objeto visual por ideia.
+- [ ] Componentes do 21st.dev mandados pelo Jarvis adaptados para o tempo do vídeo; nenhum Typewriter nem Text Highlight.
 - [ ] Conteúdo um pouco menor dentro do quadro (margem segura do Instagram), sem enfeite de editor, sem tela de computador.
 - [ ] Nada copiado de outra marca; nada inventado sobre o produto (o que não foi confirmado foi avisado).
 - [ ] Textos e botões dentro da área segura (topo 220 px, base 420 px, direita 120 px, esquerda 60 px em 1080×1920).
