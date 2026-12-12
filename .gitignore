@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .superpowers/
+
+# Sons do Kayke (Epidemic Sound): fora do GitHub por licença; baixar com scripts/baixar_sons.py
+motion-kaykehs/assets/sons/*
+!motion-kaykehs/assets/sons/lista.json

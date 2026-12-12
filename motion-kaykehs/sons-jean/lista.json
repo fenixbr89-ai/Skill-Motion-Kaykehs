@@ -1,0 +1,204 @@
+{
+  "kit": "Efeitos sonoros estilo Jean Lino (@eujeanlino) — equivalentes limpos e originais sintetizados por código (gerar-sons.py). Nenhum áudio extraído dos vídeos dele nem de material pago.",
+  "fonte_analise": "../listas-efeitos-jean.md — 11 vídeos analisados em 11/12/2026 (quadro a quadro + espectrograma/RMS/silencedetect, sem escuta humana isolando SFX)",
+  "confirmado": "Base = música eletrônica/dance/pop contínua (6 sem narração, 2 sob narração feminina) ou só narração (3). Música some antes do CTA em 5 vídeos (Pausa, Rotta 10/12, Rotta 07/12, Wise, Cestou). Fade-out em 5. Nenhum SFX discreto confirmado com certeza.",
+  "provavel": "pop/clique Seguir->Seguindo, pop pílula MOTION, pop em cascata, whoosh transição/circle wipe, ding check, tick slider/contador, clique mãozinha, boom explosão radial, swoosh scan — pico de energia coincidindo com o evento visual, mascarado por música/narração.",
+  "regras": [
+    "som no mesmo frame do movimento (usar WAV, MP3 tem atraso de encoder)",
+    "máximo 2 efeitos por transição",
+    "volume abaixo da narração, exceto boom-impacto",
+    "se não tiver efeito bom e limpo, deixa sem",
+    "música some ~1,5-2s antes do CTA; clique do Seguir e pop da pílula no silêncio",
+    "não colocar whoosh/pop em cada transição",
+    "kit é complemento dos sons do Kayke em assets/sons/ (usar os dele primeiro)"
+  ],
+  "sons": [
+    {
+      "arquivo": "pop-elemento.wav",
+      "mp3": "pop-elemento.mp3",
+      "o_que_e": "pop suave de elemento entrando",
+      "momento_jean": "balões de comentário WePink ~1,5-4s; tags de preço Cestou ~2,5s (provável)",
+      "quando_usar": "card/pílula/ícone entrando, só nos destaques",
+      "volume_sugerido": "-14 dB sob narração; -10 dB sob música",
+      "duracao_s": 0.16,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-pilula-cta.wav",
+      "mp3": "pop-pilula-cta.mp3",
+      "o_que_e": "pop brilhante de pílula/CTA",
+      "momento_jean": "pílula MOTION: Pausa ~13s, Wise ~25s, WePink ~36,3s, Cestou ~40,5s, Dormir ~14,5s (provável)",
+      "quando_usar": "pílula do CTA final entrando, no silêncio da música",
+      "volume_sugerido": "-8 dB",
+      "duracao_s": 0.2,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "clique-seguir.wav",
+      "mp3": "clique-seguir.mp3",
+      "o_que_e": "clique + pop de confirmação Seguir->Seguindo",
+      "momento_jean": "Pausa ~12,5s; Rotta 10/12 ~15,75-16,5s; Rotta 07/12 ~16,4s no silêncio; Cestou ~39,5s (provável)",
+      "quando_usar": "botão Seguir virando Seguindo",
+      "volume_sugerido": "-8 dB, no silêncio",
+      "duracao_s": 0.3,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "clique-maozinha.wav",
+      "mp3": "clique-maozinha.mp3",
+      "o_que_e": "clique curto de cursor/mãozinha",
+      "momento_jean": "mãozinha em 'Conferir mercados' Cestou ~8s (provável)",
+      "quando_usar": "clique da mãozinha que dispara a próxima cena",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.08,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "tick-contador.wav",
+      "mp3": "tick-contador.mp3",
+      "o_que_e": "tick seco de contador/slider",
+      "momento_jean": "slider R$31->36 Cestou ~16-17s; letreiro ~31-31,5s; relógio Dormir ~2s (provável)",
+      "quando_usar": "passos de contador/slider, espaçado",
+      "volume_sugerido": "-20 dB",
+      "duracao_s": 0.05,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-cascata-1.wav",
+      "mp3": "pop-cascata-1.mp3",
+      "o_que_e": "pop de cascata, pitch 1/5 (mais grave)",
+      "momento_jean": "ícones em cascata Dormir ~3-4,5s; pílulas Cestou ~12,5-13,5s (provável)",
+      "quando_usar": "1º card/ícone da cascata",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.15,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-cascata-2.wav",
+      "mp3": "pop-cascata-2.mp3",
+      "o_que_e": "pop de cascata, pitch 2/5",
+      "momento_jean": "idem cascata (provável)",
+      "quando_usar": "2º card/ícone da cascata",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.15,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-cascata-3.wav",
+      "mp3": "pop-cascata-3.mp3",
+      "o_que_e": "pop de cascata, pitch 3/5",
+      "momento_jean": "idem cascata (provável)",
+      "quando_usar": "3º card/ícone da cascata",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.15,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-cascata-4.wav",
+      "mp3": "pop-cascata-4.mp3",
+      "o_que_e": "pop de cascata, pitch 4/5",
+      "momento_jean": "idem cascata (provável)",
+      "quando_usar": "4º card/ícone da cascata",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.15,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "pop-cascata-5.wav",
+      "mp3": "pop-cascata-5.mp3",
+      "o_que_e": "pop de cascata, pitch 5/5 (mais agudo)",
+      "momento_jean": "idem cascata (provável)",
+      "quando_usar": "5º em diante (repetir este)",
+      "volume_sugerido": "-16 dB sob narração",
+      "duracao_s": 0.15,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "whoosh-transicao.wav",
+      "mp3": "whoosh-transicao.mp3",
+      "o_que_e": "whoosh curto com pan esquerda->direita",
+      "momento_jean": "virada Marcante->Intenso WePink ~4,5s; painel rosa ~20s; wipe azul Lumo ~10s e ~30s (provável)",
+      "quando_usar": "transição grande de cena, só nas viradas",
+      "volume_sugerido": "-14 dB",
+      "duracao_s": 0.45,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "whoosh-circulo.wav",
+      "mp3": "whoosh-circulo.mp3",
+      "o_que_e": "whoosh de expansão radial com grave suave",
+      "momento_jean": "circle wipe WePink ~9,8s; disco azul Cestou ~28s (provável)",
+      "quando_usar": "círculo expandindo cobrindo a tela / troca de forma",
+      "volume_sugerido": "-12 dB",
+      "duracao_s": 0.65,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "swoosh-scan.wav",
+      "mp3": "swoosh-scan.mp3",
+      "o_que_e": "swoosh descendente de varredura",
+      "momento_jean": "scan no card Cestou ~15,5s (provável)",
+      "quando_usar": "faixas de scan varrendo o card",
+      "volume_sugerido": "-16 dB",
+      "duracao_s": 0.5,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "ding-check.wav",
+      "mp3": "ding-check.mp3",
+      "o_que_e": "ding limpo de confirmação",
+      "momento_jean": "check pronto WePink ~19,5s; check Cestou ~18s; check+confete Spotify Jam ~13s; alarme Dormir ~8s (provável)",
+      "quando_usar": "check/confirmação/conclusão",
+      "volume_sugerido": "-12 dB sob narração",
+      "duracao_s": 0.8,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "chime-logo.wav",
+      "mp3": "chime-logo.mp3",
+      "o_que_e": "chime de 3 notas subindo",
+      "momento_jean": "círculo fechando no logo Lumo ~34s; relógio se desenhando Dormir ~1s (provável)",
+      "quando_usar": "logo aparecendo / fechamento da marca",
+      "volume_sugerido": "-10 dB",
+      "duracao_s": 1.2,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "boom-impacto.wav",
+      "mp3": "boom-impacto.mp3",
+      "o_que_e": "impacto grave suave",
+      "momento_jean": "explosão radial verde Spotify Jam ~5,5s (provável); impacto no segundo zero NAMI (confirmado na música)",
+      "quando_usar": "explosão de cor/logo, virada forte; único acima da narração",
+      "volume_sugerido": "-4 dB",
+      "duracao_s": 0.85,
+      "sample_rate": 48000,
+      "canais": 2
+    },
+    {
+      "arquivo": "riser-virada.wav",
+      "mp3": "riser-virada.mp3",
+      "o_que_e": "riser curto subindo, corta antes do pico",
+      "momento_jean": "equivalente ao acento da música antes do clímax/CTA",
+      "quando_usar": "0,8s antes da virada, terminando no frame da troca",
+      "volume_sugerido": "-14 dB crescendo",
+      "duracao_s": 0.8,
+      "sample_rate": 48000,
+      "canais": 2
+    }
+  ]
+}

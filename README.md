@@ -15,7 +15,7 @@ Copie a pasta `motion-kaykehs/` para `.claude/skills/` do projeto (ou `~/.claude
 
 ```
 motion-kaykehs/
-├── SKILL.md                 regras, fluxo e roteamento
+├── SKILL.md                 regras, fluxo, roteamento, material do Kayke e kit sons-jean
 ├── references/
 │   ├── estilo.md            cores, tipografia, área segura, o que não fazer
 │   ├── movimento.md         curvas, molas, texto, transições
@@ -23,6 +23,7 @@ motion-kaykehs/
 │   ├── fluxo.md             briefing → keyframes → aprovação → render → narração
 │   ├── tecnica.md           contrato setTime(t), render, variações, legendas, bugs conhecidos
 │   ├── checklist.md         conferência antes de entregar
+│   ├── kayke.md             material (foto, avatar, cursor, sons) e regras do Kayke
 │   └── tipos/               app-3d, negocio-local, curso, qualquer-negocio
 ├── scripts/
 │   ├── render.mjs           HTML → MP4 (60→30 fps com motion blur, partes em paralelo)
@@ -30,6 +31,7 @@ motion-kaykehs/
 │   ├── prancha.py           prancha numerada
 │   ├── detectar_pausas.py   pausas da narração → início das cenas
 │   └── checar_saltos.py     saltos e trechos congelados
+├── sons-jean/               17 efeitos sonoros originais (WAV + MP3), README, lista.json, gerar-sons.py
 └── assets/
     ├── base-cenas.html      esqueleto de vídeo com 4 cenas e 3 transições
     ├── camera.js            efeitos de câmera

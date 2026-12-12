@@ -52,6 +52,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `references/fluxo.md`: briefing, aprovação, narração e áudio, ajustes.
 - `references/tecnica.md`: como montar a página, render, variações em lote, legendas, bugs conhecidos.
 - `references/checklist.md`: conferência antes de entregar.
+- `references/kayke.md`: **material e regras do Kayke** (foto, avatar, cursor, sons, regras de movimento e de som). Ler antes de qualquer vídeo.
 - `references/exemplos.md`: **memória** dos vídeos aprovados (Mercado Pago e a referência de ritmo do Spotify Wrapped) e do que o Kayke já pediu ou rejeitou. Ler antes de começar um vídeo novo.
 
 ## Assets e scripts
@@ -64,3 +65,49 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `scripts/prancha.py`: prancha numerada.
 - `scripts/detectar_pausas.py`: pausas da narração → início de cada cena.
 - `scripts/checar_saltos.py`: saltos e trechos congelados.
+
+## Material do Kayke (onde fica cada coisa)
+
+| O que | Caminho | No GitHub? |
+| --- | --- | --- |
+| Foto do Kayke (original) | `assets/kayke-foto.jpg` | sim |
+| Avatar do Kayke (recorte redondo) | `assets/kayke-avatar.jpg` | sim |
+| Cursor de mãozinha (fundo transparente) | `assets/cursor-mao.png` | sim |
+| Efeitos sonoros do Kayke (Epidemic Sound) | `assets/sons/` | **não** (licença). `assets/sons/lista.json` guarda os ids e `python3 scripts/baixar_sons.py` baixa tudo de novo |
+| Kit de sons do Jean (originais) | `sons-jean/` | sim |
+
+- **Foto e avatar:** só em vídeo do perfil dele (card do fechamento, avatar do perfil). Nunca em vídeo de cliente nem na série marcas.
+- **Cursor:** sempre que o vídeo tiver clique, usar a mãozinha dele (`assets/cursor-mao.png`), nunca a seta do sistema nem uma bolinha. O cursor só aparece para clicar, e o clique dispara a próxima cena.
+- **Sons:** primeiro os dele (`assets/sons/`); o kit `sons-jean/` é complemento para o que os dele não cobrirem.
+- Se um desses arquivos não estiver no ambiente, pedir ao Kayke (ou rodar `scripts/baixar_sons.py` para os sons). Nunca trocar por um genérico sem avisar.
+
+## Kit `sons-jean/` (equivalentes limpos dos efeitos do Jean)
+
+17 efeitos originais, sintetizados por código (`sons-jean/gerar-sons.py`, determinístico) a partir dos tipos de efeito observados nos vídeos do Jean Lino. **Nenhum áudio foi extraído dos vídeos dele nem do material pago dele**, por isso podem ir para o GitHub. **WAV 48 kHz é o formato de uso** (começa no ataque, sem silêncio inicial); o MP3 é só para conferir (tem atraso de encoder e quebra a sincronia). Mapa completo em `sons-jean/README.md` e `sons-jean/lista.json`.
+
+| Arquivo | Quando usar | Volume sugerido |
+| --- | --- | --- |
+| `pop-elemento.wav` | card/pílula/ícone entrando, só nos destaques | -14 dB sob narração |
+| `pop-pilula-cta.wav` | pílula do CTA final entrando, no silêncio | -8 dB |
+| `clique-seguir.wav` | Seguir virando Seguindo | -8 dB, no silêncio |
+| `clique-maozinha.wav` | clique da mãozinha que dispara a cena | -16 dB sob narração |
+| `tick-contador.wav` | passos de contador/slider, espaçado | -20 dB |
+| `pop-cascata-1.wav` a `pop-cascata-5.wav` | cards/ícones/notificações em cascata, na ordem 1→5 (pitch subindo; repetir o 5 se passar de 5) | -16 dB sob narração |
+| `whoosh-transicao.wav` | transição grande de cena, só nas viradas | -14 dB |
+| `whoosh-circulo.wav` | círculo expandindo cobrindo a tela / troca de forma | -12 dB |
+| `swoosh-scan.wav` | faixas de scan varrendo o card | -16 dB |
+| `ding-check.wav` | check/confirmação/conclusão | -12 dB sob narração |
+| `chime-logo.wav` | logo aparecendo / fechamento da marca | -10 dB |
+| `boom-impacto.wav` | explosão de cor/logo, virada forte (único acima da narração) | -4 dB |
+| `riser-virada.wav` | 0,8 s antes da virada, terminando no frame da troca | -14 dB crescendo |
+
+**Regras de som (valem para qualquer efeito):**
+
+1. **Som no mesmo frame do movimento.** Nada atrasado nem adiantado (por isso o WAV).
+2. **Máximo 2 efeitos por transição.** Na maioria, 1 ou nenhum.
+3. **Volume abaixo da narração**, exceto `boom-impacto.wav`.
+4. **Se não tiver efeito bom e limpo para o momento, deixa sem efeito.** Efeito ruim é pior que silêncio.
+5. **A música some ~1,5–2 s antes do CTA** (assinatura do Jean): o clique do Seguir e o pop da pílula entram no silêncio.
+6. **Não colocar whoosh/pop em cada transição.** O ritmo é visual + música; efeito discreto é exceção.
+7. O kit é **complemento** de `assets/sons/`: se um som do Kayke servir melhor, usa o dele.
+8. Efeito sonoro entra quando o vídeo tiver áudio (narração ou trilha) ou quando pedirem (regra 10).
