@@ -43,4 +43,4 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 ## Referências que ainda não estão no repositório
 
 - Vídeos de referência do **Jean** e do **Gustaf** (ritmo). Quando ele mandar, salvar em `videos/referencias/`.
-- Em 12/12/2026 ainda faltavam no repositório: `assets/kayke-foto.jpg`, `assets/kayke-avatar.jpg`, `assets/cursor-mao.png`, `assets/sons/lista.json` e `scripts/baixar_sons.py`. Os caminhos acima são onde eles ficam; quando o Kayke mandar, salvar exatamente ali.
+- Em 12/12/2026 entraram `assets/kayke-foto.jpg` (foto original que ele mandou) e `assets/kayke-avatar.jpg` (recorte quadrado do rosto, para usar redondo). Ainda faltam `assets/cursor-mao.png`, `assets/sons/lista.json` e `scripts/baixar_sons.py`. Os caminhos acima são onde eles ficam; quando o Kayke mandar, salvar exatamente ali.
