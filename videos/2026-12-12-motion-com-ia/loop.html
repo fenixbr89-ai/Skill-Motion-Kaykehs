@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Só a bolinha em loop (6 s, emenda perfeita). Mesmo motor da cena do vídeo: bolinha.js -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#0c0b12}
+  #fundo{position:absolute;inset:0;background:radial-gradient(62% 42% at 50% 46%, rgba(123,92,255,.34), transparent 72%),#0c0b12}
+  #palco{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div id="palco"></div>
+<script src="bolinha.js"></script>
+<script>
+  const b = criarBolinha(document.getElementById('palco'), { palavra: 'MOTION', fonte: 118, topo: 500, escala: 1.6 });
+  window.VIDEO = { duration: b.CICLO, width: 540, height: 960 };
+  window.SCENES = [0, 1.0, 2.2, 3.3, 3.6, 4.0, 4.4, 5.2].map((k, i) => ({ id: 'palco', start: 0, end: 6, key: k }));
+  window.setTime = (t) => b.desenhar(t);
+  window.setTime(0);
+</script>
+</body>
+</html>
