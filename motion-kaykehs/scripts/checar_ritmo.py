@@ -63,7 +63,7 @@ def main():
         s = np.abs(np.frombuffer(pcm, np.int16).astype(np.float32))
         on = s > 20
         ini = [i / 8000 for i in range(1, len(s)) if on[i] and not on[max(0, i - 800):i].any()]
-        print("início dos sons: " + (", ".join(f"{x:.3f}" for x in ini) or "nenhum (ou trilha contínua)"))
+        print("início dos sons (com trilha contínua só o primeiro aparece): " + (", ".join(f"{x:.3f}" for x in ini) or "nenhum (ou trilha contínua)"))
 
     if html:
         from pathlib import Path
