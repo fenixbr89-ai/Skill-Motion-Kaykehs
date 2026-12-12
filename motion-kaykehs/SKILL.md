@@ -7,7 +7,7 @@ description: Cria vídeos motion (anúncios, criativos, reels, vinhetas, aulas) 
 
 Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, com cara de anúncio de marca grande e o ritmo do Jean Lino / Íon: palco único, nada parado, evento novo a cada 0,7–1,5 s.
 
-**Padrão de todo vídeo novo: `references/ritmo-jean.md`** (vídeo roxo aprovado em 12/12/2026). Ler antes de começar.
+**Estilo de referência de todo vídeo novo do Kayke:** `references/ritmo-jean.md` + a versão final aprovada do vídeo roxo em `references/exemplos.md` ("Versão final aprovada", 12/12/2026: narração da Manus sincronizada cena a cena, legenda entrando com a voz). Ler os dois antes de começar.
 
 **Prioridade:** o pedido da pessoa > o tipo de vídeo (`references/tipos/`) > o estilo padrão (`references/estilo.md`).
 

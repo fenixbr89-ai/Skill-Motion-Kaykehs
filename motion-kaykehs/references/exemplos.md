@@ -59,3 +59,39 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 - Fechamento: foto do Kayke ao lado de "Kayke.hs" (sem @), "quer aprender? me segue que eu te ensino.", mãozinha oficial clicando Seguir → Seguindo.
 - O caminho até aqui: v1/v2 foram rejeitadas por estarem paradas e com enfeite de editor (nome de arquivo, play, onda de voz, tela de computador). Duas trilhas foram descartadas. Depois das referências do Jean (Rotta, Wise, Pausa) e da Íon, a v3 em palco único foi aprovada nas imagens e no vídeo.
 - Problemas que apareceram: dígito/texto fantasma no quadro do clique (corrigido com `JEAN.q60`); bitrate baixo a CRF 18 (agora `--mbps 14`); textos encostando na margem direita e letras grandes passando da base (os próximos ficam mais para dentro).
+
+### Versão final aprovada (12/12/2026): **modelo de referência para os próximos vídeos do Kayke**
+
+O Kayke aprovou a versão final, deu parabéns e disse que gostou de tudo: da forma como foi escrito e do jeito que as legendas entraram. Ele mandou salvar esse estilo como referência. Vale junto com `references/ritmo-jean.md`.
+
+- **Arquivos:** `videos/2026-12-12-motion-com-ia/`, com `motion-com-ia.mp4` (final), `video.html` + `ritmo.js` (palco único), `sons.py` (mixagem), `narracao.wav` (voz) e `keyframes/` (19 cenas).
+- **Narração:** Manus, voz `pt-br-storyteller-6`, rápida e energética, frases ligadas. Ela narra o que acontece na tela, e o vídeo é sincronizado cena a cena com ela.
+- **Legenda com a voz** (o que ele elogiou):
+  - cada palavra do título entra **junto com a voz**, 0,07 s antes, saindo de um desfoque leve e rápido;
+  - cada cena começa ~0,17 s antes da primeira palavra da frase dela;
+  - nas frases de comando ("pega essa bolinha aqui", "faz ela pular de letra em letra"...), as palavras entram dentro do balão do pedido, e a bolinha faz cada ação na palavra dita (mapa de tempo com âncoras nas palavras);
+  - os cards "cor", "texto" e "movimento" saem da bolinha cada um na sua palavra, e o check aparece na palavra "aprovo".
+- **Respiro cortado:** o Kayke pediu para cortar o silêncio depois de "e volta a ser bolinha de novo". Saíram 0,75 s do áudio e "Cor" entra emendado. Regra: respiro longo entre frases da narração se corta, para o vídeo ficar contínuo.
+- **Ajustes finais que ele pediu:**
+  - mãozinha menor: 46 px no palco de 540, antes eram 70;
+  - "Seguir" e "Seguindo" centralizados no botão (bug do atalho `font:` em `tecnica.md`).
+
+**Receita da versão final (medida no arquivo com `checar_ritmo.py` e `checar_saltos.py`):**
+
+| Item | Valor |
+| --- | --- |
+| Formato | 1080×1920 Full HD de verdade, 60 fps (`render.mjs --fps 60 --sub 4 --mbps 14`), 14,0 Mbps |
+| Duração | 30,07 s, 19 cenas, todas ≤ 3 s; a mais longa tem 2,37 s ("cada detalhe do meu jeito") e a mais curta 0,97 s |
+| Maior trecho quase parado | 0,47 s, nos três triângulos (limite 0,7 s) |
+| Corte seco, salto, quadro congelado | nenhum |
+| Margem segura do Instagram | conteúdo menor dentro do quadro: palco em `scale(0.86)` e 18 px para cima, fundo em tela cheia. Varredura a cada 0,05 s: nada parado fora da área segura (topo 220, base 420, direita 120, esquerda 60 px em 1080×1920) |
+| Efeitos | 10, no quadro do movimento, no máximo 2 por transição, todos abaixo da narração menos o impacto da estrela. Lista com os tempos no `sons.py` |
+| Trilha | dark trap grave, ~94 BPM, 16 dB abaixo da voz. A batida entra numa virada do vídeo ("pega essa bolinha") e a trilha cai forte com fade-out curto (0,25 s) antes do CTA, deixando o clique no silêncio |
+| Fechamento | foto oficial do Kayke ao lado de "Kayke.hs" sem @, mãozinha oficial (`assets/cursor-mao.png`) clicando em Seguir, que vira Seguindo no quadro do clique, com o som do clique |
+
+**Caminho da trilha (para não repetir a busca):**
+
+- **Epidemic Sound**, na conta gratuita: não libera download sem começar o teste de 30 dias.
+- **Uppbeat**, "Alone" do Ill Kitchen: premium.
+- **Final:** Pixabay, "Crying for you", do TremoxBeatz. 94 BPM, lá bemol menor, dark trap, 3min48. Licença gratuita, sem crédito obrigatório na legenda. O trecho usado começa em 16,22 s da faixa.
+- **Arquivo de música licenciado não vai para o GitHub.** A trilha está no `.gitignore` (`videos/2026-12-12-motion-com-ia/trilha.mp3`). Se faltar, pedir ao Jarvis pelo Kayke.

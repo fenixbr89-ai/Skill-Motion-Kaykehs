@@ -22,7 +22,7 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 
 ## Regras de movimento (obrigatórias)
 
-**Padrão aprovado (12/12/2026): `references/ritmo-jean.md`.** O vídeo roxo "motion com IA" ficou "muito bom"; todo vídeo novo nasce nesse nível.
+**Padrão aprovado (12/12/2026): `references/ritmo-jean.md` + versão final do vídeo roxo em `references/exemplos.md`** (estilo de referência). O vídeo roxo "motion com IA" ficou "muito bom"; todo vídeo novo nasce nesse nível.
 
 - **Palco único**, evento novo a cada **0,7 a 1,5 s**, pausa máxima de **0,7 s**, nenhuma cena acima de **3 s**.
 - **Um elemento da cena anterior se transforma na próxima cena, mas não em todas: em algumas cenas, onde encaixar** (regra do Kayke). Nas outras, saída criativa + virada de fundo.

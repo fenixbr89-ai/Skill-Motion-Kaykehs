@@ -1,6 +1,6 @@
 # Padrão de ritmo aprovado (Jean Lino + Íon Comunicação)
 
-**Este é o padrão de todo vídeo novo do Kayke.** Ele aprovou o vídeo roxo "motion com IA" (12/12/2026) com "ficou muito bom". Tudo o que fez esse vídeo funcionar está aqui. Se o pedido do momento disser outra coisa, vale o pedido.
+**Este é o padrão de todo vídeo novo do Kayke.** Ele aprovou o vídeo roxo "motion com IA" (12/12/2026) com "ficou muito bom" e, na versão final com narração, deu parabéns e mandou salvar o estilo como referência. Tudo o que fez esse vídeo funcionar está aqui. A versão final aprovada (narração da Manus, legenda entrando com a voz, receita medida e caminho da trilha) está em `references/exemplos.md`, seção "Versão final aprovada". Os dois arquivos juntos são o **estilo de referência**. Se o pedido do momento disser outra coisa, vale o pedido.
 
 - **Modelo para copiar:** `videos/2026-12-12-motion-com-ia/`. A página é `video.html`, o motor `ritmo.js`, o som `sons.py`, as imagens de aprovação `keyframes/` e o vídeo `motion-com-ia.mp4`.
 - **Peças prontas:** `scripts/jean.js` (`window.JEAN`).
