@@ -5,3 +5,6 @@ __pycache__/
 # Sons do Kayke (Epidemic Sound): fora do GitHub por licença; baixar com scripts/baixar_sons.py
 motion-kaykehs/assets/sons/*
 !motion-kaykehs/assets/sons/lista.json
+
+# Trilha do Pixabay (licença não permite redistribuir o arquivo solto): fica fora do GitHub; o Jarvis manda de novo se precisar
+videos/2026-12-12-motion-com-ia/trilha.mp3

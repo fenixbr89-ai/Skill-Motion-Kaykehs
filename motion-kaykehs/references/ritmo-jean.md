@@ -128,6 +128,14 @@ python3 scripts/checar_ritmo.py motion.mp4 --html video.html && python3 scripts/
 - **Tempos em segundos dentro da cena:** `sons.py` lê a `ORDEM` do `ritmo.js`, então mudar uma duração não desalinha o som.
 - **Narração:** com o áudio da Manus, `scripts/detectar_pausas.py` dá o início de cada frase. Cada cena começa logo depois da frase anterior, e a duração de cada cena na `ORDEM` vem da frase. Mesmo assim, nenhuma cena acima de 3 s: frase longa vira 2 cenas.
 - **Trilha:** mixada com fade-out terminando ~1,5–2 s antes do CTA. Volume abaixo da narração.
+- **Palavra junto com a voz (feito no roxo final, 12/12/2026):**
+  1. `detectar_pausas.py narracao.wav --min 0.12 --adaptativo` dá o início e o fim de cada trecho de fala (preciso).
+  2. Uma transcrição palavra por palavra dá a ordem e a posição relativa das palavras (no roxo: Gemini, com o roteiro exato no prompt; o modelo local não baixa neste ambiente).
+  3. As palavras de cada frase são reescaladas para caber no trecho medido por energia. O resultado vai para o `ritmo.js` como `NARR = [[palavra, início, fim, frase], ...]`.
+  4. Cada título entra palavra por palavra 0,07 s antes da voz. Cada cena começa ~0,17 s antes da primeira palavra da frase dela, e frase longa vira 2 ou 3 cenas.
+  5. Animação contínua que precisa seguir a fala (a bolinha) recebe um mapa de tempo: âncoras [tempo do vídeo, tempo da animação] nas palavras-chave, com interpolação monótona (sem tranco).
+  6. Os tempos internos que não estão presos a palavras escalam com a duração nova da cena (`at(id, x)`).
+- **Trilha:** começa num trecho em que a entrada da batida cai numa virada do vídeo (no roxo, em "pega essa bolinha"), 16 dB abaixo da narração. Cai com fade de 0,25 s logo antes do CTA. Trilha do Pixabay não vai para o GitHub (licença).
 
 ## 12. Ordem de trabalho
 

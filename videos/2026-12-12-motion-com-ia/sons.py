@@ -1,62 +1,64 @@
 #!/usr/bin/env python3
-"""Áudio do vídeo roxo: SEM música (decisão do Kayke). Só efeitos sonoros nos momentos-chave.
+"""Áudio final do vídeo roxo: narração do Kayke + efeitos nos momentos-chave + trilha de fundo que cai antes do CTA.
 
-Uso: python3 sons.py   (lê video-sem-som.mp4 e grava motion-com-ia.mp4)
+Uso: python3 sons.py   (lê video-sem-som.mp4, narracao.wav e trilha.mp3; grava motion-com-ia.mp4)
 
-- Os tempos saem do ritmo.js (ORDEM em segundos): segundo = início da cena + momento do movimento dentro dela.
-- Sem trilha de fundo: o ritmo vem das cenas curtas e do movimento.
-- Efeitos: kit motion-kaykehs/sons-jean (WAV, começa no ataque = mesmo quadro do movimento), no máximo 2 por transição.
-  Os sons do Epidemic do Kayke (assets/sons/) vêm primeiro quando estiverem disponíveis.
+- Narração: narracao.wav (30,24 s), começa no quadro 0. Normalizada para -16 LUFS. O ritmo.js tem os tempos de cada
+  palavra (NARR) e as cenas começam logo antes de cada frase.
+- Trilha: trilha.mp3 (TremoxBeatz, "Crying for you", Pixabay, 94 BPM; fora do GitHub pela licença, pedir ao Jarvis se faltar). Trecho a partir de 16,22 s, para a entrada da
+  batida (20,43 s da trilha) cair em 4,21 s, no início de "pega essa bolinha". Fica 16 dB abaixo da narração o tempo
+  todo, entra com fade de 0,4 s e cai forte (fade de 0,25 s) antes do CTA "quer aprender?". O clique do Seguir fica no silêncio.
+- Efeitos: kit motion-kaykehs/sons-jean (WAV: começa no ataque = mesmo quadro do movimento). No máximo 2 por transição.
+  Abaixo da narração, menos o impacto da estrela. Os tempos são os mesmos do ritmo.js (conferidos no página).
 """
 import pathlib
-import re
 import subprocess
 
 AQUI = pathlib.Path(__file__).resolve().parent
 KIT = AQUI.parents[1] / "motion-kaykehs" / "sons-jean"
-JS = (AQUI / "ritmo.js").read_text()
+DUR = 31.0
+TRILHA_INICIO = 16.22          # 20,43 (entrada da batida) - 4,21 (início de s04)
+TRILHA_CAI = 27.68             # cai antes de "quer aprender?" (s15 começa em 27,93; a voz em 28,10)
+TRILHA_DB = -16                # abaixo da narração
 
-ORDEM = re.findall(r"\['(\w+)', ([\d.]+)\]", re.search(r"const ORDEM = \[(.*?)\];", JS, re.S).group(1))
-INICIO, acc = {}, 0.0
-for cena, b in ORDEM:
-    INICIO[cena] = acc
-    acc += float(b)
-DUR = acc
-CLIQUE = INICIO["s16"] + 1.3
-
-# cena | tempo na cena (s) | arquivo | volume (dB) | o que acontece no mesmo quadro
+# segundo | arquivo | volume (dB) | o que acontece no mesmo quadro (tempo vindo do ritmo.js)
 SONS = [
-    ("s01", 1.05, "pop-elemento.wav", -6, "palavra editado. vira a pílula roxa"),
-    ("s03", 0.5, "pop-elemento.wav", -6, "balão da IA chega"),
-    ("s08", 0.0, "whoosh-circulo.wav", -4, "círculo roxo cobre a tela (transição grande)"),
-    ("s09", 0.1, "pop-cascata-1.wav", -8, "telas em cascata"),
-    ("s09", 0.17, "pop-cascata-2.wav", -8, "telas em cascata"),
-    ("s09", 0.24, "pop-cascata-3.wav", -8, "telas em cascata"),
-    ("s09", 0.9, "ding-check.wav", -4, "check das telas aprovadas"),
-    ("s14", 0.0, "whoosh-circulo.wav", -4, "círculo roxo sai da estrela e cobre a tela"),
-    ("s14", 0.05, "chime-logo.wav", -2, "estrela da marca chega"),
-    ("s16", 0.5, "pop-pilula-cta.wav", -2, "botão Seguir chega"),
-    ("s16", 1.3, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo"),
+    (1.12, "pop-elemento.wav", -14, "palavra editado. vira a pílula roxa (PILL)"),
+    (3.184, "pop-elemento.wav", -14, "balão da IA chega (at('s03', 0.5))"),
+    (15.98, "whoosh-circulo.wav", -12, "círculo roxo cobre a tela (S.s08)"),
+    (18.429, "pop-cascata-1.wav", -16, "telas em cascata"),
+    (18.499, "pop-cascata-2.wav", -16, "telas em cascata"),
+    (18.857, "ding-check.wav", -12, "check na palavra aprovo (TCK)"),
+    (26.46, "boom-impacto.wav", -4, "estrela da marca explode e o roxo cobre a tela (S.s14), único acima da narração"),
+    (26.51, "chime-logo.wav", -10, "estrela da marca assenta"),
+    (29.357, "pop-pilula-cta.wav", -12, "botão Seguir chega (at('s16', 0.5))"),
+    (30.2, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo (CL), no silêncio"),
 ]
 
 
 def main():
     args = ["ffmpeg", "-y", "-v", "error", "-i", str(AQUI / "video-sem-som.mp4"),
-            "-f", "lavfi", "-t", f"{DUR}", "-i", "anullsrc=r=48000:cl=stereo"]
-    filtros, rotulos, n = [], ["[1:a]"], 2
-    for k, (cena, lt, arq, db, nota) in enumerate(SONS):
-        seg = INICIO[cena] + lt
+            "-i", str(AQUI / "narracao.wav"),
+            "-ss", f"{TRILHA_INICIO}", "-t", f"{DUR}", "-i", str(AQUI / "trilha.mp3")]
+    filtros = [
+        "[1:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,"
+        f"apad=whole_dur={DUR}[voz]",
+        f"[2:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,volume={TRILHA_DB}dB,"
+        f"afade=t=in:st=0:d=0.4,afade=t=out:st={TRILHA_CAI}:d=0.25,apad=whole_dur={DUR}[tri]",
+    ]
+    rotulos, n = ["[voz]", "[tri]"], 3
+    for k, (seg, arq, db, nota) in enumerate(SONS):
         args += ["-i", str(KIT / arq)]
         ms = round(seg * 1000)
-        filtros.append(f"[{n}:a]aresample=48000,volume={db}dB,adelay={ms}|{ms}[s{k}]")
+        filtros.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{k}]")
         rotulos.append(f"[s{k}]")
         n += 1
-        print(f"{seg:7.3f}s  {arq:22s} {nota}")
+        print(f"{seg:7.3f}s  {arq:22s} {db:4d} dB  {nota}")
     filtros.append(f"{''.join(rotulos)}amix=inputs={len(rotulos)}:normalize=0:duration=first,alimiter=limit=0.89[a]")
     args += ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-             "-c:a", "aac", "-b:a", "192k", "-t", f"{DUR}", "-movflags", "+faststart", str(AQUI / "motion-com-ia.mp4")]
+             "-c:a", "aac", "-b:a", "256k", "-t", f"{DUR}", "-movflags", "+faststart", str(AQUI / "motion-com-ia.mp4")]
     subprocess.run(args, check=True)
-    print(f"pronto: motion-com-ia.mp4 ({DUR:.3f} s, sem música)")
+    print(f"pronto: motion-com-ia.mp4 ({DUR:.2f} s, narração + efeitos + trilha)")
 
 
 if __name__ == "__main__":
