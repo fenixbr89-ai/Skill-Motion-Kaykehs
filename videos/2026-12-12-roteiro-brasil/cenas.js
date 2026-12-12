@@ -30,7 +30,7 @@ const N = M.narracao([
   'Comenta MOTION que eu te mando a skill no direct.',
 ]);
 const ON = (f) => N.frase(f).map((p) => p.ini);
-const S1 = 0, S2 = ON(1)[0] - 0.14, S3 = ON(2)[0] - 0.12, S4 = ON(3)[0] - 0.1, S5 = ON(4)[0] - 0.14, S6 = ON(5)[0] - 0.34;
+const S1 = 0, S2 = ON(1)[0] - 0.14, S3 = ON(2)[0] - 0.12, S4 = ON(3)[0] - 0.1, S5 = ON(4)[0] - 0.14, S6 = ON(5)[0] - 0.45;   // fecho começa um pouco antes: a pausa depois de "editado." não fica parada
 const FIM = Math.max(S6 + 2.9, N.fim + 0.6);
 const NOME_T = [N.em('lencois', S3), N.em('jalapao', S3), N.em('chapada', S3), N.em('noronha', S3)];   // nome falado de cada destino
 const CLIQUE = N.em('brasil', S2) + 0.04;                 // a mão clica em "Roteiro"
@@ -225,6 +225,13 @@ M.som(WIPE.delay, 'whoosh-transicao.wav', -14, 'Dual Wipe: a cortina varre da es
 M.som(S5, 'whoosh-circulo.wav', -12, 'card de Noronha vira a tela teal (virada)');
 M.som(CL_SEG, 'clique-seguir.wav', -8, 'Seguir vira Seguindo');
 
+// abertura: enquanto a voz diz "Olha essa" (antes de "Loucura" entrar), um brilho teal cresce e se desfaz atrás do gancho.
+// Some antes das palavras assentarem: o quadro do gancho fica igual à tela aprovada (e à capa).
+const BRILHO = document.createElement('div');
+BRILHO.className = 'fundo';
+BRILHO.style.background = 'radial-gradient(42% 26% at 50% 44%, color-mix(in srgb, var(--marca2) 38%, transparent), transparent 72%)';
+document.body.insertBefore(BRILHO, document.getElementById('persp'));
+const BRILHO_FIM = ON(0)[2] + 0.35;
 let ORIGEM = null;
 const origem = () => ORIGEM || (ORIGEM = (() => { const r = F1.ps[F1.ps.length - 1].getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })());
 const empurra = (x) => (x <= 0 ? 0 : (x / 0.09) * Math.exp(1 - x / 0.09));
@@ -232,6 +239,11 @@ const empurra = (x) => (x <= 0 ? 0 : (x / 0.09) * Math.exp(1 - x / 0.09));
 window.setTime = function (t) {
   const o = origem();
   M.fundo([{ t: 0, tom: 'e' }, { t: S2, tom: 'c', ox: o.x, oy: o.y, dur: 0.5 }, { t: S5 + 0.56, tom: 'e', ox: 255, oy: 480, dur: 0.01 }], t);
+  if (vis(BRILHO, t < BRILHO_FIM)) {
+    const u = prog(t, 0, BRILHO_FIM);
+    BRILHO.style.opacity = Math.sin(Math.PI * u).toFixed(4);
+    BRILHO.style.transform = `scale(${lerp(0.55, 1.2, M.outCubic(u)).toFixed(4)})`;
+  }
   [F1, F2, F4, F5, F6].forEach((F) => M.mostraFrase(F, t));
 
   // menu: card e linhas em cascata de 70 ms; clique em Roteiro; recolhe

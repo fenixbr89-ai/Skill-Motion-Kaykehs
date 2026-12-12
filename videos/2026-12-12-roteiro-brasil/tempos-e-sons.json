@@ -29,12 +29,12 @@
     {
       "id": "s05",
       "inicio": 10.079,
-      "fim": 12.114,
+      "fim": 12.004,
       "foto": 11.68
     },
     {
       "id": "s06",
-      "inicio": 12.114,
+      "inicio": 12.004,
       "fim": 15.169,
       "foto": 14.569
     }
@@ -76,8 +76,8 @@
       "motivo": "card de Noronha vira a tela teal (virada)"
     },
     {
-      "quadro60": 786,
-      "t": 13.1,
+      "quadro60": 779,
+      "t": 12.9833,
       "arquivo": "motion-kaykehs/sons-jean/clique-seguir.wav",
       "db": -8,
       "motivo": "Seguir vira Seguindo"

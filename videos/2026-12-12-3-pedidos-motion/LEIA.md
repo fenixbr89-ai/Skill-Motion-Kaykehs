@@ -14,6 +14,11 @@ Skill seguida: `motion-kaykehs/` (SKILL.md + references/kayke.md). Motor comum: 
 
 Prancha: `prancha.jpg`. Tempos de cena, das palavras e lista de sons: `tempos-e-sons.json`.
 
-- Narração ainda não gravada: o tempo de cada palavra é estimado (7 sílabas/s, `motor.js`). Quando o áudio chegar, trocar pelos tempos reais (`scripts/detectar_pausas.py`): cenas, palavras, cliques e sons se reposicionam sozinhos.
-- Sons (kit `sons-jean`, WAV, no quadro do movimento): 7 no vídeo, máx. 2 por transição. Mixagem só no render.
-- Render futuro (depois da aprovação): `node ../../motion-kaykehs/scripts/render.mjs video.html --out 3-pedidos-motion.mp4 --fps 60 --sub 4 --crf 18`.
+- Sons (kit `sons-jean`, WAV, no quadro do movimento): 7 no vídeo, máx. 2 por transição. Mixados abaixo da narração (duck pela voz).
+
+## Render final (12/12/2026)
+
+- `3-pedidos-motion.mp4`: 1080x1920, 60 fps, H.264 CRF 18, 18,77 s, 4,9 MB. AAC 48 kHz estéreo: narração + 7 efeitos do kit, sem música.
+- `capa-3-pedidos-motion.jpg`: 1080x1920, quadro do gancho (t = 1,92 s).
+- Narração: `narracao_video1_3pedidos.wav` (18,16 s). Tempo de cada palavra tirado do áudio (`../2026-12-12-motor-comum/alinhar_narracao.py`, gera `narracao-tempos.js`); cenas, cliques e sons se reposicionaram por esses tempos.
+- Refazer: `node ../../motion-kaykehs/scripts/render.mjs video.html --out sem-som.mp4 --fps 60 --sub 4 --crf 18 --parts 4`, depois `python3 ../2026-12-12-motor-comum/mixar.py sem-som.mp4 narracao_video1_3pedidos.wav tempos-e-sons.json 3-pedidos-motion.mp4`.
