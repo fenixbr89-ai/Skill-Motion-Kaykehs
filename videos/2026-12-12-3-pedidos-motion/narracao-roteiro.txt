@@ -1,0 +1,10 @@
+Seu motion sai torto por causa do pedido.
+Primeiro:
+descreve cena por cena.
+Segundo:
+pede a foto de cada cena antes do render.
+Terceiro:
+só renderiza depois que você aprovar.
+Não é o Claude|1.
+É o pedido.
+Comenta MOTION que eu te mando a skill no direct.

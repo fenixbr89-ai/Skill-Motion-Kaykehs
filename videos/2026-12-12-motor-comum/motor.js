@@ -21,7 +21,7 @@
   const RAIZ = '../../motion-kaykehs/';
 
   // ---------------- narração futura ----------------
-  // O Kayke grava a narração depois. Até lá, cada palavra ganha um tempo estimado pelo número de sílabas
+  // Sem áudio, cada palavra ganha um tempo estimado pelo número de sílabas
   // (RITMO sílabas/s) e pausas na pontuação. Quando o áudio chegar, trocar por scripts/detectar_pausas.py:
   // as cenas e as palavras se reposicionam sozinhas, porque tudo no vídeo é derivado destes tempos.
   const RITMO = 7.0;
@@ -45,6 +45,13 @@
       });
       t += respiro;
     });
+    // narração gravada: tempos reais de cada palavra (alinhar_narracao.py → narracao-tempos.js) no lugar da estimativa
+    const R = window.NARRACAO_REAL;
+    if (R) {
+      if (R.length !== P.length || R.some((r, i) => norm(r.w) !== P[i].n)) throw new Error('narracao-tempos.js não bate com o roteiro');
+      P.forEach((p, i) => { p.ini = R[i].ini; p.fim = R[i].fim; });
+      t = R[R.length - 1].fim;
+    }
     const N = { palavras: P, fim: t };
     // onset da palavra n (normalizada) a partir do tempo 'depois' (ou da frase f)
     N.em = (w, depois = -1) => { const x = P.find((p) => p.n === norm(w) && p.ini > depois); if (!x) throw new Error('palavra fora da narração: ' + w); return x.ini; };

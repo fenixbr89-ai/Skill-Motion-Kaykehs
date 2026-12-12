@@ -1,55 +1,55 @@
 {
   "fps": 60,
-  "duracao": 14.726,
+  "duracao": 15.169,
   "cenas": [
     {
       "id": "s01",
       "inicio": 0,
-      "fim": 1.726,
-      "foto": 1.663
+      "fim": 1.938,
+      "foto": 1.595
     },
     {
       "id": "s02",
-      "inicio": 1.726,
+      "inicio": 1.938,
       "fim": 4.717,
-      "foto": 3.551
+      "foto": 3.605
     },
     {
       "id": "s03",
       "inicio": 4.717,
-      "fim": 7.543,
-      "foto": 6.091
+      "fim": 8.426,
+      "foto": 6.22
     },
     {
       "id": "s04",
-      "inicio": 7.543,
-      "fim": 9.311,
-      "foto": 9.186
+      "inicio": 8.426,
+      "fim": 10.079,
+      "foto": 9.765
     },
     {
       "id": "s05",
-      "inicio": 9.311,
-      "fim": 11.163,
-      "foto": 10.971
+      "inicio": 10.079,
+      "fim": 12.114,
+      "foto": 11.68
     },
     {
       "id": "s06",
-      "inicio": 11.163,
-      "fim": 14.726,
-      "foto": 14.126
+      "inicio": 12.114,
+      "fim": 15.169,
+      "foto": 14.569
     }
   ],
   "sons": [
     {
-      "quadro60": 104,
-      "t": 1.7333,
+      "quadro60": 116,
+      "t": 1.9333,
       "arquivo": "motion-kaykehs/sons-jean/whoosh-circulo.wav",
       "db": -12,
       "motivo": "\"Claude.\" vira o círculo do fundo claro"
     },
     {
-      "quadro60": 197,
-      "t": 3.2833,
+      "quadro60": 201,
+      "t": 3.35,
       "arquivo": "motion-kaykehs/sons-jean/clique-maozinha.wav",
       "db": -16,
       "motivo": "mãozinha clica em Roteiro"
@@ -62,22 +62,22 @@
       "motivo": "primeiro card de destino entra (cascata)"
     },
     {
-      "quadro60": 453,
-      "t": 7.55,
+      "quadro60": 506,
+      "t": 8.4333,
       "arquivo": "motion-kaykehs/sons-jean/whoosh-transicao.wav",
       "db": -14,
       "motivo": "Dual Wipe: a cortina varre da esquerda para a direita (whoosh com pan esq→dir)"
     },
     {
-      "quadro60": 559,
-      "t": 9.3167,
+      "quadro60": 605,
+      "t": 10.0833,
       "arquivo": "motion-kaykehs/sons-jean/whoosh-circulo.wav",
       "db": -12,
       "motivo": "card de Noronha vira a tela teal (virada)"
     },
     {
-      "quadro60": 729,
-      "t": 12.15,
+      "quadro60": 786,
+      "t": 13.1,
       "arquivo": "motion-kaykehs/sons-jean/clique-seguir.wav",
       "db": -8,
       "motivo": "Seguir vira Seguindo"
@@ -86,63 +86,63 @@
   "narracao_estimada": [
     {
       "palavra": "Olha",
-      "inicio": 0.2
+      "inicio": 0
     },
     {
       "palavra": "essa",
-      "inicio": 0.506
+      "inicio": 0.22
     },
     {
       "palavra": "loucura",
-      "inicio": 0.811
+      "inicio": 0.745
     },
     {
       "palavra": "no",
-      "inicio": 1.26
+      "inicio": 1.285
     },
     {
       "palavra": "Claude.",
-      "inicio": 1.423
+      "inicio": 1.355
     },
     {
       "palavra": "Eu",
-      "inicio": 1.866
+      "inicio": 2.078
     },
     {
       "palavra": "pedi",
-      "inicio": 2.029
+      "inicio": 2.175
     },
     {
       "palavra": "um",
-      "inicio": 2.334
+      "inicio": 2.595
     },
     {
       "palavra": "roteiro",
-      "inicio": 2.497
+      "inicio": 2.67
     },
     {
       "palavra": "pelo",
-      "inicio": 2.946
+      "inicio": 2.9
     },
     {
       "palavra": "Brasil",
-      "inicio": 3.251
+      "inicio": 3.305
     },
     {
       "palavra": "e",
-      "inicio": 3.557
+      "inicio": 3.64
     },
     {
       "palavra": "ele",
-      "inicio": 3.72
+      "inicio": 3.715
     },
     {
       "palavra": "montou",
-      "inicio": 4.026
+      "inicio": 4.08
     },
     {
       "palavra": "tudo:",
-      "inicio": 4.331
+      "inicio": 4.235
     },
     {
       "palavra": "Lençóis,",
@@ -150,107 +150,107 @@
     },
     {
       "palavra": "Jalapão,",
-      "inicio": 5.243
+      "inicio": 5.21
     },
     {
       "palavra": "Chapada",
-      "inicio": 5.791
+      "inicio": 5.92
     },
     {
       "palavra": "e",
-      "inicio": 6.24
+      "inicio": 6.62
     },
     {
       "palavra": "Fernando",
-      "inicio": 6.403
+      "inicio": 6.885
     },
     {
       "palavra": "de",
-      "inicio": 6.851
+      "inicio": 7.3
     },
     {
       "palavra": "Noronha,",
-      "inicio": 7.014
+      "inicio": 7.57
     },
     {
       "palavra": "um",
-      "inicio": 7.643
+      "inicio": 8.526
     },
     {
       "palavra": "destino",
-      "inicio": 7.806
+      "inicio": 8.755
     },
     {
       "palavra": "ligando",
-      "inicio": 8.254
+      "inicio": 9.1
     },
     {
       "palavra": "no",
-      "inicio": 8.703
+      "inicio": 9.37
     },
     {
       "palavra": "outro.",
-      "inicio": 8.866
+      "inicio": 9.445
     },
     {
       "palavra": "Isso",
-      "inicio": 9.451
+      "inicio": 10.219
     },
     {
       "palavra": "foi",
-      "inicio": 9.757
+      "inicio": 10.51
     },
     {
       "palavra": "escrito,",
-      "inicio": 9.92
+      "inicio": 10.795
     },
     {
       "palavra": "não",
-      "inicio": 10.469
+      "inicio": 11.265
     },
     {
       "palavra": "editado.",
-      "inicio": 10.631
+      "inicio": 11.34
     },
     {
       "palavra": "Comenta",
-      "inicio": 11.503
+      "inicio": 12.454
     },
     {
       "palavra": "MOTION",
-      "inicio": 11.951
+      "inicio": 12.8
     },
     {
       "palavra": "que",
-      "inicio": 12.257
+      "inicio": 13.145
     },
     {
       "palavra": "eu",
-      "inicio": 12.42
+      "inicio": 13.28
     },
     {
       "palavra": "te",
-      "inicio": 12.583
+      "inicio": 13.41
     },
     {
       "palavra": "mando",
-      "inicio": 12.746
+      "inicio": 13.485
     },
     {
       "palavra": "a",
-      "inicio": 13.051
+      "inicio": 13.855
     },
     {
       "palavra": "skill",
-      "inicio": 13.214
+      "inicio": 13.93
     },
     {
       "palavra": "no",
-      "inicio": 13.377
+      "inicio": 14.115
     },
     {
       "palavra": "direct.",
-      "inicio": 13.54
+      "inicio": 14.335
     }
   ]
 }

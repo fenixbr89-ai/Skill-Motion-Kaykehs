@@ -84,7 +84,7 @@ const T_CARDS = N.em('descreve', S2);                 // cards em cascata na pal
 const T_GRADE = S3;                                   // lista → grade
 const CLIQUE = N.em('do', S3) + 0.02;                 // mão aprova em "(antes) do render"
 const T_BARRA = S4;                                   // tela aprovada → trilho
-const ENCHE0 = N.em('renderiza', S4) + 0.05, ENCHE1 = N.em('você', S4) + 0.1;
+const ENCHE0 = N.em('renderiza', S4) + 0.05, ENCHE1 = N.fimDe('aprovar', S4) - 0.08;      // enche ao longo da frase e chega a 100% no fim de "aprovar"
 const T_PCT = ENCHE1 + 0.08;                          // percentual só depois de cheia
 const CL_SEG = S6 + 0.98;                             // clique no Seguir
 const ROXO = 'radial-gradient(80% 60% at 50% 36%, var(--marca2), transparent 78%), var(--marca)';
