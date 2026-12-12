@@ -82,9 +82,11 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 | Cursor de mãozinha (fundo transparente) | `assets/cursor-mao.png` | sim |
 | Efeitos sonoros do Kayke (Epidemic Sound) | `assets/sons/` | **não** (licença). `assets/sons/lista.json` guarda os ids e `python3 scripts/baixar_sons.py` baixa tudo de novo |
 | Kit de sons do Jean (originais) | `sons-jean/` | sim |
+| Ícones do Kayke (304 PNG 1024x1024, por categoria) | `assets/icones-kayke/<categoria>/<nome>.png` | sim |
 
 - **Foto e avatar:** só em vídeo do perfil dele (card do fechamento, avatar do perfil). Nunca em vídeo de cliente nem na série marcas.
 - **Cursor:** sempre que o vídeo tiver clique, usar a mãozinha dele (`assets/cursor-mao.png`), nunca a seta do sistema nem uma bolinha. O cursor só aparece para clicar, e o clique dispara a próxima cena.
+- **Ícones:** 304 no traço dele (linha fina azul #2F7BFF, quadrado arredondado branco com sombra suave, fundo #F2F2F2). Categorias: beleza 25, casa 10, casamento 8, comida 31, compras 5, educacao 30, esporte 25, festa 12, financas 31, geral 5, igreja 5, musica 5, negocios 18, pets 15, saude 29, tecnologia 20, viagem 30. Usar estes; quando faltar um ícone, pedir ao Kayke, não inventar.
 - **Sons:** primeiro os dele (`assets/sons/`); o kit `sons-jean/` é complemento para o que os dele não cobrirem.
 - Se um desses arquivos não estiver no ambiente, pedir ao Kayke (ou rodar `scripts/baixar_sons.py` para os sons). Nunca trocar por um genérico sem avisar.
 
