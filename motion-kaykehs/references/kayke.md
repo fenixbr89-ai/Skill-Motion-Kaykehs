@@ -8,7 +8,7 @@ Ler antes de qualquer vídeo. O que está aqui vale por cima de `estilo.md` e `m
 | --- | --- | --- |
 | **Foto do Kayke** | `assets/kayke-foto.jpg` (original) | Só em vídeo do **próprio perfil** dele (@kayke.hs). **Nunca** em vídeo de cliente nem na série marcas. |
 | **Avatar do Kayke** | `assets/kayke-avatar.jpg` (recorte redondo) | Card do fechamento / avatar do perfil nos vídeos dele. |
-| **Cursor** | `assets/cursor-mao.png` (mãozinha, fundo transparente) | Sempre que a cena tiver clique. Usar a mão dele, nunca a seta do sistema nem uma bolinha. Só aparece para clicar; o clique dispara a próxima cena (botão achata ~10%, sem tremer). Em vídeo de cliente, só se pedirem. |
+| **Cursor (oficial, para sempre)** | `assets/cursor-mao.png` (mãozinha branca de contorno preto, fundo transparente, 248x270, ponta do dedo em x 96, y 6) | Sempre que a cena tiver clique, em **todos** os vídeos. Usar esse PNG, nunca cursor desenhado em código, seta do sistema nem bolinha. Só aparece para clicar; o clique dispara a próxima cena (botão achata ~10%, sem tremer). Em vídeo de cliente, só se pedirem. |
 | **Efeitos sonoros do Kayke** | `assets/sons/` (Epidemic Sound) | Usar primeiro. **Não vão para o GitHub** (licença): `assets/sons/lista.json` guarda os ids e `python3 scripts/baixar_sons.py` baixa de novo. |
 | **Kit de sons do Jean** | `sons-jean/` (17 sons originais, WAV + MP3) | Complemento de `assets/sons/`. Tabela e regras no `SKILL.md`, seção "Kit `sons-jean/`". |
 | **Bolinha em loop** | `videos/2026-12-12-motion-com-ia/bolinha.js` | Bolinha que pula de letra em letra, voa e vira avião, cai e vira triângulo, se divide em 3, vira 3 bolinhas e volta a ser uma. Ciclo de 6 s com emenda perfeita. `criarBolinha(palco, { palavra, fonte, topo, escala, voo, cor, destaque })` e `desenhar(t)`. |
@@ -20,14 +20,19 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 - **Zero efeito tremido.** Nenhum quadro com shake, vibração, slam ou impacto.
 - **Nada de marca-texto nem sublinhado.** Destaque só pela cor.
 - **Nada de frase digitada nem letra voando.** O texto entra **no lugar**, palavra por palavra, saindo de um desfoque leve e rápido. Sem letra vindo de longe.
+- **Entrada do Jean (medida quadro a quadro):** o elemento entra **deslizando e borrado** (motion blur), desacelera com **overshoot de mola** e assenta nítido. Na saída é o contrário: acelera borrando e voa para fora. Nada aparecendo parado no lugar nem deslize limpo sem blur.
+- **Linha que se desenha sozinha** quando houver caminho, curva ou gráfico.
+- **Zero enfeite:** nada de decoração de editor em volta (nome de arquivo, play, 00:00, onda de voz, etiquetas tipo prompt, loop, cena, render, fps). Nada de tela de computador nem monitor (o Kayke não tem computador). Fundo limpo, só o conteúdo no centro, tela cheia.
+- **Nada parado:** cena curta, nenhuma acima de 3 s (a maioria entre 1,5 e 2,5 s). Dentro da cena, movimento contínuo (respiração em escala, parallax, câmera 3D, número contando) e no máximo meio segundo quase parado antes da próxima entrada.
 - **Lista de cards:** entra em **cascata rápida**, uma empurrando a outra, **~70 ms** entre cada.
 - **Contador sempre nítido:** sem dígito fantasma, sem desfoque nem mistura de quadros nos números (números com `tabular-nums`; se o motion blur borrar o número, desligar o blur só nele).
 - **Transições com troca de forma:** uma forma vira a próxima, com a câmera passeando em 3D. **Nada de corte seco.**
-- **Ritmo:** a sensação dos vídeos de referência do Jean e do Gustaf. Não trocar de cena por obrigação a cada 2 s; a cena dura o que a frase e o movimento pedem.
-- **Exportação:** bitrate alto, CRF 18–20 (ou 10–20 Mbps). Imagem nítida, sem pixel visível. `render.mjs --crf 18`.
+- **Ritmo:** a sensação dos vídeos de referência do Jean e do Gustaf: cena curta, uma empurrando a outra.
+- **Exportação:** **60 fps**, 1080x1920 (os vídeos do Jean são 60 fps; a 30 fica picotado). Bitrate alto, CRF 18–20 (ou 10–20 Mbps). `render.mjs --fps 60 --crf 18`.
 
 ## Som
 
+- **Vídeo do perfil dele: sem música** (decisão do Kayke, 12/12/2026). Só efeitos nos momentos-chave.
 - Usar primeiro os sons dele (`assets/sons/`); depois o kit `sons-jean/`. Se nenhum servir bem e limpo, o vídeo fica sem efeito. Não gerar nem baixar som de outro lugar por conta própria.
 - O som cai **no mesmo quadro** do movimento que ele marca.
 - **No máximo 2 por transição**, e poucos no vídeo inteiro (no Mercado Pago ele reclamou de 15; ficaram 8).
@@ -35,6 +40,7 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 
 ## Como ele trabalha
 
+- **Antes de renderizar qualquer vídeo:** mandar uma imagem por cena, na ordem, para aprovação. Só renderizar o MP4 depois que ele aprovar as imagens. Vale para todos os vídeos.
 - **Não fazer nada que ele não pediu.** "Faz as telas" = só imagens, não montar o vídeo. Só renderizar o vídeo quando ele pedir o vídeo.
 - Quando ele só mandar um texto ou arquivo, perguntar o que fazer.
 - A narração ele grava depois: entregar o roteiro com **uma frase por tela**, só com o que aparece na tela.
@@ -43,4 +49,4 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 ## Referências que ainda não estão no repositório
 
 - Vídeos de referência do **Jean** e do **Gustaf** (ritmo). Quando ele mandar, salvar em `videos/referencias/`.
-- Em 12/12/2026 entraram `assets/kayke-foto.jpg` (foto original que ele mandou) e `assets/kayke-avatar.jpg` (recorte quadrado do rosto, para usar redondo). Ainda faltam `assets/cursor-mao.png`, `assets/sons/lista.json` e `scripts/baixar_sons.py`. Os caminhos acima são onde eles ficam; quando o Kayke mandar, salvar exatamente ali.
+- Em 12/12/2026 entraram `assets/kayke-foto.jpg` (foto original que ele mandou) e `assets/kayke-avatar.jpg` (recorte quadrado do rosto, para usar redondo). Também em 12/12/2026 entrou `assets/cursor-mao.png` (a mãozinha oficial). Ainda faltam `assets/sons/lista.json` e `scripts/baixar_sons.py`. Os caminhos acima são onde eles ficam; quando o Kayke mandar, salvar exatamente ali.
