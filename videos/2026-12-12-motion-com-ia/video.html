@@ -257,6 +257,7 @@ const prog = (t, a, b) => clamp((t - a) / (b - a));
 const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inOutSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
 const lerp = (a, b, x) => a + (b - a) * x;
 const q30 = (x) => Math.ceil(x * 30 - 1e-6) / 30;   // quadro de saída: render.mjs mistura os subquadros t-1/60 e t, então o número só muda entre eles
 
@@ -465,7 +466,11 @@ const RENDER = {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
     palavras(el, lt, 0.35);
     const s = spring(lt - 0.1, 0.65, 9);
-    $('#c11-estrela').style.transform = `scale(${s}) rotate(${lerp(-90, 0, s) + lt * 8}deg)`;
+    $('#c11-estrela').style.transform = `scale(${s * (1 + 0.06 * Math.sin(lt * 2.4))}) rotate(${lerp(-90, 0, s) + lt * 24}deg)`;
+    // respiro com vida: o brilho do fundo passeia devagar (sem cena morta, sem tremer)
+    const w = lt / dur;
+    el.querySelector('.fundo').style.background =
+      `radial-gradient(${lerp(60, 85, w)}% ${lerp(42, 60, w)}% at ${lerp(38, 62, w)}% ${lerp(30, 52, w)}%, var(--marca2), transparent 75%),var(--marca)`;
   },
   c12(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
@@ -496,28 +501,28 @@ function limpa(el) { el.style.clipPath = 'none'; el.style.opacity = 1; el.style.
 function entrada(el, id, lt) {
   const tipo = TRANS[id];
   if (!tipo || lt >= T) return;
-  const u = prog(lt, 0, T), e = inOut(u);
+  const u = prog(lt, 0, T), e = inOutSine(u);      // curva seno: pico de velocidade baixo, sem anel fantasma no motion blur
   if (tipo === 'circulo') {                         // a cor/mundo novo abre num círculo do centro
-    el.style.clipPath = `circle(${lerp(0, 120, e)}% at 50% 52%)`;
+    el.style.clipPath = `circle(${lerp(0, 76, e)}% at 50% 52%)`;   // 76% já cobre os cantos
   } else if (tipo === 'zoom') {                     // blur + zoom: a nova foca vindo de perto, a anterior empurra e desfoca
     const k = outCubic(u);
-    el.style.opacity = clamp(u * 6);                // opaca em ~0,08 s: vale o blur + zoom, não uma fusão
+    el.style.opacity = inOutSine(clamp(u * 3.2));   // opaca em ~0,16 s (5 quadros): blur + zoom, sem corte e sem fusão longa
     el.style.transform = `scale(${lerp(1.12, 1, k)})`;
     el.style.filter = k < 0.98 ? `blur(${(1 - k) * 12}px)` : 'none';
   } else if (tipo === 'varre') {                    // faixa da cor da marca varre da esquerda e leva a cena nova junto
-    const a = inOut(prog(u, 0, 0.55)), b = inOut(prog(u, 0.45, 1));
+    const a = inOutSine(prog(u, 0, 0.55)), b = inOutSine(prog(u, 0.45, 1));
     camada.style.display = 'block';
     camada.style.background = 'linear-gradient(90deg,var(--marca-esc),var(--marca) 60%,var(--marca2))';
     camada.style.clipPath = `inset(0 ${lerp(100, 0, a)}% 0 ${lerp(0, 100, b)}%)`;
     el.style.clipPath = `inset(0 ${lerp(100, 0, b)}% 0 0)`;
   } else if (tipo === 'encolhe') {                  // círculo da marca cobre a tela e encolhe revelando a cena nova
-    const a = inOut(prog(u, 0, 0.5)), b = inOut(prog(u, 0.5, 1));
+    const a = inOutSine(prog(u, 0, 0.55)), b = inOutSine(prog(u, 0.55, 1));
     camada.style.display = 'block';
     camada.style.background = 'radial-gradient(circle at 50% 50%,var(--marca2),var(--marca) 60%)';
-    const r = u < 0.5 ? lerp(0, 120, a) : lerp(120, 0, b);
+    const r = u < 0.55 ? lerp(0, 76, a) : lerp(76, 0, b);
     camada.style.clipPath = `circle(${r}% at 50% 52%)`;
-    camada.style.opacity = u < 0.5 ? 1 : 1 - prog(u, 0.8, 1);
-    el.style.opacity = u < 0.5 ? 0 : 1;
+    camada.style.opacity = u < 0.55 ? 1 : 1 - prog(u, 0.8, 1);
+    el.style.opacity = u < 0.55 ? 0 : 1;
   }
 }
 function saida(el, id, ltProx) {                    // a cena que sai, enquanto a próxima entra com 'zoom'
