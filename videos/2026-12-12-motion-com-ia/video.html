@@ -1,0 +1,476 @@
+<!doctype html>
+<!--
+  Motion feito com IA (vídeo roxo). 9:16, 13 cenas, uma por frase da narração.
+  A cena "cloop" usa bolinha.js (a mesma bolinha do bolinha-loop.mp4).
+  Contrato: window.VIDEO, window.SCENES, window.setTime(t) (scripts/render.mjs e keyframes.mjs).
+  Tempos provisórios: depois da narração, ajustar ORDEM pelas pausas (detectar_pausas.py).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --marca:#7B5CFF;
+    --marca2:#A68BFF;
+    --marca-esc:#4B2FD6;
+    --escuro:#0c0b12;
+    --claro:#f3f2ee;
+    --texto-escuro:#14121c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--escuro)}
+  body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #palco{position:absolute;inset:0;overflow:hidden}
+  .cena{position:absolute;inset:0;display:none;overflow:hidden}
+  .fundo{position:absolute;inset:0}
+  .fundo.escuro{background:radial-gradient(62% 42% at 50% 44%, color-mix(in srgb,var(--marca) 34%,transparent), transparent 72%),var(--escuro)}
+  .fundo.claro{background:radial-gradient(70% 48% at 50% 42%, #ffffff, transparent 72%),var(--claro)}
+  .fundo.marca{background:radial-gradient(70% 50% at 50% 40%, var(--marca2), transparent 75%),var(--marca)}
+  .safe{position:absolute;inset:0;transform:scale(.74);transform-origin:50% 41.7%;transform-style:preserve-3d;perspective:1500px}
+  .camera{position:absolute;inset:0;transform-style:preserve-3d}
+  .titulo{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:58px;line-height:1.02;letter-spacing:-.035em}
+  .titulo .p{display:inline-block;white-space:pre}
+  .fino{font-weight:500;font-size:27px;letter-spacing:-.01em;opacity:.62;margin-bottom:10px}
+  .chave{color:var(--marca)}
+  .escuro-txt{color:#fff}
+  .escuro-txt .chave{color:var(--marca2)}
+  .tile{position:absolute;width:120px;height:120px;border-radius:32px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--marca2),var(--marca) 55%,var(--marca-esc));
+    box-shadow:inset 0 3px 2px rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.22),0 26px 44px rgba(40,20,120,.38)}
+  .tile::after{content:"";position:absolute;left:10%;right:10%;top:6%;height:38%;border-radius:24px 24px 50% 50%;
+    background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0))}
+  .tile svg{width:52%;height:52%;position:relative;z-index:1}
+  .desf{filter:blur(7px);opacity:.55}
+  .vidro{position:absolute;border-radius:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 30px 60px rgba(30,10,90,.35);backdrop-filter:blur(10px)}
+  .branco{position:absolute;border-radius:26px;background:#fff;box-shadow:0 28px 56px rgba(20,10,60,.18)}
+  .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <section class="cena" id="c01">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="tile desf" style="left:-30px;top:110px;transform:rotate(-14deg)"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></div>
+      <div class="tile desf" style="left:440px;top:700px;transform:rotate(12deg)"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="titulo escuro-txt" style="top:320px;font-size:68px">
+        <div class="fino" data-palavras>esse vídeo</div>
+        <div data-palavras>não foi</div>
+        <div data-palavras><span class="chave">editado.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c02">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:150px;color:var(--texto-escuro)">
+        <div class="fino" data-palavras>ele foi</div>
+        <div data-palavras><span class="chave">escrito.</span></div>
+      </div>
+      <div id="c02-cod" style="position:absolute;left:50px;right:50px;top:360px;height:330px;border-radius:26px;background:#15131f;
+        box-shadow:0 34px 70px rgba(30,15,90,.32);padding:22px 24px;transform-style:flat;isolation:isolate">
+        <div style="display:flex;gap:8px;margin-bottom:22px"><i style="width:12px;height:12px;border-radius:50%;background:#ff6159"></i><i style="width:12px;height:12px;border-radius:50%;background:#ffbd2e"></i><i style="width:12px;height:12px;border-radius:50%;background:#28c941"></i></div>
+        <div class="mono" id="c02-linhas" style="font-size:19px;line-height:1.75;color:#d9d6ea;white-space:pre"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c03">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo escuro-txt" style="top:130px">
+        <div class="fino" data-palavras>eu só peço</div>
+        <div data-palavras>o que eu <span class="chave">quero.</span></div>
+      </div>
+      <div id="c03-eu" style="position:absolute;right:40px;top:380px;max-width:360px;padding:20px 24px;border-radius:26px 26px 8px 26px;
+        background:var(--marca);color:#fff;font:600 23px/1.3 Inter;letter-spacing:-.01em;box-shadow:0 20px 40px rgba(80,40,220,.35)">
+        Faz um vídeo motion roxo, de 30 segundos, pro meu perfil
+      </div>
+      <div id="c03-ia" class="vidro" style="left:40px;top:540px;width:350px;padding:20px 22px;color:#fff;font:500 22px/1.35 Inter">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;font-size:18px;opacity:.85">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="var(--marca2)"/></svg>IA</div>
+        Montando as cenas<span id="c03-pts">...</span>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- NOVA: o pedido da bolinha e a bolinha em loop -->
+  <section class="cena" id="cloop">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo escuro-txt" style="top:70px;font-size:46px">
+        <div class="fino" data-palavras>tipo assim:</div>
+      </div>
+      <div id="cloop-pedido" style="position:absolute;left:50px;right:50px;top:140px;padding:18px 22px;border-radius:24px 24px 8px 24px;
+        background:var(--marca);color:#fff;font:600 21px/1.32 Inter;letter-spacing:-.01em;box-shadow:0 20px 40px rgba(80,40,220,.35)">
+        Faz uma bolinha pulando de letra em letra, que voa e vira avião, cai como triângulo e volta a ser bolinha
+      </div>
+      <div id="cloop-palco" style="position:absolute;inset:0"></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c04">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:150px;color:var(--texto-escuro)">
+        <div data-palavras>cor, texto e</div>
+        <div data-palavras><span class="chave">movimento.</span></div>
+      </div>
+      <div class="tile c04t" style="left:62px;top:440px;width:124px;height:124px"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4" fill="#fff"/><circle cx="16" cy="9" r="4" fill="#fff" opacity=".7"/><circle cx="12" cy="16" r="4" fill="#fff" opacity=".45"/></svg></div>
+      <div class="tile c04t" style="left:208px;top:420px;width:124px;height:124px"><svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="14" fill="#fff">Aa</text></svg></div>
+      <div class="tile c04t" style="left:354px;top:440px;width:124px;height:124px"><svg viewBox="0 0 24 24"><path d="M3 20C10 20 9 4 21 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="3" cy="20" r="2" fill="#fff"/><circle cx="21" cy="4" r="2" fill="#fff"/></svg></div>
+      <div id="c04-leg" style="position:absolute;left:62px;right:62px;top:600px;display:flex;justify-content:space-between;font:600 20px Inter;color:#6b6780;text-align:center">
+        <span style="width:124px">cor</span><span style="width:124px">texto</span><span style="width:124px">movimento</span></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c05">
+    <div class="fundo marca"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:140px;color:#fff">
+        <div class="fino" data-palavras>cada detalhe</div>
+        <div data-palavras>do meu jeito.</div>
+      </div>
+      <div class="vidro" id="c05-painel" style="left:60px;right:60px;top:380px;height:300px;padding:30px 30px;color:#fff;font:600 21px Inter"></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c06">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:110px;color:var(--texto-escuro)">
+        <div class="fino" data-palavras>primeiro eu</div>
+        <div data-palavras><span class="chave">aprovo as telas.</span></div>
+      </div>
+      <div id="c06-grade" style="position:absolute;left:70px;top:320px;width:400px;height:420px"></div>
+      <div id="c06-ok" style="position:absolute;left:400px;top:690px;width:84px;height:84px;border-radius:50%;background:var(--marca);
+        display:flex;align-items:center;justify-content:center;box-shadow:0 18px 36px rgba(80,40,220,.4)">
+        <svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c07">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo escuro-txt" style="top:130px">
+        <div class="fino" data-palavras>depois ele anima</div>
+        <div data-palavras><span class="chave">quadro a quadro.</span></div>
+      </div>
+      <div id="c07-tira" data-fora-da-area style="position:absolute;left:0;top:400px;height:230px;width:2000px"></div>
+      <div id="c07-cont" style="position:absolute;left:0;right:0;top:665px;text-align:center;color:#fff;font:800 50px Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums">
+        <span id="c07-n">0</span><span style="opacity:.45;font-weight:600"> / 900</span>
+        <div style="font:600 18px Inter;opacity:.55;letter-spacing:.08em;margin-top:4px">QUADROS</div></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c08">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:180px;color:var(--texto-escuro)">
+        <div class="fino" data-palavras>nada de</div>
+        <div data-palavras>arrastar</div>
+        <div data-palavras><span class="chave">keyframe.</span></div>
+      </div>
+      <div class="branco" id="c08-linha" style="left:50px;right:50px;top:520px;height:190px;padding:22px"></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c09">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo escuro-txt" style="top:200px;font-size:66px">
+        <div data-palavras>em <span class="chave">minutos,</span></div>
+        <div class="fino" style="font-size:34px;margin-top:12px" data-palavras>não em dias.</div>
+      </div>
+      <div class="vidro" style="left:60px;right:60px;top:480px;height:150px;padding:26px 28px;color:#fff">
+        <div style="display:flex;justify-content:space-between;font:600 20px Inter;opacity:.8"><span>renderizando</span><span id="c09-pct">0%</span></div>
+        <div style="margin-top:22px;height:18px;border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden">
+          <div id="c09-barra" style="height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--marca),var(--marca2))"></div></div>
+        <div style="font:500 17px Inter;opacity:.55;margin-top:14px">video.mp4 · 1080×1920 · 30 fps</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c10">
+    <div class="fundo claro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo" style="top:150px;color:var(--texto-escuro)">
+        <div class="fino" data-palavras>pra</div>
+        <div data-palavras><span class="chave">qualquer</span> marca.</div>
+      </div>
+      <div id="c10-leque" style="position:absolute;left:0;right:0;top:380px;height:360px;transform-style:preserve-3d"></div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c11">
+    <div class="fundo marca"></div>
+    <div class="safe"><div class="camera">
+      <div id="c11-estrela" style="position:absolute;left:220px;top:260px;width:100px;height:100px">
+        <svg width="100" height="100" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff"/></svg></div>
+      <div class="titulo" style="top:400px;color:#fff;font-size:70px">
+        <div data-palavras>motion feito</div>
+        <div data-palavras>com IA.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cena" id="c12">
+    <div class="fundo escuro"></div>
+    <div class="safe"><div class="camera">
+      <div class="titulo escuro-txt" style="top:190px;font-size:54px">
+        <div class="fino" data-palavras>quer aprender?</div>
+        <div data-palavras>me segue que eu</div>
+        <div data-palavras><span class="chave">te ensino.</span></div>
+      </div>
+      <div class="vidro" id="c12-perfil" style="left:60px;right:60px;top:500px;height:120px;display:flex;align-items:center;gap:18px;padding:0 22px;color:#fff">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(150deg,var(--marca2),var(--marca-esc));display:flex;align-items:center;justify-content:center">
+          <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff"/></svg></div>
+        <div style="flex:1"><div style="font:800 27px Inter;letter-spacing:-.02em">@kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
+        <div id="c12-seguir" style="padding:14px 22px;border-radius:16px;background:var(--marca);font:800 20px Inter">Seguir</div>
+      </div>
+    </div></div>
+  </section>
+
+</div>
+<script src="camera.js"></script>
+<script src="bolinha.js"></script>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+function spring(t, z = 0.8, w = 9) {
+  if (t <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+
+// ---------- linha do tempo (provisória; ajustar pela narração) ----------
+const T = 0.6;
+const LOOP_INICIO = 1.2;          // tempo da cena em que a bolinha começa o ciclo
+const ORDEM = [['c01', 2.4], ['c02', 2.6], ['c03', 3.0], ['cloop', 8.4], ['c04', 2.6], ['c05', 2.6], ['c06', 2.8],
+  ['c07', 3.0], ['c08', 2.6], ['c09', 2.6], ['c10', 2.4], ['c11', 2.4], ['c12', 3.6]];
+window.SCENES = [];
+let acc = 0;
+ORDEM.forEach(([id, d], i) => {
+  const start = i === 0 ? 0 : acc - T;
+  acc += d;
+  const s = { id, start, end: acc, key: acc - (i === ORDEM.length - 1 ? 0.1 : T + 0.05) };   // imagem: pose completa antes da próxima entrar
+  if (id === 'cloop') s.key = start + LOOP_INICIO + 2.3;   // imagem da cena: o avião voando
+  SCENES.push(s);
+});
+window.VIDEO = { duration: acc, width: 540, height: 960 };
+
+// ---------- texto palavra por palavra ----------
+document.querySelectorAll('[data-palavras]').forEach((el) => {
+  const partes = [];
+  el.childNodes.forEach((n) => {
+    const cls = n.nodeType === 3 ? '' : n.className;
+    n.textContent.split(/\s+/).filter(Boolean).forEach((w) => partes.push(`<span class="p ${cls}">${w}</span>`));
+  });
+  el.innerHTML = partes.join(' ');
+});
+function palavras(cena, lt, t0, passo = 0.08) {
+  cena.querySelectorAll('.p').forEach((p, i) => {
+    const x = outExpo(prog(lt, t0 + i * passo, t0 + i * passo + 0.6));
+    p.style.opacity = x;
+    p.style.filter = x < 1 ? `blur(${(1 - x) * 16}px)` : 'none';
+    p.style.transform = `translateY(${(1 - x) * 26}px)`;
+  });
+}
+const entra = (el, s, dy = 40, sc = 0.9) => {
+  el.style.opacity = clamp(s * 1.5);
+  el.style.transform = `translateY(${(1 - s) * dy}px) scale(${lerp(sc, 1, s)})`;
+};
+
+// ---------- montagem ----------
+const CODIGO = [
+  '<span style="color:#A68BFF">cena</span>(<span style="color:#7ee0b5">"abertura"</span>)',
+  '  .titulo(<span style="color:#7ee0b5">"não foi editado"</span>)',
+  '  .cor(<span style="color:#ffcf6e">"#7B5CFF"</span>)',
+  '  .entrada(<span style="color:#7ee0b5">"desfoque"</span>, <span style="color:#ffcf6e">0.6</span>)',
+  '  .camera(<span style="color:#7ee0b5">"calma"</span>)',
+];
+const c02l = document.getElementById('c02-linhas');
+c02l.innerHTML = CODIGO.map((l) => `<div class="ln">${l}</div>`).join('');
+const c02ln = [...c02l.querySelectorAll('.ln')];
+
+const bolinha = criarBolinha(document.getElementById('cloop-palco'), { palavra: 'MOTION', fonte: 112, topo: 600, escala: 1.5, voo: 0.6 });
+
+const CTRL = [['velocidade', .62], ['desfoque', .38], ['brilho', .8]];
+document.getElementById('c05-painel').innerHTML = CTRL.map(([n], i) => `
+  <div style="margin-bottom:${i < 2 ? 34 : 0}px"><div style="display:flex;justify-content:space-between;opacity:.9"><span>${n}</span><span class="c05v"></span></div>
+  <div style="position:relative;margin-top:14px;height:10px;border-radius:6px;background:rgba(255,255,255,.22)">
+    <div class="c05f" style="position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#fff"></div>
+    <div class="c05b" style="position:absolute;top:-9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25)"></div></div></div>`).join('');
+
+const GRADE = ['#0c0b12', '#f3f2ee', '#15131f', '#7B5CFF', '#f3f2ee', '#0c0b12'];
+document.getElementById('c06-grade').innerHTML = GRADE.map((c, i) => {
+  const x = (i % 3) * 136, y = Math.floor(i / 3) * 216;
+  const esc = c !== '#f3f2ee';
+  return `<div class="mini" style="position:absolute;left:${x}px;top:${y}px;width:120px;height:200px;border-radius:16px;background:${c};
+    box-shadow:0 16px 30px rgba(20,10,60,.2);overflow:hidden">
+    <div style="position:absolute;left:18px;right:18px;top:62px;height:10px;border-radius:5px;background:${esc ? 'rgba(255,255,255,.75)' : '#14121c'}"></div>
+    <div style="position:absolute;left:30px;right:30px;top:80px;height:10px;border-radius:5px;background:${c === '#7B5CFF' ? '#fff' : '#7B5CFF'}"></div>
+    <div style="position:absolute;left:38px;top:112px;width:44px;height:44px;border-radius:12px;background:${c === '#7B5CFF' ? 'rgba(255,255,255,.35)' : 'linear-gradient(150deg,#A68BFF,#7B5CFF)'}"></div></div>`;
+}).join('');
+
+const tira = document.getElementById('c07-tira');
+tira.innerHTML = Array.from({ length: 12 }, (_, i) => `<div style="position:absolute;left:${i * 170}px;top:0;width:150px;height:230px;border-radius:18px;
+  background:${i % 2 ? '#1b1828' : '#211d33'};border:1px solid rgba(255,255,255,.1);overflow:hidden">
+  <div style="position:absolute;left:50%;top:${60 + (i % 4) * 14}px;width:56px;height:56px;margin-left:-28px;border-radius:16px;
+    background:linear-gradient(150deg,#A68BFF,#7B5CFF);transform:rotate(${i * 12}deg) scale(${0.7 + (i % 3) * 0.15})"></div>
+  <div style="position:absolute;left:18px;bottom:16px;font:600 14px Inter;color:rgba(255,255,255,.45)">${String(400 + i * 4)}</div></div>`).join('');
+
+document.getElementById('c08-linha').innerHTML = `
+  <div style="font:700 16px Inter;color:#8a86a0;letter-spacing:.06em;margin-bottom:16px">LINHA DO TEMPO</div>
+  ${[0, 1, 2].map((r) => `<div style="position:relative;height:36px;margin-bottom:8px;border-radius:10px;background:#f0eef6">
+    ${[0, 1, 2, 3].map((k) => `<div class="kf" style="position:absolute;top:9px;left:${40 + k * 100 + r * 22}px;width:18px;height:18px;background:${r === 1 && k === 2 ? 'var(--marca)' : '#c9c4dc'};transform:rotate(45deg);border-radius:3px"></div>`).join('')}</div>`).join('')}`;
+
+const CORES = [['#E53935', '#FF7A6E', '#A61F1A'], ['#1E88E5', '#64B5F6', '#0D4E91'], ['#7B5CFF', '#A68BFF', '#4B2FD6'], ['#2EAD5B', '#6FDB95', '#1B7038'], ['#E8A317', '#FFD36B', '#A66F00']];
+const GLIFOS = [
+  '<path d="M4 10h16l-2 9H6z M8 10V7a4 4 0 018 0v3" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="#fff"/>',
+  '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff"/>',
+  '<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#fff"/>',
+  '<path d="M7 3h10v5a5 5 0 01-10 0zM12 13v4M8 21h8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+];
+document.getElementById('c10-leque').innerHTML = CORES.map((c, i) => `<div class="tile c10t" style="left:210px;top:110px;width:130px;height:130px;
+  background:linear-gradient(150deg,${c[1]},${c[0]} 55%,${c[2]});box-shadow:inset 0 3px 2px rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.22),0 26px 44px ${c[2]}66">
+  <svg viewBox="0 0 24 24">${GLIFOS[i]}</svg></div>`).join('');
+
+// ---------- cenas ----------
+const $ = (s) => document.querySelector(s);
+const RENDER = {
+  c01(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
+    palavras(el, lt, 0.0);
+    el.querySelectorAll('.desf').forEach((d, i) => (d.style.translate = `0 ${Math.sin(lt * 1.2 + i * 2) * 10}px`));
+  },
+  c02(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 500 });
+    palavras(el, lt, 0.2);
+    const s = spring(lt - 0.25, 0.85, 8);
+    $('#c02-cod').style.opacity = clamp(s * 1.4);
+    $('#c02-cod').style.transform = `translateY(${(1 - s) * 80}px) rotateX(${lerp(18, 6, s) + Math.sin(lt) * 1}deg) rotateY(${-4 + lt * 1.5}deg)`;
+    c02ln.forEach((l, i) => {
+      const x = prog(lt, 0.6 + i * 0.28, 0.6 + i * 0.28 + 0.3);
+      l.style.clipPath = x < 1 ? `inset(0 ${100 - x * 100}% 0 0)` : 'none';
+    });
+  },
+  c03(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
+    palavras(el, lt, 0.2);
+    entra($('#c03-eu'), spring(lt - 0.5, 0.78, 9), 30, 0.85);
+    entra($('#c03-ia'), spring(lt - 1.2, 0.78, 9), 30, 0.85);
+    $('#c03-pts').textContent = '.'.repeat(1 + (Math.floor(lt * 3) % 3));
+  },
+  cloop(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
+    palavras(el, lt, 0.2);
+    entra($('#cloop-pedido'), spring(lt - 0.35, 0.8, 9), 30, 0.9);
+    const p = $('#cloop-palco');
+    p.style.opacity = prog(lt, 0.8, 1.2);
+    bolinha.desenhar(Math.max(0, lt - LOOP_INICIO));
+  },
+  c04(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
+    palavras(el, lt, 0.2);
+    el.querySelectorAll('.c04t').forEach((t, i) => {
+      const s = spring(lt - 0.6 - i * 0.18, 0.7, 9);
+      t.style.opacity = clamp(s * 1.5);
+      t.style.transform = `translateY(${(1 - s) * 70 + Math.sin(lt * 1.6 + i) * 5}px) rotate(${(i - 1) * 6 * s}deg) scale(${lerp(.6, 1, s)})`;
+    });
+    $('#c04-leg').style.opacity = prog(lt, 1.2, 1.6);
+  },
+  c05(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
+    palavras(el, lt, 0.2);
+    entra($('#c05-painel'), spring(lt - 0.4, 0.82, 8), 50, 0.92);
+    const fs = el.querySelectorAll('.c05f'), bs = el.querySelectorAll('.c05b'), vs = el.querySelectorAll('.c05v');
+    CTRL.forEach(([, v], i) => {
+      const x = lerp(0.15, v, inOut(prog(lt, 0.9 + i * 0.25, 1.7 + i * 0.25)));
+      fs[i].style.width = x * 100 + '%'; bs[i].style.left = x * 100 + '%'; vs[i].textContent = Math.round(x * 100);
+    });
+  },
+  c06(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 520 });
+    palavras(el, lt, 0.2);
+    el.querySelectorAll('.mini').forEach((m, i) => entra(m, spring(lt - 0.4 - i * 0.09, 0.8, 10), 40, 0.8));
+    const k = spring(lt - 1.6, 0.6, 11);
+    $('#c06-ok').style.opacity = clamp(k * 2);
+    $('#c06-ok').style.transform = `scale(${k})`;
+  },
+  c07(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 500 });
+    palavras(el, lt, 0.2);
+    tira.style.transform = `translateX(${lerp(40, -700, inOut(prog(lt, 0.2, dur)))}px)`;
+    tira.style.opacity = prog(lt, 0.2, 0.6);
+    $('#c07-n').textContent = Math.round(900 * outCubic(prog(lt, 0.4, dur - 0.3)));
+  },
+  c08(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
+    palavras(el, lt, 0.2);
+    entra($('#c08-linha'), spring(lt - 0.5, 0.82, 8), 50, 0.92);
+    const sai = inOut(prog(lt, 1.4, 2.2));
+    $('#c08-linha').style.filter = sai > 0 ? `blur(${sai * 10}px)` : 'none';
+    if (sai > 0) $('#c08-linha').style.opacity = 1 - sai * 0.85;
+  },
+  c09(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 470 });
+    palavras(el, lt, 0.2, 0.12);
+    const p = inOut(prog(lt, 0.5, dur - 0.2));
+    $('#c09-barra').style.width = p * 100 + '%';
+    $('#c09-pct').textContent = Math.round(p * 100) + '%';
+  },
+  c10(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 500 });
+    palavras(el, lt, 0.2);
+    const a = spring(lt - 0.5, 0.8, 7);
+    el.querySelectorAll('.c10t').forEach((t, i) => {
+      const k = i - 2;
+      t.style.transform = `translateX(${k * 104 * a}px) translateY(${Math.abs(k) * 26 * a + Math.sin(lt * 1.5 + i) * 5}px) rotate(${k * 9 * a}deg) translateZ(${(2 - Math.abs(k)) * 30}px)`;
+      t.style.zIndex = 10 - Math.abs(k);
+    });
+  },
+  c11(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
+    palavras(el, lt, 0.35);
+    const s = spring(lt - 0.1, 0.65, 9);
+    $('#c11-estrela').style.transform = `scale(${s}) rotate(${lerp(-90, 0, s) + lt * 8}deg)`;
+  },
+  c12(el, lt, dur) {
+    camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
+    palavras(el, lt, 0.2);
+    entra($('#c12-perfil'), spring(lt - 1.1, 0.8, 9), 40, 0.9);
+    const b = spring(lt - 2.0, 0.55, 12);
+    $('#c12-seguir').style.transform = `scale(${1 + 0.08 * Math.sin(Math.min(b, 1) * Math.PI)})`;
+  },
+};
+
+// entrada de cada cena: por cima da anterior (sem quadro preto), alternando círculo e cortina
+function entrada(el, i, lt) {
+  if (i === 0) { el.style.clipPath = 'none'; return; }
+  const e = inOut(prog(lt, 0, T));
+  if (e >= 1) { el.style.clipPath = 'none'; return; }
+  el.style.clipPath = i % 2 ? `circle(${lerp(0, 120, e)}% at 50% 55%)` : `inset(${lerp(100, 0, e)}% 0 0 0 round 40px 40px 0 0)`;
+}
+
+window.setTime = function (t) {
+  SCENES.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
+    el.style.display = vis ? 'block' : 'none';
+    el.style.zIndex = i + 1;
+    if (vis) { RENDER[s.id](el, t - s.start, s.end - s.start); entrada(el, i, t - s.start); }
+  });
+};
+window.setTime(0);
+</script>
+</body>
+</html>

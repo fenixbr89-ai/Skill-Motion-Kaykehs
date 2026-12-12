@@ -70,6 +70,7 @@
     const corLetra = o.corLetra || '#ffffff';
     const topo = o.topo ?? 300;                                   // topo da linha das letras
     const S = o.escala || 1;                                       // tamanho da bolinha e das formas
+    const V = S * (o.voo || 1);                                    // altura do voo do avião
 
     const linha = document.createElement('div');
     linha.style.cssText = `position:absolute;left:0;right:0;top:${topo}px;display:flex;justify-content:center;gap:4px;
@@ -135,7 +136,7 @@
         // decola e vira avião
         const u = inOutSine(prog(t, VOO[0], VOO[1]));
         const xn = L[n - 1].x;
-        const p0 = [xn, Y - R], p1 = [xn + 90 * S, Y - 300 * S], p2 = [xm - 60 * S, Y - 380 * S], p3 = [cx, Y - 250 * S];
+        const p0 = [xn, Y - R], p1 = [xn + 90 * S, Y - 300 * V], p2 = [xm - 60 * S, Y - 380 * V], p3 = [cx, Y - 250 * V];
         const [x, y] = bezier(p0, p1, p2, p3, u);
         const [x2, y2] = bezier(p0, p1, p2, p3, Math.min(1, u + 0.01));
         const ang = Math.atan2(y2 - y, x2 - x);
@@ -146,7 +147,7 @@
         // cai, vira triângulo e pousa sobre as letras
         const u = prog(t, QUEDA[0], QUEDA[1]);
         const e = u * u;
-        const p0 = [cx, Y - 250 * S], p1 = [cx + 120 * S, Y - 240 * S], p2 = [cx + 40 * S, Y - 60 * S], p3 = [cx, Y - 15 * S];
+        const p0 = [cx, Y - 250 * V], p1 = [cx + 120 * S, Y - 240 * V], p2 = [cx + 40 * S, Y - 60 * V], p3 = [cx, Y - 15 * S];
         const [x, y] = bezier(p0, p1, p2, p3, e);
         const [x2, y2] = bezier(p0, p1, p2, p3, Math.min(1, e + 0.01));
         let ang = Math.atan2(y2 - y, x2 - x);
