@@ -405,9 +405,11 @@ function miniBox(i, t) {
   if (t < at('s09', 1.35)) return MBOX[i];
   return lerpB(MBOX[i], STRIP(i, t), mola(t - (at('s09', 1.35) + i * 0.03), 150, 15));
 }
+// 1 dentro da margem segura (x -9…514 no palco); vai a 0 nos últimos 40 px antes da borda dela
+const borda = (x, w) => clamp((x + 9) / 40) * clamp((514 - x - w) / 40);
 function stripVivo(el, i, t) {                     // fita correndo: blur horizontal pela velocidade
   const x = parseFloat(el.style.left), w = parseFloat(el.style.width);
-  el.style.opacity = +(el.style.opacity || 1) * clamp((x + 20) / 60) * clamp((500 - x - w) / 60);   // some antes de sair da margem
+  el.style.opacity = +(el.style.opacity || 1) * borda(x, w);   // some antes de sair da margem
   const v = passo(t) - passo(t - DT);
   borra(el, blurPorVelocidade(v), 0);
   const q = el.querySelector('.q'); if (q) q.style.rotate = `${(t - S.s10) * 120 + i * 15}deg`;
@@ -421,7 +423,7 @@ function pecaTelas(t) {
     const ordem = [0, 1, 2, 4, 5].indexOf(i);
     chega(m, t - (at('s09', 0.1) + ordem * 0.07), { dy: 300, escala: 1.25, rot: (i % 3 - 1) * 9 });
     if (t >= at('s09', 1.35) && t < S.s10) blurCaixa(m, (tt) => miniBox(i, tt), t);
-    if (t >= at('s09', 1.35) && t < S.s10) { const b = miniBox(i, t); m.style.opacity = +(m.style.opacity || 1) * clamp((b.x + 20) / 60) * clamp((500 - b.x - b.w) / 60); }
+    if (t >= at('s09', 1.35) && t < S.s10) { const b = miniBox(i, t); m.style.opacity = +(m.style.opacity || 1) * borda(b.x, b.w); }
     if (t >= S.s10) stripVivo(m, i, t);
     vai(m, t - (at('s10', 1.25) + i * 0.02), { dx: -700, dur: 0.32 });
   });
