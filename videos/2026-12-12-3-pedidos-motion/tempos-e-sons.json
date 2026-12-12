@@ -1,0 +1,283 @@
+{
+  "fps": 60,
+  "duracao": 15.694,
+  "cenas": [
+    {
+      "id": "s01",
+      "inicio": 0,
+      "fim": 2.357,
+      "foto": 2.169
+    },
+    {
+      "id": "s02",
+      "inicio": 2.357,
+      "fim": 4.429,
+      "foto": 4.129
+    },
+    {
+      "id": "s03",
+      "inicio": 4.429,
+      "fim": 7.6,
+      "foto": 7.474
+    },
+    {
+      "id": "s04",
+      "inicio": 7.6,
+      "fim": 10.426,
+      "foto": 10.206
+    },
+    {
+      "id": "s05",
+      "inicio": 10.426,
+      "fim": 12.131,
+      "foto": 12.063
+    },
+    {
+      "id": "s06",
+      "inicio": 12.131,
+      "fim": 15.694,
+      "foto": 15.094
+    }
+  ],
+  "sons": [
+    {
+      "quadro60": 141,
+      "t": 2.35,
+      "arquivo": "motion-kaykehs/sons-jean/whoosh-circulo.wav",
+      "db": -12,
+      "motivo": "palavra \"pedido.\" vira o círculo do fundo claro"
+    },
+    {
+      "quadro60": 184,
+      "t": 3.0667,
+      "arquivo": "motion-kaykehs/sons-jean/pop-cascata-1.wav",
+      "db": -16,
+      "motivo": "primeiro card de cena entra (cascata)"
+    },
+    {
+      "quadro60": 421,
+      "t": 7.0167,
+      "arquivo": "motion-kaykehs/sons-jean/clique-maozinha.wav",
+      "db": -16,
+      "motivo": "mãozinha clica na tela"
+    },
+    {
+      "quadro60": 421,
+      "t": 7.0167,
+      "arquivo": "motion-kaykehs/sons-jean/ding-check.wav",
+      "db": -12,
+      "motivo": "selo de aprovada"
+    },
+    {
+      "quadro60": 583,
+      "t": 9.7167,
+      "arquivo": "motion-kaykehs/sons-jean/pop-elemento.wav",
+      "db": -14,
+      "motivo": "100% aparece depois da barra cheia"
+    },
+    {
+      "quadro60": 626,
+      "t": 10.4333,
+      "arquivo": "motion-kaykehs/sons-jean/whoosh-transicao.wav",
+      "db": -14,
+      "motivo": "preenchimento roxo toma a tela (virada)"
+    },
+    {
+      "quadro60": 787,
+      "t": 13.1167,
+      "arquivo": "motion-kaykehs/sons-jean/clique-seguir.wav",
+      "db": -8,
+      "motivo": "Seguir vira Seguindo"
+    }
+  ],
+  "narracao_estimada": [
+    {
+      "palavra": "Seu",
+      "inicio": 0.2
+    },
+    {
+      "palavra": "motion",
+      "inicio": 0.363
+    },
+    {
+      "palavra": "sai",
+      "inicio": 0.669
+    },
+    {
+      "palavra": "torto",
+      "inicio": 0.831
+    },
+    {
+      "palavra": "por",
+      "inicio": 1.137
+    },
+    {
+      "palavra": "causa",
+      "inicio": 1.3
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.606
+    },
+    {
+      "palavra": "pedido.",
+      "inicio": 1.769
+    },
+    {
+      "palavra": "Primeiro:",
+      "inicio": 2.497
+    },
+    {
+      "palavra": "descreve",
+      "inicio": 3.066
+    },
+    {
+      "palavra": "cena",
+      "inicio": 3.514
+    },
+    {
+      "palavra": "por",
+      "inicio": 3.82
+    },
+    {
+      "palavra": "cena.",
+      "inicio": 3.983
+    },
+    {
+      "palavra": "Segundo:",
+      "inicio": 4.569
+    },
+    {
+      "palavra": "pede",
+      "inicio": 5.137
+    },
+    {
+      "palavra": "a",
+      "inicio": 5.443
+    },
+    {
+      "palavra": "foto",
+      "inicio": 5.606
+    },
+    {
+      "palavra": "de",
+      "inicio": 5.911
+    },
+    {
+      "palavra": "cada",
+      "inicio": 6.074
+    },
+    {
+      "palavra": "cena",
+      "inicio": 6.38
+    },
+    {
+      "palavra": "antes",
+      "inicio": 6.686
+    },
+    {
+      "palavra": "do",
+      "inicio": 6.991
+    },
+    {
+      "palavra": "render.",
+      "inicio": 7.154
+    },
+    {
+      "palavra": "Terceiro:",
+      "inicio": 7.74
+    },
+    {
+      "palavra": "só",
+      "inicio": 8.309
+    },
+    {
+      "palavra": "renderiza",
+      "inicio": 8.471
+    },
+    {
+      "palavra": "depois",
+      "inicio": 9.063
+    },
+    {
+      "palavra": "que",
+      "inicio": 9.369
+    },
+    {
+      "palavra": "você",
+      "inicio": 9.531
+    },
+    {
+      "palavra": "aprovar.",
+      "inicio": 9.837
+    },
+    {
+      "palavra": "Não",
+      "inicio": 10.566
+    },
+    {
+      "palavra": "é",
+      "inicio": 10.729
+    },
+    {
+      "palavra": "o",
+      "inicio": 10.891
+    },
+    {
+      "palavra": "Claude.",
+      "inicio": 11.054
+    },
+    {
+      "palavra": "É",
+      "inicio": 11.417
+    },
+    {
+      "palavra": "o",
+      "inicio": 11.58
+    },
+    {
+      "palavra": "pedido.",
+      "inicio": 11.743
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 12.471
+    },
+    {
+      "palavra": "MOTION",
+      "inicio": 12.92
+    },
+    {
+      "palavra": "que",
+      "inicio": 13.226
+    },
+    {
+      "palavra": "eu",
+      "inicio": 13.389
+    },
+    {
+      "palavra": "te",
+      "inicio": 13.551
+    },
+    {
+      "palavra": "mando",
+      "inicio": 13.714
+    },
+    {
+      "palavra": "a",
+      "inicio": 14.02
+    },
+    {
+      "palavra": "skill",
+      "inicio": 14.183
+    },
+    {
+      "palavra": "no",
+      "inicio": 14.346
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 14.509
+    }
+  ]
+}

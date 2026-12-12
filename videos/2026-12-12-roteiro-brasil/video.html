@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Vídeo 2 — "Roteiro de viagem pelo Brasil montado no Claude" (perfil @kayke.hs).
+  Referência de estrutura: Reel do @eujeanlino de 07/12/2026 (cards de destino ligados por rota + CTA),
+  adaptada SEM computador, SEM pessoa na câmera e com destinos brasileiros. Nada copiado; só estrutura.
+  Cards ilustrados em código (SVG): nenhuma foto falsa de lugar real.
+  1080x1920 (viewport 540x960 a 2x), 60 fps. Sem música; só efeitos do kit sons-jean (lista em window.SONS).
+  Camadas: #mundo (cards e rota, dentro da câmera 3D) e #tela (frases, menu, forma, mão, fechamento: fixos na tela).
+  Etapa atual: SÓ telas para aprovação. Não renderizar MP4 antes da aprovação do Jarvis.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro de viagem pelo Brasil montado no Claude</title>
+<link rel="stylesheet" href="../2026-12-12-motor-comum/motor.css">
+<style>
+  #mundo{position:absolute;left:0;top:0;width:540px;height:900px;transform-origin:0 0}
+  #tela{position:absolute;inset:0}
+  .nome{position:absolute;left:14px;right:12px;top:178px;font-weight:800;font-size:18px;line-height:1.08;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="fundo" id="bg0"></div>
+<div class="fundo" id="bg1"></div>
+<div id="persp"><div id="cam"><div id="mundo"></div></div></div>
+<div id="tela"></div>
+<svg width="0" height="0" style="position:absolute"><defs id="mb-defs"></defs></svg>
+<script src="../../motion-kaykehs/scripts/jean.js"></script>
+<script src="../2026-12-12-motor-comum/motor.js"></script>
+<script src="cenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+{
+  "fps": 60,
+  "duracao": 14.726,
+  "cenas": [
+    {
+      "id": "s01",
+      "inicio": 0,
+      "fim": 1.726,
+      "foto": 1.663
+    },
+    {
+      "id": "s02",
+      "inicio": 1.726,
+      "fim": 4.717,
+      "foto": 3.551
+    },
+    {
+      "id": "s03",
+      "inicio": 4.717,
+      "fim": 7.543,
+      "foto": 6.091
+    },
+    {
+      "id": "s04",
+      "inicio": 7.543,
+      "fim": 9.311,
+      "foto": 9.186
+    },
+    {
+      "id": "s05",
+      "inicio": 9.311,
+      "fim": 11.163,
+      "foto": 10.971
+    },
+    {
+      "id": "s06",
+      "inicio": 11.163,
+      "fim": 14.726,
+      "foto": 14.126
+    }
+  ],
+  "sons": [
+    {
+      "quadro60": 104,
+      "t": 1.7333,
+      "arquivo": "motion-kaykehs/sons-jean/whoosh-circulo.wav",
+      "db": -12,
+      "motivo": "\"Claude.\" vira o círculo do fundo claro"
+    },
+    {
+      "quadro60": 197,
+      "t": 3.2833,
+      "arquivo": "motion-kaykehs/sons-jean/clique-maozinha.wav",
+      "db": -16,
+      "motivo": "mãozinha clica em Roteiro"
+    },
+    {
+      "quadro60": 287,
+      "t": 4.7833,
+      "arquivo": "motion-kaykehs/sons-jean/pop-cascata-1.wav",
+      "db": -16,
+      "motivo": "primeiro card de destino entra (cascata)"
+    },
+    {
+      "quadro60": 559,
+      "t": 9.3167,
+      "arquivo": "motion-kaykehs/sons-jean/whoosh-transicao.wav",
+      "db": -14,
+      "motivo": "card de Noronha vira a tela roxa (virada)"
+    },
+    {
+      "quadro60": 729,
+      "t": 12.15,
+      "arquivo": "motion-kaykehs/sons-jean/clique-seguir.wav",
+      "db": -8,
+      "motivo": "Seguir vira Seguindo"
+    }
+  ],
+  "narracao_estimada": [
+    {
+      "palavra": "Olha",
+      "inicio": 0.2
+    },
+    {
+      "palavra": "essa",
+      "inicio": 0.506
+    },
+    {
+      "palavra": "loucura",
+      "inicio": 0.811
+    },
+    {
+      "palavra": "no",
+      "inicio": 1.26
+    },
+    {
+      "palavra": "Claude.",
+      "inicio": 1.423
+    },
+    {
+      "palavra": "Eu",
+      "inicio": 1.866
+    },
+    {
+      "palavra": "pedi",
+      "inicio": 2.029
+    },
+    {
+      "palavra": "um",
+      "inicio": 2.334
+    },
+    {
+      "palavra": "roteiro",
+      "inicio": 2.497
+    },
+    {
+      "palavra": "pelo",
+      "inicio": 2.946
+    },
+    {
+      "palavra": "Brasil",
+      "inicio": 3.251
+    },
+    {
+      "palavra": "e",
+      "inicio": 3.557
+    },
+    {
+      "palavra": "ele",
+      "inicio": 3.72
+    },
+    {
+      "palavra": "montou",
+      "inicio": 4.026
+    },
+    {
+      "palavra": "tudo:",
+      "inicio": 4.331
+    },
+    {
+      "palavra": "Lençóis,",
+      "inicio": 4.837
+    },
+    {
+      "palavra": "Jalapão,",
+      "inicio": 5.243
+    },
+    {
+      "palavra": "Chapada",
+      "inicio": 5.791
+    },
+    {
+      "palavra": "e",
+      "inicio": 6.24
+    },
+    {
+      "palavra": "Fernando",
+      "inicio": 6.403
+    },
+    {
+      "palavra": "de",
+      "inicio": 6.851
+    },
+    {
+      "palavra": "Noronha,",
+      "inicio": 7.014
+    },
+    {
+      "palavra": "um",
+      "inicio": 7.643
+    },
+    {
+      "palavra": "destino",
+      "inicio": 7.806
+    },
+    {
+      "palavra": "ligando",
+      "inicio": 8.254
+    },
+    {
+      "palavra": "no",
+      "inicio": 8.703
+    },
+    {
+      "palavra": "outro.",
+      "inicio": 8.866
+    },
+    {
+      "palavra": "Isso",
+      "inicio": 9.451
+    },
+    {
+      "palavra": "foi",
+      "inicio": 9.757
+    },
+    {
+      "palavra": "escrito,",
+      "inicio": 9.92
+    },
+    {
+      "palavra": "não",
+      "inicio": 10.469
+    },
+    {
+      "palavra": "editado.",
+      "inicio": 10.631
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 11.503
+    },
+    {
+      "palavra": "MOTION",
+      "inicio": 11.951
+    },
+    {
+      "palavra": "que",
+      "inicio": 12.257
+    },
+    {
+      "palavra": "eu",
+      "inicio": 12.42
+    },
+    {
+      "palavra": "te",
+      "inicio": 12.583
+    },
+    {
+      "palavra": "mando",
+      "inicio": 12.746
+    },
+    {
+      "palavra": "a",
+      "inicio": 13.051
+    },
+    {
+      "palavra": "skill",
+      "inicio": 13.214
+    },
+    {
+      "palavra": "no",
+      "inicio": 13.377
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 13.54
+    }
+  ]
+}

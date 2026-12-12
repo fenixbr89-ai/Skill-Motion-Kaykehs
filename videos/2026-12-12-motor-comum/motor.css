@@ -1,0 +1,14 @@
+/* Base visual comum dos dois vídeos de 12/12/2026 (perfil @kayke.hs, roxo aprovado no vídeo "motion com IA"). */
+:root{ --marca:#7B5CFF; --marca2:#A68BFF; --marca-esc:#4B2FD6; --escuro:#0c0b12; --claro:#f3f2ee; --tinta:#14121c; --tinta-roxa:#1d1534; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--escuro)}
+body{font-family:"Inter Display",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.fundo{position:absolute;inset:0}
+#persp{position:absolute;inset:0;perspective:1400px;overflow:hidden}
+#cam{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:255px 480px}
+.ab{position:absolute;left:0;top:0}
+/* área útil do texto: 30..480 px (área segura do Instagram: 60 px à esquerda, 120 px à direita em 1080) */
+.tit{position:absolute;z-index:2;left:30px;width:450px;text-align:center;font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.tit .p{display:inline-block;white-space:pre}
+.card{position:absolute;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,12,60,.16),0 2px 6px rgba(20,12,60,.06)}
+.centro{display:flex;align-items:center;justify-content:center}
