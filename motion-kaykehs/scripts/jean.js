@@ -84,5 +84,36 @@
   // 6) respiração contínua (nada fica parado)
   const respira = (t, fase = 0) => 1 + Math.sin(t * 1.6 + fase) * 0.006;
 
-  window.JEAN = { mola, blurPorVelocidade, borra, chega, vai, desenha, outCubic, respira, CASCATA: 0.07 };
+  // 7) peças do palco único (vídeo roxo aprovado em 12/12/2026)
+  // caixa {x,y,w,h} em px do palco; lerpB interpola duas caixas (morph de um elemento no próximo)
+  const lerpB = (a, b, s) => ({ x: lerp(a.x, b.x, s), y: lerp(a.y, b.y, s), w: lerp(a.w, b.w, s), h: lerp(a.h, b.h, s) });
+  function caixa(el, b) { el.style.left = b.x + 'px'; el.style.top = b.y + 'px'; el.style.width = b.w + 'px'; el.style.height = b.h + 'px'; }
+  // blur pela velocidade de uma caixa que muda com o tempo: fn(t) devolve a caixa
+  function blurCaixa(el, fn, t) {
+    const a = fn(t), b = fn(t - 1 / FPS);
+    const dx = a.x + a.w / 2 - (b.x + b.w / 2), dy = a.y + a.h / 2 - (b.y + b.h / 2);
+    borra(el, blurPorVelocidade(dx) + Math.abs(a.w - b.w) * 0.3, blurPorVelocidade(dy) + Math.abs(a.h - b.h) * 0.3);
+  }
+  // saída criativa: encolhe girando até sumir (soma ao transform que já está no elemento). e = tempo desde o início da saída
+  function giraSai(el, e, dur = 0.4) {
+    if (e <= 0) return false;
+    const p = Math.pow(clamp(e / dur), 2), p1 = Math.pow(clamp((e - 1 / FPS) / dur), 2);
+    el.style.transform = `${el.style.transform === 'none' ? '' : el.style.transform} scale(${1 - p}) rotate(${p * 240}deg)`;
+    if (p > 0.85) el.style.opacity = (el.style.opacity === '' ? 1 : +el.style.opacity) * (1 - (p - 0.85) / 0.15);
+    borra(el, (p - p1) * 160, (p - p1) * 160);
+    return true;
+  }
+  // virada de fundo (sem corte seco): devolve o clip-path da cor nova. u de 0 a 1 (~0,45 s)
+  //   'canto' / 'ponto': círculo crescendo a partir de (ox, oy) até cobrir a tela; 'onda': onda inclinada subindo de baixo
+  function virada(tipo, u, ox = 0, oy = 0, W = 540, H = 960) {
+    const e = -(Math.cos(Math.PI * clamp(u)) - 1) / 2;
+    if (tipo === 'onda') { const y = lerp(H + 100, -120, e); return `polygon(0 ${y + 70}px, 100% ${y - 70}px, 100% 100%, 0 100%)`; }
+    return `circle(${Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) * e}px at ${ox}px ${oy}px)`;
+  }
+  // número ou estado que troca (contador, Seguir → Seguindo): alinhado aos quadros de saída do render.mjs
+  // (--fps 60 --sub 4: o quadro n mistura as amostras de (n-0,5)/60 a (n+0,25)/60). Sem dígito fantasma.
+  const q60 = (x) => Math.floor(x * 60 + 0.5 + 1e-6) / 60;
+
+  window.JEAN = { mola, blurPorVelocidade, borra, chega, vai, desenha, outCubic, respira, CASCATA: 0.07,
+    lerpB, caixa, blurCaixa, giraSai, virada, q60 };
 })();

@@ -8,7 +8,7 @@
 // Uma cena pode ter "key": segundos exatos para o keyframe dela.
 //
 // Em vídeo vertical, avisa textos fora da área segura (1080x1920: topo 220, base 420, direita 120,
-// esquerda 60 px). Elementos com data-fora-da-area e o conteúdo do celular 3D são ignorados.
+// esquerda 60 px). Em palco único (id da cena sem conteúdo) confere a página inteira. Elementos com data-fora-da-area e o conteúdo do celular 3D são ignorados.
 import { createRequire } from 'node:module';
 // require (e não import) para achar o playwright instalado globalmente ou no projeto
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -35,7 +35,9 @@ function areaSegura(id) {
   const k = W / 1080;
   const z = { topo: 220 * k, base: H - 420 * k, esq: 60 * k, dir: W - 120 * k };
   const out = [];
-  const cena = document.getElementById(id);
+  // palco único (as cenas não têm seção própria, o id é um marcador vazio): confere a página inteira
+  let cena = document.getElementById(id);
+  if (!cena || cena.hidden || !cena.textContent.trim()) cena = document.body;
   const walker = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
   const vistos = new Set();
   while (walker.nextNode()) {
@@ -44,8 +46,9 @@ function areaSegura(id) {
     vistos.add(el);
     let a = el, op = 1;
     while (a && a !== document.body) { op *= +getComputedStyle(a).opacity; a = a.parentElement; }
-    if (op < 0.5) continue;
-    const r = el.getBoundingClientRect();
+    if (op < 0.5 || el.closest('[hidden]') || getComputedStyle(el).display === 'none') continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);   // caixa do texto, não do bloco (bloco largo centralizado não conta)
+    const r = rg.getBoundingClientRect();
     if (!r.width) continue;
     const lados = [];
     if (r.top < z.topo) lados.push('topo');

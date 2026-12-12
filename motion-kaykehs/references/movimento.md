@@ -1,5 +1,7 @@
 # Movimento
 
+> **Nos vídeos do Kayke, vale `references/ritmo-jean.md`** (palco único, evento a cada 0,7–1,5 s, nada parado, cenas ≤ 3 s, entrada borrada com mola, saídas criativas). O "ritmo calmo" abaixo é só para cliente que pedir vídeo calmo.
+
 ## Princípios
 
 - **Fluidez acima de tudo.** Curvas de easing suaves e contínuas, sem aceleração ou freada brusca.
@@ -86,7 +88,7 @@ Chicote **lateral** (a cena que sai e a que entra se movem juntas, com desfoque 
 
 ## Motion blur
 
-- Renderizar a **60 fps** e mesclar 2 quadros para 30 fps (`tmix=frames=2`). Já está em `scripts/render.mjs`.
+- Padrão: **60 fps de saída**, amostrado a 240 e mesclado de 4 em 4 (`render.mjs --fps 60 --sub 4`). Mais o blur direcional por elemento do `scripts/jean.js`.
 - Desfoque extra em movimento rápido: 6–12 px em elementos do tamanho de texto, 15–20 px na tela inteira, só na direção do movimento.
 
 ## Quando pedirem

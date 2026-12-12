@@ -50,3 +50,12 @@ Vídeos que o Kayke aprovou. Antes de um vídeo novo, ler este arquivo: ele guar
 
 - `videos/2026-12-05-mercado-pago-no-seco/`: feito sem skill, com os cartões e prints dele.
 - `videos/2026-12-05-mercado-pago-do-zero/`: feito sem skill, só com a logo oficial e a narração. O resto foi desenhado em código.
+
+## Motion com IA (vídeo roxo do perfil, aprovado em 12/12/2026: "ficou muito bom")
+
+- Pasta: `videos/2026-12-12-motion-com-ia/`. Final: `motion-com-ia.mp4` (28,4 s, 1080×1920, 60 fps, sem música e sem narração, 11 efeitos). **É o modelo do padrão `references/ritmo-jean.md`.**
+- Palco único (`video.html` + `ritmo.js`), 16 cenas de 1,3 a 2,5 s, maior pausa 0,32 s, zero corte seco.
+- Cadeias de transformação: "editado." → pílula → card de código → balão; bolinha → 3 cards → botões; painel → tela → fita; linha do tempo → barra → ponto → leque → estrela → foto → card do perfil. Viradas de fundo escuro/claro/roxo por círculo do canto, círculo de um objeto e onda.
+- Fechamento: foto do Kayke ao lado de "Kayke.hs" (sem @), "quer aprender? me segue que eu te ensino.", mãozinha oficial clicando Seguir → Seguindo.
+- O caminho até aqui: v1/v2 foram rejeitadas por estarem paradas e com enfeite de editor (nome de arquivo, play, onda de voz, tela de computador). Duas trilhas foram descartadas. Depois das referências do Jean (Rotta, Wise, Pausa) e da Íon, a v3 em palco único foi aprovada nas imagens e no vídeo.
+- Problemas que apareceram: dígito/texto fantasma no quadro do clique (corrigido com `JEAN.q60`); bitrate baixo a CRF 18 (agora `--mbps 14`); textos encostando na margem direita e letras grandes passando da base (os próximos ficam mais para dentro).

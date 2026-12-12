@@ -5,7 +5,9 @@ description: Cria vídeos motion (anúncios, criativos, reels, vinhetas, aulas) 
 
 # Motion Kayke.hs
 
-Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, com cara de anúncio de marca grande, movimento fluido e ritmo calmo.
+Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, com cara de anúncio de marca grande e o ritmo do Jean Lino / Íon: palco único, nada parado, evento novo a cada 0,7–1,5 s.
+
+**Padrão de todo vídeo novo: `references/ritmo-jean.md`** (vídeo roxo aprovado em 12/12/2026). Ler antes de começar.
 
 **Prioridade:** o pedido da pessoa > o tipo de vídeo (`references/tipos/`) > o estilo padrão (`references/estilo.md`).
 
@@ -15,13 +17,13 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 2. **Cores do cliente.** Usar as cores da marca de quem o vídeo é. Sem marca definida, perguntar ou propor uma paleta pelo ramo (`references/estilo.md`). Nunca uma paleta fixa da skill.
 3. **Nada copiado.** Referências (vídeos, sites, prints) servem só para ritmo e estilo. Nunca usar marca, logo, layout ou texto de outra empresa. **Exceção:** `references/tipos/serie-marcas.md` (série de marca famosa, sempre "projeto não oficial").
 4. **Nada inventado.** Só recursos, fotos e dados reais do cliente. O que não estiver confirmado, avisar.
-5. **Sem tremer:** sem screen shake, sem palavras batendo na tela (slam), sem cortes de 1 s, sem cena parada.
-6. **Fluidez:** easing suave em tudo, transições de 0,5–0,8 s sobrepostas, velocidade contínua na emenda.
+5. **Sem tremer e sem corte seco:** sem screen shake, sem palavras batendo na tela (slam), nada parado (pausa máxima 0,7 s), nenhuma cena acima de 3 s.
+6. **Ritmo do Jean (`references/ritmo-jean.md`):** palco único; evento novo a cada 0,7–1,5 s; elemento entra borrado com motion blur, assenta com overshoot de mola, encolhe e sobe para dar lugar ao próximo; saídas criativas variadas; cascata de ~70 ms; em **algumas** cenas (onde encaixar) um elemento da cena anterior vira a próxima.
 7. **Texto limpo:** sem caixa, faixa ou marca-texto atrás das palavras, **a menos que peçam**. Destaque padrão = cor da marca ou peso da fonte.
-8. **Câmera:** por padrão, calma e contínua até o fim da cena. **Efeitos de câmera fortes só quando pedirem** (`references/camera.md`).
+8. **Câmera:** por padrão, passeando em 3D sem parar (drift leve + empurrão por cena). **Efeitos de câmera fortes só quando pedirem** (`references/camera.md`).
 9. **Fundo limpo:** sem linhas, padrões, rabiscos, raios ou anéis em volta de elementos. Só sombra suave.
-10. **Uma versão, sem marca d'água**, sem assinatura do criador nas cenas. Sem áudio, a menos que mandem a narração ou peçam trilha.
-11. **Formato padrão:** 1080×1920, 30 fps (amostrado a 60 fps e mesclado, para motion blur). Aula em tela cheia: 1920×1080.
+10. **Uma versão, sem marca d'água**, sem assinatura do criador nas cenas, sem enfeite de editor, sem tela de computador. **Som padrão:** narração humana da Manus + efeitos nos momentos-chave no quadro do movimento + trilha de fundo sumindo antes do CTA (sem a narração, perguntar).
+11. **Formato padrão:** 1080×1920 Full HD de verdade, **60 fps**, bitrate alto (10–20 Mbps com `--mbps 14`, ou CRF 18–20). Conteúdo um pouco menor dentro do quadro, com margem segura do Instagram (topo 220, base 420, direita 120, esquerda 60 px). Aula em tela cheia: 1920×1080.
 
 ## Fluxo (detalhe em `references/fluxo.md`)
 
@@ -30,7 +32,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 3. **Roteiro + narração:** texto corrido, sem números nem minutagem.
 4. **Keyframes:** `scripts/keyframes.mjs` + `scripts/prancha.py` → mostrar e esperar aprovação.
 5. **Descrição da animação** de cada cena, quando pedirem.
-6. **Render:** `scripts/render.mjs`, depois conferir com `scripts/checar_saltos.py`.
+6. **Render:** `scripts/render.mjs --fps 60 --sub 4 --mbps 14`, depois conferir com `scripts/checar_ritmo.py` (pausa, corte seco, cenas ≤ 3 s, bitrate, som) e `scripts/checar_saltos.py`.
 7. **Áudio:** com a narração, `scripts/detectar_pausas.py` → cada cena começa logo depois da frase anterior.
 8. **Entrega:** `references/checklist.md`.
 
@@ -46,6 +48,7 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 
 ## Referências
 
+- `references/ritmo-jean.md`: **o padrão aprovado** (vídeo roxo): palco único, ritmo, entradas, transformações, saídas, objeto por ideia, qualidade, som, comandos.
 - `references/estilo.md`: visual, cores, tipografia, área segura, o que não fazer.
 - `references/movimento.md`: curvas, molas, texto, transições conectadas e clássicas.
 - `references/camera.md`: catálogo de efeitos de câmera (modo calmo e modo "muito efeito").
@@ -60,8 +63,10 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 - `assets/base-cenas.html`: esqueleto de vídeo (4 cenas, 12 s) com área segura, mola, texto palavra por palavra e 3 transições. Troque `MODO_CAMERA` para `'intensa'` para ver os efeitos de câmera. Copie e adapte.
 - `assets/camera.js`: os efeitos de câmera prontos (`camera(el, 'orbita', x)`).
 - `assets/celular-3d.js`: celular 3D realista (`criarCelular(pai).pose({...})`).
-- `scripts/render.mjs`: renderiza o HTML quadro a quadro (60 → 30 fps com motion blur), em partes paralelas.
-- `scripts/keyframes.mjs`: uma imagem por cena para aprovação, com aviso de texto fora da área segura.
+- `scripts/jean.js`: peças do ritmo do Jean (`JEAN.chega`, `vai`, `giraSai`, `virada`, `desenha`, `respira`, `lerpB`/`caixa`/`blurCaixa`, `q60`, `CASCATA`).
+- `scripts/render.mjs`: renderiza o HTML quadro a quadro (`--fps 60 --sub 4`: motion blur por mistura de 4 amostras; `--mbps 14`: bitrate alto), em partes paralelas.
+- `scripts/checar_ritmo.py`: formato, bitrate, maior pausa, corte seco, início dos sons e duração de cada cena.
+- `scripts/keyframes.mjs`: uma imagem por cena para aprovação, com aviso de texto fora da área segura (no palco único confere a página inteira).
 - `scripts/prancha.py`: prancha numerada.
 - `scripts/detectar_pausas.py`: pausas da narração → início de cada cena.
 - `scripts/checar_saltos.py`: saltos e trechos congelados.
@@ -108,6 +113,6 @@ Vídeos motion feitos **do zero** em HTML/CSS 3D, renderizados quadro a quadro, 
 3. **Volume abaixo da narração**, exceto `boom-impacto.wav`.
 4. **Se não tiver efeito bom e limpo para o momento, deixa sem efeito.** Efeito ruim é pior que silêncio.
 5. **A música some ~1,5–2 s antes do CTA** (assinatura do Jean): o clique do Seguir e o pop da pílula entram no silêncio.
-6. **Não colocar whoosh/pop em cada transição.** O ritmo é visual + música; efeito discreto é exceção.
+6. **Não colocar whoosh/pop em cada transição.** O ritmo é visual + narração + trilha; efeito discreto é exceção.
 7. O kit é **complemento** de `assets/sons/`: se um som do Kayke servir melhor, usa o dele.
 8. Efeito sonoro entra quando o vídeo tiver áudio (narração ou trilha) ou quando pedirem (regra 10).

@@ -4,7 +4,9 @@
 //
 // Uso:
 //   node render.mjs video.html --out video.mp4 [--parts 2] [--start 0] [--end 12]
-//                              [--fps 30] [--sub 2] [--scale 2] [--quality 92] [--crf 18] [--hash intensa]
+//                              [--fps 30] [--sub 2] [--scale 2] [--quality 92] [--crf 18] [--mbps 14] [--hash intensa]
+//   --mbps: bitrate fixo alto (10–20 Mbps), no lugar do CRF. Fundo liso a CRF 18 pode sair com ~3 Mbps;
+//           --mbps garante Full HD com bitrate alto para o Instagram recomprimir sem pixel.
 //   --hash: texto passado depois de # na URL (ex.: modo de câmera do base-cenas.html)
 //
 // A página precisa definir:
@@ -30,7 +32,7 @@ function args() {
     console.error('uso: node render.mjs video.html --out video.mp4 [--parts 2] [--start s] [--end s]');
     process.exit(1);
   }
-  for (const k of ['parts', 'fps', 'sub', 'scale', 'quality', 'crf']) o[k] = Number(o[k]);
+  for (const k of ['parts', 'fps', 'sub', 'scale', 'quality', 'crf', 'mbps']) o[k] = Number(o[k]);
   return o;
 }
 
@@ -64,7 +66,8 @@ async function renderPart(browser, url, o, t0, t1, outFile, label) {
   const ff = run(
     'ffmpeg',
     ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', 'mjpeg', '-i', '-',
-     '-vf', `${vf},format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', String(o.crf),
+     '-vf', `${vf},format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium',
+     ...(o.mbps ? ['-b:v', `${o.mbps}M`, '-minrate', `${o.mbps}M`, '-maxrate', `${Math.max(o.mbps, 20)}M`, '-bufsize', `${2 * o.mbps}M`, '-x264-params', 'nal-hrd=cbr'] : ['-crf', String(o.crf)]),
      '-movflags', '+faststart', outFile],
     { stdin: true },
   );

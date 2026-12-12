@@ -20,6 +20,15 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 
 ## Regras de movimento (obrigatórias)
 
+**Padrão aprovado (12/12/2026): `references/ritmo-jean.md`.** O vídeo roxo "motion com IA" ficou "muito bom"; todo vídeo novo nasce nesse nível.
+
+- **Palco único**, evento novo a cada **0,7 a 1,5 s**, pausa máxima de **0,7 s**, nenhuma cena acima de **3 s**.
+- **Um elemento da cena anterior se transforma na próxima cena, mas não em todas: em algumas cenas, onde encaixar** (regra do Kayke). Nas outras, saída criativa + virada de fundo.
+- **Elemento nunca entra e fica:** entra borrado deslizando, assenta com overshoot de mola, encolhe e sobe para dar lugar ao próximo.
+- **Saídas criativas variadas:** encolher girando até o centro, círculo de cor cobrindo a tela, onda de cor subindo, voar acelerando borrado. Nada some com fade mole.
+- **Qualidade:** Full HD de verdade (palco 540×960 com `--scale 2`), bitrate alto de 10 a 20 Mbps (`--mbps 14`) ou CRF 18 a 20, texto e cartão nítidos sem pixel.
+- **Margem segura do Instagram:** conteúdo um pouco menor dentro do quadro, para o Instagram não cortar texto, legenda nem elemento. Nenhum aviso do `keyframes.mjs` nas imagens de aprovação.
+
 - **Zero efeito tremido.** Nenhum quadro com shake, vibração, slam ou impacto.
 - **Nada de marca-texto nem sublinhado.** Destaque só pela cor.
 - **Nada de frase digitada nem letra voando.** O texto entra **no lugar**, palavra por palavra, saindo de um desfoque leve e rápido. Sem letra vindo de longe.
@@ -30,13 +39,14 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 - **Lista de cards:** entra em **cascata rápida**, uma empurrando a outra, **~70 ms** entre cada.
 - **Contador sempre nítido:** sem dígito fantasma, sem desfoque nem mistura de quadros nos números (números com `tabular-nums`; se o motion blur borrar o número, desligar o blur só nele).
 - **Transições com troca de forma:** uma forma vira a próxima, com a câmera passeando em 3D. **Nada de corte seco.**
-- **Ritmo:** a sensação dos vídeos de referência do Jean e do Gustaf: cena curta, uma empurrando a outra.
-- **Exportação:** **60 fps**, 1080x1920 (os vídeos do Jean são 60 fps; a 30 fica picotado). Bitrate alto, CRF 18–20 (ou 10–20 Mbps). `render.mjs --fps 60 --crf 18`.
+- **Ritmo:** a sensação dos vídeos de referência do Jean (Rotta, Wise, Pausa em `references/jean/`) e da Íon (`references/ion/`): cena curta, uma empurrando a outra.
+- **Exportação:** **60 fps**, 1080x1920 (os vídeos do Jean são 60 fps; a 30 fica picotado). Bitrate alto, 10–20 Mbps (`render.mjs --fps 60 --sub 4 --mbps 14`, dá ~11 Mbps) ou CRF 18–20. A CRF 18 o roxo saiu com só 2,6 Mbps (fundo liso), por isso o padrão agora é `--mbps`.
 - **Número e estado que trocam (contador, Seguir → Seguindo):** com `render.mjs --fps 60 --sub 4`, o quadro n mistura as amostras de (n−0,5)/60 a (n+0,25)/60. Para não ter dígito ou texto fantasma, a troca usa `q60 = x => Math.floor(x*60 + 0.5 + 1e-6)/60` (medido em 12/12/2026; `Math.ceil` deixava fantasma no quadro do clique).
 
 ## Som
 
-- **Vídeo do perfil dele: sem música** (decisão do Kayke, 12/12/2026). Só efeitos nos momentos-chave.
+- **Estrutura padrão (Kayke, 12/12/2026):** **narração humana da Manus** + **efeitos sonoros nos momentos-chave, no mesmo quadro do movimento** + **trilha de fundo sumindo antes do CTA** (o pop da pílula e o clique do Seguir entram no silêncio).
+- O vídeo roxo do perfil (12/12/2026) foi exceção: sem música e sem narração, só efeitos, por decisão dele naquele vídeo.
 - Usar primeiro os sons dele (`assets/sons/`); depois o kit `sons-jean/`. Se nenhum servir bem e limpo, o vídeo fica sem efeito. Não gerar nem baixar som de outro lugar por conta própria.
 - O som cai **no mesmo quadro** do movimento que ele marca.
 - **No máximo 2 por transição**, e poucos no vídeo inteiro (no Mercado Pago ele reclamou de 15; ficaram 8).
@@ -52,5 +62,5 @@ Se o arquivo não estiver neste ambiente: para os sons, rodar `scripts/baixar_so
 
 ## Referências que ainda não estão no repositório
 
-- Vídeos de referência do **Jean** e do **Gustaf** (ritmo). Quando ele mandar, salvar em `videos/referencias/`.
+- Vídeo de referência do **Gustaf** (ritmo). Quando ele mandar, salvar em `videos/referencias/`. Os do Jean (Rotta, Wise, Pausa) estão medidos em `references/jean/` e as pranchas da Íon em `references/ion/`.
 - Em 12/12/2026 entraram `assets/kayke-foto.jpg` (foto original que ele mandou) e `assets/kayke-avatar.jpg` (recorte quadrado do rosto, para usar redondo). Também em 12/12/2026 entrou `assets/cursor-mao.png` (a mãozinha oficial). Ainda faltam `assets/sons/lista.json` e `scripts/baixar_sons.py`. Os caminhos acima são onde eles ficam; quando o Kayke mandar, salvar exatamente ali.
