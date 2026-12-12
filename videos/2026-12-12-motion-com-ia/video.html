@@ -92,7 +92,7 @@
       <div id="c03-ia" class="vidro" style="left:40px;top:540px;width:350px;padding:20px 22px;color:#fff;font:500 22px/1.35 Inter">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;font-size:18px;opacity:.85">
           <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="var(--marca2)"/></svg>IA</div>
-        Montando as cenas<span id="c03-pts">...</span>
+        Montando as cenas<span id="c03-pts"><i>.</i><i>.</i><i>.</i></span>
       </div>
     </div></div>
   </section>
@@ -226,15 +226,29 @@
         <div data-palavras><span class="chave">te ensino.</span></div>
       </div>
       <div class="vidro" id="c12-perfil" style="left:60px;right:60px;top:500px;height:120px;display:flex;align-items:center;gap:18px;padding:0 22px;color:#fff">
-        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(150deg,var(--marca2),var(--marca-esc));display:flex;align-items:center;justify-content:center">
-          <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff"/></svg></div>
-        <div style="flex:1;min-width:0"><div style="font:800 27px Inter;letter-spacing:-.02em">@kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
+        <img src="../../motion-kaykehs/assets/kayke-avatar.jpg" alt="" style="width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;
+          box-shadow:0 8px 18px rgba(0,0,0,.35)">
+        <div style="flex:1;min-width:0"><div style="font:800 27px Inter;letter-spacing:-.02em">Kayke.hs</div><div style="font:500 17px Inter;opacity:.6">motion com IA</div></div>
         <div id="c12-seguir" style="width:132px;flex:none;text-align:center;padding:14px 0;border-radius:16px;background:var(--marca);font:800 20px Inter">Seguir</div>
       </div>
+      <!-- mãozinha: só aparece para clicar (silhueta = contorno escuro por baixo + mesmas formas em branco por cima) -->
+      <svg id="c12-mao" width="66" height="74" viewBox="0 0 24 27" style="position:absolute;left:0;top:0;overflow:visible;
+        filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-origin:30px 3px">
+        <g fill="#14121c" stroke="#14121c" stroke-width="2.4" stroke-linejoin="round">
+          <rect x="8.6" y="1.2" width="4.6" height="14" rx="2.3"/><rect x="13" y="8.4" width="3.9" height="7" rx="1.95"/>
+          <rect x="16.6" y="9.6" width="3.6" height="6.4" rx="1.8"/><rect x="5.6" y="11" width="15.4" height="13" rx="4.6"/>
+          <rect x="2.2" y="12.6" width="7.4" height="3.8" rx="1.9" transform="rotate(38 5.9 14.5)"/></g>
+        <g fill="#ffffff">
+          <rect x="8.6" y="1.2" width="4.6" height="14" rx="2.3"/><rect x="13" y="8.4" width="3.9" height="7" rx="1.95"/>
+          <rect x="16.6" y="9.6" width="3.6" height="6.4" rx="1.8"/><rect x="5.6" y="11" width="15.4" height="13" rx="4.6"/>
+          <rect x="2.2" y="12.6" width="7.4" height="3.8" rx="1.9" transform="rotate(38 5.9 14.5)"/></g>
+        <path d="M13 13.2v3.4M16.8 14.2v2.6" stroke="#c9c4dc" stroke-width=".8" stroke-linecap="round"/>
+      </svg>
     </div></div>
   </section>
 
 </div>
+<div id="trans" style="position:absolute;inset:0;z-index:100;pointer-events:none;display:none"></div>
 <script src="camera.js"></script>
 <script src="bolinha.js"></script>
 <script>
@@ -253,17 +267,23 @@ function spring(t, z = 0.8, w = 9) {
 }
 
 // ---------- linha do tempo (provisória; ajustar pela narração) ----------
-const T = 0.6;
-const LOOP_INICIO = 1.2;          // tempo da cena em que a bolinha começa o ciclo
-const ORDEM = [['c01', 2.4], ['c02', 2.6], ['c03', 3.0], ['cloop', 8.4], ['c04', 2.6], ['c05', 2.6], ['c06', 2.8],
-  ['c07', 3.0], ['c08', 2.6], ['c09', 2.6], ['c10', 2.4], ['c11', 2.4], ['c12', 3.6]];
+// Ritmo no estilo do Jean: tudo na grade de 120 BPM (batida = 0,5 s), então uma trilha de 120 BPM encaixa sem ajuste.
+// Gancho rápido (2 s) → meio acelerado → respiro na cena da marca → CTA lento.
+const T = 0.5;                    // transição (troca de forma / blur + zoom / varredura), ~meio segundo
+const LOOP_INICIO = 0.6;          // tempo da cena em que a bolinha começa o ciclo
+const ORDEM = [['c01', 2.0], ['c02', 2.0], ['c03', 2.5], ['cloop', 6.5], ['c04', 2.0], ['c05', 2.0], ['c06', 2.0],
+  ['c07', 2.5], ['c08', 2.0], ['c09', 2.0], ['c10', 2.0], ['c11', 2.5], ['c12', 4.0]];
+// tipo de transição de ENTRADA de cada cena (motivada pelo que muda: claro/escuro, cor da marca, mundo novo)
+const TRANS = { c02: 'zoom', c03: 'varre', cloop: 'circulo', c04: 'encolhe', c05: 'circulo', c06: 'zoom', c07: 'encolhe',
+  c08: 'zoom', c09: 'varre', c10: 'zoom', c11: 'circulo', c12: 'zoom' };
 window.SCENES = [];
 let acc = 0;
 ORDEM.forEach(([id, d], i) => {
   const start = i === 0 ? 0 : acc - T;
   acc += d;
   const s = { id, start, end: acc, key: acc - (i === ORDEM.length - 1 ? 0.1 : T + 0.05) };   // imagem: pose completa antes da próxima entrar
-  if (id === 'cloop') s.key = start + LOOP_INICIO + 2.3;   // imagem da cena: o avião voando
+  if (id === 'cloop') s.key = start + LOOP_INICIO + 2.3;
+  if (id === 'c12') s.key = s.end - 0.1;   // imagem da cena: o avião voando
   SCENES.push(s);
 });
 window.VIDEO = { duration: acc, width: 540, height: 960 };
@@ -351,7 +371,7 @@ const $ = (s) => document.querySelector(s);
 const RENDER = {
   c01(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 420 });
-    palavras(el, lt, 0.0);
+    palavras(el, lt, -0.3);                                                  // primeiro quadro já com o gancho
     el.querySelectorAll('.desf').forEach((d, i) => (d.style.translate = `0 ${Math.sin(lt * 1.2 + i * 2) * 10}px`));
   },
   c02(el, lt, dur) {
@@ -371,14 +391,14 @@ const RENDER = {
     palavras(el, lt, 0.2);
     entra($('#c03-eu'), spring(lt - 0.5, 0.78, 9), 30, 0.85);
     entra($('#c03-ia'), spring(lt - 1.2, 0.78, 9), 30, 0.85);
-    $('#c03-pts').textContent = '.'.repeat(1 + (Math.floor(lt * 3) % 3));
+    el.querySelectorAll('#c03-pts i').forEach((d, k) => (d.style.opacity = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(lt * 6 - k * 0.9))));
   },
   cloop(el, lt, dur) {
     camera(el.querySelector('.camera'), 'calma', lt / dur, { py: 480 });
     palavras(el, lt, 0.2);
     entra($('#cloop-pedido'), spring(lt - 0.35, 0.8, 9), 30, 0.9);
     const p = $('#cloop-palco');
-    p.style.opacity = prog(lt, 0.8, 1.2);
+    p.style.opacity = prog(lt, 0.3, 0.6);
     bolinha.desenhar(Math.max(0, lt - LOOP_INICIO));
   },
   c04(el, lt, dur) {
@@ -452,7 +472,17 @@ const RENDER = {
     palavras(el, lt, 0.2);
     entra($('#c12-perfil'), spring(lt - 1.1, 0.8, 9), 40, 0.9);
     const bt = $('#c12-seguir');
-    bt.style.transform = `scale(${lt >= 2.0 ? 1 - 0.1 * Math.sin(Math.min(1, (lt - 2.0) / 0.2) * Math.PI) : 1})`;   // achata ~10% no clique
+    const CLIQUE = 2.0;
+    const aperta = lt >= CLIQUE - 0.06 && lt <= CLIQUE + 0.18 ? Math.sin(prog(lt, CLIQUE - 0.06, CLIQUE + 0.18) * Math.PI) : 0;
+    bt.style.transform = `scale(${1 - 0.1 * aperta})`;                       // achata ~10% no clique
+    // mão: entra rápida (~0,35 s) já indo para o botão, para no clique e sai
+    const mao = $('#c12-mao');
+    const ida = outExpo(prog(lt, CLIQUE - 0.55, CLIQUE - 0.2)), volta = inOut(prog(lt, CLIQUE + 0.45, CLIQUE + 0.85));
+    const ax = 392, ay = 561;                                                // ponta do dedo no centro do botão
+    const x = lerp(lerp(520, ax, ida), 560, volta), y = lerp(lerp(860, ay, outCubic(ida)), 900, volta);
+    mao.style.display = lt > CLIQUE - 0.55 && volta < 1 ? '' : 'none';
+    mao.style.opacity = clamp(ida * 3) * (1 - volta);
+    mao.style.transform = `translate(${x - 30}px,${y - 4}px) scale(${1 - 0.1 * aperta})`;
     const seg = q30(lt) >= 2.0;                                                    // Seguir → Seguindo no quadro do clique
     bt.textContent = seg ? 'Seguindo' : 'Seguir';
     bt.style.background = seg ? 'rgba(255,255,255,.16)' : 'var(--marca)';
@@ -460,20 +490,62 @@ const RENDER = {
 };
 
 // entrada de cada cena: por cima da anterior (sem quadro preto), alternando círculo e cortina
-function entrada(el, i, lt) {
-  if (i === 0) { el.style.clipPath = 'none'; return; }
-  const e = inOut(prog(lt, 0, T));
-  if (e >= 1) { el.style.clipPath = 'none'; return; }
-  el.style.clipPath = i % 2 ? `circle(${lerp(0, 120, e)}% at 50% 55%)` : `inset(${lerp(100, 0, e)}% 0 0 0 round 40px 40px 0 0)`;
+const camada = document.getElementById('trans');
+function limpa(el) { el.style.clipPath = 'none'; el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none'; }
+// entrada da cena i (lt = tempo local). Devolve o efeito na cena que está saindo (só no 'zoom').
+function entrada(el, id, lt) {
+  const tipo = TRANS[id];
+  if (!tipo || lt >= T) return;
+  const u = prog(lt, 0, T), e = inOut(u);
+  if (tipo === 'circulo') {                         // a cor/mundo novo abre num círculo do centro
+    el.style.clipPath = `circle(${lerp(0, 120, e)}% at 50% 52%)`;
+  } else if (tipo === 'zoom') {                     // blur + zoom: a nova foca vindo de perto, a anterior empurra e desfoca
+    const k = outCubic(u);
+    el.style.opacity = clamp(u * 6);                // opaca em ~0,08 s: vale o blur + zoom, não uma fusão
+    el.style.transform = `scale(${lerp(1.12, 1, k)})`;
+    el.style.filter = k < 0.98 ? `blur(${(1 - k) * 12}px)` : 'none';
+  } else if (tipo === 'varre') {                    // faixa da cor da marca varre da esquerda e leva a cena nova junto
+    const a = inOut(prog(u, 0, 0.55)), b = inOut(prog(u, 0.45, 1));
+    camada.style.display = 'block';
+    camada.style.background = 'linear-gradient(90deg,var(--marca-esc),var(--marca) 60%,var(--marca2))';
+    camada.style.clipPath = `inset(0 ${lerp(100, 0, a)}% 0 ${lerp(0, 100, b)}%)`;
+    el.style.clipPath = `inset(0 ${lerp(100, 0, b)}% 0 0)`;
+  } else if (tipo === 'encolhe') {                  // círculo da marca cobre a tela e encolhe revelando a cena nova
+    const a = inOut(prog(u, 0, 0.5)), b = inOut(prog(u, 0.5, 1));
+    camada.style.display = 'block';
+    camada.style.background = 'radial-gradient(circle at 50% 50%,var(--marca2),var(--marca) 60%)';
+    const r = u < 0.5 ? lerp(0, 120, a) : lerp(120, 0, b);
+    camada.style.clipPath = `circle(${r}% at 50% 52%)`;
+    camada.style.opacity = u < 0.5 ? 1 : 1 - prog(u, 0.8, 1);
+    el.style.opacity = u < 0.5 ? 0 : 1;
+  }
+}
+function saida(el, id, ltProx) {                    // a cena que sai, enquanto a próxima entra com 'zoom'
+  if (ltProx < 0 || ltProx >= T) return;
+  const k = inOut(prog(ltProx, 0, T));
+  el.style.transform = `scale(${1 + 0.18 * k})`;
+  el.style.filter = `blur(${k * 10}px)`;
+}
+// câmera passeando em 3D: deriva lenta em Y/X somada à câmera calma da cena (sem tremer)
+function passeio(el, i, x) {
+  const c = el.querySelector('.camera'), sgn = i % 2 ? 1 : -1, w = -(Math.cos(Math.PI * x) - 1) / 2;
+  c.style.transform += ` rotateY(${sgn * lerp(-4, 4, w)}deg) rotateX(${lerp(3, -2, w)}deg)`;
 }
 
 window.setTime = function (t) {
+  camada.style.display = 'none'; camada.style.opacity = 1;
   SCENES.forEach((s, i) => {
     const el = document.getElementById(s.id);
     const vis = t >= s.start && (t < s.end || (i === SCENES.length - 1 && t <= s.end));
     el.style.display = vis ? 'block' : 'none';
     el.style.zIndex = i + 1;
-    if (vis) { RENDER[s.id](el, t - s.start, s.end - s.start); entrada(el, i, t - s.start); }
+    if (!vis) return;
+    limpa(el);
+    RENDER[s.id](el, t - s.start, s.end - s.start);
+    passeio(el, i, (t - s.start) / (s.end - s.start));
+    entrada(el, s.id, t - s.start);
+    const prox = SCENES[i + 1];
+    if (prox && TRANS[prox.id] === 'zoom') saida(el, s.id, t - prox.start);
   });
 };
 window.setTime(0);
