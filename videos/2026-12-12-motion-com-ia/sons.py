@@ -3,7 +3,7 @@
 
 Uso: python3 sons.py   (lê video-sem-som.mp4 e grava motion-com-ia.mp4)
 
-- Os tempos saem do ritmo.js (BAT e ORDEM em batidas): segundo = início da cena + momento dentro dela, em batidas.
+- Os tempos saem do ritmo.js (ORDEM em segundos): segundo = início da cena + momento do movimento dentro dela.
 - Sem trilha de fundo: o ritmo vem das cenas curtas e do movimento.
 - Efeitos: kit motion-kaykehs/sons-jean (WAV, começa no ataque = mesmo quadro do movimento), no máximo 2 por transição.
   Os sons do Epidemic do Kayke (assets/sons/) vêm primeiro quando estiverem disponíveis.
@@ -16,28 +16,26 @@ AQUI = pathlib.Path(__file__).resolve().parent
 KIT = AQUI.parents[1] / "motion-kaykehs" / "sons-jean"
 JS = (AQUI / "ritmo.js").read_text()
 
-BAT = float(re.search(r"const BAT = ([\d.]+);", JS).group(1))
-CT = BAT / 2
 ORDEM = re.findall(r"\['(\w+)', ([\d.]+)\]", re.search(r"const ORDEM = \[(.*?)\];", JS, re.S).group(1))
 INICIO, acc = {}, 0.0
 for cena, b in ORDEM:
     INICIO[cena] = acc
-    acc += float(b) * BAT
+    acc += float(b)
 DUR = acc
-CLIQUE = INICIO["c12b"] + 2 * BAT
+CLIQUE = INICIO["c12b"] + 1.2
 
 # cena | tempo na cena (s) | arquivo | volume (dB) | o que acontece no mesmo quadro
 SONS = [
-    ("c03", BAT, "pop-elemento.wav", -6, "balão do pedido entra"),
+    ("c03", 0.6, "pop-elemento.wav", -6, "balão do pedido chega"),
     ("cpedido", 0.0, "whoosh-circulo.wav", -4, "círculo abre a cena do pedido (transição grande)"),
-    ("c04", BAT, "pop-cascata-1.wav", -8, "card cor (cascata)"),
-    ("c04", BAT + 0.07, "pop-cascata-2.wav", -8, "card texto (cascata)"),
-    ("c04", BAT + 0.14, "pop-cascata-3.wav", -8, "card movimento (cascata)"),
-    ("c06", 2 * BAT + CT, "ding-check.wav", -4, "check das telas aprovadas"),
+    ("c04", 0.3, "pop-cascata-1.wav", -8, "card cor (cascata)"),
+    ("c04", 0.37, "pop-cascata-2.wav", -8, "card texto (cascata)"),
+    ("c04", 0.44, "pop-cascata-3.wav", -8, "card movimento (cascata)"),
+    ("c06", 1.0, "ding-check.wav", -4, "check das telas aprovadas"),
     ("c11", 0.0, "whoosh-circulo.wav", -4, "círculo da cor da marca cobre a tela (transição grande)"),
-    ("c11", CT, "chime-logo.wav", -2, "estrela da marca aparece"),
-    ("c12b", CT, "pop-pilula-cta.wav", -2, "card do perfil com o Seguir entra "),
-    ("c12b", 2 * BAT, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo "),
+    ("c11", 0.3, "chime-logo.wav", -2, "estrela da marca chega"),
+    ("c12b", 0.3, "pop-pilula-cta.wav", -2, "card do perfil com o Seguir chega"),
+    ("c12b", 1.2, "clique-seguir.wav", 0, "clique da mãozinha: Seguir vira Seguindo"),
 ]
 
 
